@@ -38,8 +38,6 @@ export interface RawList {
 
 export interface Group extends RawGroup {
   minutes: number
-  /** Which colored page it's printed on. */
-  color: number
   nameWords: string[]
   /** The name in one piece, for people who type "ironman". */
   joined: string
@@ -59,8 +57,6 @@ export interface EnglishState {
   /** The lesson ticked last, so Next up stays with its movie. Empty if none. */
   last: string
 }
-
-export const COLORS = 8
 
 /** RealLife English's own video. */
 export const videoLink = (l: Lesson) => `https://www.youtube.com/watch?v=${l.id}`
@@ -82,13 +78,12 @@ function wordsOf(text: string): string[] {
 const hitWords = (text: string) => [...new Set([...wordsOf(text), ...wordsOf(text.replace(/-/g, ''))])]
 
 export function buildList(raw: RawList): EnglishList {
-  const groups = raw.groups.map((g, i): Group => {
+  const groups = raw.groups.map((g): Group => {
     const nameWords = hitWords(g.name)
     const inside = g.lessons.flatMap((l) => hitWords(`${l.scene ?? ''} ${l.also ?? ''}`))
     return {
       ...g,
       minutes: g.lessons.reduce((n, l) => n + l.minutes, 0),
-      color: i % COLORS,
       nameWords,
       joined: wordsOf(g.name).join(''),
       words: [...new Set([...nameWords, ...inside])],
@@ -179,9 +174,8 @@ export interface NextLesson {
 export interface EnglishProgress {
   done: number
   total: number
-  /** Movies and series with at least one tick. */
-  started: number
-  groups: number
+  /** Movies and series with every lesson ticked. */
+  finishedCount: number
   /** Null when nothing is started, or everything started is finished. */
   next: NextLesson | null
   /** The movie or series you just finished, when there's nothing next. */
@@ -190,20 +184,59 @@ export interface EnglishProgress {
 
 export const doneIn = (g: Group, watched: ReadonlySet<string>) => g.lessons.filter((l) => watched.has(l.id)).length
 
+/** The first lesson you haven't watched. */
+export const nextIn = (g: Group, watched: ReadonlySet<string>) => g.lessons.find((l) => !watched.has(l.id))
+
+/** now: Watching now. list: the ones to pick from, or what a search found. done: the Watched tab. */
+export type ShelfId = 'now' | 'list' | 'done'
+
+/** The one movie or series that is open, and the shelf you opened it on. */
+export interface Open {
+  id: string
+  shelf: ShelfId
+}
+
+export interface Shelves {
+  now: Group[]
+  fresh: Group[]
+  finished: Group[]
+}
+
+/**
+ * Sorts the movies and series on their shelves. Watching now and the finished ones: the one ticked last
+ * comes first (`watched` keeps the order). The new ones keep the list's order.
+ * The open one stays on the shelf you opened it on, so it never vanishes while you're ticking.
+ */
+export function shelves(list: EnglishList, { watched, last }: EnglishState, open: Open | null = null): Shelves {
+  const ticked = new Map<Group, number>()
+  let n = 0
+  for (const id of [...watched, last]) {
+    const g = list.byId[id]?.group
+    if (g && (watched.has(id) || ticked.has(g))) ticked.set(g, ++n)
+  }
+  const shelfOf = (g: Group): ShelfId => {
+    if (g.id === open?.id) return open.shelf
+    if (!ticked.has(g)) return 'list'
+    return nextIn(g, watched) ? 'now' : 'done'
+  }
+  const on = (shelf: ShelfId) => list.groups.filter((g) => shelfOf(g) === shelf)
+  /** An open one with no ticks left goes first. */
+  const rank = (g: Group) => ticked.get(g) ?? Infinity
+  const latest = (shelf: ShelfId) => on(shelf).sort((a, b) => rank(b) - rank(a))
+  return { now: latest('now'), fresh: on('list'), finished: latest('done') }
+}
+
 export function getProgress(list: EnglishList, state: EnglishState): EnglishProgress {
   const { watched } = state
-  const started = list.groups.filter((g) => doneIn(g, watched) > 0)
-  const open = started.filter((g) => doneIn(g, watched) < g.lessons.length)
-  const last = list.byId[state.last]?.group
-  const group = open.find((g) => g === last) ?? open[0]
-  const i = group ? group.lessons.findIndex((l) => !watched.has(l.id)) : -1
+  const { now, finished } = shelves(list, state)
+  const group = now[0]
+  const lesson = group && nextIn(group, watched)
   return {
     done: list.groups.reduce((n, g) => n + doneIn(g, watched), 0),
     total: list.total,
-    started: started.length,
-    groups: list.groups.length,
-    next: group ? { group, lesson: group.lessons[i], number: i + 1 } : null,
-    finished: group ? null : (started.find((g) => g === last) ?? null),
+    finishedCount: finished.length,
+    next: lesson ? { group, lesson, number: group.lessons.indexOf(lesson) + 1 } : null,
+    finished: group ? null : (finished[0] ?? null),
   }
 }
 

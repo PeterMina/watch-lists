@@ -2,13 +2,16 @@
 
 import { formatMinutes, plural } from '../../shared/format'
 import {
+  doneIn,
   FILTERS,
+  nextIn,
   type EnglishProgress,
   type FilterId,
   type Group,
   type Lesson,
   type NextLesson,
   type SearchResult,
+  type ShelfId,
 } from './model'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -35,26 +38,45 @@ export function tickLabel(g: Group, l: Lesson): string {
     .join(', ')
 }
 
-/** "Movie, 2 h 40 min" */
-export const groupMeta = (g: Group) => `${g.kind === 'movie' ? 'Movie' : 'Series'}, ${formatMinutes(g.minutes)}`
+const kindText = (g: Group) => (g.kind === 'movie' ? 'Movie' : 'Series')
 
-/** "7 lessons", "2 of 7 watched", or "Watched" for a single one */
-export function groupCount(g: Group, done: number): string {
+/** "7 lessons", "2 of 7 watched", "watched" */
+function countText(g: Group, done: number): string {
   if (!done) return plural(g.lessons.length, 'lesson')
-  return g.lessons.length === 1 ? 'Watched' : `${done} of ${g.lessons.length} watched`
+  return done === g.lessons.length ? 'watched' : `${done} of ${g.lessons.length} watched`
 }
 
-/** Under the name in Next up: "Po Meets Shifu. 19 minutes." and "Lesson 3 of 7." */
-export function nextLines({ group, lesson, number }: NextLesson): string[] {
-  const name = lessonName(group, lesson)
-  return [
-    `${name}${/[.!?]$/.test(name) ? '' : '.'} ${plural(lesson.minutes, 'minute')}.`,
-    `Lesson ${number} of ${group.lessons.length}.`,
-  ]
+/** Under a name in the list: "Movie, 7 lessons" */
+export const cardText = (g: Group, done: number) => `${kindText(g)}, ${countText(g, done)}`
+
+/** Under a name in Watching now: "2 of 7 watched. Next: Po Meets Shifu" */
+export function nowText(g: Group, watched: ReadonlySet<string>): string {
+  const next = nextIn(g, watched)
+  if (!next) return g.lessons.length === 1 ? 'Watched' : `All ${g.lessons.length} watched`
+  return `${doneIn(g, watched)} of ${g.lessons.length} watched. Next: ${lessonName(g, next)}`
 }
 
-export const progressText = (p: EnglishProgress) =>
-  `${p.done} of ${p.total} lessons watched. You started ${p.started} of ${p.groups} movies and series.`
+/** On a ticket: "Movie, 1 h 30 min" and "4 lessons, all watched" */
+export function ticketLines(g: Group, done: number): string[] {
+  const n = g.lessons.length
+  const count = done < n ? countText(g, done) : `${plural(n, 'lesson')}, ${n > 1 ? 'all ' : ''}watched`
+  return [`${kindText(g)}, ${formatMinutes(g.minutes)}`, count]
+}
+
+/** Under the name of an open one. It says where it goes when you close it, if that's another tab. */
+export function panelText(g: Group, done: number, shelf: ShelfId): string {
+  const finished = done === g.lessons.length
+  const text = `${cardText(g, done)}, ${formatMinutes(g.minutes)}.`
+  if (finished && shelf !== 'done') return `${text} Its ticket is in Watched.`
+  if (!finished && shelf === 'done') return `${text} It’s back in To watch.`
+  return text
+}
+
+/** On the sign: "Po Meets Shifu, 19 min. Lesson 3 of 7." */
+export const nextLine = ({ group, lesson, number }: NextLesson) =>
+  `${lessonName(group, lesson)}, ${formatMinutes(lesson.minutes)}. Lesson ${number} of ${group.lessons.length}.`
+
+export const progressText = (p: EnglishProgress) => `${p.done} of ${p.total} lessons watched`
 
 /** The line under the search box. It never says RealLife has no lesson: only their YouTube channel was read. */
 export function resultText(r: SearchResult, filter: FilterId, query: string): string {
@@ -65,6 +87,8 @@ export function resultText(r: SearchResult, filter: FilterId, query: string): st
   if (r.found === 'elsewhere')
     return `Nothing in ${FILTERS.find((f) => f.id === filter)!.name} for ${typed}. In the whole list:`
   const n = r.groups.length
+  if (!n)
+    return `You started everything in ${filter === 'all' ? 'the list' : FILTERS.find((f) => f.id === filter)!.name}.`
   const groups =
     r.found === 'match' && n === 1
       ? '1 match'

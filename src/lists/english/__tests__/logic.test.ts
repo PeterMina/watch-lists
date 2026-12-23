@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { getProgress, search, setTick, type EnglishState, type FilterId } from '../model'
+import { getProgress, search, setTick, shelves, type EnglishState, type FilterId, type Open } from '../model'
 import { emptyState, englishSummary, parseState, readFileSettings, serializeState, ticksFileOf } from '../state'
-import { groupCount, groupMeta, lessonMeta, lessonName, nextLines, progressText, resultText, tickLabel } from '../text'
+import {
+  cardText,
+  lessonMeta,
+  lessonName,
+  nextLine,
+  nowText,
+  panelText,
+  progressText,
+  resultText,
+  ticketLines,
+  tickLabel,
+} from '../text'
 import { group, list } from './fixture'
 
 const state = (watched: string[], last = watched[watched.length - 1] ?? ''): EnglishState => ({
@@ -69,10 +80,10 @@ describe('ticks', () => {
     expect(off).toEqual(state(['spidernew11']))
   })
 
-  it('counts lessons and started movies', () => {
-    const p = getProgress(list, state(['pandaschool', 'pandastairs', 'spidernew11']))
-    expect(p).toMatchObject({ done: 3, total: 8, started: 2 })
-    expect(progressText(p)).toBe('3 of 8 lessons watched. You started 2 of 4 movies and series.')
+  it('counts lessons and finished movies', () => {
+    const p = getProgress(list, state(['pandaschool', 'captaincan1', 'spidernew11']))
+    expect(p).toMatchObject({ done: 3, total: 8, finishedCount: 1 })
+    expect(progressText(p)).toBe('3 of 8 lessons watched')
   })
 })
 
@@ -154,6 +165,62 @@ describe('search', () => {
   })
 })
 
+describe('the shelves', () => {
+  const on = (s: EnglishState, open: Open | null = null) => {
+    const { now, fresh, finished } = shelves(list, s, open)
+    return { now: now.map((g) => g.id), fresh: fresh.map((g) => g.id), finished: finished.map((g) => g.id) }
+  }
+  const ALL = ['panda-school', 'spider-boy', 'captain-canada', 'cafe-and-the-pokemon']
+
+  it('starts with everything new', () => {
+    expect(on(emptyState)).toEqual({ now: [], fresh: ALL, finished: [] })
+  })
+
+  it('puts the movie ticked last on top, then the one before it', () => {
+    expect(on(state(['pandaschool', 'spidernew11'])).now).toEqual(['spider-boy', 'panda-school'])
+    expect(on(state(['pandaschool', 'spidernew11', 'pandastairs'])).now).toEqual(['panda-school', 'spider-boy'])
+    expect(on(state(['spidernew11', 'pandaschool'], 'spidernew11')).now).toEqual(['spider-boy', 'panda-school'])
+  })
+
+  it('keeps finished ones apart, the last one first', () => {
+    expect(on(state(['captaincan1', 'pandaschool', 'cafelesson1']))).toEqual({
+      now: ['panda-school'],
+      fresh: ['spider-boy'],
+      finished: ['cafe-and-the-pokemon', 'captain-canada'],
+    })
+  })
+
+  it('the first card is always the one Next up shows', () => {
+    const s = state(['pandaschool', 'spidernew11', 'captaincan1'])
+    expect(on(s).now[0]).toBe('spider-boy')
+    expect(getProgress(list, s).next?.group.id).toBe('spider-boy')
+  })
+
+  it('an open movie stays on its shelf until it is closed', () => {
+    // finished while open
+    const done = state(['captaincan1'])
+    expect(on(done, { id: 'captain-canada', shelf: 'list' })).toEqual({ now: [], fresh: ALL, finished: [] })
+    expect(on(done)).toMatchObject({ finished: ['captain-canada'] })
+    const both = state(['spidernew11', 'spiderold11'])
+    expect(on(both, { id: 'spider-boy', shelf: 'now' })).toMatchObject({ now: ['spider-boy'], finished: [] })
+    // its only tick removed while open
+    expect(on(emptyState, { id: 'spider-boy', shelf: 'now' })).toEqual({
+      now: ['spider-boy'],
+      fresh: ['panda-school', 'captain-canada', 'cafe-and-the-pokemon'],
+      finished: [],
+    })
+    // a lesson of a finished one unticked
+    expect(on(state(['spidernew11', 'captaincan1']), { id: 'spider-boy', shelf: 'done' })).toMatchObject({
+      now: [],
+      finished: ['captain-canada', 'spider-boy'],
+    })
+    expect(on(state(['captaincan1']), { id: 'cafe-and-the-pokemon', shelf: 'done' }).finished).toEqual([
+      'cafe-and-the-pokemon',
+      'captain-canada',
+    ])
+  })
+})
+
 describe('the words', () => {
   const g = group('panda-school')
 
@@ -180,17 +247,41 @@ describe('the words', () => {
     expect(tickLabel(g, g.lessons[2])).toBe('Panda School, Lesson from Oct 2023')
   })
 
-  it('sums up a group', () => {
-    expect(groupMeta(g)).toBe('Movie, 1 h 30 min')
-    expect(groupMeta(group('cafe-and-the-pokemon'))).toBe('Series, 18 min')
-    expect(groupCount(g, 0)).toBe('4 lessons')
-    expect(groupCount(g, 2)).toBe('2 of 4 watched')
-    expect(groupCount(group('captain-canada'), 1)).toBe('Watched')
+  it('sums up a movie on its card, in its panel and on its ticket', () => {
+    const spider = group('spider-boy')
+    const captain = group('captain-canada')
+    expect(cardText(g, 0)).toBe('Movie, 4 lessons')
+    expect(cardText(g, 2)).toBe('Movie, 2 of 4 watched')
+    expect(cardText(spider, 2)).toBe('Movie, watched')
+    expect(cardText(group('cafe-and-the-pokemon'), 0)).toBe('Series, 1 lesson')
+    expect(nowText(g, new Set(['pandaschool']))).toBe('1 of 4 watched. Next: The Stairs')
+    expect(nowText(captain, new Set(['captaincan1']))).toBe('Watched')
+    expect(nowText(spider, new Set(['spidernew11', 'spiderold11']))).toBe('All 2 watched')
+    expect(ticketLines(g, 4)).toEqual(['Movie, 1 h 30 min', '4 lessons, all watched'])
+    expect(ticketLines(captain, 1)).toEqual(['Movie, 16 min', '1 lesson, watched'])
+    expect(ticketLines(g, 3)).toEqual(['Movie, 1 h 30 min', '3 of 4 watched'])
   })
 
-  it('writes Next up', () => {
-    const { next } = getProgress(list, state(['pandaschool']))
-    expect(nextLines(next!)).toEqual(['The Stairs. 45 minutes.', 'Lesson 2 of 4.'])
+  it('says in the panel where a movie goes when you close it', () => {
+    const captain = group('captain-canada')
+    expect(panelText(g, 0, 'list')).toBe('Movie, 4 lessons, 1 h 30 min.')
+    expect(panelText(g, 2, 'now')).toBe('Movie, 2 of 4 watched, 1 h 30 min.')
+    expect(panelText(g, 4, 'now')).toBe('Movie, watched, 1 h 30 min. Its ticket is in Watched.')
+    expect(panelText(captain, 1, 'list')).toBe('Movie, watched, 16 min. Its ticket is in Watched.')
+    expect(panelText(g, 4, 'done')).toBe('Movie, watched, 1 h 30 min.')
+    expect(panelText(g, 3, 'done')).toBe('Movie, 3 of 4 watched, 1 h 30 min. It’s back in To watch.')
+  })
+
+  it('writes Next up and the progress', () => {
+    const p = getProgress(list, state(['pandaschool']))
+    expect(nextLine(p.next!)).toBe('The Stairs, 45 min. Lesson 2 of 4.')
+    expect(progressText(p)).toBe('1 of 8 lessons watched')
+  })
+
+  it('says so when a filter has nothing new left', () => {
+    const none = { groups: [], found: 'all' as const }
+    expect(resultText(none, 'all', '')).toBe('You started everything in the list.')
+    expect(resultText(none, 'marvel', '')).toBe('You started everything in Marvel.')
   })
 })
 
