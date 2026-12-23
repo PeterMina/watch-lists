@@ -1,8 +1,9 @@
 // Draws the whole English Log page in a test browser, with the real list, and clicks through it.
 
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { writeStored } from '../../../shared/storage'
 import EnglishLog from '../EnglishLog'
 import { englishList, STORAGE_KEY } from '../state'
 
@@ -85,6 +86,29 @@ describe('the English Log page', () => {
     fireEvent.click(tickBox('Kung Fu Panda, It’s Training Time!, Jun 2026'))
     fireEvent.click(box())
     expect(scrollBy).toHaveBeenLastCalledWith({ top: -130, behavior: 'instant' })
+  })
+
+  it('keeps your place in the list when ticks arrive from the account', () => {
+    renderWith()
+    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(900)
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
+      () => ({ top: (document.getElementById('progress') ? 430 : 300) - 900 }) as DOMRect,
+    )
+    const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {})
+    fireEvent.scroll(window)
+    act(() => writeStored(STORAGE_KEY, { watched: [panda.lessons[0].id], last: panda.lessons[0].id }, 'cloud'))
+    expect(scrollBy).toHaveBeenCalledExactlyOnceWith({ top: 130, behavior: 'instant' })
+  })
+
+  it('does not scroll for them while you are at the top of the page', () => {
+    renderWith()
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
+      () => ({ top: document.getElementById('progress') ? 430 : 300 }) as DOMRect,
+    )
+    const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {})
+    fireEvent.scroll(window)
+    act(() => writeStored(STORAGE_KEY, { watched: [panda.lessons[0].id], last: panda.lessons[0].id }, 'cloud'))
+    expect(scrollBy).not.toHaveBeenCalled()
   })
 
   it("links to RealLife's video, and to the app only when RealLife gives a link", () => {

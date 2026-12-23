@@ -18,6 +18,7 @@ import {
 } from './model'
 import { englishList, parseState, serializeState, STORAGE_KEY } from './state'
 import { nextLines, progressText, resultText } from './text'
+import { useKeepPlace } from './useKeepPlace'
 import './english.css'
 
 const parse = (raw: unknown) => parseState(raw)
@@ -31,6 +32,7 @@ export default function EnglishLog() {
   const [filter, setFilter] = useState<FilterId>('all')
   const [open, setOpen] = useState<ReadonlySet<string>>(NONE)
 
+  const list = useKeepPlace(state)
   const p = useMemo(() => getProgress(englishList, state), [state])
   const result = useMemo(() => search(englishList, filter, query), [filter, query])
 
@@ -156,7 +158,7 @@ export default function EnglishLog() {
             </p>
           )}
 
-          <main>
+          <main ref={list}>
             <div className="find">
               <input
                 type="search"

@@ -41,6 +41,8 @@ export interface Group extends RawGroup {
   /** Which colored page it's printed on. */
   color: number
   nameWords: string[]
+  /** The name in one piece, for people who type "ironman". */
+  joined: string
   /** Every word a search can hit: the name, the scenes and the video titles. */
   words: string[]
 }
@@ -67,7 +69,12 @@ export const videoLink = (l: Lesson) => `https://www.youtube.com/watch?v=${l.id}
 
 /** "Pokémon & the Café" -> ["pokemon", "and", "the", "cafe"] */
 function wordsOf(text: string): string[] {
-  const plain = text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/&/g, ' and ').replace(/['’.]/g, '')
+  const plain = text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/['’‘`´.]/g, '')
   return plain.match(/[\p{L}\p{N}]+/gu) ?? []
 }
 
@@ -83,6 +90,7 @@ export function buildList(raw: RawList): EnglishList {
       minutes: g.lessons.reduce((n, l) => n + l.minutes, 0),
       color: i % COLORS,
       nameWords,
+      joined: wordsOf(g.name).join(''),
       words: [...new Set([...nameWords, ...inside])],
     }
   })
@@ -123,33 +131,29 @@ export interface SearchResult {
 }
 
 /** Words too common to call two names close. */
-const SMALL = new Set([
-  'the',
-  'and',
-  'with',
-  'for',
-  'from',
-  'you',
-  'your',
-  'his',
-  'her',
-  'this',
-  'that',
-  'part',
-  'movie',
-])
+const SMALL = new Set(['the', 'and', 'with', 'for', 'from', 'you', 'your', 'his', 'her', 'this', 'that', 'part'])
+
+/** Words people add around a name: "marvel movies", "friends lessons". */
+const EXTRA = new Set(['movie', 'movies', 'series', 'show', 'shows', 'lesson', 'lessons'])
 
 const starts = (words: string[], typed: string) => words.some((w) => w.startsWith(typed))
 
-/** Every typed word must start a word of the group, or the whole text must be its family: "marvel". */
+/**
+ * Every typed word must start a word of the group, or the whole text must be its family ("marvel")
+ * or start its name with the spaces left out ("ironman").
+ */
 export function search(list: EnglishList, filter: FilterId, query: string): SearchResult {
-  const typed = wordsOf(query)
+  const all = wordsOf(query)
+  const named = all.filter((w) => !EXTRA.has(w))
+  const typed = named.length ? named : all
   const chosen = list.groups.filter(inFilter[filter])
   if (!typed.length) return { groups: chosen, found: 'all' }
 
   const family = (g: Group) => !!g.tag && wordsOf(g.tag).join(' ').startsWith(typed.join(' '))
-  const byName = (g: Group) => typed.every((w) => starts(g.nameWords, w))
-  const hits = list.groups.filter((g) => family(g) || typed.every((w) => starts(g.words, w)))
+  const joined = typed.join('')
+  const byName = (g: Group) =>
+    typed.every((w) => starts(g.nameWords, w)) || (joined.length > 3 && g.joined.startsWith(joined))
+  const hits = list.groups.filter((g) => family(g) || byName(g) || typed.every((w) => starts(g.words, w)))
   const sorted = [...hits.filter(byName), ...hits.filter((g) => !byName(g))]
   const here = sorted.filter(inFilter[filter])
   if (here.length) return { groups: here, found: 'match' }
@@ -203,12 +207,15 @@ export function getProgress(list: EnglishList, state: EnglishState): EnglishProg
   }
 }
 
-/** Ticks or unticks a lesson. Ticking makes its movie the one Next up follows. */
+/**
+ * Ticks or unticks a lesson. Ticking makes its movie the one Next up follows. Undoing that tick goes
+ * back to the one ticked before it (`watched` keeps the order), so a wrong tick doesn't lose your place.
+ */
 export function setTick(state: EnglishState, id: string, on: boolean): EnglishState {
   const watched = new Set(state.watched)
   if (!on) {
     watched.delete(id)
-    return { ...state, watched }
+    return { watched, last: id === state.last ? ([...watched].pop() ?? '') : state.last }
   }
   watched.add(id)
   return { watched, last: id }

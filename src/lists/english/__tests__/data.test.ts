@@ -39,6 +39,10 @@ describe('the real list', () => {
     }
   })
 
+  it('has no rude words, even in the hidden search words', () => {
+    expect(JSON.stringify(groups)).not.toMatch(/bitch|fuck|shit/i)
+  })
+
   it('puts the movies and series with the most lessons first', () => {
     const counts = groups.map((g) => g.lessons.length)
     expect(counts).toEqual([...counts].sort((a, b) => b - a))
@@ -50,6 +54,12 @@ describe('the real list', () => {
     expect(first('spiderman')).toBe('Spider-Man')
     expect(first('wall e')).toBe('WALL-E')
     expect(first('walle')).toBe('WALL-E')
+    expect(first('ironman')).toBe('Iron Man')
+    expect(first('kungfu')).toBe('Kung Fu Panda')
+    expect(first('wanda vision')).toBe('WandaVision')
+    expect(first('strangerthings')).toBe('Stranger Things')
+    expect(first('bug`s life')).toBe("A Bug's Life")
+    expect(first('russell')).toBe('Up')
     expect(first('pokemon')).toBe('Pokémon')
     expect(first('k-pop')).toBe('KPop Demon Hunters')
     expect(first('pride and prejudice')).toBe('Pride & Prejudice')

@@ -98,7 +98,7 @@
    {"id": "CCC-3sEyQcM", "minutes": 19, "scene": "Walter Meets Saul", "month": "2026-03", "app": "https://bit.ly/4szIIdS"},
    {"id": "_DC0U8vnxm4", "minutes": 23, "month": "2024-11", "app": "https://bit.ly/3YQ8ZIJ"},
    {"id": "p-6zRJi4n3s", "minutes": 6, "scene": "Quick Vocabulary Lesson", "month": "2023-05"},
-   {"id": "IjEax-B7lrg", "minutes": 18, "scene": "4 Meanings of One Rude Word", "month": "2021-01", "also": "science bitch"},
+   {"id": "IjEax-B7lrg", "minutes": 18, "scene": "4 Meanings of One Rude Word", "month": "2021-01", "also": "science"},
    {"id": "MtTDYMhU-qA", "minutes": 26, "scene": "Walter Meets Tuco"},
    {"id": "MbTOCvm2-OE", "minutes": 14, "month": "2018-06", "also": "american"}
   ]},
@@ -251,7 +251,7 @@
    {"id": "QDNTssb6Rjw", "minutes": 26}
   ]},
   {"id": "up", "name": "Up", "kind": "movie", "tag": "Disney", "lessons": [
-   {"id": "uziY3iDy71U", "minutes": 22, "scene": "Russel Meets Kevin the Snipe", "month": "2026-10", "app": "https://bit.ly/47X6xDZ"},
+   {"id": "uziY3iDy71U", "minutes": 22, "scene": "Russell Meets Kevin the Snipe", "month": "2026-10", "app": "https://bit.ly/47X6xDZ"},
    {"id": "wppNtDrquVc", "minutes": 23, "scene": "The Adventure is Out There", "month": "2026-03", "app": "https://bit.ly/3OC2nLB", "also": "disneys"},
    {"id": "0zbPeoZzcPg", "minutes": 24, "month": "2025-02", "app": "https://bit.ly/4blrNo3", "also": "disney"},
    {"id": "LPA52CoT44w", "minutes": 14, "month": "2020-08"}

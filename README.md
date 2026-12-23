@@ -23,7 +23,7 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 
 ## What it does
 
-- **Next up** in every list. It comes after the last thing you ticked, so a skipped movie never blocks you. In One Pace Log, a compass needle moves as you tick, "Watched it" ticks the next part and "Show in list" opens its card.
+- **Next up** in every list. In One Pace Log, Conan Pace and Marvel Pace it comes after the last thing you ticked, so a skipped movie never blocks you. In English Log it's the first lesson you haven't ticked of the movie or series you're on. In One Pace Log, a compass needle moves as you tick, "Watched it" ticks the next part and "Show in list" opens its card.
 - **No spoilers** (One Pace Log). Titles of parts, movies and specials you haven't reached are hidden until you get there.
 - **Optional extras** (One Pace Log). Movies, TV specials and filler arcs have switches. Ticking them never changes "Next up".
 - **Tags** (Conan Pace). A case shows if any of its tags is on. "No movies" hides every extra, and Movies, OVAs, Specials and Spin-offs choose which kinds show.
@@ -63,7 +63,7 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 
 ### Tests
 
-Vitest and Testing Library, 280 tests, plus 11 for the security rules:
+Vitest and Testing Library, 289 tests, plus 11 for the security rules:
 
 - Both lists started as single HTML files. Each list's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.

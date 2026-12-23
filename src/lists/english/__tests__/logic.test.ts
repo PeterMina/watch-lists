@@ -46,6 +46,16 @@ describe('Next up', () => {
     expect(next(s)).toMatchObject({ group: { id: 'panda-school' } })
   })
 
+  it('goes back to the movie you were on when you undo a wrong tick', () => {
+    const before = state(['spidernew11', 'pandaschool'])
+    const undone = setTick(setTick(before, 'cafelesson1', true), 'cafelesson1', false)
+    expect(undone).toEqual(before)
+    const finished = state(['spidernew11', 'spiderold11', 'captaincan1'])
+    const again = setTick(setTick(finished, 'cafelesson1', true), 'cafelesson1', false)
+    expect(getProgress(list, again).finished?.name).toBe('Captain Canada')
+    expect(setTick(state(['pandaschool']), 'pandaschool', false)).toEqual(emptyState)
+  })
+
   it('still finds a started movie when the last lesson is unknown', () => {
     expect(next(state(['pandaschool'], ''))).toMatchObject({ group: { id: 'panda-school' } })
   })
@@ -110,6 +120,21 @@ describe('search', () => {
       names: [],
       text: 'No “the lord and the rings” lesson found on RealLife’s YouTube channel.',
     })
+  })
+
+  it.each([
+    ['pandaschool', 'Panda School'],
+    ['pandasch', 'Panda School'],
+    ['spi der boy', 'Spider-Boy'],
+    ['captaincanada', 'Captain Canada'],
+  ])('forgives a space that is missing or extra: "%s"', (q, name) => {
+    expect(find(q)).toMatchObject({ found: 'match', names: [name] })
+  })
+
+  it('takes "movies" and "lessons" as extra words, not as part of the name', () => {
+    expect(find('marvel movies')).toMatchObject({ found: 'match', names: ['Spider-Boy', 'Captain Canada'] })
+    expect(find('panda school lessons').names).toEqual(['Panda School'])
+    expect(find('captain marvel movie').found).toBe('close')
   })
 
   it('a search in other letters finds nothing, instead of showing the whole list', () => {
