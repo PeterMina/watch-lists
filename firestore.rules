@@ -1,7 +1,8 @@
 rules_version = '2';
 
 // Only Peter's account can read or write his lists, at users/{uid}/lists/{list}.
-// Each list is one document: { data: the list as JSON text, updatedAt: the server's time }.
+// Each list is one document: { data: the list as JSON text, rev: 1, 2, 3…, updatedAt: the server's time }.
+// rev starts at 1 and every write is exactly the next one, so an old copy can never be written over a newer one.
 // Anything not allowed here is refused, including deleting.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -9,15 +10,25 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == uid && uid == 'OWNER_UID_NOT_SET';
     }
 
+    function isList(list) {
+      return list in ['conan-pace-v1', 'onepace-log-v1', 'marvel-pace-v1', 'english-log-v1'];
+    }
+
+    function goodShape() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['data', 'rev', 'updatedAt'])
+        && d.keys().hasAll(['data', 'rev', 'updatedAt'])
+        && d.data is string
+        && d.data.size() <= 200000
+        && d.rev is int
+        && d.updatedAt == request.time;
+    }
+
     match /users/{uid}/lists/{list} {
       allow read: if isOwner(uid);
-      allow create, update: if isOwner(uid)
-        && list in ['conan-pace-v1', 'onepace-log-v1', 'marvel-pace-v1', 'english-log-v1']
-        && request.resource.data.keys().hasOnly(['data', 'updatedAt'])
-        && request.resource.data.keys().hasAll(['data', 'updatedAt'])
-        && request.resource.data.data is string
-        && request.resource.data.data.size() <= 200000
-        && request.resource.data.updatedAt == request.time;
+      allow create: if isOwner(uid) && isList(list) && goodShape() && request.resource.data.rev == 1;
+      allow update: if isOwner(uid) && isList(list) && goodShape()
+        && request.resource.data.rev == resource.data.rev + 1;
     }
   }
 }
