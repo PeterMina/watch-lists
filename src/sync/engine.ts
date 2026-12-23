@@ -19,6 +19,8 @@ export interface SyncView {
   message: string
 }
 
+export type ClearReaches = 'now' | 'next-sign-in' | null
+
 export interface SyncEngine {
   view(): SyncView
   subscribe(fn: () => void): () => void
@@ -28,6 +30,12 @@ export interface SyncEngine {
   preload(): void
   signIn(): Promise<void>
   signOut(): Promise<void>
+  /**
+   * What clearing this list here does to the account's ticks: clears them too (now), clears them
+   * at the next sign-in, or nothing (null). A list keeps its agreed copy after signing out, so a
+   * Clear made then counts as unticking everything.
+   */
+  clearReaches(key: ListKey): ClearReaches
   stop(): void
 }
 
@@ -349,6 +357,13 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
     await cloud?.signOut().catch(() => {})
   }
 
+  function clearReaches(key: ListKey): ClearReaches {
+    if (running || readRecord()) return 'now' // signed in: connected, still connecting, or offline
+    const agreed = opts.ownerUid ? readBase(opts.ownerUid, key) : undefined
+    const { watched } = SYNCED[key].normalize(agreed?.data) as { watched: object }
+    return Object.keys(watched).length ? 'next-sign-in' : null
+  }
+
   const stopStored = onStored((key, from) => {
     if (from === 'page' && isListKey(key) && running) schedule(key)
   })
@@ -391,6 +406,7 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
     preload: () => void loadCloud().catch(() => {}),
     signIn,
     signOut,
+    clearReaches,
     stop() {
       stopStored()
       halt()

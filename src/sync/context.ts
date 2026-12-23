@@ -1,8 +1,12 @@
 import { createContext, useContext, useSyncExternalStore } from 'react'
 import type { SyncEngine, SyncView } from './engine'
+import type { ListKey } from './lists'
 
-/** Added to "Clear" questions while signed in. */
-export const ALSO_IN_ACCOUNT = ' This also clears them in your account.'
+/** Added to "Clear" questions, when a Clear reaches the account too. */
+const CLEAR_NOTES = {
+  now: ' This also clears them in your account.',
+  'next-sign-in': ' This also clears them in your account the next time you sign in here.',
+}
 
 export const SyncContext = createContext<SyncEngine | null>(null)
 
@@ -22,5 +26,10 @@ export function useSync() {
     signIn: () => void engine?.signIn(),
     signOut: () => void engine?.signOut(),
     preload: () => engine?.preload(),
+    /** What to add to a list's "Clear" question. Ask when it's clicked: signing in or out changes it. */
+    clearNote: (key: ListKey) => {
+      const reaches = engine?.clearReaches(key)
+      return reaches ? CLEAR_NOTES[reaches] : ''
+    },
   }
 }

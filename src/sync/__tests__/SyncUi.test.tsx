@@ -3,9 +3,6 @@ import type { ReactNode } from 'react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import HomePage from '../../home/HomePage'
-import { conanList } from '../../lists/conan/model'
-import { TicksFooter } from '../../lists/conan/components/TicksFooter'
-import { emptyState } from '../../lists/conan/state'
 import { ListsNav } from '../../shared/ListsNav'
 import type { SyncEngine, SyncView } from '../engine'
 import { SyncProvider } from '../SyncProvider'
@@ -29,6 +26,7 @@ function stubEngine(start: Partial<SyncView> = {}) {
     preload: vi.fn(),
     signIn: vi.fn(async () => {}),
     signOut: vi.fn(async () => {}),
+    clearReaches: () => null,
     stop: vi.fn(),
   }
   const set = (patch: Partial<SyncView>) =>
@@ -109,21 +107,5 @@ describe('on a list page', () => {
     const { engine } = stubEngine()
     renderWith(engine, <ListsNav current="english-log" />)
     expect(screen.queryByRole('status')).toBeNull()
-  })
-
-  it('Clear asks about the account only when signed in', () => {
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
-    const footer = <TicksFooter list={conanList} state={emptyState} setState={() => {}} />
-
-    const off = renderWith(stubEngine().engine, footer)
-    fireEvent.click(screen.getByRole('button', { name: 'Clear my ticks' }))
-    expect(confirm).toHaveBeenLastCalledWith('Clear all your ticks on this page?')
-    off.unmount()
-
-    renderWith(stubEngine({ status: 'saved', user: peter }).engine, footer)
-    fireEvent.click(screen.getByRole('button', { name: 'Clear my ticks' }))
-    expect(confirm).toHaveBeenLastCalledWith(
-      'Clear all your ticks on this page? This also clears them in your account.',
-    )
   })
 })

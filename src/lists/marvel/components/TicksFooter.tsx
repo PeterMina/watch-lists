@@ -2,8 +2,8 @@ import { useRef, useState } from 'react'
 import { downloadText, readTicksFile, replaceQuestion, savedMessage } from '../../../shared/ticksFile'
 import type { MarvelList } from '../model'
 import type { MarvelState } from '../progress'
-import { readFileSettings, ticksFileOf } from '../state'
-import { ALSO_IN_ACCOUNT, useSync } from '../../../sync/context'
+import { readFileSettings, STORAGE_KEY, ticksFileOf } from '../state'
+import { useSync } from '../../../sync/context'
 
 interface Props {
   list: MarvelList
@@ -13,7 +13,7 @@ interface Props {
 
 /** Save your ticks to a file, load them back (here or in another browser), or clear them. */
 export function TicksFooter({ list, state, setState }: Props) {
-  const { signedIn } = useSync()
+  const { clearNote } = useSync()
   const [message, setMessage] = useState('')
   const fileInput = useRef<HTMLInputElement>(null)
 
@@ -35,7 +35,7 @@ export function TicksFooter({ list, state, setState }: Props) {
   }
 
   const clear = () => {
-    if (window.confirm('Clear all your ticks on this page?' + (signedIn ? ALSO_IN_ACCOUNT : '')))
+    if (window.confirm('Clear all your ticks on this page?' + clearNote(STORAGE_KEY)))
       setState((s) => ({ ...s, watched: new Set() }))
   }
 

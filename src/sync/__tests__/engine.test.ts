@@ -510,6 +510,61 @@ describe('coming back to a device that synced before', () => {
   })
 })
 
+describe('what a Clear would do to the account', () => {
+  it('signed out after syncing: the account is cleared at the next sign-in, and it says so', async () => {
+    const fake = fakeCloud({ data: { [CONAN]: conan(1, 2) } })
+    const engine = engineFor(fake)
+    await engine.signIn()
+    expect(engine.clearReaches(CONAN)).toBe('now')
+    await engine.signOut()
+    expect(engine.clearReaches(CONAN)).toBe('next-sign-in')
+    writeStored(CONAN, conan())
+    await wait()
+    expect(ticks(fake.account(CONAN))).toEqual(['1', '2']) // not yet
+    await engine.signIn()
+    expect(ticks(fake.account(CONAN))).toEqual([])
+  })
+
+  it('still connecting: the account is cleared once connected, and it says so', async () => {
+    signedInBefore({ [CONAN]: { rev: 1, data: conan(1, 2) } })
+    writeStored(CONAN, conan(1, 2))
+    const fake = fakeCloud({ current: peter, data: { [CONAN]: conan(1, 2) } })
+    let connect = () => {}
+    const loadCloud = () => new Promise<Cloud>((resolve) => (connect = () => resolve(fake.cloud)))
+    const engine = createSyncEngine({ loadCloud, ownerUid: 'peter', delayMs: 5, retryMs: 40 })
+    engines.push(engine)
+    const started = engine.start()
+    expect(engine.view().status).toBe('starting')
+    expect(engine.clearReaches(CONAN)).toBe('now')
+    writeStored(CONAN, conan())
+    connect()
+    await started
+    expect(ticks(fake.account(CONAN))).toEqual([])
+  })
+
+  it("ticks this browser never shared: a Clear leaves the account's alone, and it says nothing", async () => {
+    writeStored(CONAN, conan(1, 2))
+    const fake = fakeCloud({ data: { [CONAN]: conan(1, 2) } })
+    const engine = engineFor(fake)
+    expect(engine.clearReaches(CONAN)).toBeNull()
+    writeStored(CONAN, conan())
+    await engine.signIn()
+    expect(ticks(fake.account(CONAN))).toEqual(['1', '2'])
+  })
+
+  it('signed out, but the account has no ticks on this list: it says nothing', async () => {
+    const engine = engineFor(fakeCloud({ data: { [CONAN]: conan(1) } }))
+    await engine.signIn()
+    await engine.signOut()
+    expect(engine.clearReaches(ONE_PACE)).toBeNull()
+  })
+
+  it("another account's agreed copy doesn't count", () => {
+    localStorage.setItem(`${RECORD}:${CONAN}`, JSON.stringify({ uid: 'someone-else', rev: 1, data: conan(1) }))
+    expect(engineFor(fakeCloud()).clearReaches(CONAN)).toBeNull()
+  })
+})
+
 describe('more than one tab', () => {
   it("another tab's older copy coming back from the account never rolls back a newer tick", async () => {
     const fake = fakeCloud()

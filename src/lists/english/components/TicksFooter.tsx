@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
 import { longDay } from '../../../shared/format'
 import { downloadText, readTicksFile, replaceQuestion, savedMessage } from '../../../shared/ticksFile'
-import { ALSO_IN_ACCOUNT, useSync } from '../../../sync/context'
+import { useSync } from '../../../sync/context'
 import type { EnglishState } from '../model'
-import { emptyState, englishList, readFileSettings, ticksFileOf } from '../state'
+import { emptyState, englishList, readFileSettings, STORAGE_KEY, ticksFileOf } from '../state'
 
 interface Props {
   state: EnglishState
@@ -12,7 +12,7 @@ interface Props {
 
 /** Save your ticks to a file, load them back (here or in another browser), or clear them. */
 export function TicksFooter({ state, setState }: Props) {
-  const { signedIn } = useSync()
+  const { clearNote } = useSync()
   const [message, setMessage] = useState('')
   const fileInput = useRef<HTMLInputElement>(null)
 
@@ -35,7 +35,7 @@ export function TicksFooter({ state, setState }: Props) {
   }
 
   const clear = () => {
-    if (window.confirm('Clear all your ticks on this page?' + (signedIn ? ALSO_IN_ACCOUNT : ''))) setState(emptyState)
+    if (window.confirm('Clear all your ticks on this page?' + clearNote(STORAGE_KEY))) setState(emptyState)
   }
 
   return (
