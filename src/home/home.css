@@ -99,6 +99,18 @@
     outline: 3px solid #f0b429;
     outline-offset: 3px;
   }
+  /* The whole card opens its list: the Open link reaches over the card, so a click anywhere on it
+     counts, and keyboards and screen readers still meet just one link. */
+  .open::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .show:hover .open {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
 
   /* Conan Pace: navy jacket, red bow tie */
   .conan {
