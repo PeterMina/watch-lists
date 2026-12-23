@@ -287,6 +287,9 @@ describe('keeping your place', () => {
     const scrollBy = layout(places, 0)
     act(() => writeStored(STORAGE_KEY, { watched: [first], last: first }, 'cloud'))
     expect(scrollBy).not.toHaveBeenCalled() // The Lion King moved down, but that click is long done
+    layout(places, 1000) // now scrolled into the list, where the page does hold what you see
+    act(() => writeStored(STORAGE_KEY, { watched: [], last: '' }, 'cloud'))
+    expect(scrollBy).toHaveBeenCalledOnce()
     expect(document.activeElement).toBe(document.body)
   })
 
