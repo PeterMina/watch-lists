@@ -4,10 +4,11 @@ import { conanSummary, readConanState } from '../lists/conan/state'
 import { englishSummary, readEnglishState } from '../lists/english/state'
 import { marvelSummary, readMarvelState } from '../lists/marvel/state'
 import { onePaceSummary, readOnePaceState, type ListSummary } from '../lists/one-pace/state'
+import { onStored } from '../shared/storage'
 import { usePageSetup } from '../shared/usePageSetup'
 import './home.css'
 
-/** Reads every list's progress again when another tab changes it. */
+/** Reads every list's progress again when another tab, or the account, changes it. */
 function useSummaries() {
   const read = () => ({
     conan: conanSummary(readConanState()),
@@ -19,7 +20,11 @@ function useSummaries() {
   useEffect(() => {
     const onStorage = () => setSummaries(read())
     window.addEventListener('storage', onStorage)
-    return () => window.removeEventListener('storage', onStorage)
+    const stop = onStored(onStorage)
+    return () => {
+      window.removeEventListener('storage', onStorage)
+      stop()
+    }
   }, [])
   return summaries
 }

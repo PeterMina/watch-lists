@@ -9,18 +9,35 @@ export function readStored(key: string): unknown {
   }
 }
 
-export function writeStored(key: string, value: unknown): void {
+/** Where a change came from: this page, or the account (sync). */
+export type StoredFrom = 'page' | 'cloud'
+
+const STORED_EVENT = 'watch-lists:stored'
+
+/** Saves a value, then tells this tab about it (other tabs hear the browser's own "storage" event). */
+export function writeStored(key: string, value: unknown, from: StoredFrom = 'page'): void {
   try {
     localStorage.setItem(key, JSON.stringify(value))
   } catch {
     // storage full or blocked (private mode): the page still works, it just won't remember
   }
+  window.dispatchEvent(new CustomEvent(STORED_EVENT, { detail: { key, from } }))
+}
+
+/** Calls `fn` for every writeStored in this tab. Returns a function that stops it. */
+export function onStored(fn: (key: string, from: StoredFrom) => void): () => void {
+  const listener = (e: Event) => {
+    const { key, from } = (e as CustomEvent<{ key: string; from: StoredFrom }>).detail
+    fn(key, from)
+  }
+  window.addEventListener(STORED_EVENT, listener)
+  return () => window.removeEventListener(STORED_EVENT, listener)
 }
 
 /**
  * State that lives in localStorage under `key`.
  * `parse` turns whatever is stored (maybe nothing, maybe an old shape) into a good value.
- * It follows changes made in other tabs, too.
+ * It follows changes made in other tabs, and changes that come from the account.
  */
 export function useStoredState<T>(key: string, parse: (raw: unknown) => T, serialize: (value: T) => unknown) {
   const [value, setValue] = useState<T>(() => parse(readStored(key)))
@@ -35,7 +52,13 @@ export function useStoredState<T>(key: string, parse: (raw: unknown) => T, seria
       if (e.key === key || e.key === null) setValue(parse(readStored(key)))
     }
     window.addEventListener('storage', onStorage)
-    return () => window.removeEventListener('storage', onStorage)
+    const stop = onStored((k, from) => {
+      if (k === key && from === 'cloud') setValue(parse(readStored(key)))
+    })
+    return () => {
+      window.removeEventListener('storage', onStorage)
+      stop()
+    }
   }, [key, parse])
 
   const update = useCallback(
