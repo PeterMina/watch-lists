@@ -1,0 +1,495 @@
+/* English Log: the page is a screenplay. White script pages on a grey desk, held by brass brads,
+   each title on its own colored revision page, and a red pencil for ticks. */
+.english-page {
+  --desk: #e4e6e9;
+  --page: #fff;
+  --edge: #c7cad0;
+  --ink: #000;
+  --grey: #5b5f66;
+  --pencil: #cf2e2e;
+  --brass: #b38a35;
+  --script: 'Courier Prime', 'Courier New', monospace;
+  --ui: 'IBM Plex Sans', system-ui, sans-serif;
+  --accent: var(--pencil);
+  --line: var(--ink);
+
+  min-height: 100vh;
+  padding: 28px 16px 40px;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--ui);
+
+  * {
+    box-sizing: border-box;
+  }
+  a {
+    color: var(--ink);
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--pencil);
+    outline-offset: 2px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+
+  .sheet-stack {
+    max-width: 980px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .sheet-stack::before {
+    /* the page under this one */
+    content: '';
+    position: absolute;
+    inset: 6px -6px -6px 6px;
+    background: var(--page);
+    border: 1px solid var(--edge);
+  }
+  .sheet {
+    position: relative;
+    background: var(--page);
+    border: 1px solid var(--edge);
+    padding: 0 72px 0 96px;
+  }
+  .hole {
+    position: absolute;
+    left: 30px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--desk);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 25%);
+  }
+  .hole.brad {
+    background: radial-gradient(circle at 35% 35%, #ecd08a, var(--brass) 60%, #7d5f1f);
+    box-shadow: 0 1px 1px rgb(0 0 0 / 30%);
+  }
+  .hole.h1 {
+    top: 120px;
+  }
+  .hole.h2 {
+    top: 50%;
+  }
+  .hole.h3 {
+    bottom: 120px;
+  }
+
+  .lists-nav {
+    padding-top: 18px;
+    border-bottom-width: 1px;
+  }
+
+  .title-page {
+    text-align: center;
+    padding: 64px 0 40px;
+  }
+  .title-page h1 {
+    font: 700 60px/1 var(--script);
+    margin: 0 0 18px;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 10px;
+    letter-spacing: 0.02em;
+  }
+  .title-page .by {
+    font: 400 19px/1.5 var(--script);
+    margin: 0 0 6px;
+  }
+  .title-page .small {
+    color: var(--grey);
+    font-size: 15px;
+    margin: 0 auto;
+    max-width: 46ch;
+  }
+
+  .next-up {
+    border: 2px solid var(--ink);
+    padding: 22px 26px;
+    margin: 0 0 14px;
+  }
+  .next-up .slug {
+    font: 700 15px/1 var(--script);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+  }
+  .next-up h2 {
+    font: 700 30px/1.15 var(--script);
+    margin: 0 0 4px;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .next-up p {
+    margin: 0 0 16px;
+    font: 400 18px/1.4 var(--script);
+  }
+  .next-up p:last-child {
+    margin-bottom: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  .btn {
+    border: 2px solid var(--ink);
+    background: var(--page);
+    padding: 9px 18px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .btn.red {
+    background: var(--pencil);
+    border-color: var(--pencil);
+    color: #fff;
+  }
+  .link {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 15px;
+    text-decoration: underline;
+    text-decoration-color: var(--pencil);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .progress {
+    font: 400 17px/1.5 var(--script);
+    margin: 0 0 36px;
+  }
+  .add-open {
+    margin: 0 0 44px;
+  }
+
+  /* the Add box */
+  .add {
+    border: 2px dashed var(--ink);
+    padding: 22px 26px 24px;
+    margin: 0 0 44px;
+  }
+  .add h2 {
+    font: 700 20px/1.2 var(--script);
+    margin: 0 0 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .field {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 6px 18px;
+    align-items: start;
+    margin: 0 0 14px;
+  }
+  .field > label,
+  .field > .lab {
+    font-weight: 600;
+    font-size: 15px;
+    padding-top: 8px;
+  }
+  .field > :not(label, .lab) {
+    grid-column: 2;
+  }
+  .field input:not([type='checkbox']) {
+    font: 400 17px var(--script);
+    border: 1.5px solid var(--ink);
+    border-radius: 0;
+    padding: 7px 10px;
+    width: 100%;
+    max-width: 440px;
+    background: #fff;
+  }
+  .field input.short {
+    width: 80px;
+  }
+  .field input[aria-invalid] {
+    border-color: var(--pencil);
+    border-width: 2.5px;
+  }
+  .field .hint {
+    color: var(--grey);
+    font-size: 14px;
+    margin: 0;
+  }
+  .field .error {
+    color: var(--pencil);
+    font-weight: 600;
+    font-size: 14px;
+    margin: 0;
+  }
+  .field .fixed {
+    margin: 0;
+    padding-top: 8px;
+    font: 700 16px var(--script);
+  }
+  .kinds {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .kinds button {
+    border: 2px solid var(--ink);
+    background: #fff;
+    padding: 7px 14px;
+    font-weight: 600;
+    font-size: 15px;
+    margin-left: -2px;
+  }
+  .kinds button:first-child {
+    margin-left: 0;
+  }
+  .kinds button[aria-pressed='true'] {
+    background: var(--ink);
+    color: #fff;
+  }
+  .upto,
+  .check {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+  }
+  .check {
+    padding-top: 8px;
+  }
+  .check input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--pencil);
+  }
+
+  /* the list */
+  .group {
+    font: 700 18px/1 var(--script);
+    letter-spacing: 0.06em;
+    margin: 0 0 16px;
+    text-transform: uppercase;
+  }
+  .card {
+    position: relative;
+    border: 1px solid #b9bcc2;
+    padding: 20px 24px 18px;
+    margin: 0 0 18px;
+    scroll-margin-top: 16px;
+  }
+  /* the colors script pages are printed on when they change: blue, pink, yellow, green and so on */
+  .card.c0 {
+    background: #d6e6f7;
+  }
+  .card.c1 {
+    background: #f8d6e1;
+  }
+  .card.c2 {
+    background: #f8efae;
+  }
+  .card.c3 {
+    background: #d3ecc9;
+  }
+  .card.c4 {
+    background: #f1d892;
+  }
+  .card.c5 {
+    background: #f6cdb9;
+  }
+  .card.c6 {
+    background: #ede3cd;
+  }
+  .card.c7 {
+    background: #efb9be;
+  }
+  .card header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+    flex-wrap: wrap;
+  }
+  .card h3 {
+    font: 700 24px/1.2 var(--script);
+    margin: 0;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .card .count {
+    font: 700 16px var(--script);
+  }
+  .card .meta {
+    margin: 2px 0 14px;
+    color: #2c2f33;
+    font-size: 15px;
+  }
+  .card .note {
+    font-size: 15px;
+    margin: 6px 0 10px;
+  }
+  .card .entry-form {
+    background: rgb(255 255 255 / 55%);
+    padding: 16px;
+    margin-bottom: 4px;
+  }
+  .card .entry-form .field {
+    grid-template-columns: 180px 1fr;
+  }
+  .season {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 10px;
+    align-items: start;
+    margin: 0 0 10px;
+  }
+  .season .name {
+    font: 700 15px/34px var(--script);
+  }
+  .eps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ep {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1.5px solid var(--ink);
+    background: #fff;
+    font: 700 14px/1 var(--script);
+    text-align: center;
+  }
+  .ep.done {
+    color: #9aa0a8;
+    border-color: #9aa0a8;
+  }
+  .ep.done::after {
+    /* the red pencil tick */
+    content: '';
+    position: absolute;
+    inset: -4px -6px 0 -2px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M7 21 C10 23 13 27 16 31 C21 21 27 12 35 5' fill='none' stroke='%23cf2e2e' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      no-repeat center / contain;
+    pointer-events: none;
+  }
+  .ep.up {
+    border: 2.5px solid var(--pencil);
+  }
+  .ep.big {
+    width: 40px;
+    height: 40px;
+  }
+  .more {
+    font-size: 15px;
+    margin: 4px 0 12px 106px;
+  }
+  .tools {
+    display: flex;
+    gap: 18px;
+    margin-top: 6px;
+  }
+  .tools .link {
+    font-size: 14px;
+  }
+  .movie-tick {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    font: 700 16px var(--script);
+  }
+
+  .log-footer {
+    border-top: 1px solid var(--ink);
+    margin-top: 44px;
+    padding: 22px 0 40px;
+    font-size: 14px;
+    color: var(--grey);
+  }
+  .log-footer .btn {
+    font-size: 14px;
+    padding: 7px 14px;
+    color: var(--ink);
+  }
+  .log-footer .link {
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .ticks-msg {
+    min-height: 1.5em;
+    margin: 12px 0 6px;
+    color: var(--ink);
+  }
+  .made {
+    margin: 0;
+  }
+
+  @media (max-width: 720px) {
+    padding: 0;
+
+    .sheet-stack::before,
+    .hole {
+      display: none;
+    }
+    .sheet {
+      border: 0;
+      padding: 0 18px;
+    }
+    .title-page {
+      padding: 40px 0 28px;
+    }
+    .title-page h1 {
+      font-size: 40px;
+    }
+    .next-up {
+      padding: 18px;
+    }
+    .next-up h2 {
+      font-size: 24px;
+    }
+    .add {
+      padding: 18px;
+    }
+    .field,
+    .card .entry-form .field {
+      grid-template-columns: 1fr;
+    }
+    .field > :not(label, .lab) {
+      grid-column: 1;
+    }
+    .field > label,
+    .field > .lab {
+      padding-top: 0;
+    }
+    .card {
+      padding: 16px;
+    }
+    .card .entry-form {
+      padding: 12px;
+    }
+    .season {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .season .name {
+      line-height: 1.3;
+    }
+    .more {
+      margin-left: 0;
+    }
+    /* "Up to season [ ] episode [ ]" stays on one line */
+    .upto {
+      gap: 6px;
+    }
+    .upto input.short {
+      width: 56px;
+    }
+  }
+}

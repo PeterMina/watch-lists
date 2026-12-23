@@ -1,6 +1,6 @@
 // Every list on the site. The home page and the bar at the top of each list read this.
 
-export type ListId = 'conan-pace' | 'one-pace-log' | 'marvel-pace'
+export type ListId = 'conan-pace' | 'one-pace-log' | 'marvel-pace' | 'english-log'
 
 export interface ListInfo {
   id: ListId
@@ -13,4 +13,5 @@ export const LISTS: ListInfo[] = [
   { id: 'conan-pace', name: 'Conan Pace', path: '/conan-pace' },
   { id: 'one-pace-log', name: 'One Pace Log', path: '/one-pace-log' },
   { id: 'marvel-pace', name: 'Marvel Pace', path: '/marvel-pace' },
+  { id: 'english-log', name: 'English Log', path: '/english-log' },
 ]

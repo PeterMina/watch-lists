@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router'
 import HomePage from './home/HomePage'
 import ConanPace from './lists/conan/ConanPace'
+import EnglishLog from './lists/english/EnglishLog'
 import MarvelPace from './lists/marvel/MarvelPace'
 import OnePaceLog from './lists/one-pace/OnePaceLog'
 
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="/conan-pace" element={<ConanPace />} />
         <Route path="/one-pace-log" element={<OnePaceLog />} />
         <Route path="/marvel-pace" element={<MarvelPace />} />
+        <Route path="/english-log" element={<EnglishLog />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
