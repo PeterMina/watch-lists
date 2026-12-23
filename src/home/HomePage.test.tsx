@@ -1,7 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import HomePage from './HomePage'
+
+// Marvel Pace hides titles that aren't out yet, so fix today's date before the list is built.
+vi.hoisted(() => vi.setSystemTime(new Date('2026-12-23T12:00:00')))
 
 const renderHome = () =>
   render(

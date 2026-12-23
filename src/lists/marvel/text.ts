@@ -20,6 +20,9 @@ export function kindWord(t: Title): string {
   return 'Short film'
 }
 
+/** Non-breaking spaces, so "1 h 44 min" never breaks across two lines on a phone */
+const keepTogether = (text: string) => text.replace(/ /g, '\u00a0')
+
 /** "Movie, 2 May 2008, 2 h 6 min" or "Show, 6 episodes, from 5 October 2023, about 4 h 50 min" */
 export function infoLine(t: Title): string {
   if (t.coming) return `${kindWord(t)}, comes out ${longDay(t.released)}`
@@ -27,10 +30,10 @@ export function infoLine(t: Title): string {
   if (t.kind === 'season') {
     if (t.episodes) parts.push(plural(t.episodes, 'episode'))
     parts.push(`from ${longDay(t.released)}`)
-    if (t.minutes) parts.push(formatMinutes(t.minutes, true))
+    if (t.minutes) parts.push(keepTogether(formatMinutes(t.minutes, true)))
   } else {
     parts.push(longDay(t.released))
-    if (t.minutes) parts.push(formatMinutes(t.minutes))
+    if (t.minutes) parts.push(keepTogether(formatMinutes(t.minutes)))
   }
   return parts.join(', ')
 }

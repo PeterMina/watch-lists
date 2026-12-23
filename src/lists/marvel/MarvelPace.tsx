@@ -199,8 +199,8 @@ export default function MarvelPace() {
           Dates, running times and episode counts come from Wikipedia's lists of Marvel movies and shows, and each
           title's own page, read on 23 December 2026. The running times of five short films come from TMDB. Story order
           is Marvel's own timeline: <a href={list.timeline.url}>{list.timeline.title}</a>, on Marvel.com,{' '}
-          {longDay(list.timeline.date)}. Where it says "On Disney+", that's where it streamed in the US on 23 December
-          2026; it can differ where you live.
+          {longDay(list.timeline.date)}. "On Disney+" means it streams on Disney+ in the US, as Marvel's timeline
+          article or the title's Disney+ page said; it can change, and it can differ where you live.
         </p>
       </aside>
 

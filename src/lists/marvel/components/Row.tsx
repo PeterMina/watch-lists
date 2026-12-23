@@ -41,7 +41,13 @@ export const Row = memo(function Row({ t, shown, watched, next, onTick }: Props)
         </h3>
         <p className="info">
           {infoLine(t)}
-          {MADE_BY[t.group] && <span className="by">{MADE_BY[t.group]}</span>}
+          {/* the space lets the studio label move to its own line on a narrow screen */}
+          {MADE_BY[t.group] && (
+            <>
+              {' '}
+              <span className="by">{MADE_BY[t.group]}</span>
+            </>
+          )}
         </p>
         {t.note && <p className="note">{t.note}</p>}
       </div>

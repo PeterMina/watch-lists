@@ -160,10 +160,10 @@ describe('progress', () => {
 
 describe('row text', () => {
   it('says what each title is', () => {
-    expect(infoLine(list.byId['iron-man'])).toBe('Movie, 2 May 2008, 2 h 6 min')
-    expect(infoLine(list.byId['loki-s2'])).toBe('Show, 6 episodes, from 1 July 2013, about 5 h')
+    expect(infoLine(list.byId['iron-man'])).toBe('Movie, 2 May 2008, 2\u00a0h\u00a06\u00a0min')
+    expect(infoLine(list.byId['loki-s2'])).toBe('Show, 6 episodes, from 1 July 2013, about\u00a05\u00a0h')
     expect(infoLine(list.byId['loki-s1'])).toBe('Show, 6 episodes, from 1 June 2013')
-    expect(infoLine(list.byId.consultant)).toBe('Short film, 13 September 2011, 4 min')
+    expect(infoLine(list.byId.consultant)).toBe('Short film, 13 September 2011, 4\u00a0min')
     expect(infoLine(list.byId['secret-wars'])).toBe('Movie, comes out 17 December 2027')
   })
 })
