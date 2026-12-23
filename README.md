@@ -9,12 +9,15 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 - **One Pace Log**: every part of One Pace (a fan edit of the One Piece anime that cuts the filler and the slow bits), in order. It has 576 items, about 267 hours. The movies, TV specials and filler arcs are there too, as optional cards you can turn on.
 - **Conan Pace**: the Black Organization story of Detective Conan, in order, without the filler. It has 348 episodes in 170 cases, plus 156 movies, OVAs, specials and spin-offs, each placed where it came out. Tags choose what shows: main story, Kaitou Kid, Heiji and Kazuha, fan favorites and more.
 - **Marvel Pace**: every Marvel Studios movie and live-action show, in release order or in Marvel's own story order. It has 134 titles. Switches add the animated shows, the short films and specials, the Marvel TV and Netflix shows, the Fox X-Men movies and Sony's Spider-Man movies. Titles that aren't out yet show with their date, without a tick box.
+- **English Log**: the movies, series and RealLife English lessons I watch to learn English. It starts empty: I add each thing myself, with how many episodes each season has (or how many lessons), and tick episodes as I watch them.
 
 ![One Pace Log: the next part, a compass whose needle follows your progress, and a stop for every arc](docs/screenshots/one-pace-log.jpg)
 
 ![Conan Pace: progress in a capsule, the tag buttons, and a stop for every arc](docs/screenshots/conan-pace.jpg)
 
 ![Marvel Pace: a title printed like an old comic, progress, Next up, a dot for every title, and the switches](docs/screenshots/marvel-pace.jpg)
+
+![English Log: a screenplay title page, Next up, and a line with how much is watched](docs/screenshots/english-log.jpg)
 
 ## What it does
 
@@ -24,6 +27,7 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 - **Tags** (Conan Pace). A case shows if any of its tags is on. "No movies" hides every extra, and Movies, OVAs, Specials and Spin-offs choose which kinds show.
 - **Two orders** (Marvel Pace). Release order groups the titles by phase. Story order follows Marvel's official timeline, and the titles it leaves out come last.
 - **Switches** (Marvel Pace). Each group of titles has a switch, and "Turn all on" shows everything that's out.
+- **Add your own** (English Log). A movie, a series or RealLife lessons, with where you watch it. "Already watched some?" ticks everything up to the episode you type. Next up follows the thing you ticked last, and finished things move to their own group.
 - **Catch up fast** (One Pace Log). "I've watched up to" ticks everything up to the part you pick.
 - **Your ticks stay yours.** They're saved in your own browser (localStorage), with no account and no server. "Save my ticks to a file" and "Load ticks from a file" move them to another browser.
 - **Links to one part.** `/one-pace-log#skypiea-05` opens that arc and scrolls to the part, `/conan-pace#arc-5` jumps to an arc, and `/marvel-pace#phase-3` jumps to a phase.
@@ -39,21 +43,27 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
   <img src="docs/screenshots/marvel-pace-phone.jpg" alt="Marvel Pace on a phone" width="30%">
 </p>
 
+<p>
+  <img src="docs/screenshots/english-log-list.jpg" alt="English Log: a series, a set of lessons and a movie, each on its own colored page, with episodes ticked in red pencil" width="62%">
+  <img src="docs/screenshots/english-log-phone.jpg" alt="English Log on a phone" width="30%">
+</p>
+
 ## How it's built
 
 - **React 19 + TypeScript**, built with **Vite**, with **React Router** for the pages.
-- Each list's logic is plain TypeScript with no React (`model.ts`, `progress.ts` and `text.ts` in `src/lists/one-pace/`, `src/lists/conan/` and `src/lists/marvel/`). It builds the list and works out your progress and every text on the page, so it can be tested on its own.
+- Each list's logic is plain TypeScript with no React (`model.ts` and `text.ts` in each folder under `src/lists/`, plus `progress.ts` in the three ready-made lists). It builds the list and works out your progress and every text on the page, so it can be tested on its own.
 - `useStoredState` (`src/shared/storage.ts`) keeps state in localStorage and follows changes made in other tabs.
 - Styles are plain CSS, scoped to each page, so every list keeps its own look.
 - A **GitHub Actions** workflow runs lint, the format check, the tests and the build on every push. It can also publish the site to **GitHub Pages** (off for now). `404.html` is a copy of `index.html`, so links straight to a page work there.
 
 ### Tests
 
-Vitest and Testing Library, 151 tests:
+Vitest and Testing Library, 179 tests:
 
 - Both lists started as single HTML files. Each list's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.
-- Page tests draw each whole list and click through it: ticking, the switches and tags, story order, "I've watched up to", clearing, and saving and loading a ticks file (including one in the old page's format).
+- English Log's tests check the form and its messages, Next up, changing an entry without losing ticks, and reading a log file with broken parts in it.
+- Page tests draw each whole list and click through it: ticking, adding and changing things, the switches and tags, story order, "I've watched up to", clearing, and saving and loading a ticks file (including one in the old page's format).
 
 ```bash
 npm install
@@ -73,4 +83,4 @@ Other scripts: `npm run build`, `npm run lint`, `npm run format`.
 - Conan Pace's cases, movies and notes come from Detective Conan World, Anime Filler List, fan votes and the other sources listed on the page itself.
 - Marvel Pace's dates, running times and episode counts come from Wikipedia's lists of Marvel movies and shows and each title's page (23 December 2026), and five short films' running times from TMDB. Story order is Marvel.com's "See the Complete MCU Timeline on Disney+" (22 October 2026). The phase notes are my own, with no spoilers, and the list uses no Marvel logos, posters or pictures.
 
-This is a personal project. It isn't connected to One Pace, Toei Animation, Shueisha, TMS Entertainment, Shogakukan, Marvel Studios, Disney or any streaming service, and it links to no videos.
+This is a personal project. It isn't connected to One Pace, Toei Animation, Shueisha, TMS Entertainment, Shogakukan, Marvel Studios, Disney, RealLife English, Netflix or any streaming service, and it links to no videos.

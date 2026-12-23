@@ -37,7 +37,7 @@
 
   .shelf {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 18px;
     align-items: stretch;
   }
@@ -46,7 +46,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    min-height: 380px;
+    min-height: 320px;
     padding: 26px 24px 22px;
     border-radius: 18px;
     text-decoration: none;
@@ -198,6 +198,43 @@
     background: #ffe500;
     color: #000;
     border: 2px solid #000;
+    border-radius: 0;
+  }
+
+  /* English Log: a white script page, Courier type and a red pencil */
+  .english {
+    background: #fff;
+    color: #000;
+    border: 1px solid #c7cad0;
+    border-radius: 0;
+    box-shadow:
+      6px 6px 0 -1px #fff,
+      6px 6px 0 0 #c7cad0;
+  }
+  .english h2 {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-weight: 700;
+    font-size: 40px;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+  }
+  .english .what,
+  .english .count {
+    color: #5b5f66;
+  }
+  .english .bar {
+    background: #eef0f2;
+    border-radius: 0;
+  }
+  .english .bar i {
+    background: #cf2e2e;
+    border-radius: 0;
+  }
+  .english .open {
+    background: #cf2e2e;
+    color: #fff;
     border-radius: 0;
   }
 

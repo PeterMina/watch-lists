@@ -50,4 +50,16 @@ describe('the home page', () => {
     expect(screen.getByText('Iron Man 2 (2010)')).toBeInTheDocument()
     expect(screen.getByText('2 of 55 watched')).toBeInTheDocument()
   })
+
+  it("shows what's next in the English Log, or that nothing is added yet", () => {
+    const { unmount } = renderHome()
+    expect(screen.getByText('Nothing added yet.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Open English Log' })).toHaveAttribute('href', '/english-log')
+    unmount()
+    const friends = { id: 'f', kind: 'series', name: 'Friends', seasons: [3, 2], watched: ['1-1'], ticked: 1 }
+    localStorage.setItem('english-log-v1', JSON.stringify({ entries: [friends] }))
+    renderHome()
+    expect(screen.getByText('Friends, season 1, episode 2')).toBeInTheDocument()
+    expect(screen.getByText('1 of 5 watched')).toBeInTheDocument()
+  })
 })

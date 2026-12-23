@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { conanSummary, readConanState } from '../lists/conan/state'
+import { englishSummary, readEnglishState } from '../lists/english/state'
 import { marvelSummary, readMarvelState } from '../lists/marvel/state'
 import { onePaceSummary, readOnePaceState, type ListSummary } from '../lists/one-pace/state'
 import { usePageSetup } from '../shared/usePageSetup'
@@ -12,6 +13,7 @@ function useSummaries() {
     conan: conanSummary(readConanState()),
     onePace: onePaceSummary(readOnePaceState()),
     marvel: marvelSummary(readMarvelState()),
+    english: englishSummary(readEnglishState()),
   })
   const [summaries, setSummaries] = useState(read)
   useEffect(() => {
@@ -54,7 +56,7 @@ function Progress({ s, unit }: { s: ListSummary; unit?: string }) {
 /** "What I'm watching": a card for every list, showing where you are in it. */
 export default function HomePage() {
   usePageSetup("What I'm watching", '#e3e7eb')
-  const { conan, onePace, marvel } = useSummaries()
+  const { conan, onePace, marvel, english } = useSummaries()
 
   return (
     <div className="home-page">
@@ -93,6 +95,25 @@ export default function HomePage() {
             <Progress s={marvel} />
             <Link className="open" to="/marvel-pace">
               Open Marvel Pace
+            </Link>
+          </article>
+
+          <article className="show english">
+            <h2>English Log</h2>
+            <p className="what">The movies, series and RealLife lessons I watch to learn English.</p>
+            {english.total ? (
+              <Progress s={english} />
+            ) : (
+              <>
+                <p className="next">Nothing added yet.</p>
+                <p className="count" />
+                <div className="bar" aria-hidden="true">
+                  <i />
+                </div>
+              </>
+            )}
+            <Link className="open" to="/english-log">
+              Open English Log
             </Link>
           </article>
         </main>
