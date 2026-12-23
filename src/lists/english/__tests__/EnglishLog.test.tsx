@@ -66,6 +66,24 @@ describe('the English Log page', () => {
     expect(within(nextUp()).getByRole('heading', { name: 'Pick a movie or series' })).toBeInTheDocument()
   })
 
+  it('keeps the box you ticked under your finger when Next up gets taller', () => {
+    renderWith()
+    fireEvent.click(header('Kung Fu Panda'))
+    // the test browser has no layout: say the list sits 130 px lower once there is progress to show
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
+      () => ({ top: document.getElementById('progress') ? 430 : 300 }) as DOMRect,
+    )
+    const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {})
+    const box = () => tickBox('Kung Fu Panda, Po Meets His Panda Dad, Sep 2026')
+    fireEvent.click(box())
+    expect(scrollBy).toHaveBeenLastCalledWith({ top: 130, behavior: 'instant' })
+    fireEvent.click(tickBox('Kung Fu Panda, It’s Training Time!, Jun 2026'))
+    expect(scrollBy).toHaveBeenCalledTimes(1) // nothing moved, so no scroll
+    fireEvent.click(tickBox('Kung Fu Panda, It’s Training Time!, Jun 2026'))
+    fireEvent.click(box())
+    expect(scrollBy).toHaveBeenLastCalledWith({ top: -130, behavior: 'instant' })
+  })
+
   it("links to RealLife's video, and to the app only when RealLife gives a link", () => {
     renderWith()
     fireEvent.click(header('Kung Fu Panda'))

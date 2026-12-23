@@ -1,6 +1,7 @@
 /* English Log: the page is a screenplay. White script pages on a grey desk, held by brass brads,
    each movie or series on its own colored revision page, and a red pencil for ticks. */
 .english-page {
+  overflow-anchor: none; /* the page keeps your place itself, in every browser */
   --desk: #e4e6e9;
   --page: #fff;
   --edge: #c7cad0;
@@ -193,6 +194,9 @@
     color: #fff;
   }
   /* search and filters */
+  .next-up + main {
+    margin-top: 32px;
+  }
   .find {
     display: flex;
     flex-wrap: wrap;

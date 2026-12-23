@@ -35,6 +35,17 @@ export default function EnglishLog() {
   const result = useMemo(() => search(englishList, filter, query), [filter, query])
 
   const tick = useCallback((id: string, on: boolean) => setState((s) => setTick(s, id, on)), [setState])
+  /** Ticks in the list. Next up above it may change height, so scroll by as much to keep the box in its place. */
+  const tickInList = useCallback(
+    (id: string, on: boolean) => {
+      const top = () => document.getElementById(`lesson-${id}`)?.getBoundingClientRect().top ?? 0
+      const before = top()
+      flushSync(() => tick(id, on))
+      const moved = top() - before
+      if (moved) window.scrollBy({ top: moved, behavior: 'instant' })
+    },
+    [tick],
+  )
   const toggle = useCallback(
     (id: string) =>
       setOpen((s) => {
@@ -67,7 +78,7 @@ export default function EnglishLog() {
       done={doneIn(g, state.watched)}
       watched={open.has(g.id) ? state.watched : NONE}
       onToggle={toggle}
-      onTick={tick}
+      onTick={tickInList}
     />
   )
   const many = result.groups.filter((g) => g.lessons.length > 1)
