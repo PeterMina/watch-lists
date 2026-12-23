@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// Only Peter's account can read or write his lists, at users/{uid}/lists/{list}.
+// Each list is one document: { data: the list as JSON text, updatedAt: the server's time }.
+// Anything not allowed here is refused, including deleting.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid && uid == 'OWNER_UID_NOT_SET';
+    }
+
+    match /users/{uid}/lists/{list} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && list in ['conan-pace-v1', 'onepace-log-v1', 'marvel-pace-v1', 'english-log-v1']
+        && request.resource.data.keys().hasOnly(['data', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['data', 'updatedAt'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() <= 200000
+        && request.resource.data.updatedAt == request.time;
+    }
+  }
+}

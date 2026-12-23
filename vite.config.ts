@@ -8,5 +8,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
+    // rules/ needs the Firestore emulator: see vitest.rules.config.ts
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 })
