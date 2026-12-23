@@ -2,6 +2,7 @@ import { act, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { writeStored } from '../shared/storage'
+import { englishList } from '../lists/english/state'
 import HomePage from './HomePage'
 
 // Marvel Pace hides titles that aren't out yet, so fix today's date before the list is built.
@@ -20,7 +21,7 @@ describe('the home page', () => {
     expect(screen.getByRole('link', { name: 'Open Conan Pace' })).toHaveAttribute('href', '/conan-pace')
     expect(screen.getByRole('link', { name: 'Open One Pace Log' })).toHaveAttribute('href', '/one-pace-log')
     expect(screen.getByRole('link', { name: 'Open Marvel Pace' })).toHaveAttribute('href', '/marvel-pace')
-    expect(screen.getAllByText('Nothing ticked yet.')).toHaveLength(3)
+    expect(screen.getAllByText('Nothing ticked yet.')).toHaveLength(4)
   })
 
   it('updates a card when ticks arrive from the account', () => {
@@ -58,15 +59,20 @@ describe('the home page', () => {
     expect(screen.getByText('2 of 55 watched')).toBeInTheDocument()
   })
 
-  it("shows what's next in the English Log, or that nothing is added yet", () => {
-    const { unmount } = renderHome()
-    expect(screen.getByText('Nothing added yet.')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Open English Log' })).toHaveAttribute('href', '/english-log')
-    unmount()
-    const friends = { id: 'f', kind: 'series', name: 'Friends', seasons: [3, 2], watched: ['1-1'], ticked: 1 }
-    localStorage.setItem('english-log-v1', JSON.stringify({ entries: [friends] }))
+  it("shows what's next in the English Log", () => {
+    const panda = englishList.groups.find((g) => g.name === 'Kung Fu Panda')!.lessons.map((l) => l.id)
+    localStorage.setItem('english-lessons-v1', JSON.stringify({ watched: panda.slice(0, 2), last: panda[1] }))
     renderHome()
-    expect(screen.getByText('Friends, season 1, episode 2')).toBeInTheDocument()
-    expect(screen.getByText('1 of 5 watched')).toBeInTheDocument()
+    expect(screen.getByText('Kung Fu Panda, Po Meets Shifu')).toBeInTheDocument()
+    expect(screen.getByText('2 of 444 lessons watched')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Open English Log' })).toHaveAttribute('href', '/english-log')
+  })
+
+  it('does not say all done after one finished movie in the English Log', () => {
+    const only = englishList.groups.find((g) => g.lessons.length === 1)!.lessons[0].id
+    localStorage.setItem('english-lessons-v1', JSON.stringify({ watched: [only], last: only }))
+    renderHome()
+    expect(screen.getByText('Pick a movie or series')).toBeInTheDocument()
+    expect(screen.queryByText('All done')).toBeNull()
   })
 })

@@ -43,6 +43,7 @@ describe('the owner', () => {
   it('owner reads and writes own lists', async () => {
     const db = owner()
     await assertSucceeds(setDoc(list(db, OWNER), good()))
+    await assertSucceeds(setDoc(list(db, OWNER, 'english-lessons-v1'), good(1, '{"watched":[],"last":""}')))
     await assertSucceeds(setDoc(list(db, OWNER, 'english-log-v1'), good(1, '{"entries":[]}')))
     await assertSucceeds(getDoc(list(db, OWNER)))
     await assertSucceeds(getDocs(lists(db, OWNER)))

@@ -1,252 +1,215 @@
-// English Log: a list you fill yourself. Each entry is a movie, a series or a set of RealLife lessons,
-// and every episode (or lesson) in it can be ticked. No React here, so it can be tested on its own.
+// English Log: RealLife English's lessons, grouped by the movie or series they use.
+// Works out what to watch next and what a search finds. No React here, so it can be tested on its own.
 
-import { plural } from '../../shared/format'
+export type Kind = 'movie' | 'series'
+export type Tag = 'Marvel' | 'Disney' | 'Star Wars'
 
-export type Kind = 'movie' | 'series' | 'lessons'
-
-export interface Entry {
+export interface Lesson {
+  /** The video's id on YouTube. It's also the id of the tick. */
   id: string
-  kind: Kind
-  name: string
-  /** Episodes in each season. A movie is [1], and a set of lessons is [number of lessons]. */
-  seasons: number[]
-  /** Where you watch it, like "Netflix". Empty if you didn't say. Lessons are always in the RealLife app. */
-  where: string
-  /** Ticked episodes as "season-episode", counted from 1: "1-4" is season 1, episode 4. */
-  watched: string[]
-  /** When you last ticked something here (ms), so Next up follows what you watched last. 0 if never. */
-  ticked: number
-  /** Which colored page it's printed on. Kept, so colors don't move when you remove something. */
-  color: number
+  minutes: number
+  /** What the lesson is about: "Po Meets Shifu". Missing when the video only names the movie. */
+  scene?: string
+  /** When the video came out: "2025-08". Missing when it couldn't be read. */
+  month?: string
+  level?: 'advanced' | 'intermediate'
+  /** Set when the lesson isn't a normal scene: "interview, not a scene". */
+  note?: string
+  /** RealLife's own link to practice this lesson in their app. */
+  app?: string
+  /** Other words from the video's title, only for searching. */
+  also?: string
 }
 
-export interface LogState {
-  entries: Entry[]
+export interface RawGroup {
+  id: string
+  name: string
+  kind: Kind
+  tag?: Tag
+  /** Newest first. */
+  lessons: Lesson[]
+}
+
+export interface RawList {
+  /** The day the channel was read. */
+  checked: string
+  groups: RawGroup[]
+}
+
+export interface Group extends RawGroup {
+  minutes: number
+  /** Which colored page it's printed on. */
+  color: number
+  nameWords: string[]
+  /** Every word a search can hit: the name, the scenes and the video titles. */
+  words: string[]
+}
+
+export interface EnglishList {
+  checked: string
+  groups: Group[]
+  total: number
+  byId: Record<string, { group: Group; lesson: Lesson }>
+}
+
+export interface EnglishState {
+  watched: ReadonlySet<string>
+  /** The lesson ticked last, so Next up stays with its movie. Empty if none. */
+  last: string
 }
 
 export const COLORS = 8
-export const MAX_NAME = 80
-export const MAX_WHERE = 40
-export const MAX_SEASONS = 60
-export const MAX_EPISODES = 2000
 
-export const key = (season: number, episode: number) => `${season}-${episode}`
-export const splitKey = (k: string): [number, number] => {
-  const [s, e] = k.split('-').map(Number)
-  return [s, e]
+/** RealLife English's own video. */
+export const videoLink = (l: Lesson) => `https://www.youtube.com/watch?v=${l.id}`
+
+/* ---------- words, for searching ---------- */
+
+/** "Pokémon & the Café" -> ["pokemon", "and", "the", "cafe"] */
+function wordsOf(text: string): string[] {
+  const plain = text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/&/g, ' and ').replace(/['’.]/g, '')
+  return plain.match(/[a-z0-9]+/g) ?? []
 }
 
-/** Every episode of an entry, in order: season 1 first. */
-export function itemsOf(entry: Pick<Entry, 'seasons'>): string[] {
-  return entry.seasons.flatMap((n, s) => Array.from({ length: n }, (_, e) => key(s + 1, e + 1)))
-}
+/** The same, plus "spiderman" for "Spider-Man". */
+const hitWords = (text: string) => [...new Set([...wordsOf(text), ...wordsOf(text.replace(/-/g, ''))])]
 
-export interface EntryProgress {
-  total: number
-  done: number
-  /** The first unticked episode after the last ticked one, so a skipped episode never blocks you. */
-  next: string | null
-  finished: boolean
-  /** The season to show open: the one Next up is in, or the last one you ticked in. */
-  season: number
-}
-
-export function entryProgress(entry: Entry): EntryProgress {
-  const items = itemsOf(entry)
-  const watched = new Set(entry.watched)
-  let last = -1
-  items.forEach((k, i) => {
-    if (watched.has(k)) last = i
-  })
-  const next = items.slice(last + 1).find((k) => !watched.has(k)) ?? null
-  const done = items.filter((k) => watched.has(k)).length
-  const at = next ?? (last >= 0 ? items[last] : items[0])
-  return { total: items.length, done, next, finished: done === items.length, season: splitKey(at)[0] }
-}
-
-export interface LogProgress {
-  total: number
-  done: number
-  /** What to watch now: the next episode of what you ticked last, or of the first thing you haven't finished. */
-  next: { entry: Entry; key: string } | null
-  watching: number
-  finished: number
-}
-
-export function logProgress(state: LogState): LogProgress {
-  const rows = state.entries.map((entry) => ({ entry, p: entryProgress(entry) }))
-  const withNext = rows.filter((r) => r.p.next)
-  const recent = [...withNext].filter((r) => r.entry.ticked > 0).sort((a, b) => b.entry.ticked - a.entry.ticked)[0]
-  const pick = recent ?? withNext[0]
-  return {
-    total: rows.reduce((n, r) => n + r.p.total, 0),
-    done: rows.reduce((n, r) => n + r.p.done, 0),
-    next: pick ? { entry: pick.entry, key: pick.p.next! } : null,
-    watching: rows.filter((r) => !r.p.finished).length,
-    finished: rows.filter((r) => r.p.finished).length,
-  }
-}
-
-/** Ticks or unticks one episode. Ticking also marks this entry as the one you watched last. */
-export function setTick(state: LogState, id: string, k: string, on: boolean, now: number): LogState {
-  return {
-    entries: state.entries.map((e) => {
-      if (e.id !== id) return e
-      const rest = e.watched.filter((w) => w !== k)
-      return on ? { ...e, watched: [...rest, k], ticked: now } : { ...e, watched: rest }
-    }),
-  }
-}
-
-/** Every episode up to and including `upTo`, for "I've already watched some". */
-export function upToKeys(entry: Pick<Entry, 'seasons'>, upTo: string): string[] {
-  const items = itemsOf(entry)
-  const i = items.indexOf(upTo)
-  return i < 0 ? [] : items.slice(0, i + 1)
-}
-
-/* ---------- the Add and Change box ---------- */
-
-export interface EntryForm {
-  kind: Kind
-  name: string
-  /** Series: "24, 24, 25". Lessons: "12". Ignored for a movie. */
-  counts: string
-  where: string
-  /** Already watched up to here: season and episode (series), lesson (lessons, in `upToEpisode`), or a movie. */
-  upToSeason: string
-  upToEpisode: string
-  watchedMovie: boolean
-}
-
-export const emptyForm: EntryForm = {
-  kind: 'series',
-  name: '',
-  counts: '',
-  where: '',
-  upToSeason: '',
-  upToEpisode: '',
-  watchedMovie: false,
-}
-
-export type FormField = 'name' | 'counts' | 'upTo'
-export type FormResult =
-  | { ok: true; seasons: number[]; name: string; where: string; upTo: string | null }
-  | { ok: false; field: FormField; message: string }
-
-const whole = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text.trim()) : NaN)
-
-/** Checks what was typed in the box. Says what to fix, one thing at a time. */
-export function readForm(f: EntryForm): FormResult {
-  const name = f.name.trim().replace(/\s+/g, ' ')
-  if (!name) return { ok: false, field: 'name', message: 'Type a name.' }
-  if (name.length > MAX_NAME)
-    return { ok: false, field: 'name', message: `Make the name ${MAX_NAME} letters or fewer.` }
-  const where = f.kind === 'lessons' ? '' : f.where.trim().replace(/\s+/g, ' ').slice(0, MAX_WHERE)
-
-  let seasons: number[]
-  if (f.kind === 'movie') {
-    seasons = [1]
-  } else if (f.kind === 'lessons') {
-    const n = whole(f.counts)
-    if (!(n >= 1 && n <= MAX_EPISODES))
-      return { ok: false, field: 'counts', message: `Type how many lessons there are, from 1 to ${MAX_EPISODES}.` }
-    seasons = [n]
-  } else {
-    const parts = f.counts.split(/[\s,]+/).filter(Boolean)
-    seasons = parts.map(whole)
-    if (!parts.length || seasons.some((n) => !(n >= 1 && n <= MAX_EPISODES)))
-      return {
-        ok: false,
-        field: 'counts',
-        message: 'Type how many episodes each season has, with commas between them, like 24, 24, 25.',
-      }
-    if (seasons.length > MAX_SEASONS)
-      return { ok: false, field: 'counts', message: `That's more than ${MAX_SEASONS} seasons. Check the numbers.` }
-  }
-
-  let upTo: string | null = null
-  if (f.kind === 'movie') {
-    upTo = f.watchedMovie ? key(1, 1) : null
-  } else if (f.kind === 'lessons') {
-    if (f.upToEpisode.trim()) {
-      const e = whole(f.upToEpisode)
-      if (!(e >= 1 && e <= seasons[0]))
-        return {
-          ok: false,
-          field: 'upTo',
-          message: `There are ${seasons[0]} lessons. Type a lesson from 1 to ${seasons[0]}.`,
-        }
-      upTo = key(1, e)
+export function buildList(raw: RawList): EnglishList {
+  const groups = raw.groups.map((g, i): Group => {
+    const nameWords = hitWords(g.name)
+    const inside = g.lessons.flatMap((l) => hitWords(`${l.scene ?? ''} ${l.also ?? ''}`))
+    return {
+      ...g,
+      minutes: g.lessons.reduce((n, l) => n + l.minutes, 0),
+      color: i % COLORS,
+      nameWords,
+      words: [...new Set([...nameWords, ...inside])],
     }
-  } else if (f.upToSeason.trim() || f.upToEpisode.trim()) {
-    const s = whole(f.upToSeason)
-    if (!(s >= 1 && s <= seasons.length))
-      return {
-        ok: false,
-        field: 'upTo',
-        message: `It has ${plural(seasons.length, 'season')}. Type a season from 1 to ${seasons.length}.`,
-      }
-    const e = whole(f.upToEpisode)
-    if (!(e >= 1 && e <= seasons[s - 1]))
-      return {
-        ok: false,
-        field: 'upTo',
-        message: `Season ${s} has ${plural(seasons[s - 1], 'episode')}. Type an episode from 1 to ${seasons[s - 1]}.`,
-      }
-    upTo = key(s, e)
-  }
-  return { ok: true, seasons, name, where, upTo }
-}
-
-/** A new entry from a checked form. It goes on the next colored page. */
-export function newEntry(
-  kind: Kind,
-  r: Extract<FormResult, { ok: true }>,
-  state: LogState,
-  id: string,
-  now: number,
-): Entry {
-  const last = state.entries[state.entries.length - 1]
-  const watched = r.upTo ? upToKeys({ seasons: r.seasons }, r.upTo) : []
+  })
   return {
-    id,
-    kind,
-    name: r.name,
-    seasons: r.seasons,
-    where: r.where,
-    watched,
-    ticked: watched.length ? now : 0,
-    color: last ? (last.color + 1) % COLORS : 0,
+    checked: raw.checked,
+    groups,
+    total: groups.reduce((n, g) => n + g.lessons.length, 0),
+    byId: Object.fromEntries(groups.flatMap((group) => group.lessons.map((lesson) => [lesson.id, { group, lesson }]))),
   }
 }
 
-/** Changes the name, the episodes or the place. Ticks on episodes that are still there stay ticked. */
-export function changeEntry(entry: Entry, r: Extract<FormResult, { ok: true }>): Entry {
-  const still = new Set(itemsOf({ seasons: r.seasons }))
+/* ---------- search ---------- */
+
+export const FILTERS = [
+  { id: 'all', name: 'All' },
+  { id: 'movies', name: 'Movies' },
+  { id: 'series', name: 'Series' },
+  { id: 'marvel', name: 'Marvel' },
+  { id: 'disney', name: 'Disney' },
+] as const
+export type FilterId = (typeof FILTERS)[number]['id']
+
+const inFilter: Record<FilterId, (g: Group) => boolean> = {
+  all: () => true,
+  movies: (g) => g.kind === 'movie',
+  series: (g) => g.kind === 'series',
+  marvel: (g) => g.tag === 'Marvel',
+  disney: (g) => g.tag === 'Disney',
+}
+
+export interface SearchResult {
+  groups: Group[]
+  /**
+   * all: nothing typed. match: these have what was typed. elsewhere: they do too, but not in the chosen
+   * filter. close: nothing has it, these share a word. none: nothing at all.
+   */
+  found: 'all' | 'match' | 'elsewhere' | 'close' | 'none'
+}
+
+/** Words too common to call two names close. */
+const SMALL = new Set([
+  'the',
+  'and',
+  'with',
+  'for',
+  'from',
+  'you',
+  'your',
+  'his',
+  'her',
+  'this',
+  'that',
+  'part',
+  'movie',
+])
+
+const starts = (words: string[], typed: string) => words.some((w) => w.startsWith(typed))
+
+/** Every typed word must start a word of the group, or the whole text must be its family: "marvel". */
+export function search(list: EnglishList, filter: FilterId, query: string): SearchResult {
+  const typed = wordsOf(query)
+  const chosen = list.groups.filter(inFilter[filter])
+  if (!typed.length) return { groups: chosen, found: 'all' }
+
+  const family = (g: Group) => !!g.tag && wordsOf(g.tag).join(' ').startsWith(typed.join(' '))
+  const byName = (g: Group) => typed.every((w) => starts(g.nameWords, w))
+  const hits = list.groups.filter((g) => family(g) || typed.every((w) => starts(g.words, w)))
+  const sorted = [...hits.filter(byName), ...hits.filter((g) => !byName(g))]
+  const here = sorted.filter(inFilter[filter])
+  if (here.length) return { groups: here, found: 'match' }
+  if (sorted.length) return { groups: sorted, found: 'elsewhere' }
+
+  const big = typed.filter((w) => w.length > 2 && !SMALL.has(w))
+  const close = list.groups.filter((g) => {
+    const tag = wordsOf(g.tag ?? '')
+    return big.some((w) => tag.includes(w) || starts(g.nameWords, w))
+  })
+  return { groups: close, found: close.length ? 'close' : 'none' }
+}
+
+/* ---------- progress ---------- */
+
+export interface NextLesson {
+  group: Group
+  lesson: Lesson
+  /** Its place in the group, counted from 1. */
+  number: number
+}
+
+export interface EnglishProgress {
+  done: number
+  total: number
+  /** Movies and series with at least one tick. */
+  started: number
+  groups: number
+  /** Null when nothing is started, or everything started is finished. */
+  next: NextLesson | null
+  /** The movie or series you just finished, when there's nothing next. */
+  finished: Group | null
+}
+
+export const doneIn = (g: Group, watched: ReadonlySet<string>) => g.lessons.filter((l) => watched.has(l.id)).length
+
+export function getProgress(list: EnglishList, state: EnglishState): EnglishProgress {
+  const { watched } = state
+  const started = list.groups.filter((g) => doneIn(g, watched) > 0)
+  const open = started.filter((g) => doneIn(g, watched) < g.lessons.length)
+  const last = list.byId[state.last]?.group
+  const group = open.find((g) => g === last) ?? open[0]
+  const i = group ? group.lessons.findIndex((l) => !watched.has(l.id)) : -1
   return {
-    ...entry,
-    name: r.name,
-    seasons: r.seasons,
-    where: r.where,
-    watched: entry.watched.filter((k) => still.has(k)),
+    done: list.groups.reduce((n, g) => n + doneIn(g, watched), 0),
+    total: list.total,
+    started: started.length,
+    groups: list.groups.length,
+    next: group ? { group, lesson: group.lessons[i], number: i + 1 } : null,
+    finished: group ? null : (started.find((g) => g === last) ?? null),
   }
 }
 
-/** The form filled in with an entry, for Change. */
-export function formOf(entry: Entry): EntryForm {
-  return {
-    ...emptyForm,
-    kind: entry.kind,
-    name: entry.name,
-    counts: entry.kind === 'movie' ? '' : entry.seasons.join(', '),
-    where: entry.where,
+/** Ticks or unticks a lesson. Ticking makes its movie the one Next up follows. */
+export function setTick(state: EnglishState, id: string, on: boolean): EnglishState {
+  const watched = new Set(state.watched)
+  if (!on) {
+    watched.delete(id)
+    return { ...state, watched }
   }
-}
-
-export function makeId(now = Date.now(), random = Math.random()): string {
-  return `e${now.toString(36)}${Math.floor(random * 36 ** 4)
-    .toString(36)
-    .padStart(4, '0')}`
+  watched.add(id)
+  return { watched, last: id }
 }

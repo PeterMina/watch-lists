@@ -1,248 +1,201 @@
-// The English Log's logic: progress, Next up, the Add box, and reading a stored or saved log.
-
 import { describe, expect, it } from 'vitest'
-import {
-  changeEntry,
-  emptyForm,
-  entryProgress,
-  formOf,
-  itemsOf,
-  logProgress,
-  makeId,
-  newEntry,
-  readForm,
-  setTick,
-  type Entry,
-  type EntryForm,
-  type LogState,
-} from '../model'
-import { makeLogFile, parseState, readLogFile, serializeState, englishSummary } from '../state'
-import { countText, groupsText, metaLine, nextLine, otherSeasonsText, summaryNext, tickLabel } from '../text'
+import { getProgress, search, setTick, type EnglishState, type FilterId } from '../model'
+import { emptyState, englishSummary, parseState, readFileSettings, serializeState, ticksFileOf } from '../state'
+import { groupCount, groupMeta, lessonMeta, lessonName, nextLines, progressText, resultText, tickLabel } from '../text'
+import { group, list } from './fixture'
 
-const entry = (over: Partial<Entry>): Entry => ({
-  id: 'x',
-  kind: 'series',
-  name: 'Friends',
-  seasons: [3, 2],
-  where: '',
-  watched: [],
-  ticked: 0,
-  color: 0,
-  ...over,
+const state = (watched: string[], last = watched[watched.length - 1] ?? ''): EnglishState => ({
+  watched: new Set(watched),
+  last,
 })
-const form = (over: Partial<EntryForm>): EntryForm => ({ ...emptyForm, ...over })
-const ok = (f: EntryForm) => {
-  const r = readForm(f)
-  if (!r.ok) throw new Error(r.message)
-  return r
+const panda = ['pandaschool', 'pandastairs', 'pandaplain1', 'pandaplain2']
+const find = (query: string, filter: FilterId = 'all') => {
+  const r = search(list, filter, query)
+  return { found: r.found, names: r.groups.map((g) => g.name), text: resultText(r, filter, query) }
 }
 
-describe('one entry', () => {
-  it('lists every episode, season by season', () => {
-    expect(itemsOf({ seasons: [3, 2] })).toEqual(['1-1', '1-2', '1-3', '2-1', '2-2'])
+describe('Next up', () => {
+  const next = (s: EnglishState) => getProgress(list, s).next
+
+  it('is nothing until something is ticked', () => {
+    expect(next(emptyState)).toBeNull()
   })
 
-  it('puts Next up after the last tick, so a skipped episode never blocks it', () => {
-    expect(entryProgress(entry({})).next).toBe('1-1')
-    expect(entryProgress(entry({ watched: ['1-1', '1-3'] }))).toEqual({
-      total: 5,
-      done: 2,
-      next: '2-1',
-      finished: false,
-      season: 2,
-    })
-    const end = entryProgress(entry({ watched: ['2-2'] }))
-    expect([end.next, end.finished, end.season]).toEqual([null, false, 2])
-    expect(entryProgress(entry({ watched: itemsOf({ seasons: [3, 2] }) })).finished).toBe(true)
-  })
-})
-
-describe('the whole log', () => {
-  const friends = entry({ id: 'f', watched: ['1-1'], ticked: 100 })
-  const office = entry({ id: 'o', name: 'The Office', seasons: [6], watched: ['1-1', '1-2'], ticked: 200 })
-  const movie = entry({ id: 'm', kind: 'movie', name: 'Up', seasons: [1], watched: ['1-1'], ticked: 300 })
-
-  it('follows what you ticked last, skipping anything finished', () => {
-    const p = logProgress({ entries: [friends, office, movie] })
-    expect([p.next?.entry.id, p.next?.key, p.done, p.total, p.watching, p.finished]).toEqual(['o', '1-3', 4, 12, 2, 1])
-    expect(summaryNext(p)).toBe('The Office, episode 3')
+  it('is the first unticked lesson of the movie ticked last', () => {
+    expect(next(state(['pandaschool']))).toMatchObject({ lesson: { id: 'pandastairs' }, number: 2 })
+    expect(next(state(['pandaschool', 'spidernew11']))).toMatchObject({ lesson: { id: 'spiderold11' } })
   })
 
-  it('starts with the first thing when nothing is ticked', () => {
-    const p = logProgress({ entries: [entry({ id: 'a', name: 'A' }), entry({ id: 'b', name: 'B' })] })
-    expect(p.next?.entry.id).toBe('a')
-    expect(logProgress({ entries: [] }).next).toBeNull()
+  it('goes back to a lesson that was skipped', () => {
+    expect(next(state(['pandastairs']))).toMatchObject({ lesson: { id: 'pandaschool' }, number: 1 })
   })
 
-  it('ticking an episode makes that entry the one you watched last', () => {
-    let s: LogState = { entries: [friends, office] }
-    s = setTick(s, 'f', '1-2', true, 500)
-    expect(logProgress(s).next?.key).toBe('1-3')
-    expect(logProgress(s).next?.entry.id).toBe('f')
-    s = setTick(s, 'f', '1-2', false, 600)
-    expect(s.entries[0].watched).toEqual(['1-1'])
-    expect(s.entries[0].ticked).toBe(500)
+  it('moves to another started movie when this one is finished', () => {
+    const p = getProgress(list, state(['pandaschool', 'captaincan1']))
+    expect(p.next).toMatchObject({ group: { id: 'panda-school' }, lesson: { id: 'pandastairs' } })
   })
 
-  it('says how many things are watched and finished', () => {
-    expect(groupsText(logProgress({ entries: [friends, office, movie] }))).toBe(
-      "You're watching 2 things and finished 1.",
-    )
-    expect(groupsText(logProgress({ entries: [movie] }))).toBe('You finished it.')
-    expect(groupsText(logProgress({ entries: [movie, { ...movie, id: 'm2' }] }))).toBe('You finished both.')
-    expect(groupsText(logProgress({ entries: [movie, { ...movie, id: 'm2' }, { ...movie, id: 'm3' }] }))).toBe(
-      'You finished all 3.',
-    )
-    expect(groupsText(logProgress({ entries: [friends] }))).toBe("You're watching 1 thing.")
+  it('is nothing when the only started movie is finished, and says which one', () => {
+    const p = getProgress(list, state(['captaincan1']))
+    expect(p.next).toBeNull()
+    expect(p.finished?.name).toBe('Captain Canada')
+  })
+
+  it('forgets a movie whose only tick was removed', () => {
+    const s = setTick(setTick(state(['pandaschool']), 'spidernew11', true), 'spidernew11', false)
+    expect(next(s)).toMatchObject({ group: { id: 'panda-school' } })
+  })
+
+  it('still finds a started movie when the last lesson is unknown', () => {
+    expect(next(state(['pandaschool'], ''))).toMatchObject({ group: { id: 'panda-school' } })
   })
 })
 
-describe('the Add box', () => {
-  it('reads a series with episode counts and where you watch it', () => {
-    expect(ok(form({ name: '  Friends ', counts: '24, 24 25,', where: 'Netflix' }))).toEqual({
-      ok: true,
-      name: 'Friends',
-      seasons: [24, 24, 25],
-      where: 'Netflix',
-      upTo: null,
-    })
+describe('ticks', () => {
+  it('ticking remembers the lesson, unticking does not', () => {
+    const on = setTick(emptyState, 'pandaschool', true)
+    expect(on).toEqual(state(['pandaschool']))
+    const off = setTick(state(['pandaschool', 'spidernew11']), 'pandaschool', false)
+    expect(off).toEqual(state(['spidernew11']))
   })
 
-  it('ticks everything up to where you are', () => {
-    const r = ok(form({ counts: '3, 2', name: 'F', upToSeason: '2', upToEpisode: '1' }))
-    expect(newEntry('series', r, { entries: [] }, 'id1', 900)).toMatchObject({
-      watched: ['1-1', '1-2', '1-3', '2-1'],
-      ticked: 900,
-      color: 0,
-    })
-    const lessons = ok(form({ kind: 'lessons', name: 'L', counts: '12', upToEpisode: '6', where: 'ignored' }))
-    expect([lessons.seasons, lessons.upTo, lessons.where]).toEqual([[12], '1-6', ''])
-    expect(ok(form({ kind: 'movie', name: 'Up', watchedMovie: true })).upTo).toBe('1-1')
-  })
-
-  it('says what to fix', () => {
-    expect(readForm(form({ counts: '24' }))).toMatchObject({ ok: false, field: 'name', message: 'Type a name.' })
-    expect(readForm(form({ name: 'x'.repeat(81), counts: '24' }))).toMatchObject({
-      field: 'name',
-      message: 'Make the name 80 letters or fewer.',
-    })
-    expect(readForm(form({ name: 'F', counts: Array(61).fill('1').join(',') }))).toMatchObject({
-      field: 'counts',
-      message: "That's more than 60 seasons. Check the numbers.",
-    })
-    expect(readForm(form({ kind: 'lessons', name: 'L', counts: '2001' }))).toMatchObject({
-      field: 'counts',
-      message: 'Type how many lessons there are, from 1 to 2000.',
-    })
-    expect(readForm(form({ kind: 'lessons', name: 'L', counts: '12', upToEpisode: '13' }))).toMatchObject({
-      field: 'upTo',
-      message: 'There are 12 lessons. Type a lesson from 1 to 12.',
-    })
-    expect(readForm(form({ name: 'F', counts: '24, x' }))).toMatchObject({
-      ok: false,
-      field: 'counts',
-      message: 'Type how many episodes each season has, with commas between them, like 24, 24, 25.',
-    })
-    expect(readForm(form({ name: 'F', counts: '0' }))).toMatchObject({ ok: false, field: 'counts' })
-    expect(readForm(form({ kind: 'lessons', name: 'L', counts: '' }))).toMatchObject({ ok: false, field: 'counts' })
-    expect(readForm(form({ name: 'F', counts: '24, 24', upToSeason: '3', upToEpisode: '1' }))).toEqual({
-      ok: false,
-      field: 'upTo',
-      message: 'It has 2 seasons. Type a season from 1 to 2.',
-    })
-    expect(readForm(form({ name: 'F', counts: '24, 10', upToSeason: '2', upToEpisode: '11' }))).toEqual({
-      ok: false,
-      field: 'upTo',
-      message: 'Season 2 has 10 episodes. Type an episode from 1 to 10.',
-    })
-  })
-
-  it('gives each new entry the next colored page', () => {
-    const r = ok(form({ name: 'A', counts: '1' }))
-    expect(newEntry('series', r, { entries: [entry({ color: 7 })] }, 'b', 1).color).toBe(0)
-    expect(newEntry('series', r, { entries: [entry({ color: 2 })] }, 'b', 1).color).toBe(3)
-  })
-
-  it('keeps the ticks that still fit when you change the episodes', () => {
-    const e = entry({ watched: ['1-1', '1-3', '2-2'] })
-    const changed = changeEntry(e, ok(form({ name: 'Friends!', counts: '2, 2' })))
-    expect([changed.name, changed.seasons, changed.watched]).toEqual(['Friends!', [2, 2], ['1-1', '2-2']])
-    expect(formOf(e)).toMatchObject({ kind: 'series', name: 'Friends', counts: '3, 2' })
-  })
-
-  it('makes short ids', () => {
-    expect(makeId(1766448000000, 0.5)).toMatch(/^e[0-9a-z]+$/)
-    expect(makeId(1, 0)).not.toBe(makeId(1, 0.9))
+  it('counts lessons and started movies', () => {
+    const p = getProgress(list, state(['pandaschool', 'pandastairs', 'spidernew11']))
+    expect(p).toMatchObject({ done: 3, total: 8, started: 2 })
+    expect(progressText(p)).toBe('3 of 8 lessons watched. You started 2 of 4 movies and series.')
   })
 })
 
-describe('words on the page', () => {
-  it('describes each kind of entry', () => {
-    const f = entry({ seasons: [24, 24, 25], where: 'Netflix' })
-    expect(metaLine(f)).toBe('Series, 3 seasons, 73 episodes. On Netflix.')
-    expect(metaLine(entry({ seasons: [6] }))).toBe('Series, 6 episodes.')
-    expect(metaLine(entry({ kind: 'lessons', seasons: [12] }))).toBe(
-      'RealLife lessons, 12 lessons. In the RealLife app.',
-    )
-    expect(metaLine(entry({ kind: 'movie', seasons: [1], where: 'Netflix' }))).toBe('Movie. On Netflix.')
-    expect(nextLine(f, '1-4')).toBe('Season 1, episode 4. On Netflix.')
-    expect(nextLine(entry({ kind: 'movie', seasons: [1] }), '1-1')).toBe('')
-    expect(tickLabel(f, '2-3')).toBe('Friends, season 2, episode 3, watched')
-    expect(tickLabel(entry({ kind: 'movie', name: 'Up', seasons: [1] }), '1-1')).toBe('Up, watched')
-    expect(countText(entry({ watched: ['1-1'] }))).toBe('1 of 5 watched')
+describe('search', () => {
+  it('shows everything, or one filter, when nothing is typed', () => {
+    expect(find('')).toMatchObject({ found: 'all', text: '4 movies and series, 8 lessons.' })
+    expect(find('  ', 'series')).toEqual({
+      found: 'all',
+      names: ['Café & the Pokémon'],
+      text: '1 series, 1 lesson.',
+    })
+    expect(find('', 'movies').text).toBe('3 movies, 7 lessons.')
+    expect(find('', 'marvel').names).toEqual(['Spider-Boy', 'Captain Canada'])
   })
 
-  it('names the other seasons', () => {
-    expect(otherSeasonsText(10, 1)).toBe('Show seasons 2 to 10')
-    expect(otherSeasonsText(10, 10)).toBe('Show seasons 1 to 9')
-    expect(otherSeasonsText(10, 4)).toBe('Show the other 9 seasons')
-    expect(otherSeasonsText(2, 2)).toBe('Show season 1')
+  it.each(['spider boy', 'spider-boy', 'SPIDERBOY', 'spid'])('finds Spider-Boy for "%s"', (q) => {
+    expect(find(q)).toMatchObject({ found: 'match', names: ['Spider-Boy'], text: '1 match, 2 lessons.' })
+  })
+
+  it.each(['cafe', 'pokemon', 'Pokémon', 'cafe and the pokemon', 'café & the'])('finds the café for "%s"', (q) => {
+    expect(find(q).names).toEqual(['Café & the Pokémon'])
+  })
+
+  it('looks in the scenes and the words of the video title too, with names first', () => {
+    expect(find('stairs').names).toEqual(['Panda School'])
+    expect(find('panda school 2')).toMatchObject({ found: 'match', names: ['Panda School'] })
+    expect(find('panda').names).toEqual(['Panda School', 'Café & the Pokémon'])
+  })
+
+  it('finds a whole family by its name', () => {
+    expect(find('marvel')).toMatchObject({ found: 'match', names: ['Spider-Boy', 'Captain Canada'] })
+  })
+
+  it("never passes a close one off as a match: it says there's no such lesson", () => {
+    expect(find('captain marvel')).toEqual({
+      found: 'close',
+      names: ['Spider-Boy', 'Captain Canada'],
+      text: 'No “captain marvel” lesson found on RealLife’s YouTube channel. These are close:',
+    })
+  })
+
+  it('small words are not close to anything', () => {
+    expect(find('the lord and the rings')).toEqual({
+      found: 'none',
+      names: [],
+      text: 'No “the lord and the rings” lesson found on RealLife’s YouTube channel.',
+    })
+  })
+
+  it('says so when the filter hides what was typed', () => {
+    expect(find('spider', 'series')).toEqual({
+      found: 'elsewhere',
+      names: ['Spider-Boy'],
+      text: 'Nothing in Series for “spider”. In the whole list:',
+    })
   })
 })
 
-describe('reading a stored or saved log', () => {
-  it('keeps good entries and drops broken ones', () => {
-    const s = parseState({
-      entries: [
-        { id: 'a', kind: 'series', name: 'Friends', seasons: [3, 'x', 2], watched: ['1-1', '9-9', '1-1'], color: 9 },
-        { id: 'a', kind: 'movie', name: 'Same id', seasons: [1] },
-        { id: 'b', kind: 'podcast', name: 'Bad kind', seasons: [1] },
-        { id: 'c', kind: 'movie', name: 'Up', seasons: [5], watched: ['1-1'], where: ' Netflix ' },
-        { id: 'd', kind: 'lessons', name: 'L', seasons: [12, 4], where: 'here' },
-        'junk',
-      ],
-    })
-    expect(s.entries.map((e) => [e.id, e.seasons, e.watched, e.where, e.color])).toEqual([
-      ['a', [3, 2], ['1-1'], '', 1],
-      ['c', [1], ['1-1'], 'Netflix', 0],
-      ['d', [12], [], '', 0],
+describe('the words', () => {
+  const g = group('panda-school')
+
+  it('names a lesson by its scene, then its month, then its movie', () => {
+    expect(g.lessons.map((l) => lessonName(g, l))).toEqual([
+      'The First Lesson',
+      'The Stairs',
+      'Lesson from Oct 2023',
+      'Panda School lesson',
     ])
-    expect(parseState(null)).toEqual({ entries: [] })
-    expect(parseState({ entries: 'no' })).toEqual({ entries: [] })
   })
 
-  it('saves to a file and loads it back the same', () => {
-    const state: LogState = { entries: [entry({ id: 'a', watched: ['1-2'], ticked: 5 })] }
-    const f = makeLogFile(state, '2026-12-23')
-    expect(f.name).toBe('english-log-2026-12-23.json')
-    expect(f.message).toBe('Saved 1 thing to "english-log-2026-12-23.json". Look in your Downloads folder.')
-    const back = readLogFile(f.name, f.text)
-    expect(back).toEqual({
-      ok: true,
-      state,
-      message: 'Loaded 1 thing from "english-log-2026-12-23.json", saved on 23 December 2026.',
-    })
-    expect(serializeState(state)).toEqual({ entries: state.entries })
-    expect(readLogFile('x.json', '{"watched":[]}')).toEqual({
-      ok: false,
-      message: '"x.json" isn\'t a file from English Log. Nothing changed.',
-    })
-    expect(readLogFile('y.json', '{"entries":[{"id":"b"}]}').ok).toBe(false)
+  it('says how long, when, how hard and what kind', () => {
+    expect(g.lessons.map(lessonMeta)).toEqual(['20 min, Sep 2026', '45 min, Aug 2025, advanced', '15 min', '10 min'])
+    expect(lessonMeta(group('captain-canada').lessons[0])).toBe('16 min, interview, not a scene')
   })
 
-  it('gives the home page what is next', () => {
-    const s: LogState = { entries: [entry({ id: 'a', watched: ['1-1'], ticked: 1 })] }
-    expect(englishSummary(s)).toEqual({ next: 'Friends, season 1, episode 2', done: 1, total: 5 })
-    expect(englishSummary({ entries: [] })).toEqual({ next: null, done: 0, total: 0 })
+  it('tells two lessons with the same scene apart', () => {
+    const s = group('spider-boy')
+    expect(s.lessons.map((l) => tickLabel(s, l))).toEqual([
+      'Spider-Boy, Homecoming, Dec 2026',
+      'Spider-Boy, Homecoming, Feb 2020',
+    ])
+    expect(tickLabel(g, g.lessons[2])).toBe('Panda School, Lesson from Oct 2023')
+  })
+
+  it('sums up a group', () => {
+    expect(groupMeta(g)).toBe('Movie, 1 h 30 min')
+    expect(groupMeta(group('cafe-and-the-pokemon'))).toBe('Series, 18 min')
+    expect(groupCount(g, 0)).toBe('4 lessons')
+    expect(groupCount(g, 2)).toBe('2 of 4 watched')
+    expect(groupCount(group('captain-canada'), 1)).toBe('Watched')
+  })
+
+  it('writes Next up', () => {
+    const { next } = getProgress(list, state(['pandaschool']))
+    expect(nextLines(next!)).toEqual(['The Stairs. 45 minutes.', 'Lesson 2 of 4.'])
+  })
+})
+
+describe('saving', () => {
+  it('drops ids and a last lesson that are not in the list', () => {
+    const s = parseState({ watched: ['pandaschool', 'nope', 7], last: 'nope' }, list)
+    expect(serializeState(s)).toEqual({ watched: ['pandaschool'], last: '' })
+  })
+
+  it.each([null, 'x', [], { entries: [{ id: 'a' }] }])('reads %j as nothing ticked', (v) => {
+    expect(serializeState(parseState(v, list))).toEqual({ watched: [], last: '' })
+  })
+
+  it('puts the last lesson in the ticks file and reads it back', () => {
+    const f = ticksFileOf(state(['pandaschool', 'spidernew11']), '2026-12-23')
+    expect(f.name).toBe('english-log-ticks-2026-12-23.json')
+    expect(readFileSettings(JSON.parse(f.text), list)).toEqual({ last: 'spidernew11' })
+    expect(readFileSettings({ last: 'nope' }, list)).toEqual({ last: '' })
+  })
+})
+
+describe('the home page card', () => {
+  it("says what's next", () => {
+    expect(englishSummary(state(['pandaschool']), list)).toEqual({
+      next: 'Panda School, The Stairs',
+      done: 1,
+      total: 8,
+    })
+    expect(englishSummary(state(['pandaschool', 'pandastairs']), list).next).toBe('Panda School, lesson from Oct 2023')
+    expect(englishSummary(state(panda.slice(0, 3)), list).next).toBe('Panda School lesson')
+  })
+
+  it('never says all done after one finished movie', () => {
+    expect(englishSummary(state(['captaincan1']), list).next).toBe('Pick a movie or series')
+  })
+
+  it('has nothing next when every lesson is ticked', () => {
+    const all = list.groups.flatMap((g) => g.lessons.map((l) => l.id))
+    expect(englishSummary(state(all), list)).toEqual({ next: null, done: 8, total: 8 })
   })
 })

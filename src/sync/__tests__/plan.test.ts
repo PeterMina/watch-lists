@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { SYNCED } from '../lists'
+import { englishList } from '../../lists/english/state'
+import { LIST_KEYS, SYNCED } from '../lists'
 import { reconcile } from '../plan'
 
 // Marvel Pace hides titles that aren't out yet, so fix today's date before the list is built.
@@ -7,19 +8,14 @@ vi.hoisted(() => vi.setSystemTime(new Date('2026-12-23T12:00:00')))
 
 const CONAN = 'conan-pace-v1'
 const MARVEL = 'marvel-pace-v1'
-const ENGLISH = 'english-log-v1'
+const ENGLISH = 'english-lessons-v1'
+const lessonsOf = (name: string) => englishList.groups.find((g) => g.name === name)!.lessons.map((l) => l.id)
 const conan = (...eps: number[]) => ({ watched: Object.fromEntries(eps.map((e) => [String(e), true])) })
 const ticks = (v: unknown) => Object.keys((v as { watched: object }).watched)
 const marvel = (...ids: string[]) => ({ watched: ids })
-const entry = (id: string, name: string, watched: string[] = []) => ({
-  id,
-  kind: 'series',
-  name,
-  seasons: [10],
-  watched,
-})
-const log = (...entries: object[]) => ({ entries })
-const names = (v: unknown) => (v as { entries: { name: string }[] }).entries.map((e) => e.name)
+// two lessons from Kung Fu Panda and one from Luca
+const [PO, SHIFU, LUCA] = [...lessonsOf('Kung Fu Panda').slice(0, 2), lessonsOf('Luca')[0]]
+const english = (watched: string[], last = watched[watched.length - 1] ?? '') => ({ watched, last })
 
 describe('the first sign-in on a device (nothing in common yet)', () => {
   it("an empty device takes the account's ticks and sends nothing", () => {
@@ -81,22 +77,6 @@ describe('a device that synced before', () => {
     const there = { watched: [], order: 'release', switches: ['movies'] }
     expect(reconcile(MARVEL, base, here, there).send).toMatchObject({ order: 'story', switches: ['movies'] })
   })
-
-  it('English Log: things added on each side are both kept, and ticks in the same thing merge', () => {
-    const base = log(entry('a', 'Friends', ['1-1']))
-    const here = log(entry('a', 'Friends', ['1-1', '1-2']), entry('b', 'Up'))
-    const there = log(entry('a', 'Friends', ['1-1', '1-3']), entry('c', 'Big'))
-    const step = reconcile(ENGLISH, base, here, there)
-    expect(names(step.send)).toEqual(['Friends', 'Up', 'Big'])
-    expect((step.send as { entries: { watched: string[] }[] }).entries[0].watched.sort()).toEqual(['1-1', '1-2', '1-3'])
-  })
-
-  it('English Log: a thing removed on one side stays removed', () => {
-    const base = log(entry('a', 'Friends'), entry('b', 'Up'))
-    const here = log(entry('a', 'Friends'))
-    const there = log(entry('a', 'Friends'), entry('b', 'Up'), entry('c', 'Big'))
-    expect(names(reconcile(ENGLISH, base, here, there).send)).toEqual(['Friends', 'Big'])
-  })
 })
 
 describe('settings (not ticks)', () => {
@@ -141,25 +121,33 @@ describe('settings (not ticks)', () => {
   })
 })
 
-describe('English Log entries', () => {
-  it("the same thing added on two devices becomes one: the account's copy, with the ticks from both", () => {
-    const here = log(entry('e-mac', 'Friends', ['1-1']))
-    const there = log(entry('e-phone', 'friends', ['1-2']))
-    const merged = reconcile(ENGLISH, undefined, here, there).send as { entries: { id: string; watched: string[] }[] }
-    expect(merged.entries).toHaveLength(1)
-    expect(merged.entries[0].id).toBe('e-phone')
-    expect(merged.entries[0].watched.sort()).toEqual(['1-1', '1-2'])
+describe('English Log', () => {
+  it('ticks from both sides stay, and an untick on either side stays unticked', () => {
+    const step = reconcile(ENGLISH, english([PO]), english([PO, SHIFU]), english([LUCA]))
+    expect((step.send as { watched: string[] }).watched.sort()).toEqual([SHIFU, LUCA].sort())
   })
 
-  it('one thing changed on both sides: the name from the side that renamed it, ticks from both', () => {
-    const base = log(entry('a', 'Friends', ['1-1']))
-    const here = log(entry('a', 'Friends', ['1-1', '1-2']))
-    const there = log({ ...entry('a', 'Friends (2nd watch)', ['1-1', '1-3']), where: 'Netflix' })
-    const merged = reconcile(ENGLISH, base, here, there).send as {
-      entries: { name: string; where: string; watched: string[] }[]
-    }
-    expect(merged.entries[0]).toMatchObject({ name: 'Friends (2nd watch)', where: 'Netflix' })
-    expect(merged.entries[0].watched.sort()).toEqual(['1-1', '1-2', '1-3'])
+  it('Next up follows the side that ticked something since', () => {
+    const base = english([PO])
+    expect(reconcile(ENGLISH, base, base, english([PO, LUCA])).setLocal).toMatchObject({ last: LUCA })
+    expect(reconcile(ENGLISH, base, english([PO, SHIFU]), base).send).toMatchObject({ last: SHIFU })
+  })
+
+  it("first sign-in: the account's last lesson wins, unless it has none", () => {
+    expect(reconcile(ENGLISH, undefined, english([PO]), english([LUCA])).send).toMatchObject({ last: LUCA })
+    expect(reconcile(ENGLISH, undefined, english([PO]), english([])).send).toEqual(english([PO]))
+  })
+
+  it('cleared here stays cleared, and so does what Next up follows', () => {
+    const base = english([PO, SHIFU])
+    const step = reconcile(ENGLISH, base, english([]), base)
+    expect(step.send).toEqual({ watched: [], last: '' })
+    expect(step.setLocal).toBeUndefined()
+  })
+
+  it('keeps its ticks under a new name, away from the log you typed yourself', () => {
+    expect(LIST_KEYS).toContain('english-lessons-v1')
+    expect(LIST_KEYS).not.toContain('english-log-v1')
   })
 })
 

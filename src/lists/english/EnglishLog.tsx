@@ -1,83 +1,77 @@
-import { useCallback, useState } from 'react'
-import { plural } from '../../shared/format'
+import { useCallback, useMemo, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { ListsNav } from '../../shared/ListsNav'
 import { useStoredState } from '../../shared/storage'
 import { usePageSetup } from '../../shared/usePageSetup'
-import { EntryCard } from './components/EntryCard'
-import { EntryForm } from './components/EntryForm'
-import { LogFooter } from './components/LogFooter'
+import { GroupCard } from './components/GroupCard'
+import { TicksFooter } from './components/TicksFooter'
 import {
-  changeEntry,
-  emptyForm,
-  entryProgress,
-  logProgress,
-  makeId,
-  newEntry,
+  doneIn,
+  FILTERS,
+  getProgress,
+  search,
   setTick,
-  type Entry,
-  type FormResult,
-  type Kind,
-  type LogState,
+  videoLink,
+  type EnglishState,
+  type FilterId,
+  type Group,
 } from './model'
-import { parseState, serializeState, STORAGE_KEY } from './state'
-import { doneText, groupsText, metaLine, nextLine } from './text'
+import { englishList, parseState, serializeState, STORAGE_KEY } from './state'
+import { nextLines, progressText, resultText } from './text'
 import './english.css'
 
-type Checked = Extract<FormResult, { ok: true }>
+const parse = (raw: unknown) => parseState(raw)
+const NONE: ReadonlySet<string> = new Set()
 
-/** Smooth scrolling, unless the reader asked their system for less motion. */
-const motion = (): ScrollBehavior =>
-  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-
-/** Scrolls to an episode's tick box and puts the keyboard there. */
-function showInList(entryId: string, k: string) {
-  const el = document.getElementById(`entry-${entryId}`)?.querySelector<HTMLElement>(`[data-key="${k}"]`)
-  el?.scrollIntoView?.({ block: 'center', behavior: motion() })
-  el?.focus({ preventScroll: true })
-}
-
-/** English Log: the movies, series and RealLife lessons you watch to learn English. You fill it yourself. */
+/** English Log: RealLife English's lessons, grouped by the movie or series they use. */
 export default function EnglishLog() {
-  usePageSetup('English Log: the movies, series and lessons I watch to learn English', '#e4e6e9')
-  const [state, setState] = useStoredState<LogState>(STORAGE_KEY, parseState, serializeState)
-  const [adding, setAdding] = useState(false)
-  const p = logProgress(state)
-  const empty = !state.entries.length
-  const boxOpen = adding || empty
+  usePageSetup('English Log: RealLife English lessons by movie and series', '#e4e6e9')
+  const [state, setState] = useStoredState<EnglishState>(STORAGE_KEY, parse, serializeState)
+  const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<FilterId>('all')
+  const [open, setOpen] = useState<ReadonlySet<string>>(NONE)
 
-  const tick = useCallback(
-    (id: string, k: string, on: boolean) => setState((s) => setTick(s, id, k, on, Date.now())),
-    [setState],
+  const p = useMemo(() => getProgress(englishList, state), [state])
+  const result = useMemo(() => search(englishList, filter, query), [filter, query])
+
+  const tick = useCallback((id: string, on: boolean) => setState((s) => setTick(s, id, on)), [setState])
+  const toggle = useCallback(
+    (id: string) =>
+      setOpen((s) => {
+        const next = new Set(s)
+        if (!next.delete(id)) next.add(id)
+        return next
+      }),
+    [],
   )
-  const change = useCallback(
-    (id: string, r: Checked) =>
-      setState((s) => ({ entries: s.entries.map((e) => (e.id === id ? changeEntry(e, r) : e)) })),
-    [setState],
-  )
-  const remove = useCallback(
-    (e: Entry) => {
-      const ticks = e.watched.length ? ` Its ${plural(e.watched.length, 'tick')} will go too.` : ''
-      if (window.confirm(`Remove ${e.name} from your log?${ticks}`))
-        setState((s) => ({ entries: s.entries.filter((x) => x.id !== e.id) }))
-    },
-    [setState],
-  )
-  const add = (kind: Kind, r: Checked) => {
-    const id = makeId()
-    setState((s) => ({ entries: [...s.entries, newEntry(kind, r, s, id, Date.now())] }))
-    setAdding(false)
-    // the new card is drawn on the next frame: show it
-    requestAnimationFrame(() =>
-      document.getElementById(`entry-${id}`)?.scrollIntoView?.({ block: 'start', behavior: motion() }),
-    )
+
+  /** Opens the next lesson's movie in the list, whatever is typed or filtered, and goes to its tick box. */
+  const showNext = () => {
+    const { group, lesson } = p.next!
+    flushSync(() => {
+      setQuery('')
+      setFilter('all')
+      setOpen((s) => new Set(s).add(group.id))
+    })
+    const box = document.getElementById(`lesson-${lesson.id}`)
+    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    box?.scrollIntoView?.({ block: 'center', behavior: calm ? 'auto' : 'smooth' })
+    box?.focus({ preventScroll: true })
   }
 
-  const rows = state.entries.map((entry) => ({ entry, finished: entryProgress(entry).finished }))
-  const watching = rows.filter((r) => !r.finished)
-  const finished = rows.filter((r) => r.finished)
-  const card = (entry: (typeof rows)[number]['entry']) => (
-    <EntryCard key={entry.id} entry={entry} onTick={tick} onChange={change} onRemove={remove} />
+  const card = (g: Group) => (
+    <GroupCard
+      key={g.id}
+      group={g}
+      open={open.has(g.id)}
+      done={doneIn(g, state.watched)}
+      watched={open.has(g.id) ? state.watched : NONE}
+      onToggle={toggle}
+      onTick={tick}
+    />
   )
+  const many = result.groups.filter((g) => g.lessons.length > 1)
+  const single = result.groups.filter((g) => g.lessons.length === 1)
 
   return (
     <div className="english-page">
@@ -92,10 +86,14 @@ export default function EnglishLog() {
           <header className="title-page">
             <h1>English Log</h1>
             <p className="by">
-              The movies, series and RealLife lessons
-              <br />I watch to learn English.
+              RealLife English lessons,
+              <br />
+              grouped by movie and series.
             </p>
-            <p className="small">Add what you watch, tick each episode, and the page keeps your place.</p>
+            <p className="small">
+              {englishList.total} lessons from {englishList.groups.length} movies and series. Pick one and watch all its
+              lessons.
+            </p>
           </header>
 
           <section className="next-up" aria-labelledby="next-up-title">
@@ -104,72 +102,83 @@ export default function EnglishLog() {
             </p>
             {p.next ? (
               <>
-                <h2>{p.next.entry.name}</h2>
-                <p>{p.next.entry.kind === 'movie' ? metaLine(p.next.entry) : nextLine(p.next.entry, p.next.key)}</p>
+                <h2>{p.next.group.name}</h2>
+                {nextLines(p.next).map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
                 <div className="actions">
-                  <button type="button" className="btn red" onClick={() => tick(p.next!.entry.id, p.next!.key, true)}>
+                  <a className="btn red" href={videoLink(p.next.lesson)} target="_blank" rel="noreferrer">
+                    Watch on YouTube
+                  </a>
+                  <button type="button" className="btn" onClick={() => tick(p.next!.lesson.id, true)}>
                     Watched it
                   </button>
-                  <button type="button" className="link" onClick={() => showInList(p.next!.entry.id, p.next!.key)}>
+                  <button type="button" className="link" onClick={showNext}>
                     Show in list
                   </button>
+                  {p.next.lesson.app && (
+                    <a className="link" href={p.next.lesson.app} target="_blank" rel="noreferrer">
+                      Practice in the RealLife app
+                    </a>
+                  )}
                 </div>
               </>
-            ) : empty ? (
+            ) : p.done === p.total ? (
               <>
-                <h2>Nothing yet</h2>
-                <p>Add a movie, a series or RealLife lessons below to start.</p>
+                <h2>All done</h2>
+                <p>You've watched every lesson in the list.</p>
               </>
             ) : (
               <>
-                <h2>All done</h2>
-                <p>You've watched everything in your log. Add something new below.</p>
+                <h2>Pick a movie or series</h2>
+                <p>
+                  {p.finished
+                    ? `You finished ${p.finished.name}. Pick what to watch next below.`
+                    : 'Tick a lesson below and the page keeps your place.'}
+                </p>
               </>
             )}
           </section>
-          {!empty && (
+          {p.done > 0 && (
             <p className="progress" id="progress">
-              <b>{doneText(p)}</b> {groupsText(p)}
+              {progressText(p)}
             </p>
           )}
 
-          {boxOpen ? (
-            <section className="add" aria-labelledby="add-title">
-              <h2 id="add-title">Add to my log</h2>
-              <EntryForm
-                key={state.entries.length}
-                mode="add"
-                initial={emptyForm}
-                onDone={add}
-                onCancel={empty ? undefined : () => setAdding(false)}
+          <main>
+            <div className="find">
+              <input
+                type="search"
+                aria-label="Find a movie or series"
+                placeholder="Find a movie or series"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
               />
-            </section>
-          ) : (
-            <p className="add-open">
-              <button type="button" className="btn" onClick={() => setAdding(true)}>
-                Add to my log
-              </button>
+              <div className="kinds" role="group" aria-label="Show">
+                {FILTERS.map((f) => (
+                  <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
+                    {f.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <p className="result" role="status">
+              {resultText(result, filter, query)}
             </p>
-          )}
 
-          {watching.length > 0 && (
-            <section aria-labelledby="watching-title">
-              <h2 className="group" id="watching-title">
-                Watching
-              </h2>
-              {watching.map((r) => card(r.entry))}
-            </section>
-          )}
-          {finished.length > 0 && (
-            <section aria-labelledby="finished-title">
-              <h2 className="group" id="finished-title">
-                Finished
-              </h2>
-              {finished.map((r) => card(r.entry))}
-            </section>
-          )}
+            {result.found === 'all' ? (
+              <>
+                {many.length > 0 && <h2 className="group">More than one lesson</h2>}
+                {many.map(card)}
+                {single.length > 0 && <h2 className="group">One lesson</h2>}
+                {single.map(card)}
+              </>
+            ) : (
+              result.groups.map(card)
+            )}
+          </main>
 
-          <LogFooter state={state} setState={(next) => setState(next)} />
+          <TicksFooter state={state} setState={(next) => setState(next)} />
         </div>
       </div>
     </div>

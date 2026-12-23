@@ -1,87 +1,88 @@
 // The words on the English Log page.
 
-import { plural } from '../../shared/format'
-import { entryProgress, splitKey, type Entry, type LogProgress } from './model'
+import { formatMinutes, plural } from '../../shared/format'
+import {
+  FILTERS,
+  type EnglishProgress,
+  type FilterId,
+  type Group,
+  type Lesson,
+  type NextLesson,
+  type SearchResult,
+} from './model'
 
-const sum = (ns: number[]) => ns.reduce((a, b) => a + b, 0)
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+/** "2025-08" -> "Aug 2025" */
+const monthText = (month: string) => `${MONTHS[Number(month.slice(5)) - 1]} ${month.slice(0, 4)}`
 
-/** "season 1, episode 4", "lesson 7", or "" for a movie */
-export function partName(entry: Entry, k: string): string {
-  const [s, e] = splitKey(k)
-  if (entry.kind === 'movie') return ''
-  if (entry.kind === 'lessons') return `lesson ${e}`
-  return entry.seasons.length > 1 ? `season ${s}, episode ${e}` : `episode ${e}`
+/** "Po Meets Shifu", or "Lesson from Oct 2023", or "Kung Fu Panda lesson" */
+export function lessonName(g: Group, l: Lesson): string {
+  if (l.scene) return l.scene
+  return l.month ? `Lesson from ${monthText(l.month)}` : `${g.name} lesson`
 }
 
-const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
-
-/** Under the name in Next up: "Season 1, episode 4. On Netflix." */
-export function nextLine(entry: Entry, k: string): string {
-  const part = partName(entry, k)
-  const where = whereText(entry)
-  return [part && `${capital(part)}.`, where].filter(Boolean).join(' ')
+/** "19 min, Aug 2025, advanced". The month isn't said twice when it's already the name. */
+export function lessonMeta(l: Lesson): string {
+  return [formatMinutes(l.minutes), l.scene && l.month && monthText(l.month), l.level, l.note]
+    .filter(Boolean)
+    .join(', ')
 }
 
-/** "On Netflix.", "In the RealLife app.", or "" */
-export function whereText(entry: Entry): string {
-  if (entry.kind === 'lessons') return 'In the RealLife app.'
-  return entry.where ? `On ${entry.where}.` : ''
+/** For screen readers, and never the same twice in a group: "Avengers, Endgame, Dec 2026" */
+export function tickLabel(g: Group, l: Lesson): string {
+  return [l.scene || l.month ? g.name : '', lessonName(g, l), l.scene && l.month && monthText(l.month)]
+    .filter(Boolean)
+    .join(', ')
 }
 
-/** "Series, 10 seasons, 236 episodes. On Netflix." / "RealLife lessons, 12 lessons. In the RealLife app." */
-export function metaLine(entry: Entry): string {
-  let what: string
-  if (entry.kind === 'movie') what = 'Movie.'
-  else if (entry.kind === 'lessons') what = `RealLife lessons, ${plural(entry.seasons[0], 'lesson')}.`
-  else if (entry.seasons.length === 1) what = `Series, ${plural(entry.seasons[0], 'episode')}.`
-  else what = `Series, ${plural(entry.seasons.length, 'season')}, ${plural(sum(entry.seasons), 'episode')}.`
-  return [what, whereText(entry)].filter(Boolean).join(' ')
+/** "Movie, 2 h 40 min" */
+export const groupMeta = (g: Group) => `${g.kind === 'movie' ? 'Movie' : 'Series'}, ${formatMinutes(g.minutes)}`
+
+/** "7 lessons", "2 of 7 watched", or "Watched" for a single one */
+export function groupCount(g: Group, done: number): string {
+  if (!done) return plural(g.lessons.length, 'lesson')
+  return g.lessons.length === 1 ? 'Watched' : `${done} of ${g.lessons.length} watched`
 }
 
-/** "3 of 236 watched", or "" for a movie (its one tick box says it) */
-export function countText(entry: Entry): string {
-  if (entry.kind === 'movie') return ''
-  const p = entryProgress(entry)
-  return `${p.done} of ${p.total} watched`
+/** Under the name in Next up: "Po Meets Shifu. 19 minutes." and "Lesson 3 of 7." */
+export function nextLines({ group, lesson, number }: NextLesson): string[] {
+  const name = lessonName(group, lesson)
+  return [
+    `${name}${/[.!?]$/.test(name) ? '' : '.'} ${plural(lesson.minutes, 'minute')}.`,
+    `Lesson ${number} of ${group.lessons.length}.`,
+  ]
 }
 
-/** The tick box's name for screen readers: "Friends, season 1, episode 4, watched" */
-export function tickLabel(entry: Entry, k: string): string {
-  return [entry.name, partName(entry, k), 'watched'].filter(Boolean).join(', ')
+export const progressText = (p: EnglishProgress) =>
+  `${p.done} of ${p.total} lessons watched. You started ${p.started} of ${p.groups} movies and series.`
+
+/** The line under the search box. It never says RealLife has no lesson: only their YouTube channel was read. */
+export function resultText(r: SearchResult, filter: FilterId, query: string): string {
+  const typed = `“${query.trim()}”`
+  const none = `No ${typed} lesson found on RealLife’s YouTube channel.`
+  if (r.found === 'none') return none
+  if (r.found === 'close') return `${none} These are close:`
+  if (r.found === 'elsewhere')
+    return `Nothing in ${FILTERS.find((f) => f.id === filter)!.name} for ${typed}. In the whole list:`
+  const n = r.groups.length
+  const groups =
+    r.found === 'match' && n === 1
+      ? '1 match'
+      : filter === 'movies'
+        ? plural(n, 'movie')
+        : filter === 'series'
+          ? `${n} series`
+          : `${n} movies and series`
+  const lessons = r.groups.reduce((sum, g) => sum + g.lessons.length, 0)
+  return `${groups}, ${plural(lessons, 'lesson')}.`
 }
 
-/** "Season 1", "Lessons", or "Episodes" for a series with one season */
-export function rowName(entry: Entry, season: number): string {
-  if (entry.kind === 'lessons') return 'Lessons'
-  return entry.seasons.length > 1 ? `Season ${season}` : 'Episodes'
-}
-
-/** The button that opens the other seasons: "Show seasons 2 to 10", "Show season 2", "Show the other 9 seasons" */
-export function otherSeasonsText(count: number, open: number): string {
-  const others = count - 1
-  if (others === 1) return `Show season ${open === 1 ? 2 : 1}`
-  if (open === 1) return `Show seasons 2 to ${count}`
-  if (open === count) return `Show seasons 1 to ${count - 1}`
-  return `Show the other ${others} seasons`
-}
-
-/** "10 of 249 watched." */
-export const doneText = (p: LogProgress) => `${p.done} of ${p.total} watched.`
-
-/** " You're watching 2 things and finished 1." */
-export function groupsText(p: LogProgress): string {
-  if (!p.finished) return `You're watching ${plural(p.watching, 'thing')}.`
-  if (!p.watching)
-    return p.finished === 1
-      ? 'You finished it.'
-      : p.finished === 2
-        ? 'You finished both.'
-        : `You finished all ${p.finished}.`
-  return `You're watching ${plural(p.watching, 'thing')} and finished ${p.finished}.`
-}
-
-/** For the home page card: "Friends, season 1, episode 4" or "Forrest Gump" */
-export function summaryNext(p: LogProgress): string | null {
-  if (!p.next) return null
-  return [p.next.entry.name, partName(p.next.entry, p.next.key)].filter(Boolean).join(', ')
+/** For the home page card: "Kung Fu Panda, Po Meets Shifu". Null only when every lesson is watched. */
+export function summaryNext(p: EnglishProgress): string | null {
+  if (p.next) {
+    const { group, lesson } = p.next
+    if (lesson.scene) return `${group.name}, ${lesson.scene}`
+    return lesson.month ? `${group.name}, lesson from ${monthText(lesson.month)}` : lessonName(group, lesson)
+  }
+  return p.done === p.total ? null : 'Pick a movie or series'
 }

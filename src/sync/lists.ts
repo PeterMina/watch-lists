@@ -4,7 +4,7 @@ import * as conan from '../lists/conan/state'
 import * as english from '../lists/english/state'
 import * as marvel from '../lists/marvel/state'
 import * as onePace from '../lists/one-pace/state'
-import { mergeEntries, mergeFields, mergeTickMap } from './merge'
+import { mergeFields, mergeSetting, mergeTickMap } from './merge'
 
 export const LIST_KEYS = [conan.STORAGE_KEY, onePace.STORAGE_KEY, marvel.STORAGE_KEY, english.STORAGE_KEY] as const
 export type ListKey = (typeof LIST_KEYS)[number]
@@ -22,13 +22,13 @@ type ConanStored = ReturnType<typeof conan.serializeState>
 type OnePaceStored = ReturnType<typeof onePace.serializeState>
 type MarvelStored = ReturnType<typeof marvel.serializeState>
 type EnglishStored = ReturnType<typeof english.serializeState>
-type Entry = EnglishStored['entries'][number]
 
-const sameThing = (a: Entry, b: Entry) =>
-  a.kind === b.kind && a.name.trim().toLowerCase() === b.name.trim().toLowerCase()
-
-const mergeEntry = (b: Entry | undefined, h: Entry, t: Entry): Entry =>
-  mergeFields(b, h, t, ['watched'], { ticked: (_b, here, there) => Math.max(here, there) })
+/**
+ * What Next up follows. The first sign-in on a device takes the account's, unless it has none yet.
+ * After that it's a plain setting, so clearing the ticks clears it on both sides.
+ */
+const mergeLast = (base: string | undefined, here: string, there: string) =>
+  base === undefined ? there || here : mergeSetting({ value: base }, here, there)
 
 export const SYNCED: Record<ListKey, SyncedList> = {
   [conan.STORAGE_KEY]: {
@@ -46,14 +46,7 @@ export const SYNCED: Record<ListKey, SyncedList> = {
   },
   [english.STORAGE_KEY]: {
     normalize: (raw) => english.serializeState(english.parseState(raw)),
-    merge: (b, h, t) => ({
-      entries: mergeEntries(
-        (b as EnglishStored | undefined)?.entries,
-        (h as EnglishStored).entries,
-        (t as EnglishStored).entries,
-        mergeEntry,
-        sameThing,
-      ),
-    }),
+    merge: (b, h, t) =>
+      mergeFields(b as EnglishStored, h as EnglishStored, t as EnglishStored, ['watched'], { last: mergeLast }),
   },
 }

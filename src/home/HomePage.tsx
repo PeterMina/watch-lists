@@ -110,18 +110,8 @@ export default function HomePage() {
 
           <article className="show english">
             <h2>English Log</h2>
-            <p className="what">The movies, series and RealLife lessons I watch to learn English.</p>
-            {english.total ? (
-              <Progress s={english} />
-            ) : (
-              <>
-                <p className="next">Nothing added yet.</p>
-                <p className="count" />
-                <div className="bar" aria-hidden="true">
-                  <i />
-                </div>
-              </>
-            )}
+            <p className="what">RealLife English lessons, by movie and series.</p>
+            <Progress s={english} unit="lessons" />
             <Link className="open" to="/english-log">
               Open English Log
             </Link>

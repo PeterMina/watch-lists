@@ -1,0 +1,883 @@
+{
+ "checked": "2026-12-23",
+ "groups": [
+  {"id": "modern-family", "name": "Modern Family", "kind": "series", "lessons": [
+   {"id": "CKTPXv9XCeA", "minutes": 21, "scene": "With Gloria", "month": "2026-02", "app": "https://bit.ly/4tV6Rx1", "also": "sofia vergara"},
+   {"id": "IJoJKkqJgac", "minutes": 21, "scene": "Haley Gets Arrested", "month": "2025-05", "app": "https://bit.ly/4dCg5q9"},
+   {"id": "u_aPcX0fqAc", "minutes": 25, "scene": "Manny's Friend is in Love with Gloria", "month": "2024-06", "app": "https://bit.ly/3x6rnlE"},
+   {"id": "pBN6gtJYplc", "minutes": 19, "scene": "Halloween", "month": "2022-10"},
+   {"id": "72okAeSn5Tc", "minutes": 15, "scene": "Gloria Confuses 4 Expressions", "month": "2022-09"},
+   {"id": "4BeeN2VLvMw", "minutes": 18, "scene": "Job Interviews", "month": "2022-06"},
+   {"id": "on4SqK6EKTo", "minutes": 19, "scene": "5 Tips with Sofia Vergara", "month": "2022-03", "also": "ways"},
+   {"id": "RlcSm5jf89o", "minutes": 22, "scene": "The Trip to Australia", "month": "2021-03"},
+   {"id": "xV-GT84xzE8", "minutes": 22, "scene": "At the Supermarket"},
+   {"id": "EOVaNvQhekM", "minutes": 21, "scene": "Speaking On Skype"},
+   {"id": "a79pawTkIx8", "minutes": 12, "scene": "20+ Everyday Phrases"},
+   {"id": "J1aP9Ykl8MM", "minutes": 14, "scene": "The Restaurant", "month": "2018-10"},
+   {"id": "fGeOrvKbIgU", "minutes": 21, "scene": "Gloria Sings", "also": "american"},
+   {"id": "GhbWy6d23k4", "minutes": 13, "scene": "At the Airport"},
+   {"id": "CRL3-CNgnv8", "minutes": 9, "scene": "Speak Without an Accent"},
+   {"id": "QMAQEMhoGCM", "minutes": 15, "scene": "Lesson with Strong Language", "also": "explicit"}
+  ]},
+  {"id": "the-simpsons", "name": "The Simpsons", "kind": "series", "lessons": [
+   {"id": "ScimAxdSfR0", "minutes": 24, "scene": "Homer Meets Marge", "month": "2026-07", "app": "https://bit.ly/4yzLpQg"},
+   {"id": "4wxBGHk-L1s", "minutes": 24, "month": "2025-04", "app": "https://bit.ly/42wk3LL"},
+   {"id": "apI6j_LQYAA", "minutes": 27, "month": "2024-06", "app": "https://bit.ly/3KO0fLx"},
+   {"id": "y5-xndeZRf0", "minutes": 12, "scene": "Test Your English Level", "month": "2022-12"},
+   {"id": "W3NpQjUi5KQ", "minutes": 14, "scene": "Christmas Vocabulary", "month": "2021-12", "also": "culture"},
+   {"id": "4GhFQkfvYYk", "minutes": 24, "scene": "The Trip to England", "month": "2021-04", "also": "british stereotypes"},
+   {"id": "19fxN2lXQXU", "minutes": 28, "level": "advanced"},
+   {"id": "N0eHkFgIABk", "minutes": 11, "scene": "Connected Speech", "also": "red hot chili peppers"},
+   {"id": "3ovP01N-nYg", "minutes": 10, "scene": "Valentine's Day", "also": "american"}
+  ]},
+  {"id": "the-lion-king", "name": "The Lion King", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "WBDX7RJJkYc", "minutes": 21, "scene": "Rafiki & Simba", "month": "2026-12", "app": "https://bit.ly/4lnOXRu"},
+   {"id": "fSMZ_fDkcqo", "minutes": 26, "scene": "Simba & Mufasa", "month": "2026-08", "app": "https://bit.ly/3U5vr0A"},
+   {"id": "SmNSAun4ZDk", "minutes": 19, "scene": "Simba & Nala", "month": "2026-05"},
+   {"id": "IIhWbZk2B3o", "minutes": 23, "scene": "Be Prepared", "month": "2024-07", "app": "https://bit.ly/4c6rX14"},
+   {"id": "eOgZf0Int2s", "minutes": 11, "scene": "A Podcast Conversation", "month": "2023-05", "note": "podcast with a scene"},
+   {"id": "_v8BHPo4cjk", "minutes": 20, "scene": "Hakuna Matata", "month": "2023-02"},
+   {"id": "HeQTJE99OXo", "minutes": 24, "month": "2022-01", "also": "disney"},
+   {"id": "HgB2UHli0fU", "minutes": 21}
+  ]},
+  {"id": "kung-fu-panda", "name": "Kung Fu Panda", "kind": "movie", "lessons": [
+   {"id": "oqrPZN-edPU", "minutes": 23, "scene": "Po Meets His Panda Dad", "month": "2026-09", "app": "https://bit.ly/4dKAwm4"},
+   {"id": "wLEH8thqQZ8", "minutes": 28, "scene": "It’s Training Time!", "month": "2026-06", "app": "https://bit.ly/4wdP4S2"},
+   {"id": "bSwe0gRCWj4", "minutes": 19, "scene": "Po Meets Shifu", "month": "2025-08", "app": "https://bit.ly/45OEpl8"},
+   {"id": "IsaFWkazo1A", "minutes": 15, "scene": "Stealth Mode!", "month": "2024-10", "app": "https://bit.ly/3UdiTS9"},
+   {"id": "YG1CvHw6QOk", "minutes": 24, "scene": "Test Your English Level", "month": "2024-01", "app": "https://bit.ly/44ChTen"},
+   {"id": "VO0_nhTWKpw", "minutes": 23, "month": "2023-10"},
+   {"id": "SAY6Mptrj5s", "minutes": 28, "level": "intermediate"}
+  ]},
+  {"id": "ratatouille", "name": "Ratatouille", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "9Lfw55X1GMM", "minutes": 26, "scene": "Remy's Family", "month": "2026-08", "app": "https://bit.ly/4Bc9m1w"},
+   {"id": "yob5sYnLhVs", "minutes": 15, "scene": "Linguini is in Love", "month": "2026-01", "app": "https://bit.ly/3Zha1wN"},
+   {"id": "CmfuAde-_bo", "minutes": 17, "scene": "Linguini Meets Colette", "month": "2025-11", "app": "https://bit.ly/3M3SZ1J"},
+   {"id": "C1PIHitf6Tg", "minutes": 26, "scene": "Linguini's Secret", "month": "2024-10", "app": "https://bit.ly/3NzFHaS"},
+   {"id": "lJi160lINsk", "minutes": 24, "scene": "Test Your English Level", "month": "2024-04", "app": "https://bit.ly/3JSfDWP"},
+   {"id": "8WRjQAKUlio", "minutes": 24, "scene": "Remy Meets Linguini", "month": "2023-05"},
+   {"id": "xZIh2so3-AU", "minutes": 27, "scene": "Describing an Extraordinary Dish"}
+  ]},
+  {"id": "suits", "name": "Suits", "kind": "series", "lessons": [
+   {"id": "K0PtX2BiowA", "minutes": 19, "scene": "Louis Wants to Be Harvey", "month": "2026-10", "app": "https://bit.ly/480ZgD6"},
+   {"id": "UhApfKaQdeA", "minutes": 15, "scene": "The First Episode", "month": "2026-04", "app": "https://bit.ly/4thLl43"},
+   {"id": "UUj4dwbCnGE", "minutes": 14, "scene": "5 Tips to Feel Confident", "month": "2026-02", "app": "https://bit.ly/4tifxx4", "also": "harvey"},
+   {"id": "FGcigIkZSWQ", "minutes": 23, "scene": "Rachel Discovers Mike's Secret", "month": "2025-08", "app": "https://bit.ly/3JSarVS"},
+   {"id": "luKkn1_PA-w", "minutes": 16, "scene": "Mike Meets Rachel", "month": "2025-03", "app": "https://bit.ly/3RixnOA"},
+   {"id": "YZcjgKjVyXk", "minutes": 24, "month": "2023-05"},
+   {"id": "U1v0QsYy3_k", "minutes": 24, "scene": "Legal Vocabulary", "month": "2020-05"}
+  ]},
+  {"id": "tangled", "name": "Tangled", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "oZXiFpqxTuw", "minutes": 23, "scene": "Rapunzel's Birthday Wish", "month": "2026-10", "app": "https://bit.ly/4zU7yc3"},
+   {"id": "QvlVYfz77hc", "minutes": 23, "scene": "Rapunzel Visits the Tavern", "month": "2026-07", "app": "https://bit.ly/4aG8qXw"},
+   {"id": "VXAexaaaUdE", "minutes": 24, "scene": "Rapunzel's Mood Swings", "month": "2025-11", "app": "https://bit.ly/4nzCibJ", "also": "disneys"},
+   {"id": "2mWsO1CmJEc", "minutes": 23, "scene": "Rapunzel Heals Flynn", "month": "2025-03", "app": "https://bit.ly/4iF09F4"},
+   {"id": "UJ8-pkHH-1M", "minutes": 20, "scene": "Rapunzel Wins Over Maximus", "month": "2024-02", "app": "https://bit.ly/3JUsAiJ"},
+   {"id": "uQ2rJKiiRiU", "minutes": 20, "month": "2023-04", "also": "disneys"},
+   {"id": "5GI2oWXlNt8", "minutes": 30, "month": "2021-04"}
+  ]},
+  {"id": "wednesday", "name": "Wednesday", "kind": "series", "lessons": [
+   {"id": "WPcFivlifno", "minutes": 18, "scene": "Fighting Bianca", "month": "2026-09", "app": "https://bit.ly/47X6DLR"},
+   {"id": "BNH9n5Qdi9A", "minutes": 20, "scene": "Wednesday & Lady Gaga", "month": "2025-10", "app": "https://bit.ly/3Jhvj9e"},
+   {"id": "NYbs7sHExyQ", "minutes": 22, "scene": "At the Airport", "month": "2025-07", "app": "https://bit.ly/3IICgiX"},
+   {"id": "O_FMK-_lr_8", "minutes": 23, "scene": "Jenna Ortega", "month": "2023-10", "note": "interview, not a scene", "also": "actress"},
+   {"id": "hgdwTELjrNI", "minutes": 28, "scene": "Wednesday and Enid", "month": "2023-06", "also": "netflix"},
+   {"id": "OQKbBCVDa7g", "minutes": 12, "scene": "A Conversation About Wednesday", "month": "2023-05", "note": "talk about the series", "also": "watching netflixs"},
+   {"id": "rIRuoQMrCdg", "minutes": 24, "month": "2023-01", "also": "netflixs"}
+  ]},
+  {"id": "zootopia", "name": "Zootopia", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "Y_3NSJqSfBc", "minutes": 18, "scene": "Judy Meets Gary De’Snake", "month": "2026-06", "app": "https://bit.ly/3Sd5drZ"},
+   {"id": "pOWZp3X_1aU", "minutes": 17, "scene": "Zootopia 2", "month": "2025-12", "app": "https://bit.ly/49kj9pg"},
+   {"id": "aU58RGC4IKw", "minutes": 25, "scene": "Judy Meets Nick", "month": "2025-08", "app": "https://bit.ly/4myT4rc"},
+   {"id": "UpQF2gdw5RY", "minutes": 17, "month": "2024-08", "app": "https://bit.ly/3yMBxbX"},
+   {"id": "kMUcwWWmWug", "minutes": 23, "scene": "Test Your English Level", "month": "2023-04"},
+   {"id": "FtTGhVnjReY", "minutes": 24, "month": "2021-11"},
+   {"id": "FikAJxtVgOY", "minutes": 28}
+  ]},
+  {"id": "breaking-bad", "name": "Breaking Bad", "kind": "series", "lessons": [
+   {"id": "CCC-3sEyQcM", "minutes": 19, "scene": "Walter Meets Saul", "month": "2026-03", "app": "https://bit.ly/4szIIdS"},
+   {"id": "_DC0U8vnxm4", "minutes": 23, "month": "2024-11", "app": "https://bit.ly/3YQ8ZIJ"},
+   {"id": "p-6zRJi4n3s", "minutes": 6, "scene": "Quick Vocabulary Lesson", "month": "2023-05"},
+   {"id": "IjEax-B7lrg", "minutes": 18, "scene": "4 Meanings of One Rude Word", "month": "2021-01", "also": "science bitch"},
+   {"id": "MtTDYMhU-qA", "minutes": 26, "scene": "Walter Meets Tuco"},
+   {"id": "MbTOCvm2-OE", "minutes": 14, "month": "2018-06", "also": "american"}
+  ]},
+  {"id": "frozen", "name": "Frozen", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "wZjGV_VwIt4", "minutes": 21, "scene": "The Secret Behind Elsa's Power", "month": "2026-09", "app": "https://bit.ly/4B3IhgO"},
+   {"id": "uuIZZc_CeFM", "minutes": 23, "scene": "Anna Meets Kristoff", "month": "2025-03", "app": "https://bit.ly/3DkN6cL"},
+   {"id": "H3hEp79RS6k", "minutes": 22, "scene": "Anna Meets Olaf", "month": "2024-07", "app": "https://bit.ly/4fn3RCg"},
+   {"id": "9u1MEeTSY0o", "minutes": 26, "scene": "Anna and Elsa", "month": "2023-08"},
+   {"id": "PL7niJMDu5w", "minutes": 20, "scene": "Frozen 2", "month": "2020-11", "also": "disney"},
+   {"id": "lQDUEQd9jIs", "minutes": 27}
+  ]},
+  {"id": "how-i-met-your-mother", "name": "How I Met Your Mother", "kind": "series", "lessons": [
+   {"id": "v2AQ2k8PSI0", "minutes": 20, "scene": "The Best Burger Ever", "month": "2025-05", "app": "https://bit.ly/4jV1KHM"},
+   {"id": "2qi7wEsd7_4", "minutes": 27, "scene": "American vs Canadian English"},
+   {"id": "HLBxx-rejmE", "minutes": 14, "scene": "Making Friends"},
+   {"id": "oJUZzlMBRHQ", "minutes": 21, "scene": "University English", "also": "cougar"},
+   {"id": "ISJeAJVuA6g", "minutes": 18, "scene": "Ted's Crush"},
+   {"id": "gHvBLFYNzMc", "minutes": 8, "scene": "Barney's Look-Alike"}
+  ]},
+  {"id": "inside-out", "name": "Inside Out", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "C999VNQ3K8M", "minutes": 23, "scene": "Anxiety Takes Over", "month": "2026-10", "app": "https://bit.ly/4yuiI6h"},
+   {"id": "u0WX5gxSU0o", "minutes": 24, "scene": "Riley Becomes a Teenager", "month": "2026-06", "app": "https://bit.ly/4etdpx1"},
+   {"id": "fvVY1XDKhZk", "minutes": 27, "scene": "The Five Emotions", "month": "2026-01", "app": "https://bit.ly/3LmeOd6"},
+   {"id": "SPvOyNW-ka4", "minutes": 22, "scene": "Inside Out 2: Meet Anxiety!", "month": "2024-08", "app": "https://bit.ly/3WvlVkP"},
+   {"id": "D635dqEmcfY", "minutes": 27, "scene": "First Day of School", "month": "2024-06"},
+   {"id": "Dp1I_iFRRVA", "minutes": 20, "scene": "How to Speak About Emotions", "month": "2020-07"}
+  ]},
+  {"id": "shrek", "name": "Shrek", "kind": "movie", "lessons": [
+   {"id": "Ql1uaURIq_Q", "minutes": 24, "scene": "Meet the Fairy Godmother", "month": "2026-10", "app": "https://bit.ly/4ymjF0d"},
+   {"id": "esG_czN6sOc", "minutes": 23, "scene": "Meeting Fiona", "month": "2025-09", "app": "https://bit.ly/4mtLIor"},
+   {"id": "Sev_UnaqWmM", "minutes": 23, "scene": "Donkey Meets Shrek", "month": "2025-02", "app": "https://bit.ly/4jNUJso"},
+   {"id": "Ns9o3Ixysqo", "minutes": 18, "scene": "Ogres are Like Onions", "month": "2023-07"},
+   {"id": "iBNhoo0LMk4", "minutes": 17, "scene": "Polite Manners with Shrek 2", "month": "2020-10", "also": "dinner parties"},
+   {"id": "B6O50rwHkX0", "minutes": 25}
+  ]},
+  {"id": "toy-story", "name": "Toy Story", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "S0kfnpgY-Gs", "minutes": 23, "scene": "Meet LilyPad", "month": "2026-09", "app": "https://bit.ly/4iqSi0g"},
+   {"id": "UWKcA7h1blI", "minutes": 24, "scene": "Woody Meets Buzz Lightyear", "month": "2025-11", "app": "https://bit.ly/44fwCwA"},
+   {"id": "-0g8d2A-nYA", "minutes": 19, "scene": "Toy Story 3: Meet Lotso the Bear", "month": "2024-10", "app": "https://bit.ly/3TSu4Q6"},
+   {"id": "Iw8GvKqYKJI", "minutes": 25, "scene": "Test Your English Level", "month": "2023-11"},
+   {"id": "8C6523YnBbU", "minutes": 23, "scene": "Toy Story 2", "month": "2021-10"},
+   {"id": "TsL7GeLswJI", "minutes": 28, "month": "2020-05"}
+  ]},
+  {"id": "despicable-me-and-minions", "name": "Despicable Me and Minions", "kind": "movie", "lessons": [
+   {"id": "yM2chwCaeoI", "minutes": 21, "scene": "Meet Gru Jr.", "month": "2026-09", "app": "https://bit.ly/3U3oAoQ"},
+   {"id": "Rf921oXN7e4", "minutes": 20, "scene": "Gru is a Fairy Princess", "month": "2026-05", "app": "https://bit.ly/4wHvHBC"},
+   {"id": "ULwzy4Y2qk8", "minutes": 20, "month": "2026-02", "app": "https://bit.ly/4kNaAZq"},
+   {"id": "o2_-FzihJUY", "minutes": 21, "scene": "Minions and Sandra Bullock", "month": "2021-01"},
+   {"id": "b7gAeHKKhds", "minutes": 20, "month": "2020-07"}
+  ]},
+  {"id": "the-devil-wears-prada", "name": "The Devil Wears Prada", "kind": "movie", "lessons": [
+   {"id": "sbAns1wSxkk", "minutes": 23, "scene": "First Day at Work", "month": "2026-06", "app": "https://bit.ly/3SmKt15"},
+   {"id": "WXtUJeitH-E", "minutes": 22, "scene": "The Harry Potter Manuscript", "month": "2026-05", "app": "https://bit.ly/3PkYpYi"},
+   {"id": "pvDVv7VS7DA", "minutes": 23, "scene": "Andy's Transformation", "month": "2025-09", "app": "https://bit.ly/4mEsPjC"},
+   {"id": "OuTtIzGhUDY", "minutes": 17, "scene": "Meryl Streep & Anne Hathaway", "month": "2025-02", "app": "https://bit.ly/433lq6D"},
+   {"id": "aRbaIHNttv4", "minutes": 18, "scene": "Don't Be Rude at Work", "month": "2020-10"}
+  ]},
+  {"id": "finding-nemo-and-finding-dory", "name": "Finding Nemo and Finding Dory", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "wXnez697fBg", "minutes": 26, "scene": "Dory Speaks Whale", "month": "2026-05", "app": "https://bit.ly/48VGG0c"},
+   {"id": "DxQiSEvo77E", "minutes": 16, "scene": "Meeting Dory", "month": "2025-03", "app": "https://bit.ly/4i6D51S"},
+   {"id": "4JP1nPLVy2Q", "minutes": 26, "scene": "First Day of School", "month": "2024-03", "app": "https://bit.ly/3UCM5Bg"},
+   {"id": "q3UH86tOuDI", "minutes": 13, "month": "2022-03", "also": "disney"},
+   {"id": "TswCNV6meYM", "minutes": 24, "month": "2020-04"}
+  ]},
+  {"id": "home-alone", "name": "Home Alone", "kind": "movie", "lessons": [
+   {"id": "YMjRwF8FPSg", "minutes": 25, "scene": "Kevin Defends His House", "month": "2026-12", "app": "https://bit.ly/4k2TfwA"},
+   {"id": "_WTEzSLs3LU", "minutes": 21, "scene": "Saving Christmas!", "month": "2025-12", "app": "https://bit.ly/3XSOvhe"},
+   {"id": "B7IQHfjlLDM", "minutes": 27, "scene": "Defending the House!", "month": "2024-12", "app": "https://bit.ly/4015mAu"},
+   {"id": "wYodBKlvJ78", "minutes": 16, "scene": "Home Alone 2: Lost in New York", "month": "2021-12"},
+   {"id": "3ZAMTYEjEv8", "minutes": 16, "month": "2019-12"}
+  ]},
+  {"id": "the-office", "name": "The Office", "kind": "series", "lessons": [
+   {"id": "9ZnDkjNpgZI", "minutes": 16, "scene": "Michael Scott Paper Company", "month": "2025-03", "app": "https://bit.ly/3FNekcL"},
+   {"id": "r1WUFIK-96M", "minutes": 12, "scene": "Best Pranks", "month": "2024-01"},
+   {"id": "r3K7sfk7dmY", "minutes": 21, "month": "2023-03"},
+   {"id": "A8h35t_VYQA", "minutes": 22, "month": "2020-05"},
+   {"id": "Zg1oKYsVLYU", "minutes": 18, "scene": "British vs American English"}
+  ]},
+  {"id": "spider-man", "name": "Spider-Man", "kind": "movie", "tag": "Marvel", "lessons": [
+   {"id": "oFUjih69vcI", "minutes": 29, "scene": "Peter Parker Meets Tony Stark", "month": "2026-09", "app": "https://bit.ly/47oNDWs"},
+   {"id": "sHHX4lCbTRs", "minutes": 24, "scene": "No Way Home", "month": "2025-08", "app": "https://bit.ly/45AV3pk"},
+   {"id": "DgErOR4eJEI", "minutes": 19, "scene": "Into the Spider-Verse", "month": "2024-08", "app": "https://bit.ly/4d01qTT"},
+   {"id": "ilICGM4vH40", "minutes": 15, "scene": "No Way Home", "month": "2021-12"},
+   {"id": "k9MTueetF38", "minutes": 21, "level": "advanced"}
+  ]},
+  {"id": "anne-with-an-e", "name": "Anne with an E", "kind": "series", "lessons": [
+   {"id": "u1_wiEjDotA", "minutes": 22, "scene": "Anne Confronts Billy", "month": "2026-05", "app": "https://bit.ly/4nKRfJP"},
+   {"id": "myozboRap1w", "minutes": 18, "month": "2024-07", "app": "https://bit.ly/4czsYQs"},
+   {"id": "1puk6bREVMI", "minutes": 18, "scene": "Speaking Practice", "month": "2023-02"},
+   {"id": "4rX4sH8PMFc", "minutes": 19, "month": "2021-10"}
+  ]},
+  {"id": "avengers", "name": "Avengers", "kind": "movie", "tag": "Marvel", "lessons": [
+   {"id": "pPt-u983hPU", "minutes": 24, "scene": "Endgame", "month": "2026-12", "app": "https://bit.ly/4CTUx4r"},
+   {"id": "9J-j2Jmyi7o", "minutes": 21, "month": "2025-04", "app": "https://bit.ly/4iiOJ96"},
+   {"id": "WsdwmoQcjiw", "minutes": 13, "scene": "Endgame", "month": "2020-02"},
+   {"id": "OyNA4FA47do", "minutes": 17}
+  ]},
+  {"id": "luca", "name": "Luca", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "iBwMFGu2xxQ", "minutes": 16, "scene": "Test Your English Level", "month": "2025-12", "app": "https://bit.ly/4ovXboI", "also": "disneys"},
+   {"id": "6SIqFgxLkSc", "minutes": 22, "month": "2025-06", "app": "https://bit.ly/4jMeYpm", "also": "disneys"},
+   {"id": "0mRtxySp5cU", "minutes": 22, "scene": "Preparing for the Race", "month": "2024-03", "app": "https://bit.ly/3ydpioe"},
+   {"id": "Ruy5jsEQrVA", "minutes": 23, "month": "2021-08", "also": "disney"}
+  ]},
+  {"id": "madagascar", "name": "Madagascar", "kind": "movie", "lessons": [
+   {"id": "r_vbkAnwXm8", "minutes": 19, "scene": "You Didn't See Anything", "month": "2026-06", "app": "https://bit.ly/3SjEVnV"},
+   {"id": "MHOEmXwr41o", "minutes": 28, "scene": "Meet King Julien!", "month": "2026-01", "app": "https://bit.ly/4sgTztQ"},
+   {"id": "LWibnPsZhxA", "minutes": 19, "scene": "Taking Over the Ship", "month": "2025-01", "app": "https://bit.ly/40g7MeG", "also": "penguins"},
+   {"id": "IGV_dWJBqDU", "minutes": 21, "month": "2021-01"}
+  ]},
+  {"id": "moana", "name": "Moana", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "jtGO8B6ONz4", "minutes": 22, "scene": "Moana 2", "month": "2026-02", "app": "https://bit.ly/4aPQb2b"},
+   {"id": "oQxJWkw0OcU", "minutes": 16, "scene": "Maui Tries to Steal Moana's Canoe", "month": "2025-04", "app": "https://bit.ly/42DHBOM"},
+   {"id": "W8UVSkBjyrY", "minutes": 19, "month": "2023-09"},
+   {"id": "2MlWEVKMD_M", "minutes": 16, "month": "2020-09", "also": "disney"}
+  ]},
+  {"id": "monsters-inc", "name": "Monsters, Inc.", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "5bPnTi7Pu0E", "minutes": 23, "scene": "Business and Everyday English", "month": "2026-04", "app": "https://bit.ly/4t3Zhyw"},
+   {"id": "_kafLt9bNyU", "minutes": 18, "month": "2024-02", "app": "https://bit.ly/4baziNA"},
+   {"id": "u0jBb4S8ZIo", "minutes": 17, "scene": "Monsters University", "month": "2022-08", "also": "disney"},
+   {"id": "EKxTwv682nU", "minutes": 29, "month": "2020-05", "level": "intermediate", "also": "disney"}
+  ]},
+  {"id": "narnia", "name": "Narnia", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "GWbCaTDDouE", "minutes": 26, "scene": "Aslan's Sacrifice", "month": "2026-08", "app": "https://bit.ly/4wYoxsC"},
+   {"id": "tgM230i8Y0o", "minutes": 23, "scene": "Father Christmas", "month": "2025-06", "app": "https://bit.ly/3ZHh16P", "also": "chronicles"},
+   {"id": "sNyls5jrgvw", "minutes": 23, "month": "2024-08", "app": "https://bit.ly/4fB9iNN", "also": "chronicles"},
+   {"id": "BJ2VqM1V_hQ", "minutes": 21, "month": "2023-11", "also": "chronicles"}
+  ]},
+  {"id": "pirates-of-the-caribbean", "name": "Pirates of the Caribbean", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "q8tCETQ89X8", "minutes": 24, "scene": "Jack Sparrow and Elizabeth", "month": "2026-10", "app": "https://bit.ly/4dKpzRp"},
+   {"id": "iuQsu4HOlrA", "minutes": 24, "month": "2024-09", "app": "https://bit.ly/3Y137Mv"},
+   {"id": "ICVQ6wfZr3c", "minutes": 26, "scene": "Part 2: Jack Sparrow vs Davy Jones", "month": "2021-05"},
+   {"id": "UUAENx1NANg", "minutes": 29, "month": "2019-10"}
+  ]},
+  {"id": "soul", "name": "Soul", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "PLlpLgP1JD0", "minutes": 24, "scene": "Following Your Dream", "month": "2026-07", "app": "https://bit.ly/4yhb4gL", "also": "disneys"},
+   {"id": "-mWh43lOGUc", "minutes": 24, "scene": "Stuck in a Cat's Body", "month": "2026-04", "app": "https://bit.ly/4sSss8e", "also": "disneys"},
+   {"id": "UKpHRRzwzV0", "minutes": 18, "month": "2023-12", "also": "disney pixar"},
+   {"id": "e1Mno2A2N5E", "minutes": 23, "month": "2021-03", "level": "advanced", "also": "disney"}
+  ]},
+  {"id": "spongebob", "name": "SpongeBob", "kind": "series", "lessons": [
+   {"id": "QQh-IMGONaY", "minutes": 26, "scene": "Plankton and the Secret Recipe", "month": "2026-11", "app": "https://bit.ly/4iziW5W"},
+   {"id": "VR-Iiv5DkFM", "minutes": 29, "scene": "SpongeBob & Squidward", "month": "2026-07", "app": "https://bit.ly/4hDwOx7"},
+   {"id": "NDhPifXoBYI", "minutes": 23, "scene": "Best Scenes", "month": "2025-06", "app": "https://bit.ly/43uNNKP"},
+   {"id": "JxWEAP0aAJQ", "minutes": 20, "also": "squarepants"}
+  ]},
+  {"id": "stranger-things", "name": "Stranger Things", "kind": "series", "lessons": [
+   {"id": "K0ddpZQxOZs", "minutes": 19, "month": "2025-12", "app": "https://bit.ly/4s2TtWF"},
+   {"id": "Q4tFA96rwqM", "minutes": 18, "scene": "Why Stranger Things Is Awesome", "month": "2023-12", "note": "talk about the series", "also": "netflix"},
+   {"id": "oHODZhFe__0", "minutes": 17, "month": "2022-06", "also": "netflixs"},
+   {"id": "QDNTssb6Rjw", "minutes": 26}
+  ]},
+  {"id": "up", "name": "Up", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "uziY3iDy71U", "minutes": 22, "scene": "Russel Meets Kevin the Snipe", "month": "2026-10", "app": "https://bit.ly/47X6xDZ"},
+   {"id": "wppNtDrquVc", "minutes": 23, "scene": "The Adventure is Out There", "month": "2026-03", "app": "https://bit.ly/3OC2nLB", "also": "disneys"},
+   {"id": "0zbPeoZzcPg", "minutes": 24, "month": "2025-02", "app": "https://bit.ly/4blrNo3", "also": "disney"},
+   {"id": "LPA52CoT44w", "minutes": 14, "month": "2020-08"}
+  ]},
+  {"id": "aladdin", "name": "Aladdin", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "72iEonc2UUo", "minutes": 30, "scene": "First Time Meeting Genie", "month": "2024-07", "app": "https://bit.ly/3RXtJdZ", "also": "disneys"},
+   {"id": "MQ2lPCpVEac", "minutes": 15, "month": "2022-07", "also": "disney"},
+   {"id": "SZWxZ_p7ZAo", "minutes": 20, "scene": "With Will Smith", "month": "2019-05"}
+  ]},
+  {"id": "avatar", "name": "Avatar", "kind": "movie", "lessons": [
+   {"id": "Ejb9b0veUPA", "minutes": 25, "month": "2026-02", "app": "https://bit.ly/4ahG6JQ"},
+   {"id": "gl7LB1nZroo", "minutes": 26, "scene": "The Way of Water", "month": "2023-11"},
+   {"id": "fRseMUZ2NOM", "minutes": 22, "month": "2020-03"}
+  ]},
+  {"id": "bridgerton", "name": "Bridgerton", "kind": "series", "lessons": [
+   {"id": "PSUVocY5Zd8", "minutes": 25, "scene": "Benedict Meets Sophie", "month": "2026-10", "app": "https://bit.ly/4ebm2fl"},
+   {"id": "YONM8R2_iu8", "minutes": 18, "month": "2024-07", "app": "https://bit.ly/3SuxKqj"},
+   {"id": "uW-I9SFuU1A", "minutes": 26, "scene": "English for Romance", "month": "2021-02"}
+  ]},
+  {"id": "a-bugs-life", "name": "A Bug's Life", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "LTVpg8aX_0Q", "minutes": 23, "scene": "Meet the Circus Bugs", "month": "2025-11", "app": "https://bit.ly/44zLlTa", "also": "disneys"},
+   {"id": "6Oy5_C2Pfiw", "minutes": 21, "month": "2025-05", "app": "https://bit.ly/439AP54", "also": "disney pixar"},
+   {"id": "SkViUbosnD4", "minutes": 17, "month": "2022-05", "also": "disney"}
+  ]},
+  {"id": "cinderella", "name": "Cinderella", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "lwK3ZgmuGVU", "minutes": 23, "scene": "Cinderella Meets the Prince", "month": "2026-11", "app": "https://bit.ly/4Al9Jp0", "also": "disney"},
+   {"id": "Zca21dnB0D4", "minutes": 24, "scene": "Camila Cabello", "month": "2021-10"},
+   {"id": "cHWHY-JpAHw", "minutes": 23, "month": "2021-04", "also": "disney"}
+  ]},
+  {"id": "coco", "name": "Coco", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "wGJys14NI3k", "minutes": 28, "scene": "Miguel Discovers Another World", "month": "2026-08", "app": "https://bit.ly/4fNhpI8", "also": "disneys"},
+   {"id": "5AMGLvROqsg", "minutes": 16, "scene": "Crossing the Flower Bridge", "month": "2025-04", "app": "https://bit.ly/4i7NZUh", "also": "disneys"},
+   {"id": "EQ9RFbIHrFw", "minutes": 16, "month": "2020-12", "level": "advanced", "also": "disney"}
+  ]},
+  {"id": "encanto", "name": "Encanto", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "DiWrdCte7fw", "minutes": 24, "scene": "Mirabel Sees the Future", "month": "2026-07", "app": "https://bit.ly/4pk7vSG"},
+   {"id": "19iestleXXc", "minutes": 23, "month": "2025-03", "app": "https://bit.ly/3DGp1NI"},
+   {"id": "FTHpPLghxFs", "minutes": 20, "month": "2021-12"}
+  ]},
+  {"id": "harry-potter", "name": "Harry Potter", "kind": "movie", "lessons": [
+   {"id": "Ih7MQa5-yTs", "minutes": 24, "scene": "How Emma Watson Became Hermione", "month": "2025-12", "note": "podcast, not a scene", "app": "https://bit.ly/4p3QYAG", "also": "podcasts"},
+   {"id": "G1zuMie3hSE", "minutes": 22, "scene": "The Harry Potter Actors", "month": "2025-07", "note": "interview, not a scene", "app": "https://bit.ly/44ycS85", "also": "emma watson daniel radcliffe"},
+   {"id": "d3M3dMst2jw", "minutes": 13, "scene": "The Books", "month": "2020-10", "note": "from the book", "also": "reading skills"}
+  ]},
+  {"id": "the-hunger-games", "name": "The Hunger Games", "kind": "movie", "lessons": [
+   {"id": "oL9eb863gLM", "minutes": 22, "scene": "Katniss Meets Peeta", "month": "2025-11", "app": "https://bit.ly/3Lzu3iB"},
+   {"id": "viuGjQKO0cY", "minutes": 13, "scene": "The Book", "month": "2021-02", "note": "from the book", "also": "books"},
+   {"id": "TY4SCcNFg84", "minutes": 24, "month": "2020-05"}
+  ]},
+  {"id": "ice-age", "name": "Ice Age", "kind": "movie", "lessons": [
+   {"id": "cogBf_uTQ9o", "minutes": 23, "scene": "Meet the Possums", "month": "2026-04", "app": "https://bit.ly/4cy5RqM"},
+   {"id": "Md41MGtwjfo", "minutes": 20, "month": "2025-11", "app": "https://bit.ly/47G5M1s"},
+   {"id": "RjNka8csfYU", "minutes": 19, "month": "2020-06"}
+  ]},
+  {"id": "the-incredibles", "name": "The Incredibles", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "dIbLuZo5QzM", "minutes": 22, "scene": "No Capes!", "month": "2025-10", "app": "https://bit.ly/3VWLNq9"},
+   {"id": "sSKSrFlQryA", "minutes": 23, "scene": "Incredibles 2", "month": "2021-06"},
+   {"id": "3xCQrnTYmzY", "minutes": 26, "also": "disney"}
+  ]},
+  {"id": "iron-man", "name": "Iron Man", "kind": "movie", "tag": "Marvel", "lessons": [
+   {"id": "5dALDQ4vYdc", "minutes": 22, "scene": "Tony Stark", "month": "2025-10", "app": "https://bit.ly/3VYc7jB"},
+   {"id": "lEuqXNfn90Y", "minutes": 20, "scene": "How Robert Downey Jr. Got the Role", "month": "2021-02", "note": "interview, not a scene", "also": "he his"},
+   {"id": "-hWE1DbQ43s", "minutes": 22, "month": "2019-11"}
+  ]},
+  {"id": "lilo-and-stitch", "name": "Lilo & Stitch", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "BssKRIhckrc", "minutes": 23, "scene": "Stitch Protects Lilo", "month": "2025-07", "app": "https://bit.ly/4lzpFgc"},
+   {"id": "-_4WURC6qdY", "minutes": 21, "month": "2024-12", "app": "https://bit.ly/41BBsUH"},
+   {"id": "atySD7QuIqI", "minutes": 24, "month": "2021-07"}
+  ]},
+  {"id": "little-women", "name": "Little Women", "kind": "movie", "lessons": [
+   {"id": "wSgwNecMX_4", "minutes": 19, "scene": "Emma Watson & Saoirse Ronan", "month": "2026-11", "app": "https://bit.ly/48AjhRh"},
+   {"id": "K-NOFmQvvHE", "minutes": 16, "scene": "Saoirse Ronan and Timothée Chalamet", "month": "2025-04", "app": "https://bit.ly/4jpVKXc"},
+   {"id": "nZL0WhW1phE", "minutes": 18, "scene": "Emma Watson", "month": "2022-07"}
+  ]},
+  {"id": "the-morning-show", "name": "The Morning Show", "kind": "series", "lessons": [
+   {"id": "ET0tZNFcpmk", "minutes": 21, "scene": "Jennifer Aniston", "month": "2025-10", "level": "advanced", "app": "https://bit.ly/4ofxN7u"},
+   {"id": "fO4hWM0qi9A", "minutes": 22, "scene": "Jennifer Aniston & Reese Witherspoon", "month": "2024-01", "app": "https://bit.ly/3UCOKuK"},
+   {"id": "dsN6FiF9ncI", "minutes": 19, "scene": "Jennifer Aniston", "level": "advanced"}
+  ]},
+  {"id": "peaky-blinders", "name": "Peaky Blinders", "kind": "series", "lessons": [
+   {"id": "xNFUS44W3eg", "minutes": 22, "scene": "Tommy Returns", "month": "2026-04", "app": "https://bit.ly/4tEpfcN"},
+   {"id": "GI0hy1LGAA0", "minutes": 22, "scene": "The Final Battle with Kimber", "month": "2023-12"},
+   {"id": "2li3fhbUnXI", "minutes": 19, "scene": "English for Negotiations", "month": "2022-04"}
+  ]},
+  {"id": "the-princess-diaries", "name": "The Princess Diaries", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "3atH6jkZsr4", "minutes": 24, "month": "2026-11", "app": "https://bit.ly/4kEM9iB", "also": "disneys"},
+   {"id": "gn0X9ZNfHNI", "minutes": 18, "scene": "Fancy Dinner", "month": "2026-05", "app": "https://bit.ly/4vk2BH7"},
+   {"id": "FZY1phel0UI", "minutes": 25, "month": "2024-11", "app": "https://bit.ly/3UWBpyA", "also": "disneys"}
+  ]},
+  {"id": "the-pursuit-of-happyness", "name": "The Pursuit of Happyness", "kind": "movie", "lessons": [
+   {"id": "Bkp2tArah3o", "minutes": 20, "month": "2024-07", "app": "https://bit.ly/4fkn0ok", "also": "will smith"},
+   {"id": "3MRsTNAnIJs", "minutes": 20, "scene": "English for Business", "month": "2021-12", "also": "will smith"},
+   {"id": "pKoH9GkEKxQ", "minutes": 20, "also": "will smith"}
+  ]},
+  {"id": "seinfeld", "name": "Seinfeld", "kind": "series", "lessons": [
+   {"id": "F9hBErKjL_Y", "minutes": 25, "month": "2025-05", "app": "https://bit.ly/3H8Bw5Q", "also": "funniest 1990s"},
+   {"id": "Efl8Z69zKLs", "minutes": 11},
+   {"id": "KC54i2KCi0w", "minutes": 10, "scene": "The Limo"}
+  ]},
+  {"id": "sherlock", "name": "Sherlock", "kind": "series", "lessons": [
+   {"id": "d43viSsSch4", "minutes": 20, "month": "2024-10", "app": "https://bit.ly/3Yi1FWb"},
+   {"id": "7erSHGVNjjQ", "minutes": 26, "month": "2023-07"},
+   {"id": "QCWoDO07TRM", "minutes": 17, "scene": "Sherlock and Watson's First Meeting", "month": "2019-05", "also": "british"}
+  ]},
+  {"id": "twilight", "name": "Twilight", "kind": "movie", "lessons": [
+   {"id": "b6J9f62Dpik", "minutes": 19, "scene": "Bella Meets the Cullen Family", "month": "2026-10", "app": "https://bit.ly/4e7BngM"},
+   {"id": "znO5Jjf4D78", "minutes": 24, "scene": "Bella Meets Edward", "month": "2026-02", "app": "https://bit.ly/403t6mt"},
+   {"id": "E8MeessYDTA", "minutes": 17, "month": "2021-01"}
+  ]},
+  {"id": "alice-in-wonderland", "name": "Alice in Wonderland", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "xIS2JcvekeQ", "minutes": 26, "month": "2026-01", "app": "https://bit.ly/4qgc1Rf"},
+   {"id": "TKhUn8aLDQ8", "minutes": 21, "month": "2021-11", "level": "advanced"}
+  ]},
+  {"id": "avatar-the-last-airbender", "name": "Avatar: The Last Airbender", "kind": "series", "lessons": [
+   {"id": "0GUTKuAGNlU", "minutes": 22, "month": "2024-03", "app": "https://bit.ly/3QDjhY8", "also": "netflix"},
+   {"id": "SNvjZZneE6k", "minutes": 14, "month": "2020-09"}
+  ]},
+  {"id": "beauty-and-the-beast", "name": "Beauty and the Beast", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "1jdjbt8W3es", "minutes": 29, "scene": "Emma Watson", "month": "2025-09", "level": "advanced", "app": "https://bit.ly/4p9fjWT"},
+   {"id": "aTYNX1pjwwk", "minutes": 27, "scene": "Emma Watson"}
+  ]},
+  {"id": "brave", "name": "Brave", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "cpp22-kDtp0", "minutes": 20, "month": "2025-10", "app": "https://bit.ly/42UDFdD", "also": "disneys"},
+   {"id": "4Pu-xXFfkro", "minutes": 24, "month": "2021-05", "also": "disney"}
+  ]},
+  {"id": "deadpool", "name": "Deadpool", "kind": "movie", "tag": "Marvel", "lessons": [
+   {"id": "bNRHNIvca-Y", "minutes": 21, "month": "2025-03", "level": "advanced", "app": "https://bit.ly/4bp6TV5"},
+   {"id": "fbF4s4Eq2O0", "minutes": 21, "month": "2020-11", "also": "marvel i"}
+  ]},
+  {"id": "doctor-strange", "name": "Doctor Strange", "kind": "movie", "tag": "Marvel", "lessons": [
+   {"id": "6lggL2ivrBY", "minutes": 18, "scene": "Benedict Cumberbatch", "month": "2022-05"},
+   {"id": "mJHR-D3GQ0Q", "minutes": 9, "scene": "7 Advanced Phrasal Verbs", "month": "2020-08", "level": "advanced"}
+  ]},
+  {"id": "dragon-ball", "name": "Dragon Ball", "kind": "series", "lessons": [
+   {"id": "2sgxlayFzko", "minutes": 18, "scene": "Dragon Ball Daima", "month": "2026-02", "app": "https://bit.ly/4tYljUI"},
+   {"id": "5i8s5XMzEoA", "minutes": 23, "scene": "Dragon Ball Z", "month": "2019-08"}
+  ]},
+  {"id": "elemental", "name": "Elemental", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "DB3-s5oJFo8", "minutes": 24, "month": "2026-01", "app": "https://bit.ly/4a9MqmN", "also": "disneys"},
+   {"id": "PjOf8tV_AXA", "minutes": 25, "month": "2024-05", "app": "https://bit.ly/3K3596W", "also": "disney animation"}
+  ]},
+  {"id": "emily-in-paris", "name": "Emily in Paris", "kind": "series", "lessons": [
+   {"id": "NLH-44UO7K8", "minutes": 22, "scene": "Emily Meets Gabriel", "month": "2026-08", "app": "https://bit.ly/4hAMotx"},
+   {"id": "UqobITwaxjk", "minutes": 21, "month": "2025-12", "app": "https://bit.ly/49bFEwa"}
+  ]},
+  {"id": "family-guy", "name": "Family Guy", "kind": "series", "lessons": [
+   {"id": "2pkNRVuJ_70", "minutes": 19, "month": "2024-07", "app": "https://bit.ly/4dCrBAL"},
+   {"id": "KEWge76EHpA", "minutes": 15, "month": "2021-06"}
+  ]},
+  {"id": "fast-and-furious", "name": "Fast & Furious", "kind": "movie", "lessons": [
+   {"id": "tdn81jlykww", "minutes": 21, "scene": "Vin Diesel & Charlize Theron", "month": "2022-03", "also": "fate"},
+   {"id": "_9SlkMt4FqY", "minutes": 15}
+  ]},
+  {"id": "friends", "name": "Friends", "kind": "series", "lessons": [
+   {"id": "4QtPtFnmpvY", "minutes": 28, "scene": "Funny Stories from Friends", "month": "2026-08", "note": "interview, not a scene", "app": "https://bit.ly/4Bhx904", "also": "actors"},
+   {"id": "NMujsEzXjtA", "minutes": 18, "scene": "The Actors from Friends", "month": "2025-11", "note": "interview, not a scene", "app": "https://bit.ly/4okQupp"}
+  ]},
+  {"id": "gladiator", "name": "Gladiator", "kind": "movie", "lessons": [
+   {"id": "QK3sL-bjOi8", "minutes": 20, "month": "2025-04", "app": "https://bit.ly/3R1vgP8"},
+   {"id": "hlc2-yjt-yo", "minutes": 32, "month": "2020-11"}
+  ]},
+  {"id": "hercules", "name": "Hercules", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "WQeLu4i3p7Q", "minutes": 22, "month": "2025-02", "app": "https://bit.ly/4hP5Rnx", "also": "disney"},
+   {"id": "Ql17ws1pmiQ", "minutes": 25, "month": "2021-08", "also": "disney"}
+  ]},
+  {"id": "how-to-train-your-dragon", "name": "How to Train Your Dragon", "kind": "movie", "lessons": [
+   {"id": "vD5L1tciRvA", "minutes": 25, "month": "2025-07", "app": "https://bit.ly/44VMtBp"},
+   {"id": "S0SJiGPUkBk", "minutes": 26, "scene": "Vikings and Dragons", "month": "2021-03"}
+  ]},
+  {"id": "jurassic-park", "name": "Jurassic Park", "kind": "movie", "lessons": [
+   {"id": "NMr40XpEsww", "minutes": 22, "month": "2025-08", "app": "https://bit.ly/3UIhL8H"},
+   {"id": "vVZYHrvih4A", "minutes": 19}
+  ]},
+  {"id": "legally-blonde", "name": "Legally Blonde", "kind": "movie", "lessons": [
+   {"id": "fHnvnRxuISU", "minutes": 22, "month": "2025-07", "app": "https://bit.ly/3Tl8xih"},
+   {"id": "Wv0_rOzy48c", "minutes": 19, "scene": "College Vocabulary", "month": "2020-09", "also": "words"}
+  ]},
+  {"id": "the-little-mermaid", "name": "The Little Mermaid", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "-nVgkNE5Z0c", "minutes": 22, "month": "2023-12"},
+   {"id": "CbVpH5ehj4U", "minutes": 21, "month": "2022-02", "also": "disney"}
+  ]},
+  {"id": "notting-hill", "name": "Notting Hill", "kind": "movie", "lessons": [
+   {"id": "G_Mm2Elf8ik", "minutes": 29, "scene": "Julia Roberts", "month": "2026-07", "app": "https://bit.ly/44du5mf"},
+   {"id": "FMD3VcoCWGw", "minutes": 13, "also": "julia roberts"}
+  ]},
+  {"id": "one-piece", "name": "One Piece", "kind": "series", "lessons": [
+   {"id": "iByVKDN-Hck", "minutes": 19, "month": "2025-11", "app": "https://bit.ly/49N8BAu", "also": "netflixs"},
+   {"id": "u46J6HLHH7o", "minutes": 22, "month": "2023-11", "also": "netflixs"}
+  ]},
+  {"id": "pride-and-prejudice", "name": "Pride & Prejudice", "kind": "movie", "lessons": [
+   {"id": "tuQv00PPSeA", "minutes": 21, "scene": "You Have Bewitched Me", "month": "2026-06", "app": "https://bit.ly/4dRB5ee"},
+   {"id": "FkcI8E4W120", "minutes": 29, "month": "2025-03", "level": "advanced", "app": "https://bit.ly/4iJdwnl"}
+  ]},
+  {"id": "prison-break", "name": "Prison Break", "kind": "series", "lessons": [
+   {"id": "T7qLDgGN4Eg", "minutes": 19, "scene": "The Beginning", "month": "2024-12", "app": "https://bit.ly/4iy4Kcu"},
+   {"id": "raf9I3nF8SA", "minutes": 21}
+  ]},
+  {"id": "snow-white", "name": "Snow White", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "E_rZrNI1zV8", "minutes": 24, "month": "2025-06", "app": "https://bit.ly/4kGO03z", "also": "disneys"},
+   {"id": "TCUOrnFVvIc", "minutes": 19, "month": "2022-07"}
+  ]},
+  {"id": "star-wars", "name": "Star Wars", "kind": "movie", "tag": "Star Wars", "lessons": [
+   {"id": "ovQnCvrUohA", "minutes": 18},
+   {"id": "HmRGyc9Ohfg", "minutes": 16, "scene": "A New Hope"}
+  ]},
+  {"id": "super-mario", "name": "Super Mario", "kind": "movie", "lessons": [
+   {"id": "u6wDxUMjeeU", "minutes": 24, "scene": "Mario Meets Princess Peach", "month": "2026-04", "app": "https://bit.ly/413TAoH"},
+   {"id": "fEJ_zsL-17k", "minutes": 22, "month": "2023-09"}
+  ]},
+  {"id": "this-is-us", "name": "This Is Us", "kind": "series", "lessons": [
+   {"id": "yEIq9N_oymI", "minutes": 15, "month": "2023-06"},
+   {"id": "RQuL3lsuarQ", "minutes": 20, "month": "2022-01"}
+  ]},
+  {"id": "the-truman-show", "name": "The Truman Show", "kind": "movie", "lessons": [
+   {"id": "T2-rJnv_QQk", "minutes": 19, "scene": "Jim Carrey", "month": "2025-06", "app": "https://bit.ly/444QCm2"},
+   {"id": "jjdCyaVrQO8", "minutes": 20, "month": "2022-07"}
+  ]},
+  {"id": "wall-e", "name": "WALL-E", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "QMxTi2D66pY", "minutes": 27, "month": "2025-10", "app": "https://bit.ly/42qelMi", "also": "disney"},
+   {"id": "IYsurU_B4Qo", "minutes": 17, "scene": "A Real-Life Conversation", "month": "2021-05", "also": "reallife"}
+  ]},
+  {"id": "the-witcher", "name": "The Witcher", "kind": "series", "lessons": [
+   {"id": "urxzhnYYPm8", "minutes": 20, "month": "2022-02"},
+   {"id": "daU2Ea-n9jw", "minutes": 19, "level": "advanced"}
+  ]},
+  {"id": "13-reasons-why", "name": "13 Reasons Why", "kind": "series", "lessons": [
+   {"id": "ytbSpYJBUfE", "minutes": 8, "scene": "Part 2", "also": "fast"}
+  ]},
+  {"id": "3-body-problem", "name": "3 Body Problem", "kind": "series", "lessons": [
+   {"id": "ptP71-5mbjU", "minutes": 19, "month": "2024-04", "app": "https://bit.ly/3wvkUk0", "also": "netflix"}
+  ]},
+  {"id": "8-mile", "name": "8 Mile", "kind": "movie", "lessons": [
+   {"id": "HBVX1D1SerE", "minutes": 24, "scene": "Eminem", "month": "2025-10", "app": "https://bit.ly/4onGw77"}
+  ]},
+  {"id": "along-came-polly", "name": "Along Came Polly", "kind": "movie", "lessons": [
+   {"id": "67b2RzwCqsI", "minutes": 17, "scene": "Jennifer Aniston & Ben Stiller", "month": "2022-02"}
+  ]},
+  {"id": "arcane", "name": "Arcane", "kind": "series", "lessons": [
+   {"id": "7nPv7pAFkio", "minutes": 22, "month": "2023-02", "also": "netflix"}
+  ]},
+  {"id": "back-to-the-future", "name": "Back to the Future", "kind": "movie", "lessons": [
+   {"id": "-aUIiirSTJ8", "minutes": 25, "month": "2020-05", "level": "advanced"}
+  ]},
+  {"id": "the-bear", "name": "The Bear", "kind": "series", "lessons": [
+   {"id": "PCWXXR9AC-s", "minutes": 20, "month": "2024-09", "app": "https://bit.ly/3MFS2tO"}
+  ]},
+  {"id": "better-call-saul", "name": "Better Call Saul", "kind": "series", "lessons": [
+   {"id": "KdPjwNy9lZU", "minutes": 24, "month": "2022-07"}
+  ]},
+  {"id": "big-hero-6", "name": "Big Hero 6", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "YDTw1qL0wDw", "minutes": 17, "month": "2022-03", "also": "disney"}
+  ]},
+  {"id": "black-panther", "name": "Black Panther", "kind": "movie", "tag": "Marvel", "lessons": [
+   {"id": "_c0PLl6tcLI", "minutes": 21, "month": "2022-12", "level": "advanced", "also": "marvel"}
+  ]},
+  {"id": "black-widow", "name": "Black Widow", "kind": "movie", "tag": "Marvel", "lessons": [
+   {"id": "wdh9y2TkIns", "minutes": 18, "scene": "Scarlett Johansson", "month": "2021-08"}
+  ]},
+  {"id": "bohemian-rhapsody", "name": "Bohemian Rhapsody", "kind": "movie", "lessons": [
+   {"id": "3IH17MEWMlM", "minutes": 19, "scene": "Freddie Mercury", "month": "2025-09", "app": "https://bit.ly/48cqYy7", "also": "queen"}
+  ]},
+  {"id": "the-boss-baby", "name": "The Boss Baby", "kind": "movie", "lessons": [
+   {"id": "Rr0yc0nxKN4", "minutes": 24, "month": "2023-05"}
+  ]},
+  {"id": "the-bourne-identity", "name": "The Bourne Identity", "kind": "movie", "lessons": [
+   {"id": "q8likKqHzbk", "minutes": 21, "month": "2024-05", "app": "https://bit.ly/3yFj2pq"}
+  ]},
+  {"id": "brooklyn-99", "name": "Brooklyn 99", "kind": "series", "lessons": [
+   {"id": "rSL2yqFxmfg", "minutes": 24, "month": "2020-02", "level": "intermediate"}
+  ]},
+  {"id": "brother-bear", "name": "Brother Bear", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "Lus0ttddiD8", "minutes": 20, "month": "2024-02", "app": "https://bit.ly/3ydwgti", "also": "disney"}
+  ]},
+  {"id": "captain-america", "name": "Captain America", "kind": "movie", "tag": "Marvel", "lessons": [
+   {"id": "tCrpvHJ52T0", "minutes": 16, "scene": "Chris Evans", "month": "2020-10"}
+  ]},
+  {"id": "cars", "name": "Cars", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "OGXbcCZRvi0", "minutes": 21, "month": "2021-07", "also": "disney"}
+  ]},
+  {"id": "cast-away", "name": "Cast Away", "kind": "movie", "lessons": [
+   {"id": "PMTlHfW3jI0", "minutes": 27, "scene": "Tom Hanks", "month": "2026-09", "app": "https://bit.ly/4yWp0fZ"}
+  ]},
+  {"id": "catch-me-if-you-can", "name": "Catch Me If You Can", "kind": "movie", "lessons": [
+   {"id": "Wn8X5JMgBAk", "minutes": 26, "scene": "Tom Hanks & Leonardo DiCaprio", "month": "2024-11", "app": "https://bit.ly/3CnQBhv", "also": "leo"}
+  ]},
+  {"id": "charlies-angels", "name": "Charlie's Angels", "kind": "movie", "lessons": [
+   {"id": "VeexZCGO4xQ", "minutes": 15, "month": "2022-08", "level": "advanced"}
+  ]},
+  {"id": "citadel", "name": "Citadel", "kind": "series", "lessons": [
+   {"id": "2WfACJPjr78", "minutes": 23, "scene": "Priyanka Chopra", "month": "2023-07"}
+  ]},
+  {"id": "cobra-kai", "name": "Cobra Kai", "kind": "series", "lessons": [
+   {"id": "Bft__01hqsQ", "minutes": 20, "month": "2021-03"}
+  ]},
+  {"id": "the-crown", "name": "The Crown", "kind": "series", "lessons": [
+   {"id": "Wm_DBxsvDwI", "minutes": 23, "month": "2021-03"}
+  ]},
+  {"id": "cruella", "name": "Cruella", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "67E6Dl6LaW4", "minutes": 18, "month": "2021-06", "also": "disney"}
+  ]},
+  {"id": "damsel", "name": "Damsel", "kind": "movie", "lessons": [
+   {"id": "-AlyTy_A6NY", "minutes": 25, "month": "2024-04", "app": "https://bit.ly/3JSfYZB", "also": "netflix"}
+  ]},
+  {"id": "demon-slayer", "name": "Demon Slayer", "kind": "series", "lessons": [
+   {"id": "1EcEfTnlcCg", "minutes": 21, "month": "2026-11", "app": "https://bit.ly/4A0TBJF"}
+  ]},
+  {"id": "dont-look-up", "name": "Don't Look Up", "kind": "movie", "lessons": [
+   {"id": "mNCS4_wqaPY", "minutes": 23, "scene": "Leo DiCaprio & Jennifer Lawrence"}
+  ]},
+  {"id": "dumb-and-dumber", "name": "Dumb and Dumber", "kind": "movie", "lessons": [
+   {"id": "9wDdt0SJtf4", "minutes": 14, "scene": "Jim Carrey"}
+  ]},
+  {"id": "eat-pray-love", "name": "Eat Pray Love", "kind": "movie", "lessons": [
+   {"id": "kIls54gjJC0", "minutes": 24, "month": "2021-09"}
+  ]},
+  {"id": "edward-scissorhands", "name": "Edward Scissorhands", "kind": "movie", "lessons": [
+   {"id": "JK7TJBkNwY4", "minutes": 19, "scene": "Johnny Depp", "month": "2022-04"}
+  ]},
+  {"id": "elio", "name": "Elio", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "GXKORIHWjX0", "minutes": 21, "month": "2026-03", "app": "https://bit.ly/4bMDzbq", "also": "disneys"}
+  ]},
+  {"id": "the-emperors-new-groove", "name": "The Emperor's New Groove", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "GVloe3ztJhA", "minutes": 18, "month": "2022-03", "also": "disney"}
+  ]},
+  {"id": "enola-holmes", "name": "Enola Holmes", "kind": "movie", "lessons": [
+   {"id": "q8B9u1HdDQw", "minutes": 16, "month": "2022-09", "also": "netflix"}
+  ]},
+  {"id": "everybody-hates-chris", "name": "Everybody Hates Chris", "kind": "series", "lessons": [
+   {"id": "HlJrKFgswkk", "minutes": 16, "scene": "The Number One Rule", "month": "2019-06"}
+  ]},
+  {"id": "f1", "name": "F1", "kind": "movie", "lessons": [
+   {"id": "dDw4qq-Kgd0", "minutes": 24, "scene": "Brad Pitt", "month": "2025-11", "app": "https://bit.ly/4pjs6FB", "also": "formula 1"}
+  ]},
+  {"id": "fallout", "name": "Fallout", "kind": "series", "lessons": [
+   {"id": "mxG8Ls1SQz8", "minutes": 22, "month": "2024-04", "app": "https://bit.ly/3JXx2gJ"}
+  ]},
+  {"id": "fifty-shades-of-grey", "name": "Fifty Shades of Grey", "kind": "movie", "lessons": [
+   {"id": "xQI0Kqu7x4o", "minutes": 17}
+  ]},
+  {"id": "fight-club", "name": "Fight Club", "kind": "movie", "lessons": [
+   {"id": "KOjEFLAuMqQ", "minutes": 8, "scene": "Brad Pitt"}
+  ]},
+  {"id": "forrest-gump", "name": "Forrest Gump", "kind": "movie", "lessons": [
+   {"id": "sWeZ1VbsuCY", "minutes": 30, "scene": "Tom Hanks", "month": "2020-01"}
+  ]},
+  {"id": "futurama", "name": "Futurama", "kind": "series", "lessons": [
+   {"id": "SvpTKLu4w8o", "minutes": 19, "month": "2023-01"}
+  ]},
+  {"id": "garfield", "name": "Garfield", "kind": "movie", "lessons": [
+   {"id": "7w9i_MJr87Q", "minutes": 15, "month": "2024-01"}
+  ]},
+  {"id": "glass-onion", "name": "Glass Onion", "kind": "movie", "lessons": [
+   {"id": "udFeK_nZ2zM", "minutes": 26, "month": "2023-04", "also": "netflix"}
+  ]},
+  {"id": "the-godfather", "name": "The Godfather", "kind": "movie", "lessons": [
+   {"id": "qVecDG5qIq8", "minutes": 23, "month": "2022-04", "also": "mafia"}
+  ]},
+  {"id": "the-good-doctor", "name": "The Good Doctor", "kind": "series", "lessons": [
+   {"id": "K7n_D9FbD2k", "minutes": 26, "level": "advanced"}
+  ]},
+  {"id": "griselda", "name": "Griselda", "kind": "series", "lessons": [
+   {"id": "kr1dSeXK0-U", "minutes": 23, "month": "2024-02", "app": "https://bit.ly/3yeBQM9", "also": "netflix"}
+  ]},
+  {"id": "guardians-of-the-galaxy", "name": "Guardians of the Galaxy", "kind": "movie", "tag": "Marvel", "lessons": [
+   {"id": "JDUSY8RSI60", "minutes": 19, "month": "2022-10"}
+  ]},
+  {"id": "the-handmaids-tale", "name": "The Handmaid's Tale", "kind": "series", "lessons": [
+   {"id": "BbTccpC8-pE", "minutes": 24, "month": "2025-05", "app": "https://bit.ly/4dpwaPR"}
+  ]},
+  {"id": "hannah-montana", "name": "Hannah Montana", "kind": "series", "tag": "Disney", "lessons": [
+   {"id": "__pFdHhVX4o", "minutes": 16, "month": "2023-06", "also": "disneys"}
+  ]},
+  {"id": "happy-gilmore", "name": "Happy Gilmore", "kind": "movie", "lessons": [
+   {"id": "FZXyYuiyq2I", "minutes": 15, "scene": "Adam Sandler", "month": "2022-06"}
+  ]},
+  {"id": "high-school-musical", "name": "High School Musical", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "ufCndfbsfpw", "minutes": 24, "month": "2021-06"}
+  ]},
+  {"id": "hoppers", "name": "Hoppers", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "4hZNuKesMlc", "minutes": 22, "month": "2026-03", "app": "https://bit.ly/4rzI537", "also": "disneys"}
+  ]},
+  {"id": "hotel-transylvania", "name": "Hotel Transylvania", "kind": "movie", "lessons": [
+   {"id": "vig6oemGUBY", "minutes": 20, "month": "2026-12", "app": "https://bit.ly/4D2AWiw"}
+  ]},
+  {"id": "house", "name": "House", "kind": "series", "lessons": [
+   {"id": "segUDGT3ARE", "minutes": 19, "month": "2025-02", "app": "https://bit.ly/42Ism9b", "also": "doctor md"}
+  ]},
+  {"id": "house-of-gucci", "name": "House of Gucci", "kind": "movie", "lessons": [
+   {"id": "3GCmsMI5iAY", "minutes": 19, "scene": "Lady Gaga & Al Pacino", "month": "2021-12", "also": "jared leto salma hayek"}
+  ]},
+  {"id": "the-hunchback-of-notre-dame", "name": "The Hunchback of Notre Dame", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "X7A19Y66Cao", "minutes": 25, "month": "2025-01", "app": "https://bit.ly/4ja0bWt", "also": "disney"}
+  ]},
+  {"id": "the-it-crowd", "name": "The IT Crowd", "kind": "series", "lessons": [
+   {"id": "9xs2bUi-k_k", "minutes": 9}
+  ]},
+  {"id": "the-idea-of-you", "name": "The Idea of You", "kind": "movie", "lessons": [
+   {"id": "JpUZsBUitzA", "minutes": 24, "scene": "Anne Hathaway", "month": "2025-04", "app": "https://bit.ly/4iBnerp"}
+  ]},
+  {"id": "independence-day", "name": "Independence Day", "kind": "movie", "lessons": [
+   {"id": "QgzAB94c2Vw", "minutes": 25, "scene": "Will Smith", "also": "speeches"}
+  ]},
+  {"id": "inglourious-basterds", "name": "Inglourious Basterds", "kind": "movie", "lessons": [
+   {"id": "G08plrW_NWg", "minutes": 24, "scene": "Brad Pitt", "month": "2020-07", "level": "advanced"}
+  ]},
+  {"id": "james-bond-casino-royale", "name": "James Bond: Casino Royale", "kind": "movie", "lessons": [
+   {"id": "gSTtANPfyMI", "minutes": 21, "month": "2023-10"}
+  ]},
+  {"id": "jumanji", "name": "Jumanji", "kind": "movie", "lessons": [
+   {"id": "Cm8_2cNqYXM", "minutes": 19, "scene": "Dwayne Johnson", "level": "intermediate", "also": "rock"}
+  ]},
+  {"id": "kpop-demon-hunters", "name": "KPop Demon Hunters", "kind": "movie", "lessons": [
+   {"id": "yDrZAm8g90c", "minutes": 15, "month": "2025-10", "app": "https://bit.ly/46rAjRC", "also": "k pop"}
+  ]},
+  {"id": "kill-bill", "name": "Kill Bill", "kind": "movie", "lessons": [
+   {"id": "Cd2pxyKaKUM", "minutes": 32, "level": "advanced"}
+  ]},
+  {"id": "lady-and-the-tramp", "name": "Lady and the Tramp", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "zeYCVVqRCFw", "minutes": 24, "month": "2024-01", "also": "disney"}
+  ]},
+  {"id": "the-last-dance", "name": "The Last Dance", "kind": "series", "lessons": [
+   {"id": "BbR1kimYrV8", "minutes": 17, "scene": "Michael Jordan", "month": "2020-06"}
+  ]},
+  {"id": "loki", "name": "Loki", "kind": "series", "tag": "Marvel", "lessons": [
+   {"id": "JJchdV-l5FI", "minutes": 18, "month": "2024-05", "app": "https://bit.ly/3UD4KNt", "also": "marvels hit"}
+  ]},
+  {"id": "lost", "name": "Lost", "kind": "series", "lessons": [
+   {"id": "SkRaA1b73N4", "minutes": 15, "scene": "15 Advanced Words and Expressions", "month": "2020-09", "level": "advanced"}
+  ]},
+  {"id": "lucy", "name": "Lucy", "kind": "movie", "lessons": [
+   {"id": "qSBNioIIQi4", "minutes": 24, "scene": "Scarlett Johansson", "level": "advanced"}
+  ]},
+  {"id": "maleficent", "name": "Maleficent", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "HUYN0uKIFUA", "minutes": 14, "scene": "Angelina Jolie"}
+  ]},
+  {"id": "the-mandalorian", "name": "The Mandalorian", "kind": "series", "tag": "Star Wars", "lessons": [
+   {"id": "iB_eA5tEAIk", "minutes": 22, "month": "2023-03", "also": "disney"}
+  ]},
+  {"id": "mary-poppins", "name": "Mary Poppins", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "v4bAKQemBVc", "minutes": 22, "month": "2024-12", "app": "https://bit.ly/3BMNqAa", "also": "disneys"}
+  ]},
+  {"id": "matilda", "name": "Matilda", "kind": "movie", "lessons": [
+   {"id": "oJDLlWL79I8", "minutes": 23, "month": "2025-07", "app": "https://bit.ly/4lRch7G"}
+  ]},
+  {"id": "mean-girls", "name": "Mean Girls", "kind": "movie", "lessons": [
+   {"id": "edvu5y-phhY", "minutes": 22}
+  ]},
+  {"id": "megamind", "name": "Megamind", "kind": "movie", "lessons": [
+   {"id": "AxlJvpuuZ0s", "minutes": 25, "month": "2024-06", "app": "https://bit.ly/3RAGN8C"}
+  ]},
+  {"id": "men-in-black", "name": "Men in Black", "kind": "movie", "lessons": [
+   {"id": "YR1n_jid024", "minutes": 20, "month": "2019-06", "also": "will smith chris hemsworth"}
+  ]},
+  {"id": "mickey-mouse", "name": "Mickey Mouse", "kind": "series", "tag": "Disney", "lessons": [
+   {"id": "XaXMHVdjBlQ", "minutes": 12, "month": "2022-09", "level": "advanced"}
+  ]},
+  {"id": "miraculous", "name": "Miraculous", "kind": "series", "lessons": [
+   {"id": "OXeWVcFPwzg", "minutes": 27, "scene": "Ladybug & Cat Noir", "month": "2026-10", "app": "https://bit.ly/4BfBLnq"}
+  ]},
+  {"id": "mission-impossible", "name": "Mission: Impossible", "kind": "movie", "lessons": [
+   {"id": "qbJmrCCJKjU", "minutes": 17, "scene": "Tom Cruise", "month": "2023-07"}
+  ]},
+  {"id": "money-heist", "name": "Money Heist", "kind": "series", "lessons": [
+   {"id": "7Qy--sdZ7ic", "minutes": 16, "month": "2024-01", "also": "la casa de papel"}
+  ]},
+  {"id": "mr-and-mrs-smith", "name": "Mr. & Mrs. Smith", "kind": "movie", "lessons": [
+   {"id": "t0ruAx3WwjQ", "minutes": 22, "month": "2024-05", "app": "https://bit.ly/3UQkJJm"}
+  ]},
+  {"id": "mulan", "name": "Mulan", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "cj0_XhE_qxE", "minutes": 21, "month": "2020-10", "also": "disney"}
+  ]},
+  {"id": "the-mummy", "name": "The Mummy", "kind": "movie", "lessons": [
+   {"id": "fpbdQBcuJ_E", "minutes": 26, "month": "2025-07", "app": "https://bit.ly/4nWx4Iv"}
+  ]},
+  {"id": "naruto-and-death-note", "name": "Naruto and Death Note", "kind": "series", "lessons": [
+   {"id": "fs1HTShFtDo", "minutes": 14, "month": "2022-09", "also": "anime"}
+  ]},
+  {"id": "national-treasure", "name": "National Treasure", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "gwvMDmSAdYA", "minutes": 24, "scene": "Nicolas Cage", "month": "2023-09"}
+  ]},
+  {"id": "new-girl", "name": "New Girl", "kind": "series", "lessons": [
+   {"id": "iVZHjlEKojY", "minutes": 22, "month": "2024-07", "app": "https://bit.ly/3LdO6j7"}
+  ]},
+  {"id": "night-at-the-museum", "name": "Night at the Museum", "kind": "movie", "lessons": [
+   {"id": "R4X5Es1EDCk", "minutes": 23, "month": "2025-02", "app": "https://bit.ly/3QhoUuC"}
+  ]},
+  {"id": "the-nightmare-before-christmas", "name": "The Nightmare Before Christmas", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "v77yJoX3VeM", "minutes": 19, "month": "2025-08", "app": "https://bit.ly/3JxlAeT", "also": "disney"}
+  ]},
+  {"id": "now-you-see-me", "name": "Now You See Me", "kind": "movie", "lessons": [
+   {"id": "2uYHIfVOcvE", "minutes": 26, "month": "2025-12", "level": "advanced", "app": "https://bit.ly/3MgGIHD"}
+  ]},
+  {"id": "once-upon-a-time-in-hollywood", "name": "Once Upon a Time in Hollywood", "kind": "movie", "lessons": [
+   {"id": "Xmgohhgb3pA", "minutes": 19, "scene": "Leonardo DiCaprio & Brad Pitt"}
+  ]},
+  {"id": "oppenheimer", "name": "Oppenheimer", "kind": "movie", "lessons": [
+   {"id": "X23hPxE6E14", "minutes": 16, "month": "2023-08"}
+  ]},
+  {"id": "outlander", "name": "Outlander", "kind": "series", "lessons": [
+   {"id": "RLVBWyIydW4", "minutes": 21, "scene": "Scottish English", "month": "2022-05", "level": "advanced"}
+  ]},
+  {"id": "peppa-pig", "name": "Peppa Pig", "kind": "series", "lessons": [
+   {"id": "GrY9GrS_x2s", "minutes": 21, "month": "2025-07", "app": "https://bit.ly/40hyovn"}
+  ]},
+  {"id": "percy-jackson", "name": "Percy Jackson", "kind": "series", "tag": "Disney", "lessons": [
+   {"id": "Lm6xqxp-Z5A", "minutes": 21, "month": "2024-02", "app": "https://bit.ly/44zIXdX", "also": "disney"}
+  ]},
+  {"id": "the-perfect-couple", "name": "The Perfect Couple", "kind": "series", "lessons": [
+   {"id": "-YPfe91SCFw", "minutes": 20, "scene": "Nicole Kidman", "month": "2024-10", "app": "https://bit.ly/48vt6PS"}
+  ]},
+  {"id": "pocahontas", "name": "Pocahontas", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "-ln_UCjahfc", "minutes": 23, "month": "2022-11", "level": "advanced"}
+  ]},
+  {"id": "pokemon", "name": "Pokémon", "kind": "series", "lessons": [
+   {"id": "Haa355OVFRQ", "minutes": 17, "month": "2022-10"}
+  ]},
+  {"id": "project-hail-mary", "name": "Project Hail Mary", "kind": "movie", "lessons": [
+   {"id": "wAMZAKi4Ws0", "minutes": 27, "scene": "Ryan Gosling", "month": "2026-06", "app": "https://bit.ly/3QGB8Rf"}
+  ]},
+  {"id": "pulp-fiction", "name": "Pulp Fiction", "kind": "movie", "lessons": [
+   {"id": "dcCn9a8TC_I", "minutes": 26, "scene": "Samuel L. Jackson & Uma Thurman", "also": "john travolta"}
+  ]},
+  {"id": "the-queens-gambit", "name": "The Queen's Gambit", "kind": "series", "lessons": [
+   {"id": "E7mbFm3NAp0", "minutes": 22}
+  ]},
+  {"id": "rango", "name": "Rango", "kind": "movie", "lessons": [
+   {"id": "5gd6UB38Sgs", "minutes": 24, "scene": "Johnny Depp", "month": "2026-03", "app": "https://bit.ly/4bhZZkO", "also": "depps animated"}
+  ]},
+  {"id": "raya-and-the-last-dragon", "name": "Raya and the Last Dragon", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "WU0W0S5ILHY", "minutes": 24, "month": "2021-04", "also": "disney"}
+  ]},
+  {"id": "rio", "name": "Rio", "kind": "movie", "lessons": [
+   {"id": "x-gMO5wHw8s", "minutes": 27, "month": "2021-10"}
+  ]},
+  {"id": "riverdale", "name": "Riverdale", "kind": "series", "lessons": [
+   {"id": "VgNRllGDfig", "minutes": 15, "month": "2022-03"}
+  ]},
+  {"id": "the-road-to-el-dorado", "name": "The Road to El Dorado", "kind": "movie", "lessons": [
+   {"id": "egNFk82G4RE", "minutes": 28, "month": "2025-05", "app": "https://bit.ly/3F0FE7l"}
+  ]},
+  {"id": "salt", "name": "Salt", "kind": "movie", "lessons": [
+   {"id": "jwZROb1dOcg", "minutes": 27, "scene": "Angelina Jolie", "month": "2022-02"}
+  ]},
+  {"id": "school-of-rock", "name": "School of Rock", "kind": "movie", "lessons": [
+   {"id": "OKMMLjCKWqs", "minutes": 20, "month": "2021-07"}
+  ]},
+  {"id": "the-secret-life-of-pets", "name": "The Secret Life of Pets", "kind": "movie", "lessons": [
+   {"id": "s3p2EoAzhtE", "minutes": 21, "month": "2022-12"}
+  ]},
+  {"id": "severance", "name": "Severance", "kind": "series", "lessons": [
+   {"id": "-kXpw-AcEoM", "minutes": 26, "month": "2025-05", "app": "https://bit.ly/44WRx8K", "also": "award winning"}
+  ]},
+  {"id": "sex-education", "name": "Sex Education", "kind": "series", "lessons": [
+   {"id": "wPrgNy76s7g", "minutes": 18, "month": "2021-10", "also": "netflix"}
+  ]},
+  {"id": "sex-life", "name": "Sex/Life", "kind": "series", "lessons": [
+   {"id": "mVJPC4Zd9PY", "minutes": 21, "month": "2021-07", "also": "netflix"}
+  ]},
+  {"id": "shrinking", "name": "Shrinking", "kind": "series", "lessons": [
+   {"id": "PNW9UylViMo", "minutes": 12, "month": "2023-11", "note": "podcast, not a scene", "also": "podcasts apple"}
+  ]},
+  {"id": "sleeping-beauty", "name": "Sleeping Beauty", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "9GpGky10yOE", "minutes": 23, "month": "2025-09", "app": "https://bit.ly/4pjUF6n"}
+  ]},
+  {"id": "sonic-the-hedgehog", "name": "Sonic the Hedgehog", "kind": "movie", "lessons": [
+   {"id": "8cjTEJseLUk", "minutes": 20, "scene": "Jim Carrey"}
+  ]},
+  {"id": "south-park", "name": "South Park", "kind": "series", "lessons": [
+   {"id": "BDyJgI50ksU", "minutes": 15, "month": "2022-08"}
+  ]},
+  {"id": "the-spiderwick-chronicles", "name": "The Spiderwick Chronicles", "kind": "movie", "lessons": [
+   {"id": "SjXDL4OijaA", "minutes": 20, "month": "2024-06", "app": "https://bit.ly/4eIrTaD"}
+  ]},
+  {"id": "squid-game", "name": "Squid Game", "kind": "series", "lessons": [
+   {"id": "jWSbiTQD2p8", "minutes": 22, "month": "2021-11"}
+  ]},
+  {"id": "strange-world", "name": "Strange World", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "fGNl7LPekwI", "minutes": 22, "month": "2024-06", "app": "https://bit.ly/3VHgoZc", "also": "disneys"}
+  ]},
+  {"id": "tarzan", "name": "Tarzan", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "PvPEhfYnf8c", "minutes": 13, "month": "2022-06", "also": "disney"}
+  ]},
+  {"id": "thor", "name": "Thor", "kind": "movie", "tag": "Marvel", "lessons": [
+   {"id": "F23Bm4FrwJI", "minutes": 14, "month": "2022-07"}
+  ]},
+  {"id": "top-gun-maverick", "name": "Top Gun: Maverick", "kind": "movie", "lessons": [
+   {"id": "ifqm-Pp8cGg", "minutes": 29, "scene": "Tom Cruise", "month": "2023-04"}
+  ]},
+  {"id": "the-tourist", "name": "The Tourist", "kind": "movie", "lessons": [
+   {"id": "wUUIG1_lQBI", "minutes": 20, "scene": "Angelina Jolie & Johnny Depp", "month": "2021-07"}
+  ]},
+  {"id": "troy", "name": "Troy", "kind": "movie", "lessons": [
+   {"id": "8Ll6PtWW3Bs", "minutes": 27, "scene": "Brad Pitt & Orlando Bloom", "month": "2025-04", "app": "https://bit.ly/3Gs4Y6I", "also": "epic"}
+  ]},
+  {"id": "turning-red", "name": "Turning Red", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "XHhKbKfJfuI", "minutes": 14, "month": "2022-03", "also": "disney pixar"}
+  ]},
+  {"id": "uncharted", "name": "Uncharted", "kind": "movie", "lessons": [
+   {"id": "3W2gRl5UIDY", "minutes": 23, "scene": "Tom Holland", "month": "2022-03"}
+  ]},
+  {"id": "vikings", "name": "Vikings", "kind": "series", "lessons": [
+   {"id": "Ik9I5T7ClSE", "minutes": 17, "month": "2021-07"}
+  ]},
+  {"id": "the-walking-dead", "name": "The Walking Dead", "kind": "series", "lessons": [
+   {"id": "d6Z7PqZMnnk", "minutes": 20, "month": "2020-08", "also": "survival"}
+  ]},
+  {"id": "wandavision", "name": "WandaVision", "kind": "series", "tag": "Marvel", "lessons": [
+   {"id": "y8RrDy0v8zs", "minutes": 27, "month": "2021-03", "also": "disney"}
+  ]},
+  {"id": "war-of-the-worlds", "name": "War of the Worlds", "kind": "movie", "lessons": [
+   {"id": "Xz4q93l6uvQ", "minutes": 23, "scene": "Tom Cruise", "month": "2024-03", "app": "https://bit.ly/4bmuvIC"}
+  ]},
+  {"id": "wicked", "name": "Wicked", "kind": "movie", "lessons": [
+   {"id": "PzDpWDp-EqY", "minutes": 19, "month": "2025-02", "app": "https://bit.ly/40Y6lRe"}
+  ]},
+  {"id": "wish", "name": "Wish", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "Xg5fQepURP0", "minutes": 22, "month": "2024-06", "app": "https://bit.ly/4eaIPGh", "also": "disneys"}
+  ]},
+  {"id": "the-wolf-of-wall-street", "name": "The Wolf of Wall Street", "kind": "movie", "lessons": [
+   {"id": "QaP6nhNyHb0", "minutes": 19, "scene": "Leonardo DiCaprio"}
+  ]},
+  {"id": "wreck-it-ralph", "name": "Wreck-It Ralph", "kind": "movie", "tag": "Disney", "lessons": [
+   {"id": "AKze4Iy7FQw", "minutes": 22, "scene": "The Disney Princesses", "month": "2021-10"}
+  ]},
+  {"id": "young-sherlock", "name": "Young Sherlock", "kind": "series", "lessons": [
+   {"id": "cQHkFnBZQhM", "minutes": 26, "month": "2026-05", "app": "https://bit.ly/4tlL685"}
+  ]}
+ ]
+}

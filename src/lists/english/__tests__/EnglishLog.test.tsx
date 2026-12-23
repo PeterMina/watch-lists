@@ -1,35 +1,17 @@
-// Draws the whole English Log page in a test browser: adding things, ticking, changing and saving.
+// Draws the whole English Log page in a test browser, with the real list, and clicks through it.
 
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import EnglishLog from '../EnglishLog'
-import type { Entry } from '../model'
-import { STORAGE_KEY } from '../state'
+import { englishList, STORAGE_KEY } from '../state'
 
-const friends: Entry = {
-  id: 'f1',
-  kind: 'series',
-  name: 'Friends',
-  seasons: [3, 2],
-  where: 'Netflix',
-  watched: ['1-1'],
-  ticked: 100,
-  color: 0,
-}
-const lessons: Entry = {
-  ...friends,
-  id: 'l1',
-  kind: 'lessons',
-  name: 'TV lessons',
-  seasons: [4],
-  where: '',
-  watched: [],
-  ticked: 0,
-}
+const groupOf = (name: string) => englishList.groups.find((g) => g.name === name)!
+const panda = groupOf('Kung Fu Panda')
+const ids = (name: string) => groupOf(name).lessons.map((l) => l.id)
 
-function renderWith(entries?: Entry[]) {
-  if (entries) localStorage.setItem(STORAGE_KEY, JSON.stringify({ entries }))
+function renderWith(watched?: string[], last = watched?.[watched.length - 1] ?? '') {
+  if (watched) localStorage.setItem(STORAGE_KEY, JSON.stringify({ watched, last }))
   return render(
     <MemoryRouter>
       <EnglishLog />
@@ -37,164 +19,157 @@ function renderWith(entries?: Entry[]) {
   )
 }
 
-const stored = (): Entry[] => JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{"entries":[]}').entries
+const stored = () => JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')
 const nextUp = () => screen.getByRole('region', { name: 'Next up' })
-const addBox = () => screen.getByRole('region', { name: 'Add to my log' })
-const type = (label: string, value: string, scope = addBox()) =>
-  fireEvent.change(within(scope).getByLabelText(label), { target: { value } })
-const card = (name: string) => screen.getByRole('article', { name })
+const header = (name: string) =>
+  within(screen.getByRole('heading', { level: 3, name: new RegExp(`^${name}`) })).getByRole('button')
+const names = () => screen.queryAllByRole('heading', { level: 3 }).map((h) => h.querySelector('.name')!.textContent)
+const type = (text: string) =>
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Find a movie or series' }), { target: { value: text } })
+const filter = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+const tickBox = (label: string) => screen.getByRole('button', { name: label })
 
 afterEach(() => {
   vi.restoreAllMocks()
 })
 
 describe('the English Log page', () => {
-  it('starts empty, with the Add box open', () => {
+  it('starts with every movie and series closed, and nothing next', () => {
     renderWith()
     expect(screen.getByRole('heading', { level: 1, name: 'English Log' })).toBeInTheDocument()
-    expect(within(nextUp()).getByRole('heading', { name: 'Nothing yet' })).toBeInTheDocument()
-    expect(within(addBox()).queryByRole('button', { name: 'Cancel' })).toBeNull()
-    expect(within(addBox()).getByRole('button', { name: 'Series' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText(/444 lessons from 217 movies and series/)).toBeInTheDocument()
+    expect(within(nextUp()).getByRole('heading', { name: 'Pick a movie or series' })).toBeInTheDocument()
+    expect(names()).toHaveLength(217)
+    expect(screen.queryByRole('list', { name: /lessons/ })).toBeNull()
+    expect(screen.getByRole('heading', { level: 2, name: 'More than one lesson' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'One lesson' })).toBeInTheDocument()
   })
 
-  it('adds a series, ticking what you already watched', () => {
+  it('opens a movie, ticks a lesson and shows the next one', () => {
     renderWith()
-    type('Name', ' Friends ')
-    type('Episodes in each season', '3, 2')
-    type('Where I watch it', 'Netflix')
-    type('Up to season', '1')
-    type('episode', '2')
-    fireEvent.click(screen.getByRole('button', { name: 'Add it' }))
+    expect(header('Kung Fu Panda')).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(header('Kung Fu Panda'))
+    expect(header('Kung Fu Panda')).toHaveAttribute('aria-expanded', 'true')
+    const lessons = within(screen.getByRole('list', { name: 'Kung Fu Panda lessons' })).getAllByRole('listitem')
+    expect(lessons).toHaveLength(panda.lessons.length)
 
-    expect(stored()).toMatchObject([{ name: 'Friends', seasons: [3, 2], where: 'Netflix', watched: ['1-1', '1-2'] }])
-    expect(within(card('Friends')).getByText('2 of 5 watched')).toBeInTheDocument()
-    expect(within(card('Friends')).getByText('Series, 2 seasons, 5 episodes. On Netflix.')).toBeInTheDocument()
-    expect(within(nextUp()).getByText('Season 1, episode 3. On Netflix.')).toBeInTheDocument()
-    expect(screen.getByText('2 of 5 watched.')).toBeInTheDocument()
-    // the box closes, and opens again from its button
-    expect(screen.queryByRole('region', { name: 'Add to my log' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Add to my log' }))
-    expect(within(addBox()).getByLabelText('Name')).toHaveValue('')
+    fireEvent.click(tickBox('Kung Fu Panda, Po Meets His Panda Dad, Sep 2026'))
+    expect(tickBox('Kung Fu Panda, Po Meets His Panda Dad, Sep 2026')).toHaveAttribute('aria-pressed', 'true')
+    expect(within(nextUp()).getByRole('heading', { name: 'Kung Fu Panda' })).toBeInTheDocument()
+    expect(nextUp()).toHaveTextContent(`Lesson 2 of ${panda.lessons.length}.`)
+    expect(header('Kung Fu Panda')).toHaveTextContent(`1 of ${panda.lessons.length} watched`)
+    expect(screen.getByText('1 of 444 lessons watched. You started 1 of 217 movies and series.')).toBeInTheDocument()
+    expect(stored()).toEqual({ watched: [panda.lessons[0].id], last: panda.lessons[0].id })
+
+    fireEvent.click(tickBox('Kung Fu Panda, Po Meets His Panda Dad, Sep 2026'))
+    expect(stored().watched).toEqual([])
+    expect(within(nextUp()).getByRole('heading', { name: 'Pick a movie or series' })).toBeInTheDocument()
   })
 
-  it('says what to fix and saves nothing', () => {
+  it("links to RealLife's video, and to the app only when RealLife gives a link", () => {
     renderWith()
-    type('Episodes in each season', '24')
-    fireEvent.click(screen.getByRole('button', { name: 'Add it' }))
-    const name = within(addBox()).getByLabelText('Name')
-    expect(within(addBox()).getByText('Type a name.')).toBeInTheDocument()
-    expect(name).toHaveAttribute('aria-invalid', 'true')
-    expect(name).toHaveFocus()
-    type('Name', 'Friends')
-    type('Episodes in each season', '24, twenty')
-    fireEvent.click(screen.getByRole('button', { name: 'Add it' }))
-    expect(within(addBox()).getByText(/like 24, 24, 25\.$/)).toBeInTheDocument()
-    expect(stored()).toEqual([])
+    fireEvent.click(header('Kung Fu Panda'))
+    const rows = within(screen.getByRole('list', { name: 'Kung Fu Panda lessons' })).getAllByRole('listitem')
+    const [first] = panda.lessons
+    const video = within(rows[0]).getByRole('link', { name: /^YouTube/ })
+    expect(video).toHaveAttribute('href', `https://www.youtube.com/watch?v=${first.id}`)
+    expect(video).toHaveAttribute('target', '_blank')
+    expect(video).toHaveAttribute('rel', 'noreferrer')
+    expect(within(rows[0]).getByRole('link', { name: /^RealLife app/ })).toHaveAttribute('href', first.app)
+    const noApp = panda.lessons.findIndex((l) => !l.app)
+    expect(within(rows[noApp]).queryByRole('link', { name: /^RealLife app/ })).toBeNull()
   })
 
-  it('adds a movie you watched, which goes under Finished', () => {
-    renderWith()
-    fireEvent.click(screen.getByRole('button', { name: 'Movie' }))
-    expect(within(addBox()).queryByLabelText('Episodes in each season')).toBeNull()
-    type('Name', 'Forrest Gump')
-    fireEvent.click(within(addBox()).getByLabelText("I've watched it"))
-    fireEvent.click(screen.getByRole('button', { name: 'Add it' }))
-    const finished = screen.getByRole('region', { name: 'Finished' })
-    expect(within(finished).getByRole('button', { name: 'Forrest Gump, watched' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
+  it('Next up: watch it, tick it, and find it in the list', () => {
+    renderWith([panda.lessons[0].id])
+    const [, second, third] = panda.lessons
+    expect(within(nextUp()).getByRole('link', { name: 'Watch on YouTube' })).toHaveAttribute(
+      'href',
+      `https://www.youtube.com/watch?v=${second.id}`,
     )
+    expect(within(nextUp()).getByRole('link', { name: 'Practice in the RealLife app' })).toHaveAttribute(
+      'href',
+      second.app,
+    )
+    fireEvent.click(within(nextUp()).getByRole('button', { name: 'Watched it' }))
+    expect(nextUp()).toHaveTextContent(third.scene!)
+
+    type('simpsons') // hides it from the list
+    fireEvent.click(within(nextUp()).getByRole('button', { name: 'Show in list' }))
+    expect(header('Kung Fu Panda')).toHaveAttribute('aria-expanded', 'true')
+    expect(document.activeElement).toBe(document.getElementById(`lesson-${third.id}`))
+    expect(names()).toHaveLength(217)
+  })
+
+  it('says when a movie is finished', () => {
+    renderWith(ids('Luca'))
+    expect(within(nextUp()).getByRole('heading', { name: 'Pick a movie or series' })).toBeInTheDocument()
+    expect(nextUp()).toHaveTextContent('You finished Luca. Pick what to watch next below.')
+  })
+
+  it('says when everything is watched', () => {
+    renderWith(englishList.groups.flatMap((g) => g.lessons.map((l) => l.id)))
     expect(within(nextUp()).getByRole('heading', { name: 'All done' })).toBeInTheDocument()
   })
 
-  it('adds RealLife lessons', () => {
+  it('searches, filters, and is honest about what is not there', () => {
     renderWith()
-    fireEvent.click(screen.getByRole('button', { name: 'RealLife lessons' }))
-    expect(within(addBox()).queryByLabelText('Where I watch it')).toBeNull()
-    type('Name', 'TV lessons')
-    type('How many lessons', '12')
-    type('Up to lesson', '6')
-    fireEvent.click(screen.getByRole('button', { name: 'Add it' }))
-    expect(within(card('TV lessons')).getByText('RealLife lessons, 12 lessons. In the RealLife app.')).toBeVisible()
-    expect(within(card('TV lessons')).getByText('6 of 12 watched')).toBeInTheDocument()
-    expect(within(nextUp()).getByText('Lesson 7. In the RealLife app.')).toBeInTheDocument()
-  })
+    type('iron man')
+    expect(names()).toEqual(['Iron Man'])
+    expect(screen.queryByRole('heading', { level: 2, name: 'One lesson' })).toBeNull()
 
-  it('ticks episodes, and Next up follows what you watched last', () => {
-    renderWith([friends, lessons])
-    expect(within(nextUp()).getByRole('heading', { name: 'Friends' })).toBeInTheDocument()
+    filter('Series')
+    expect(screen.getByText('Nothing in Series for “iron man”. In the whole list:')).toBeInTheDocument()
+    expect(names()).toEqual(['Iron Man'])
 
-    const lesson2 = screen.getByRole('button', { name: 'TV lessons, lesson 2, watched' })
-    fireEvent.click(lesson2)
-    expect(lesson2).toHaveAttribute('aria-pressed', 'true')
-    expect(within(nextUp()).getByText('Lesson 3. In the RealLife app.')).toBeInTheDocument()
-
-    fireEvent.click(within(nextUp()).getByRole('button', { name: 'Watched it' }))
-    expect(stored()[1].watched).toEqual(['1-2', '1-3'])
-    expect(within(nextUp()).getByText('Lesson 4. In the RealLife app.')).toBeInTheDocument()
-
-    fireEvent.click(lesson2)
-    expect(stored()[1].watched).toEqual(['1-3'])
-  })
-
-  it('opens the season Next up is in, and shows the others on request', () => {
-    renderWith([{ ...friends, watched: ['1-1', '1-2', '1-3'] }])
-    const c = card('Friends')
-    expect(within(c).getByText('Season 2')).toBeInTheDocument()
-    expect(within(c).queryByText('Season 1')).toBeNull()
-    fireEvent.click(within(c).getByRole('button', { name: 'Show season 1' }))
-    expect(within(c).getByText('Season 1')).toBeInTheDocument()
-    expect(within(c).getAllByRole('button', { pressed: true })).toHaveLength(3)
-  })
-
-  it('changes an entry and keeps the ticks that still fit', () => {
-    renderWith([{ ...friends, watched: ['1-1', '1-3'] }])
-    fireEvent.click(within(card('Friends')).getByRole('button', { name: 'Change' }))
-    const c = card('Friends')
-    expect(within(c).getByLabelText('Name')).toHaveValue('Friends')
-    expect(within(c).queryByLabelText('Up to season')).toBeNull()
-    type('Episodes in each season', '2, 2', c)
-    type('Name', 'Friends (US)', c)
-    fireEvent.click(within(c).getByRole('button', { name: 'Save changes' }))
-    expect(stored()).toMatchObject([{ name: 'Friends (US)', seasons: [2, 2], watched: ['1-1'] }])
-    expect(within(card('Friends (US)')).getByText('Series, 2 seasons, 4 episodes. On Netflix.')).toBeInTheDocument()
-  })
-
-  it('removes an entry after asking', () => {
-    renderWith([friends, lessons])
-    const ask = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true)
-    fireEvent.click(within(card('Friends')).getByRole('button', { name: 'Remove' }))
-    expect(stored()).toHaveLength(2)
-    fireEvent.click(within(card('Friends')).getByRole('button', { name: 'Remove' }))
-    expect(ask).toHaveBeenLastCalledWith('Remove Friends from your log? Its 1 tick will go too.')
-    expect(stored().map((e) => e.id)).toEqual(['l1'])
-  })
-
-  it('saves the log to a file, loads one, and clears it', async () => {
-    renderWith([friends])
-    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
-    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test')
-    fireEvent.click(screen.getByRole('button', { name: 'Save my log to a file' }))
-    expect(click).toHaveBeenCalledOnce()
-    expect(screen.getByRole('status').textContent).toMatch(/^Saved 1 thing to "english-log-\d{4}-\d{2}-\d{2}\.json"\./)
-
-    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true)
-    const file = new File(
-      [JSON.stringify({ page: 'English Log', saved: '2026-12-23', entries: [lessons, { id: 'bad' }] })],
-      'english-log-2026-12-23.json',
-    )
-    fireEvent.change(screen.getByTestId('load-file'), { target: { files: [file] } })
+    filter('All')
+    type('captain marvel')
     expect(
-      await screen.findByText(
-        'Loaded 1 thing from "english-log-2026-12-23.json", saved on 23 December 2026. 1 of them couldn\'t be read and was left out.',
-      ),
+      screen.getByText('No “captain marvel” lesson found on RealLife’s YouTube channel. These are close:'),
     ).toBeInTheDocument()
-    expect(ask).toHaveBeenCalledWith('Replace the 1 thing in your log with the 1 in this file?')
-    expect(stored().map((e) => e.id)).toEqual(['l1'])
+    expect(names()).toHaveLength(12)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Clear my log' }))
-    expect(ask).toHaveBeenLastCalledWith('Clear your whole log? This removes 1 thing and every tick.')
-    expect(stored()).toEqual([])
-    expect(within(nextUp()).getByRole('heading', { name: 'Nothing yet' })).toBeInTheDocument()
+    type('')
+    filter('Marvel')
+    expect(screen.getByRole('button', { name: 'Marvel' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('12 movies and series, 23 lessons.')).toBeInTheDocument()
+  })
+})
+
+describe('saving, loading and clearing', () => {
+  const load = (data: unknown, name = 'ticks.json') =>
+    fireEvent.change(screen.getByTestId('load-file'), { target: { files: [new File([JSON.stringify(data)], name)] } })
+
+  it('loads a ticks file, after asking when there are ticks already', async () => {
+    renderWith([panda.lessons[0].id])
+    const [a, b] = ids('Luca')
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true)
+    load({ page: 'English Log', saved: '2026-12-23', watched: [a, b], last: b })
+    await screen.findByText('Nothing changed.')
+    expect(stored().watched).toEqual([panda.lessons[0].id])
+    load({ page: 'English Log', saved: '2026-12-23', watched: [a, b], last: b })
+    await screen.findByText('Loaded 2 ticks from "ticks.json", saved on 23 December 2026.')
+    expect(confirm).toHaveBeenLastCalledWith('Replace your 1 tick with the 2 in this file?')
+    expect(stored()).toEqual({ watched: [a, b], last: b })
+    expect(within(nextUp()).getByRole('heading', { name: 'Luca' })).toBeInTheDocument()
+  })
+
+  it('refuses a log file from the old page, and changes nothing', async () => {
+    renderWith([panda.lessons[0].id])
+    load({ page: 'English Log', saved: '2026-12-23', entries: [{ id: 'a', name: 'Friends' }] }, 'old.json')
+    await screen.findByText(`"old.json" isn't a ticks file from this page. Nothing changed.`)
+    expect(stored().watched).toEqual([panda.lessons[0].id])
+  })
+
+  it('clears the ticks, only after asking', async () => {
+    renderWith([panda.lessons[0].id])
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true)
+    const clear = screen.getByRole('button', { name: 'Clear my ticks' })
+    fireEvent.click(clear)
+    expect(stored().watched).toHaveLength(1)
+    fireEvent.click(clear)
+    expect(confirm).toHaveBeenLastCalledWith('Clear all your ticks on this page?')
+    await waitFor(() => expect(stored()).toEqual({ watched: [], last: '' }))
+    expect(within(nextUp()).getByRole('heading', { name: 'Pick a movie or series' })).toBeInTheDocument()
   })
 })
