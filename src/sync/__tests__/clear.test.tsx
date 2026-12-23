@@ -2,7 +2,10 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import type { ComponentType } from 'react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import BootdevLog from '../../lists/bootdev/BootdevLog'
+import BrilliantLog from '../../lists/brilliant/BrilliantLog'
 import ConanPace from '../../lists/conan/ConanPace'
+import DeepstashLog from '../../lists/deepstash/DeepstashLog'
 import EnglishLog from '../../lists/english/EnglishLog'
 import MarvelPace from '../../lists/marvel/MarvelPace'
 import OnePaceLog from '../../lists/one-pace/OnePaceLog'
@@ -54,6 +57,36 @@ const pages: [string, Page][] = [
       button: 'Clear my ticks',
       ask: ASK,
       ticked: { watched: ['oqrPZN-edPU'], last: 'oqrPZN-edPU' },
+    },
+  ],
+  [
+    'Boot.dev Log',
+    {
+      key: 'bootdev-log-v1',
+      page: BootdevLog,
+      button: 'Clear my ticks',
+      ask: ASK,
+      ticked: { watched: ['learn-git/setup'] },
+    },
+  ],
+  [
+    'Brilliant Log',
+    {
+      key: 'brilliant-log-v1',
+      page: BrilliantLog,
+      button: 'Clear my ticks',
+      ask: ASK,
+      ticked: { watched: ['thinking-in-python'], last: 'python' },
+    },
+  ],
+  [
+    'Deepstash Log',
+    {
+      key: 'deepstash-log-v1',
+      page: DeepstashLog,
+      button: 'Clear my shelf',
+      ask: 'Clear your shelf? Every book goes back to To read, and the books you added are removed.',
+      ticked: { finished: [], reading: [], last: '', added: ['The Hobbit'] },
     },
   ],
 ]

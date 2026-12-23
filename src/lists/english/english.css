@@ -53,10 +53,6 @@
   .lists-nav {
     border-bottom-width: 1px;
   }
-  .lists-nav span {
-    flex-wrap: wrap;
-    gap: 6px 18px;
-  }
   .sync-line.saved::before {
     color: #7fdca4;
   }

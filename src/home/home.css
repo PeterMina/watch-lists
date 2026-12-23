@@ -1,4 +1,4 @@
-/* A shelf of my watch lists. Each card wears its own list's colors and title font,
+/* A shelf of my lists. Each card wears its own list's colors and title font,
    so it looks like the page it opens. */
 .home-page {
   --wall: #e3e7eb;
@@ -20,7 +20,7 @@
   }
   header {
     padding: 56px 0 28px;
-    max-width: 640px;
+    max-width: 760px;
   }
   h1 {
     font-weight: 700;
@@ -52,7 +52,7 @@
     text-decoration: none;
     color: inherit;
   }
-  .show h2 {
+  .show h3 {
     margin: 0;
     font-weight: 400;
     line-height: 1.02;
@@ -117,12 +117,12 @@
     background: #162447;
     color: #fff;
   }
-  .conan h2 {
+  .conan h3 {
     font-family: 'Shippori Mincho B1', serif;
     font-weight: 800;
     font-size: 46px;
   }
-  .conan h2::after {
+  .conan h3::after {
     content: '';
     display: block;
     width: 44px;
@@ -153,11 +153,11 @@
     border: 2px solid #0e2f44;
     box-shadow: 6px 6px 0 #0e2f44;
   }
-  .onepace h2 {
+  .onepace h3 {
     font-family: 'Alfa Slab One', serif;
     font-size: 48px;
   }
-  .onepace h2 span {
+  .onepace h3 span {
     color: #c9382a;
   }
   .onepace .what,
@@ -183,7 +183,7 @@
     border: 2px solid #000;
     border-radius: 0;
   }
-  .marvel h2 {
+  .marvel h3 {
     font-family: 'Anybody', 'Arial Black', sans-serif;
     font-weight: 900;
     font-variation-settings: 'wdth' 116;
@@ -253,7 +253,7 @@
     bottom: 4px;
   }
   /* the letters grow with the sign, so the name stays on one line at every width */
-  .english h2 {
+  .english h3 {
     padding: 12px 14px 10px;
     border-radius: 3px;
     background: #fffef8;
@@ -282,6 +282,196 @@
     border-radius: 6px;
   }
 
+  .group {
+    margin: 0 0 16px;
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .shelf + .group {
+    margin-top: 44px;
+  }
+  .three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .three .conan h3 {
+    font-size: 42px;
+  }
+  .three .onepace h3 {
+    font-size: 42px;
+  }
+  .three .marvel h3 {
+    font-size: 38px;
+  }
+  /* Boot.dev: stone, a bronze beam and gems */
+  .boot {
+    overflow: hidden;
+    background:
+      radial-gradient(90% 90% at 50% 40%, #0000 40%, #12141dcc),
+      url('../lists/bootdev/stone.svg') -80px -40px,
+      #202330;
+    color: #d7dee6;
+    border-radius: 4px;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+  .boot .stops {
+    margin: 8px -24px 20px;
+    height: 14px;
+    background: linear-gradient(#c98f4a 0 1px, #8a5a28 1px 4px, #5b3714 4px 6px, #7a4c20 6px 10px, #2c1a09);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 12px;
+  }
+  .boot .gem {
+    flex: none;
+    width: 36px;
+    height: 40px;
+  }
+  .boot .now .gem {
+    width: 52px;
+    height: 57px;
+    filter: drop-shadow(0 0 9px #efbd43);
+  }
+  .boot h3 {
+    margin-top: 14px;
+    font:
+      800 54px/1 'Alegreya',
+      Georgia,
+      serif;
+    color: #e8ecf1;
+  }
+  .boot h3::first-letter {
+    font-family: 'Berkshire Swash', Georgia, serif;
+    font-weight: 400;
+  }
+  .boot .what,
+  .boot .count {
+    color: #a3b3c7;
+  }
+  .boot .bar {
+    background: #121620;
+    box-shadow: inset 0 0 0 1px #3c424f;
+  }
+  .boot .bar i {
+    background: linear-gradient(90deg, #5466a0, #8794c0);
+  }
+  .boot .open {
+    border: 2px solid #c18500;
+    border-radius: 2px;
+    background: radial-gradient(89% 133% at 50% 92%, #0000 30%, #000), #2f1f0d;
+    box-shadow: 0 10px 26px -8px #c1850099;
+    color: #e8ecf1;
+  }
+  /* Brilliant: white, calm, and the solid you're filling */
+  .bri {
+    --off: #dfe6ff;
+    --off2: #cfd9ff;
+    --off-line: #fff;
+    --edge: #456dff;
+    background: #fff;
+    color: #000;
+    border-radius: 24px;
+    font-family: 'Onest', system-ui, sans-serif;
+  }
+  .bri .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 138px;
+    gap: 6px 14px;
+    align-items: center;
+  }
+  .bri .shape {
+    width: 138px;
+    height: 138px;
+    grid-row: span 2;
+  }
+  .bri h3 {
+    align-self: end;
+    font:
+      700 44px/1.05 'Onest',
+      system-ui,
+      sans-serif;
+    letter-spacing: -0.025em;
+  }
+  .bri .top .what {
+    align-self: start;
+  }
+  .bri .what,
+  .bri .count {
+    color: #0009;
+  }
+  .bri .bar {
+    background: #eceef3;
+  }
+  .bri .bar i {
+    background: var(--edge);
+  }
+  .bri.programming {
+    --off: #ebe0ff;
+    --off2: #ddcbff;
+    --edge: #874de5;
+  }
+  .bri.data {
+    --off: #ffe8d2;
+    --off2: #ffd9b5;
+    --edge: #e77a16;
+  }
+  .bri.science {
+    --off: #fdf1c9;
+    --off2: #fae5a0;
+    --edge: #d7a613;
+  }
+  .bri .open {
+    background: #12873a;
+    color: #fff;
+    border-radius: 54px;
+  }
+  .bri .open:focus-visible {
+    outline-color: #456dff;
+  }
+  /* Deepstash: books on a shelf */
+  .deep {
+    background: #f6b7c6;
+    color: #2a1218;
+    border-radius: 12px;
+  }
+  .deep .books {
+    display: flex;
+    align-items: end;
+    gap: 3px;
+    height: 92px;
+    margin: -6px -4px 6px;
+    padding: 0 10px 12px;
+    background: linear-gradient(#0000 80px, #1c5140 80px);
+  }
+  .deep .books i {
+    border-radius: 3px 3px 0 0;
+    background-image: linear-gradient(90deg, #0002 0 3px, #0000 3px);
+  }
+  .deep .books i.lean {
+    transform: rotate(9deg);
+    transform-origin: 0 100%;
+    margin-left: 9px;
+  }
+  .deep h3 {
+    font:
+      400 46px/1 'Young Serif',
+      Georgia,
+      serif;
+    letter-spacing: -0.02em;
+  }
+  .deep .bar {
+    background: #fbe3e9;
+  }
+  .deep .bar i {
+    background: #1c5140;
+  }
+  .deep .open {
+    background: #1c5140;
+    color: #fff;
+    border-radius: 7px;
+  }
   footer {
     margin-top: 36px;
     font-size: 14px;
@@ -292,8 +482,13 @@
   }
 
   @media (max-width: 900px) {
-    .shelf {
+    .shelf,
+    .three {
       grid-template-columns: 1fr 1fr;
+    }
+    .three .show:last-child {
+      grid-column: 1/-1;
+      min-height: 0;
     }
   }
   @media (max-width: 600px) {
@@ -303,7 +498,8 @@
     header {
       padding: 34px 0 20px;
     }
-    .shelf {
+    .shelf,
+    .three {
       grid-template-columns: 1fr;
     }
     .show {
@@ -312,17 +508,62 @@
     .show .next {
       margin-top: 10px;
     }
-    .conan h2 {
+    .conan h3 {
       font-size: 38px;
     }
-    .onepace h2 {
+    .onepace h3 {
       font-size: 40px;
     }
     .onepace {
       box-shadow: 4px 4px 0 #0e2f44;
     }
-    .marvel h2 {
+    .marvel h3 {
       font-size: 38px;
+    }
+    .group {
+      font-size: 26px;
+    }
+    .boot h3 {
+      font-size: 46px;
+    }
+    .bri h3 {
+      font-size: 34px;
+    }
+    .bri .top {
+      grid-template-columns: minmax(0, 1fr) 112px;
+    }
+    .bri .shape {
+      width: 112px;
+      height: 112px;
+    }
+    .deep h3 {
+      font-size: 40px;
+    }
+  }
+  @media (min-width: 601px) and (max-width: 900px) {
+    .bri h3 {
+      font-size: 32px;
+    }
+    .bri .top {
+      grid-template-columns: minmax(0, 1fr) 116px;
+    }
+    .bri .shape {
+      width: 116px;
+      height: 116px;
+    }
+  }
+  @media (max-width: 380px) {
+    .bri h3 {
+      font-size: 29px;
+    }
+    .boot h3 {
+      font-size: 42px;
+    }
+    .deep .books i:nth-child(n + 9) {
+      display: none;
+    }
+    .deep h3 {
+      font-size: 34px;
     }
   }
 }

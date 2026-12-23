@@ -2,6 +2,7 @@ import { act, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { writeStored } from '../shared/storage'
+import { deepstashList } from '../lists/deepstash/state'
 import { englishList } from '../lists/english/state'
 import HomePage from './HomePage'
 
@@ -21,7 +22,7 @@ describe('the home page', () => {
     expect(screen.getByRole('link', { name: 'Open Conan Pace' })).toHaveAttribute('href', '/conan-pace')
     expect(screen.getByRole('link', { name: 'Open One Pace Log' })).toHaveAttribute('href', '/one-pace-log')
     expect(screen.getByRole('link', { name: 'Open Marvel Pace' })).toHaveAttribute('href', '/marvel-pace')
-    expect(screen.getAllByText('Nothing ticked yet.')).toHaveLength(4)
+    expect(screen.getAllByText('Nothing ticked yet.')).toHaveLength(7)
   })
 
   it('updates a card when ticks arrive from the account', () => {
@@ -73,6 +74,42 @@ describe('the home page', () => {
     const title = screen.getByRole('heading', { name: 'English Log' })
     expect(title.parentElement).toHaveClass('sign')
     expect(title.closest('article')).toHaveClass('english')
+  })
+
+  it('has my watch lists and my learning lists, each card with its own link', () => {
+    renderHome()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("What I'm watching and learning")
+    const groups = screen.getAllByRole('heading', { level: 2 })
+    expect(groups.map((h) => h.textContent)).toEqual(['Watching', 'Learning'])
+    for (const [name, path] of [
+      ['Boot.dev Log', '/bootdev-log'],
+      ['Brilliant Log', '/brilliant-log'],
+      ['Deepstash Log', '/deepstash-log'],
+    ])
+      expect(screen.getByRole('link', { name: `Open ${name}` })).toHaveAttribute('href', path)
+  })
+
+  it("shows what's next in the Boot.dev Log", () => {
+    localStorage.setItem('bootdev-log-v1', JSON.stringify({ watched: ['learn-python-beginners/introduction'] }))
+    renderHome()
+    expect(screen.getByText('Learn Python for Beginners, chapter 2: Variables')).toBeInTheDocument()
+    expect(screen.getByText('1 of 195 chapters and projects done')).toBeInTheDocument()
+  })
+
+  it("shows what's next in the Brilliant Log", () => {
+    localStorage.setItem('brilliant-log-v1', JSON.stringify({ watched: ['thinking-in-python'], last: 'python' }))
+    renderHome()
+    expect(screen.getByText('Python, Functions in Python')).toBeInTheDocument()
+    expect(screen.getByText('1 of 68 courses finished')).toBeInTheDocument()
+  })
+
+  it("shows the book I'm reading, before any is finished", () => {
+    const { id } = deepstashList.books.find((b) => b.name === 'Deep Work')!
+    localStorage.setItem('deepstash-log-v1', JSON.stringify({ reading: [id], last: id }))
+    renderHome()
+    expect(screen.getByText('Reading now')).toBeInTheDocument()
+    expect(screen.getByText('Deep Work')).toBeInTheDocument()
+    expect(screen.getByText('0 of 31 books finished')).toBeInTheDocument()
   })
 
   it('does not say all done after one finished movie in the English Log', () => {

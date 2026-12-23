@@ -145,9 +145,12 @@ describe('what is stored', () => {
   })
 
   it('makes the home page card', () => {
-    expect(deepstashSummary(emptyState)).toEqual({ reading: null, done: 0, total: 31 })
+    expect(deepstashSummary(emptyState)).toMatchObject({ reading: false, done: 0, total: 31 })
     const s = moveBook(moveBook(added(emptyState, 'The Hobbit'), RANGE, 'finished'), HABITS, 'reading')
-    expect(deepstashSummary(s)).toEqual({ reading: 'Atomic Habits', done: 1, total: 32 })
+    expect(deepstashSummary(s)).toEqual({ reading: true, next: 'Atomic Habits', done: 1, total: 32 })
+    expect(deepstashSummary(moveBook(s, HABITS, 'finished')).next).toBe('Take a book from the shelf')
+    const all = parseState({ finished: list.books.map((b) => b.id) })
+    expect(deepstashSummary(all)).toEqual({ reading: false, next: null, done: 31, total: 31 })
     expect(bookCount(s)).toBe(3)
   })
 })

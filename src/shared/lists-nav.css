@@ -16,7 +16,8 @@
 }
 .lists-nav span {
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 6px 18px;
 }
 .lists-nav [aria-current] {
   font-weight: 700;

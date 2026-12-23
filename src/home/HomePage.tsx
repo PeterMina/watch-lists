@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { Gem } from '../lists/bootdev/components/Gem'
+import { bootdevSummary, readBootdevState } from '../lists/bootdev/state'
+import { Shape } from '../lists/brilliant/components/Shape'
+import { brilliantSummary, readBrilliantState } from '../lists/brilliant/state'
 import { conanSummary, readConanState } from '../lists/conan/state'
+import { deepstashSummary, readDeepstashState } from '../lists/deepstash/state'
 import { englishSummary, readEnglishState } from '../lists/english/state'
 import { marvelSummary, readMarvelState } from '../lists/marvel/state'
 import { onePaceSummary, readOnePaceState, type ListSummary } from '../lists/one-pace/state'
@@ -18,6 +23,9 @@ function useSummaries() {
     onePace: onePaceSummary(readOnePaceState()),
     marvel: marvelSummary(readMarvelState()),
     english: englishSummary(readEnglishState()),
+    bootdev: bootdevSummary(readBootdevState()),
+    brilliant: brilliantSummary(readBrilliantState()),
+    deepstash: deepstashSummary(readDeepstashState()),
   })
   const [summaries, setSummaries] = useState(read)
   useEffect(() => {
@@ -32,8 +40,17 @@ function useSummaries() {
   return summaries
 }
 
-function Progress({ s, unit }: { s: ListSummary; unit?: string }) {
-  if (!s.done) {
+interface ProgressProps {
+  s: ListSummary
+  /** What the numbers count: "episodes watched" */
+  unit: string
+  /** You did something here already. Usually: something is ticked. */
+  started?: boolean
+  label?: string
+}
+
+function Progress({ s, unit, started = s.done > 0, label = 'Next up' }: ProgressProps) {
+  if (!started) {
     return (
       <>
         <p className="next">Nothing ticked yet.</p>
@@ -47,12 +64,11 @@ function Progress({ s, unit }: { s: ListSummary; unit?: string }) {
   return (
     <>
       <p className="next">
-        <b>{s.next ? 'Next up' : 'All done'}</b>
+        <b>{s.next ? label : 'All done'}</b>
         {s.next ?? 'Everything in the list is ticked.'}
       </p>
       <p className="count">
-        {s.done} of {s.total}
-        {unit ? ` ${unit}` : ''} watched
+        {s.done} of {s.total} {unit}
       </p>
       <div className="bar" aria-hidden="true">
         <i style={{ width: `${((100 * s.done) / s.total).toFixed(1)}%` }} />
@@ -61,10 +77,24 @@ function Progress({ s, unit }: { s: ListSummary; unit?: string }) {
   )
 }
 
-/** "What I'm watching": a card for every list, showing where you are in it. */
+/** The books on the Deepstash card: colour, width and height. The eighth one leans. */
+const BOOKS: [string, number, number][] = [
+  ['#1d2f6f', 22, 66],
+  ['#d6402b', 30, 58],
+  ['#fff6e4', 18, 74],
+  ['#0f7a6c', 26, 62],
+  ['#ffb52e', 20, 70],
+  ['#5b2a86', 28, 55],
+  ['#2a1218', 18, 66],
+  ['#8fd0ee', 24, 72],
+  ['#d6402b', 18, 60],
+  ['#fff6e4', 26, 68],
+]
+
+/** A card for every list, showing where you are in it: what I watch, and what I learn. */
 export default function HomePage() {
-  usePageSetup("What I'm watching", '#e3e7eb')
-  const { conan, onePace, marvel, english } = useSummaries()
+  usePageSetup("What I'm watching and learning", '#e3e7eb')
+  const { conan, onePace, marvel, english, bootdev, brilliant, deepstash } = useSummaries()
   const { signedIn } = useSync()
 
   return (
@@ -72,52 +102,106 @@ export default function HomePage() {
       <div className="wrap">
         <AccountBar />
         <header>
-          <h1>What I'm watching</h1>
-          <p className="lede">
-            My watch lists in one place. Each card shows where I am. Open a list to tick what I've watched.
-          </p>
+          <h1>What I'm watching and learning</h1>
+          <p className="lede">My lists in one place. Each card shows where I am. Open a list to tick what I've done.</p>
         </header>
 
-        <main className="shelf">
-          <article className="show conan">
-            <h2>Conan Pace</h2>
-            <p className="what">The Black Organization story of Detective Conan, in order.</p>
-            <Progress s={conan} unit="episodes" />
-            <Link className="open" to="/conan-pace">
-              Open Conan Pace
-            </Link>
-          </article>
+        <main>
+          <h2 className="group">Watching</h2>
+          <div className="shelf three">
+            <article className="show conan">
+              <h3>Conan Pace</h3>
+              <p className="what">The Black Organization story of Detective Conan, in order.</p>
+              <Progress s={conan} unit="episodes watched" />
+              <Link className="open" to="/conan-pace">
+                Open Conan Pace
+              </Link>
+            </article>
 
-          <article className="show onepace">
-            <h2>
-              One Pace <span>Log</span>
-            </h2>
-            <p className="what">Every One Pace part of One Piece, in order.</p>
-            <Progress s={onePace} />
-            <Link className="open" to="/one-pace-log">
-              Open One Pace Log
-            </Link>
-          </article>
+            <article className="show onepace">
+              <h3>
+                One Pace <span>Log</span>
+              </h3>
+              <p className="what">Every One Pace part of One Piece, in order.</p>
+              <Progress s={onePace} unit="watched" />
+              <Link className="open" to="/one-pace-log">
+                Open One Pace Log
+              </Link>
+            </article>
 
-          <article className="show marvel">
-            <h2>Marvel Pace</h2>
-            <p className="what">Every Marvel Studios movie and show, in order.</p>
-            <Progress s={marvel} />
-            <Link className="open" to="/marvel-pace">
-              Open Marvel Pace
-            </Link>
-          </article>
+            <article className="show marvel">
+              <h3>Marvel Pace</h3>
+              <p className="what">Every Marvel Studios movie and show, in order.</p>
+              <Progress s={marvel} unit="watched" />
+              <Link className="open" to="/marvel-pace">
+                Open Marvel Pace
+              </Link>
+            </article>
+          </div>
+          <h2 className="group">Learning</h2>
+          <div className="shelf">
+            <article className="show english">
+              <div className="sign">
+                <h3>English Log</h3>
+              </div>
+              <p className="what">RealLife English lessons, by movie and series.</p>
+              <Progress s={english} unit="lessons watched" />
+              <Link className="open" to="/english-log">
+                Open English Log
+              </Link>
+            </article>
 
-          <article className="show english">
-            <div className="sign">
-              <h2>English Log</h2>
-            </div>
-            <p className="what">RealLife English lessons, by movie and series.</p>
-            <Progress s={english} unit="lessons" />
-            <Link className="open" to="/english-log">
-              Open English Log
-            </Link>
-          </article>
+            <article className="show boot">
+              <div className="stops" aria-hidden="true">
+                {bootdev.fills.map((fill, i) => (
+                  <span key={i} className={i === bootdev.at ? 'now' : undefined}>
+                    <Gem fill={fill} />
+                  </span>
+                ))}
+              </div>
+              <h3>Boot.dev Log</h3>
+              <p className="what">The Backend path with Python and Go, in order.</p>
+              <Progress s={bootdev} unit="chapters and projects done" />
+              <Link className="open" to="/bootdev-log">
+                Open Boot.dev Log
+              </Link>
+            </article>
+
+            <article className={`show bri ${brilliant.subject.toLowerCase()}`}>
+              <div className="top">
+                <h3>Brilliant Log</h3>
+                <Shape faces={brilliant.faces} subject={brilliant.subject} />
+                <p className="what">Brilliant's courses, one shape for each learning path.</p>
+              </div>
+              <Progress s={brilliant} unit="courses finished" />
+              <Link className="open" to="/brilliant-log">
+                Open Brilliant Log
+              </Link>
+            </article>
+
+            <article className="show deep">
+              <div className="books" aria-hidden="true">
+                {BOOKS.map(([color, width, height], i) => (
+                  <i
+                    key={i}
+                    className={i === 7 ? 'lean' : undefined}
+                    style={{ width, height, backgroundColor: color }}
+                  />
+                ))}
+              </div>
+              <h3>Deepstash Log</h3>
+              <p className="what">Books from Deepstash, on my own shelf.</p>
+              <Progress
+                s={deepstash}
+                unit="books finished"
+                started={deepstash.reading || deepstash.done > 0}
+                label={deepstash.reading ? 'Reading now' : 'Next up'}
+              />
+              <Link className="open" to="/deepstash-log">
+                Open Deepstash Log
+              </Link>
+            </article>
+          </div>
         </main>
 
         <footer>

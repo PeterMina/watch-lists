@@ -68,11 +68,12 @@ export function readFile(fileName: string, text: string) {
   return r.ok ? { ...r, count: r.ids.length, state: r.switches } : r
 }
 
-/** For the home page card: the book in front, and how many are finished. */
+/** For the home page card: the book in front (or what to do), and how many are finished. */
 export function deepstashSummary(state: DeepstashState) {
   const { reading, shelf, finished } = places(deepstashList, state)
   return {
-    reading: reading[0]?.name ?? null,
+    reading: reading.length > 0,
+    next: reading[0]?.name ?? (shelf.length ? 'Take a book from the shelf' : null),
     done: finished.length,
     total: reading.length + shelf.length + finished.length,
   }

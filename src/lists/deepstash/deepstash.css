@@ -1,0 +1,342 @@
+/* Deepstash Log: my own bookshelf. Books stand on green shelves on a pink wall, the one you're reading lies open on
+   top of the others, and a finished one gets a white band. Everything is scoped to the page. */
+.deep-page {
+  --accent: #c9341f;
+  --ink: #2a1218;
+  --shelf: #1c5140;
+  --serif: 'Young Serif', Georgia, serif;
+  min-height: 100vh;
+  background: #f6b7c6;
+  color: var(--ink);
+  font:
+    400 17px/1.5 'Figtree',
+    system-ui,
+    sans-serif;
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  .wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 28px 70px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 26px 50px;
+    align-items: center;
+    padding: 34px 0 50px;
+  }
+  h1 {
+    margin: 0;
+    font: 400 clamp(54px, 7.4vw, 96px)/0.95 var(--serif);
+    letter-spacing: -0.02em;
+  }
+  .hero > div > p {
+    margin: 18px 0 0;
+    max-width: 400px;
+    font-size: 18px;
+  }
+  .stack {
+    position: relative;
+    margin: 14px 16px 14px 0;
+  }
+  .stack::before,
+  .stack::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+  }
+  .stack::before {
+    transform: rotate(3.2deg) translate(9px, 5px);
+    background: #ffd98a;
+  }
+  .stack::after {
+    transform: rotate(-1.8deg) translate(-3px, 5px);
+    background: #bfe3d4;
+  }
+  .card {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 22px;
+    padding: 24px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+  }
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 186px;
+    padding: 12px 10px 12px 18px;
+    border-radius: 3px 7px 7px 3px;
+    background: linear-gradient(90deg, #0003 0 7px, #0000 7px) var(--c);
+    color: var(--t);
+    font: 400 18px/1.12 var(--serif);
+    overflow-wrap: anywhere;
+  }
+  .cover small {
+    font:
+      500 12px/1.25 'Figtree',
+      sans-serif;
+  }
+  .card h2 {
+    margin: 0;
+    font: 400 29px/1.12 var(--serif);
+  }
+  .card p {
+    margin: 6px 0 0;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .btn {
+    display: inline-block;
+    border: 2px solid var(--ink);
+    border-radius: 7px;
+    background: none;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .btn.main {
+    background: var(--shelf);
+    border-color: var(--shelf);
+    color: #fff;
+  }
+  .also {
+    position: relative;
+    z-index: 1;
+    list-style: none;
+    margin: 26px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .also button {
+    border: 0;
+    background: none;
+    padding: 2px 0;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    font-weight: 700;
+  }
+  .row-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin: 0 0 4px;
+  }
+  .row-title h2 {
+    margin: 0;
+    font: 400 36px/1.1 var(--serif);
+  }
+  .row-title p {
+    margin: 0;
+  }
+  .shelf {
+    --h: 250px;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    column-gap: 4px;
+    margin: 0 0 44px;
+    padding: 0 14px;
+    min-height: calc(var(--h) + 16px);
+    background: repeating-linear-gradient(
+      #0000 0 var(--h),
+      var(--shelf) var(--h) calc(var(--h) + 13px),
+      #123a2d calc(var(--h) + 13px) calc(var(--h) + 16px)
+    );
+  }
+  .slot {
+    display: flex;
+    align-items: end;
+    height: calc(var(--h) + 16px);
+    padding-bottom: 16px;
+  }
+  .spine {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--w);
+    height: var(--bh);
+    border: 0;
+    border-radius: 4px 4px 0 0;
+    padding: 12px 4px;
+    background: linear-gradient(90deg, #0002 0 4px, #0000 4px calc(100% - 4px), #0002 calc(100% - 4px)) var(--c);
+    color: var(--t);
+    font: 400 16px/1.12 var(--serif);
+    transition: transform 0.16s ease-out;
+  }
+  .spine span {
+    writing-mode: vertical-rl;
+    max-height: 100%;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .spine:hover,
+  .spine[aria-expanded='true'] {
+    transform: translateY(-10px);
+  }
+  .done .spine {
+    box-shadow:
+      inset 0 -20px 0 #fff,
+      inset 0 -24px 0 var(--ink);
+  }
+  .pop {
+    position: absolute;
+    z-index: 3;
+    width: 300px;
+    padding: 18px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+  }
+  .pop h3 {
+    margin: 0;
+    font: 400 23px/1.15 var(--serif);
+  }
+  .pop p {
+    margin: 4px 0 0;
+  }
+  .pop .acts {
+    margin-top: 12px;
+  }
+  .card .now {
+    margin: 0 0 4px;
+    font-weight: 700;
+  }
+  .pop .remove {
+    border: 0;
+    padding: 0;
+    background: none;
+    text-decoration: underline;
+  }
+  .pop a,
+  .pop .remove {
+    display: inline-block;
+    margin-top: 12px;
+    color: inherit;
+    font-weight: 700;
+  }
+  .add {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 10px 50px;
+    align-items: center;
+    padding: 26px 28px;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    background: #fbd9e1;
+  }
+  .add h2 {
+    margin: 0;
+    font: 400 28px/1.15 var(--serif);
+  }
+  .add p {
+    margin: 4px 0 0;
+  }
+  .add form {
+    display: flex;
+    gap: 10px;
+  }
+  .add input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 2px solid var(--ink);
+    border-radius: 7px;
+    background: #fff;
+    font: inherit;
+    color: inherit;
+  }
+  .none {
+    align-self: end;
+    margin: 0;
+    padding: 0 6px 32px;
+  }
+  .shelf.empty {
+    --h: 110px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spine {
+      transition: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .hero,
+    .add {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .wrap {
+      padding: 0 14px 44px;
+    }
+    .hero {
+      padding: 20px 0 38px;
+    }
+    .card {
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 14px;
+      padding: 16px;
+    }
+    .cover {
+      min-height: 138px;
+      font-size: 14px;
+      padding: 9px 6px 9px 13px;
+    }
+    .card h2 {
+      font-size: 23px;
+    }
+    .shelf {
+      --h: 246px;
+      padding: 0 8px;
+    }
+    .add {
+      padding: 18px;
+    }
+  }
+
+  .lists-nav {
+    border-bottom: 0;
+  }
+  .sync-line {
+    opacity: 1;
+  }
+  .sync-line.saved::before {
+    color: var(--shelf);
+  }
+  .sync-line.offline::before {
+    color: #8a4b00;
+  }
+  .sync-line.error {
+    color: #8a1710;
+  }
+  .log-footer {
+    margin-top: 44px;
+    font-size: 15px;
+  }
+}

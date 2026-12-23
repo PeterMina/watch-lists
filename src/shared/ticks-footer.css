@@ -1,0 +1,21 @@
+/* Save, load and clear, at the bottom of a list. Each page brings its own colors. */
+.ticks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.ticks-actions button {
+  border: 0;
+  padding: 6px 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ticks-msg {
+  min-height: 1.5em;
+  margin: 8px 0;
+}
+.log-footer .made {
+  max-width: 75ch;
+  margin: 0 0 8px;
+}
