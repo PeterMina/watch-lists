@@ -43,6 +43,9 @@ describe('the English Log page', () => {
     expect(screen.queryByRole('list', { name: /lessons/ })).toBeNull()
     expect(screen.getByRole('heading', { level: 2, name: 'More than one lesson' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: 'One lesson' })).toBeInTheDocument()
+    expect(
+      screen.getByText(/Shorts, and videos that aren't about one movie or series, are left out/),
+    ).toBeInTheDocument()
   })
 
   it('opens a movie, ticks a lesson and shows the next one', () => {

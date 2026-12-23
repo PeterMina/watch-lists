@@ -63,7 +63,7 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 
 ### Tests
 
-Vitest and Testing Library, 279 tests, plus 11 for the security rules:
+Vitest and Testing Library, 280 tests, plus 11 for the security rules:
 
 - Both lists started as single HTML files. Each list's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.
@@ -91,6 +91,6 @@ To switch on "Sign in with Google", put the Firebase web app's settings in `.env
 - Arc places for the movies, TV specials and filler come from the [One Piece Wiki](https://onepiece.fandom.com/wiki/Story_Arcs). Each card says where its place comes from.
 - Conan Pace's cases, movies and notes come from Detective Conan World, Anime Filler List, fan votes and the other sources listed on the page itself.
 - Marvel Pace's dates, running times and episode counts come from Wikipedia's lists of Marvel movies and shows and each title's page (23 December 2026), and five short films' running times from TMDB. Story order is Marvel.com's "See the Complete MCU Timeline on Disney+" (22 October 2026). The phase notes are my own, with no spoilers, and the list uses no Marvel logos, posters or pictures.
-- English Log's lessons, lengths and dates come from RealLife English's YouTube channel, [Learn English With TV Series](https://www.youtube.com/@LearnEnglishWithTVSeries) (23 December 2026). I grouped them by movie and series myself. Podcasts, songs and Shorts are left out, and 58 lessons have no date yet.
+- English Log's lessons, lengths and dates come from RealLife English's YouTube channel, [Learn English With TV Series](https://www.youtube.com/@LearnEnglishWithTVSeries) (23 December 2026). I grouped them by movie and series myself. Shorts, and videos that aren't about one movie or series, are left out, and 58 lessons have no date yet.
 
 This is a personal project. It isn't connected to One Pace, Toei Animation, Shueisha, TMS Entertainment, Shogakukan, Marvel Studios, Disney, RealLife English, Netflix or any streaming service, and the only videos it links to are RealLife English's own, on YouTube.

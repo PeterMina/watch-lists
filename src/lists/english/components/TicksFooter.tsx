@@ -68,7 +68,7 @@ export function TicksFooter({ state, setState }: Props) {
       </p>
       <p className="made">
         The lessons are RealLife English's own videos, from their YouTube channel Learn English With TV Series, as of{' '}
-        {longDay(englishList.checked)}. Podcasts, songs and Shorts aren't in the list.
+        {longDay(englishList.checked)}. Shorts, and videos that aren't about one movie or series, are left out.
       </p>
       <p className="made">
         Made by Peter Mina in December 2026. Not connected to RealLife English, YouTube or any studio.

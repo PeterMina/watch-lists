@@ -68,7 +68,7 @@ export const videoLink = (l: Lesson) => `https://www.youtube.com/watch?v=${l.id}
 /** "Pokémon & the Café" -> ["pokemon", "and", "the", "cafe"] */
 function wordsOf(text: string): string[] {
   const plain = text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/&/g, ' and ').replace(/['’.]/g, '')
-  return plain.match(/[a-z0-9]+/g) ?? []
+  return plain.match(/[\p{L}\p{N}]+/gu) ?? []
 }
 
 /** The same, plus "spiderman" for "Spider-Man". */

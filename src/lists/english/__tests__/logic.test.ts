@@ -112,6 +112,14 @@ describe('search', () => {
     })
   })
 
+  it('a search in other letters finds nothing, instead of showing the whole list', () => {
+    expect(find('كونغ فو')).toEqual({
+      found: 'none',
+      names: [],
+      text: 'No “كونغ فو” lesson found on RealLife’s YouTube channel.',
+    })
+  })
+
   it('says so when the filter hides what was typed', () => {
     expect(find('spider', 'series')).toEqual({
       found: 'elsewhere',
