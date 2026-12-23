@@ -11,15 +11,13 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 - **One Pace Log**: every part of One Pace (a fan edit of the One Piece anime that cuts the filler and the slow bits), in order. It has 576 items, about 267 hours. The movies, TV specials and filler arcs are there too, as optional cards you can turn on.
 - **Conan Pace**: the Black Organization story of Detective Conan, in order, without the filler. It has 348 episodes in 170 cases, plus 156 movies, OVAs, specials and spin-offs, each placed where it came out. Tags choose what shows: main story, Kaitou Kid, Heiji and Kazuha, fan favorites and more.
 - **Marvel Pace**: every Marvel Studios movie and live-action show, in release order or in Marvel's own story order. It has 134 titles. Switches add the animated shows, the short films and specials, the Marvel TV and Netflix shows, the Fox X-Men movies and Sony's Spider-Man movies. Titles that aren't out yet show with their date, without a tick box.
-- **English Log**: RealLife English's lessons, grouped by the movie or series they use. It has 444 lessons from 217 movies and series, so I can pick one, like Kung Fu Panda, and watch all its lessons. Each lesson links to RealLife's own video on YouTube, and to their app when they give a link.
+- **English Log**: RealLife English's lessons, grouped by the movie or series they use. It has 444 lessons from 217 movies and series, so I can pick one, like Kung Fu Panda, and watch all its lessons. It looks like a cinema: a lit sign says what's next, and every movie, series and lesson has its own cover from YouTube. Each lesson links to RealLife's own video on YouTube, and to their app when they give a link.
 
-![One Pace Log: the next part, a compass whose needle follows your progress, and a stop for every arc](docs/screenshots/one-pace-log.jpg)
+![One Pace Log: a sailing ship at sunset, the next part, and a compass whose needle follows your progress](docs/screenshots/one-pace-log.jpg)
 
-![Conan Pace: progress in a capsule, the tag buttons, and a stop for every arc](docs/screenshots/conan-pace.jpg)
+![Conan Pace: Tokyo Tower at night, progress in a capsule, and the tag buttons](docs/screenshots/conan-pace.jpg)
 
-![Marvel Pace: a title printed like an old comic, progress, Next up, a dot for every title, and the switches](docs/screenshots/marvel-pace.jpg)
-
-![English Log: a screenplay title page, Next up with a link to the lesson, and the search box over the list](docs/screenshots/english-log.jpg)
+![Marvel Pace: New York cut into comic panels, progress, Next up, and a dot for every title](docs/screenshots/marvel-pace.jpg)
 
 ## What it does
 
@@ -29,6 +27,7 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 - **Tags** (Conan Pace). A case shows if any of its tags is on. "No movies" hides every extra, and Movies, OVAs, Specials and Spin-offs choose which kinds show.
 - **Two orders** (Marvel Pace). Release order groups the titles by phase. Story order follows Marvel's official timeline, and the titles it leaves out come last.
 - **Switches** (Marvel Pace). Each group of titles has a switch, and "Turn all on" shows everything that's out.
+- **Watching now, and Watched** (English Log). A movie or series I start goes to the top, with how far I am and which lesson is next. When every lesson is ticked it becomes a cinema ticket in the Watched tab. One that's open stays where it is until I close it, so a wrong tick is easy to undo.
 - **Search and filters** (English Log). Type a movie, a series or a word from a lesson, or pick Movies, Series, Marvel or Disney. When there's no lesson for what you typed, it says so and shows the close ones. Next up stays with the movie or series you ticked last until it's finished.
 - **Catch up fast** (One Pace Log). "I've watched up to" ticks everything up to the part you pick.
 - **Your ticks stay yours.** They're saved in your own browser (localStorage), and the site works fully without an account. "Save my ticks to a file" and "Load ticks from a file" move them to another browser.
@@ -46,11 +45,6 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
   <img src="docs/screenshots/marvel-pace-phone.jpg" alt="Marvel Pace on a phone" width="30%">
 </p>
 
-<p>
-  <img src="docs/screenshots/english-log-list.jpg" alt="English Log: each movie and series on its own colored page, with Kung Fu Panda open and two of its lessons ticked in red pencil" width="62%">
-  <img src="docs/screenshots/english-log-phone.jpg" alt="English Log on a phone" width="30%">
-</p>
-
 ## How it's built
 
 - **React 19 + TypeScript**, built with **Vite**, with **React Router** for the pages.
@@ -63,12 +57,12 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 
 ### Tests
 
-Vitest and Testing Library, 309 tests, plus 11 for the security rules:
+Vitest and Testing Library, 330 tests, plus 11 for the security rules:
 
 - Both lists started as single HTML files. Each list's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.
-- English Log's tests check search, Next up and every text on a small made-up list, and check the real list: 444 lessons, each once, good video links, and no two lessons that look the same.
-- Page tests draw each whole list and click through it: ticking, searching, the switches and tags, story order, "I've watched up to", clearing, and saving and loading a ticks file (including one in the old page's format).
+- English Log's tests check search, Next up, the shelves (Watching now, to pick from, Watched) and every text on a small made-up list, and check the real list: 444 lessons, each once, good video links, and no two lessons that look the same.
+- Page tests draw each whole list and click through it: ticking, searching, a movie changing shelves without the page moving under your finger, the switches and tags, story order, "I've watched up to", clearing, and saving and loading a ticks file (including one in the old page's format).
 - Sync's tests use a pretend account that works like the server: the first sign-in on an empty device, a new account, both sides different, a connection that fails (nothing may change), changes from another device, another device writing at the same moment, an old copy arriving late, a tab closing before the account answers, two tabs, going offline and back, a refused save, signing out, what a Clear does to the account (asked on every list's page), and only a new account that isn't mine ever being deleted. The merge has its own tests for every list's ticks and settings.
 - The security rules tests run in Firebase's emulator on GitHub (it needs Java): `npx firebase-tools emulators:exec --only firestore --project demo-watch-lists "npx vitest run --config vitest.rules.config.ts"`.
 
@@ -90,7 +84,12 @@ To switch on "Sign in with Google", put the Firebase web app's settings in `.env
 - One Pace's part names, numbers and lengths are from One Pace's own watch page (21 December 2026). Only those facts are kept: no write-ups, pictures or video links.
 - Arc places for the movies, TV specials and filler come from the [One Piece Wiki](https://onepiece.fandom.com/wiki/Story_Arcs). Each card says where its place comes from.
 - Conan Pace's cases, movies and notes come from Detective Conan World, Anime Filler List, fan votes and the other sources listed on the page itself.
-- Marvel Pace's dates, running times and episode counts come from Wikipedia's lists of Marvel movies and shows and each title's page (23 December 2026), and five short films' running times from TMDB. Story order is Marvel.com's "See the Complete MCU Timeline on Disney+" (22 October 2026). The phase notes are my own, with no spoilers, and the list uses no Marvel logos, posters or pictures.
+- Marvel Pace's dates, running times and episode counts come from Wikipedia's lists of Marvel movies and shows and each title's page (23 December 2026), and five short films' running times from TMDB. Story order is Marvel.com's "See the Complete MCU Timeline on Disney+" (22 October 2026). The phase notes are my own, with no spoilers, and the list uses no Marvel logos, posters or official pictures.
 - English Log's lessons, lengths and dates come from RealLife English's YouTube channel, [Learn English With TV Series](https://www.youtube.com/@LearnEnglishWithTVSeries) (23 December 2026). I grouped them by movie and series myself. Shorts, and videos that aren't about one movie or series, are left out, and 58 lessons have no date yet.
+
+## Pictures
+
+- The three theme photos are free to use under the [Unsplash License](https://unsplash.com/license): [Tokyo Tower](https://unsplash.com/photos/eiffel-tower-paris-during-nighttime-qbAgdPVDD3Y) by Timo Volz, [the sailing ship](https://unsplash.com/photos/a-tall-ship-sails-on-the-ocean-at-sunset-NJCEGWjzA38) by Rafael Garcin and [New York](https://unsplash.com/photos/a-city-with-a-body-of-water-in-the-background-0FckORbGMhU) by Nadja Uzelac. Each page names its photographer.
+- English Log's covers are the lessons' own thumbnails. They load straight from YouTube (`i.ytimg.com`) while you look at the page, and no copy is kept here.
 
 This is a personal project. It isn't connected to One Pace, Toei Animation, Shueisha, TMS Entertainment, Shogakukan, Marvel Studios, Disney, RealLife English, Netflix or any streaming service, and the only videos it links to are RealLife English's own, on YouTube.
