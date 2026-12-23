@@ -1,0 +1,158 @@
+/* Sign-in bits. They take each page's own text colour, so they fit every list. */
+
+.sync-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sync-link:disabled {
+  cursor: default;
+  text-decoration: none;
+}
+.sync-link:focus-visible {
+  outline: 3px solid #f2c94c;
+  outline-offset: 2px;
+}
+
+.saved::before {
+  content: '\2713\00a0';
+  color: #2e7d4f;
+  font-weight: 700;
+}
+.offline::before {
+  content: '\25CF\00a0';
+  color: #b7791f;
+}
+.error,
+.not-owner {
+  color: #b3261e;
+}
+
+/* home page, top */
+.account-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px 14px;
+  padding-top: 18px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.account-bar .who {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.account-bar .who i {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-style: normal;
+  font-size: 13px;
+}
+
+/* home page, footer */
+.sign-in {
+  display: block;
+  margin-top: 6px;
+}
+.sign-in-msg {
+  display: block;
+  margin-top: 4px;
+}
+
+/* list pages, under the menu */
+.sync-line {
+  margin: 0;
+  padding: 8px 0 0;
+  text-align: right;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* "Which ticks should I keep?" */
+.keep-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(27 34 48 / 55%);
+}
+.keep {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: #fff;
+  color: #1b2230;
+  border-radius: 16px;
+  padding: 26px 26px 22px;
+  font:
+    15px/1.5 'Figtree',
+    system-ui,
+    sans-serif;
+  text-align: left;
+}
+.keep h2 {
+  margin: 0 0 6px;
+  font:
+    700 24px/1.2 'Figtree',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.keep p {
+  margin: 0 0 16px;
+  color: #566171;
+}
+.keep .pick {
+  display: block;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 12px 16px;
+  border: 2px solid #c3cad3;
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.keep .pick:hover,
+.keep .pick:focus-visible {
+  border-color: #1b2230;
+}
+.keep .pick:focus-visible {
+  outline: 3px solid #f2c94c;
+  outline-offset: 2px;
+}
+.keep .pick b {
+  display: block;
+  font-size: 16px;
+}
+.keep .pick span {
+  color: #566171;
+  font-size: 14px;
+}
+.keep .note {
+  margin: 6px 0 12px;
+  font-size: 13px;
+}
+.keep .sync-link {
+  font-size: 14px;
+  color: #566171;
+}

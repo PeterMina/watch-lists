@@ -6,6 +6,9 @@ import { marvelSummary, readMarvelState } from '../lists/marvel/state'
 import { onePaceSummary, readOnePaceState, type ListSummary } from '../lists/one-pace/state'
 import { onStored } from '../shared/storage'
 import { usePageSetup } from '../shared/usePageSetup'
+import { AccountBar } from '../sync/AccountBar'
+import { useSync } from '../sync/context'
+import { SignInLink } from '../sync/SignInLink'
 import './home.css'
 
 /** Reads every list's progress again when another tab, or the account, changes it. */
@@ -62,10 +65,12 @@ function Progress({ s, unit }: { s: ListSummary; unit?: string }) {
 export default function HomePage() {
   usePageSetup("What I'm watching", '#e3e7eb')
   const { conan, onePace, marvel, english } = useSummaries()
+  const { signedIn } = useSync()
 
   return (
     <div className="home-page">
       <div className="wrap">
+        <AccountBar />
         <header>
           <h1>What I'm watching</h1>
           <p className="lede">
@@ -123,7 +128,13 @@ export default function HomePage() {
           </article>
         </main>
 
-        <footer>Made by Peter Mina in December 2026. Your ticks are saved in your own browser and nowhere else.</footer>
+        <footer>
+          Made by Peter Mina in December 2026.{' '}
+          {signedIn
+            ? 'Your ticks are saved in this browser and in your account.'
+            : 'Your ticks are saved in your own browser.'}
+          <SignInLink />
+        </footer>
       </div>
     </div>
   )

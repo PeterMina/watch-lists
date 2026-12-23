@@ -3,6 +3,7 @@ import { downloadText, readTicksFile, replaceQuestion, savedMessage } from '../.
 import { isOptional, itemLabel, type Item, type OnePaceList } from '../model'
 import { SWITCH_NAMES, ticksFileOf, type OnePaceState } from '../state'
 import { upToArcLabel } from '../text'
+import { ALSO_IN_ACCOUNT, useSync } from '../../../sync/context'
 
 interface Props {
   list: OnePaceList
@@ -20,6 +21,7 @@ const SWITCHES = [
 
 /** The switches, "I've watched up to", and saving or loading ticks. */
 export function Controls({ list, state, setState, startItem }: Props) {
+  const { signedIn } = useSync()
   const mainArcs = list.arcs.filter((a) => !isOptional(a))
   const [upArc, setUpArc] = useState(() => startItem?.arc.slug ?? mainArcs[0].slug)
   const [upItem, setUpItem] = useState(() => startItem?.id ?? mainArcs[0].items[0].id)
@@ -44,7 +46,8 @@ export function Controls({ list, state, setState, startItem }: Props) {
   }
 
   const clearAll = () => {
-    if (window.confirm("Clear every tick? This can't be undone.")) setState((s) => ({ ...s, watched: new Set() }))
+    if (window.confirm("Clear every tick? This can't be undone." + (signedIn ? ALSO_IN_ACCOUNT : '')))
+      setState((s) => ({ ...s, watched: new Set() }))
   }
 
   const save = () => {

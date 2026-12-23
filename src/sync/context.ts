@@ -1,6 +1,9 @@
 import { createContext, useContext, useSyncExternalStore } from 'react'
 import type { SyncEngine, SyncView } from './engine'
 
+/** Added to "Clear" questions while signed in. */
+export const ALSO_IN_ACCOUNT = ' This also clears them in your account.'
+
 export const SyncContext = createContext<SyncEngine | null>(null)
 
 const OFF: SyncView = { status: 'off', user: null, conflict: null, message: '' }

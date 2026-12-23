@@ -74,7 +74,7 @@ export function Notes({ parts, arcs }: { parts: number; arcs: number }) {
             "Show filler" shows the filler arcs in grey, dotted cards. Tick the episodes you watch. They're counted
             apart ("Plus 3 filler episodes") and never change "Next up". Their names stay hidden until you reach them.
           </li>
-          <li>Your ticks are saved in this browser only, and nowhere else. Another browser or phone starts empty.</li>
+          <li>Your ticks are saved in this browser. Another browser or phone starts empty.</li>
           <li>
             To keep a copy, press "Save my ticks to a file". The file goes to your Downloads folder. "Load ticks from a
             file" brings them back, in this browser or another one. Loading replaces the ticks you have now, so the page

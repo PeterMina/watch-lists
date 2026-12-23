@@ -3,6 +3,7 @@ import { downloadText, readTicksFile, replaceQuestion, savedMessage } from '../.
 import type { ConanList } from '../model'
 import type { ConanState } from '../progress'
 import { readFileSettings, ticksFileOf } from '../state'
+import { ALSO_IN_ACCOUNT, useSync } from '../../../sync/context'
 
 interface Props {
   list: ConanList
@@ -12,6 +13,7 @@ interface Props {
 
 /** Save your ticks to a file, load them back (here or in another browser), or clear them. */
 export function TicksFooter({ list, state, setState }: Props) {
+  const { signedIn } = useSync()
   const [message, setMessage] = useState('')
   const fileInput = useRef<HTMLInputElement>(null)
 
@@ -33,7 +35,8 @@ export function TicksFooter({ list, state, setState }: Props) {
   }
 
   const clear = () => {
-    if (window.confirm('Clear all your ticks on this page?')) setState((s) => ({ ...s, watched: new Set() }))
+    if (window.confirm('Clear all your ticks on this page?' + (signedIn ? ALSO_IN_ACCOUNT : '')))
+      setState((s) => ({ ...s, watched: new Set() }))
   }
 
   return (

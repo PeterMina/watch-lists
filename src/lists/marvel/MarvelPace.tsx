@@ -85,7 +85,7 @@ export default function MarvelPace() {
             <p className="small">
               Tick each one when you've watched it, and the page keeps your place. Switches add the animated shows, the
               short films, the Marvel TV and Netflix shows, the Fox X-Men movies and Sony's Spider-Man movies. Your
-              ticks stay in this browser.
+              ticks are saved in this browser.
             </p>
           </div>
           <div aria-live="polite">

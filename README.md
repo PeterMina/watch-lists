@@ -31,7 +31,8 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 - **Switches** (Marvel Pace). Each group of titles has a switch, and "Turn all on" shows everything that's out.
 - **Add your own** (English Log). A movie, a series or RealLife lessons, with where you watch it. "Already watched some?" ticks everything up to the episode you type. Next up follows the thing you ticked last, and finished things move to their own group.
 - **Catch up fast** (One Pace Log). "I've watched up to" ticks everything up to the part you pick.
-- **Your ticks stay yours.** They're saved in your own browser (localStorage), with no account and no server. "Save my ticks to a file" and "Load ticks from a file" move them to another browser.
+- **Your ticks stay yours.** They're saved in your own browser (localStorage), and the site works fully without an account. "Save my ticks to a file" and "Load ticks from a file" move them to another browser.
+- **My ticks on every device.** I can sign in with Google to keep my own ticks the same on my phone and my laptop (Firebase Authentication and Cloud Firestore). The security rules let only my account read or write them, and the Firebase code loads only when someone signs in.
 - **Links to one part.** `/one-pace-log#skypiea-05` opens that arc and scrolls to the part, `/conan-pace#arc-5` jumps to an arc, and `/marvel-pace#phase-3` jumps to a phase.
 - Works on a phone.
 

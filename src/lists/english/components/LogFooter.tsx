@@ -3,6 +3,7 @@ import { plural } from '../../../shared/format'
 import { downloadText } from '../../../shared/ticksFile'
 import type { LogState } from '../model'
 import { emptyState, makeLogFile, readLogFile, replaceLogQuestion } from '../state'
+import { ALSO_IN_ACCOUNT, useSync } from '../../../sync/context'
 
 interface Props {
   state: LogState
@@ -11,6 +12,7 @@ interface Props {
 
 /** Save your log to a file, load it back (here or in another browser), or clear it. */
 export function LogFooter({ state, setState }: Props) {
+  const { signedIn } = useSync()
   const [message, setMessage] = useState('')
   const fileInput = useRef<HTMLInputElement>(null)
   const have = state.entries.length
@@ -32,7 +34,12 @@ export function LogFooter({ state, setState }: Props) {
 
   const clear = () => {
     if (!have) return setMessage('Your log is already empty.')
-    if (window.confirm(`Clear your whole log? This removes ${plural(have, 'thing')} and every tick.`)) {
+    if (
+      window.confirm(
+        `Clear your whole log? This removes ${plural(have, 'thing')} and every tick.` +
+          (signedIn ? ALSO_IN_ACCOUNT : ''),
+      )
+    ) {
       setState(emptyState)
       setMessage('Your log is empty now.')
     }
@@ -67,8 +74,8 @@ export function LogFooter({ state, setState }: Props) {
         {message}
       </p>
       <p className="made">
-        Made by Peter Mina in December 2026. Your log stays in this browser. Not connected to RealLife English, Netflix
-        or any studio.
+        Made by Peter Mina in December 2026. Your log is saved in this browser. Not connected to RealLife English,
+        Netflix or any studio.
       </p>
     </footer>
   )
