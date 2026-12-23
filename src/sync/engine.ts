@@ -55,7 +55,11 @@ export const MESSAGES = {
   setup: (uid: string) => `Signed in, but syncing isn't switched on yet. Your account id is ${uid}.`,
 }
 
-/** Which account this browser syncs with. Each list's agreed copy is kept next to it. */
+/**
+ * Which account this browser syncs with. Each list's agreed copy is kept next to it, tagged with
+ * the account, and stays after signing out: signing in again then still knows what was agreed,
+ * so an untick made elsewhere meanwhile stays unticked.
+ */
 const RECORD_KEY = 'watch-lists-sync-v1'
 const baseKey = (key: ListKey) => `${RECORD_KEY}:${key}`
 interface SyncRecord {
@@ -85,25 +89,29 @@ function readRecord(): SyncRecord | null {
   return r && typeof r.uid === 'string' && r.uid ? { uid: r.uid, name: typeof r.name === 'string' ? r.name : '' } : null
 }
 
-/** Forgetting the account forgets every agreed copy with it. */
-function saveRecord(r: SyncRecord | null) {
-  if (!r) LIST_KEYS.forEach((k) => keep(baseKey(k), null))
-  keep(RECORD_KEY, r)
+const saveRecord = (r: SyncRecord | null) => keep(RECORD_KEY, r)
+
+/** The copy of a list this account and this browser last agreed on (another account's never counts). */
+function readBase(uid: string, key: ListKey): Stored | undefined {
+  const b = readJson(baseKey(key)) as Partial<Stored & { uid: string }> | null
+  return b && b.uid === uid && Number.isInteger(b.rev) && (b.rev as number) >= 0
+    ? { rev: b.rev as number, data: b.data }
+    : undefined
 }
 
-function readBase(key: ListKey): Stored | undefined {
-  const b = readJson(baseKey(key)) as Partial<Stored> | null
-  return b && Number.isInteger(b.rev) && (b.rev as number) >= 0 ? { rev: b.rev as number, data: b.data } : undefined
-}
+const saveBase = (uid: string, key: ListKey, s: Stored) => keep(baseKey(key), { uid, rev: s.rev, data: s.data })
 
 /** Changed here and not agreed with the account yet. */
-const unsent = (key: ListKey) => {
-  const base = readBase(key)
+const unsent = (uid: string, key: ListKey) => {
+  const base = readBase(uid, key)
   return !base || !sameList(key, readStored(key), base.data)
 }
 
-/** Codes that mean "couldn't reach the account, try again later" rather than "the account said no". */
-const AWAY = new Set(['unavailable', 'deadline-exceeded', 'aborted', 'resource-exhausted', ''])
+/**
+ * The only answers that mean "the account said no". Anything else (offline, a clash the account
+ * gave up on after its own retries, an error nobody expected) is tried again later.
+ */
+const REFUSED = new Set(['permission-denied', 'unauthenticated', 'invalid-argument'])
 
 function signInMessage(e: unknown) {
   const code = errorCode(e)
@@ -120,6 +128,8 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
   const timers = new Map<ListKey, ReturnType<typeof setTimeout>>()
   /** Lists the account refused to save. */
   const refused = new Set<ListKey>()
+  /** Lists not read from the account yet since syncing started here. */
+  const unread = new Set<ListKey>()
   let view: SyncView = { status: 'off', user: null, message: '' }
   let cloudPromise: Promise<Cloud> | null = null
   let running: { cloud: Cloud; uid: string } | null = null
@@ -160,7 +170,7 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
     if (retry) return
     retry = setTimeout(() => {
       retry = null
-      void (running ? syncUnsent() : start())
+      void (running ? syncWaiting() : resume(false))
     }, retryDelay)
   }
 
@@ -173,13 +183,13 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
    * The account now has `after`. If this device changed the list since `seen` was read,
    * those changes are kept on top and sent next.
    */
-  function agree(key: ListKey, after: Stored, seen: unknown) {
-    const base = readBase(key)
+  function agree(uid: string, key: ListKey, after: Stored, seen: unknown) {
+    const base = readBase(uid, key)
     if (base && after.rev < base.rev) return // a newer copy from the account was already taken in
     const agreed = SYNCED[key].normalize(after.data)
     const step = reconcile(key, seen, readStored(key), agreed)
     if (step.setLocal !== undefined) writeStored(key, step.setLocal, 'cloud')
-    keep(baseKey(key), { rev: after.rev, data: agreed })
+    saveBase(uid, key, { rev: after.rev, data: agreed })
     if (step.send !== undefined) schedule(key)
   }
 
@@ -194,25 +204,29 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
     try {
       const after = await run.cloud.update(run.uid, key, (current) => {
         seen = readStored(key)
-        return reconcile(key, readBase(key)?.data, seen, current?.data).send
+        return reconcile(key, readBase(run.uid, key)?.data, seen, current?.data).send
       })
       if (running !== run) return // signed out meanwhile
-      agree(key, after ?? { rev: 0, data: undefined }, seen)
+      agree(run.uid, key, after ?? { rev: 0, data: undefined }, seen)
+      unread.delete(key)
       refused.delete(key)
       away = false
     } catch (e) {
       if (running !== run) return
-      if (!online() || AWAY.has(errorCode(e))) {
+      if (online() && REFUSED.has(errorCode(e))) refused.add(key)
+      else {
         away = true
         tryAgainLater()
-      } else refused.add(key)
+      }
     } finally {
       sending--
       settle()
     }
   }
 
-  const syncUnsent = () => Promise.all(LIST_KEYS.filter(unsent).map(syncKey))
+  /** Lists changed here, and lists not read from the account yet. */
+  const syncWaiting = () =>
+    Promise.all(LIST_KEYS.filter((k) => running && (unread.has(k) || unsent(running.uid, k))).map(syncKey))
 
   function schedule(key: ListKey) {
     clearTimeout(timers.get(key))
@@ -229,11 +243,12 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
   /** A change the server confirmed (from another device, or this one's own write coming back). */
   function fromAccount(key: ListKey, stored: Stored) {
     if (!running) return
-    const base = readBase(key)
+    const { uid } = running
+    const base = readBase(uid, key)
     if (base && stored.rev <= base.rev) return // already agreed on, or an old copy
     const step = reconcile(key, base?.data, readStored(key), stored.data)
     if (step.setLocal !== undefined) writeStored(key, step.setLocal, 'cloud')
-    keep(baseKey(key), { rev: stored.rev, data: SYNCED[key].normalize(stored.data) })
+    saveBase(uid, key, { rev: stored.rev, data: SYNCED[key].normalize(stored.data) })
     if (step.send !== undefined) schedule(key)
     settle()
   }
@@ -241,12 +256,10 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
   /** Brings every list into line with the account, then listens for changes from other devices. */
   async function begin(cloud: Cloud, user: CloudUser) {
     const rec = readRecord()
-    if (rec?.uid !== user.uid) {
-      saveRecord(null)
-      saveRecord({ uid: user.uid, name: user.name })
-    }
+    if (rec?.uid !== user.uid || rec.name !== user.name) saveRecord({ uid: user.uid, name: user.name })
     const run = { cloud, uid: user.uid }
     running = run
+    LIST_KEYS.forEach((k) => unread.add(k))
     set({ user })
     await Promise.all(LIST_KEYS.map(syncKey))
     if (running !== run) return
@@ -266,6 +279,7 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
     timers.clear()
     cancelRetry()
     refused.clear()
+    unread.clear()
     away = false
     watchBroken = false
   }
@@ -296,7 +310,11 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
     await begin(cloud, user)
   }
 
-  async function start() {
+  /**
+   * Carries on syncing if this browser was signed in. `otherTab`: another tab just signed in. This
+   * tab's sign-in service may not know yet, so not finding the user then must not sign that tab out.
+   */
+  async function resume(otherTab: boolean) {
     const rec = readRecord()
     if (!rec || starting || running) return
     starting = true
@@ -314,7 +332,7 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
       }
       if (!readRecord()) return set({ status: 'off', user: null, message: '' }) // signed out in another tab
       if (!user || user.uid !== rec.uid) {
-        saveRecord(null)
+        if (!otherTab) saveRecord(null)
         return set({ status: 'off', user: null, message: '' })
       }
       await begin(cloud, user)
@@ -334,9 +352,10 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
   const stopStored = onStored((key, from) => {
     if (from === 'page' && isListKey(key) && running) schedule(key)
   })
+  const start = () => resume(false)
   const onOnline = () => {
     away = false
-    void (running ? syncUnsent() : start())
+    void (running ? syncWaiting() : start())
   }
   const onOffline = () => settle()
   /** Leaving the page: send what's waiting now. If it doesn't arrive, it's still unsent next time. */
@@ -351,7 +370,7 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
   const onStorage = (e: StorageEvent) => {
     if (e.key !== RECORD_KEY && e.key !== null) return
     const rec = readRecord()
-    if (rec && !running) void start()
+    if (rec && !running) void resume(true)
     else if (!rec && running) {
       halt()
       set({ status: 'off', user: null, message: '' })

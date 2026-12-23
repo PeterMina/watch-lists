@@ -16,9 +16,13 @@ const ticks = (v: unknown) => Object.keys((v as { watched?: object } | null | un
 const conanTicks = () => ticks(readStored(CONAN))
 const signedInBefore = (bases: Partial<Record<ListKey, Stored>> = {}) => {
   localStorage.setItem(RECORD, JSON.stringify({ uid: 'peter', name: 'Peter Mina' }))
-  for (const [k, b] of Object.entries(bases)) localStorage.setItem(`${RECORD}:${k}`, JSON.stringify(b))
+  for (const [k, b] of Object.entries(bases))
+    localStorage.setItem(`${RECORD}:${k}`, JSON.stringify({ uid: 'peter', ...b }))
 }
-const baseOf = (key: ListKey) => JSON.parse(localStorage.getItem(`${RECORD}:${key}`) ?? 'null') as Stored | null
+const baseOf = (key: ListKey) => {
+  const b = JSON.parse(localStorage.getItem(`${RECORD}:${key}`) ?? 'null') as (Stored & { uid: string }) | null
+  return b && { rev: b.rev, data: b.data }
+}
 
 interface FakeOptions {
   /** What the account has, each list at version 1 unless `revs` says otherwise. */
@@ -319,6 +323,20 @@ describe('after signing in', () => {
     expect(engine.view().status).toBe('saved')
   })
 
+  it('a clash the account gave up on is tried again later, not shown as refused', async () => {
+    const fake = fakeCloud()
+    const engine = engineFor(fake)
+    await engine.signIn()
+    fake.state.writeError = { code: 'failed-precondition' }
+    writeStored(CONAN, conan(1))
+    await wait()
+    expect(engine.view().status).toBe('offline')
+    fake.state.writeError = null
+    await wait(100)
+    expect(ticks(fake.account(CONAN))).toEqual(['1'])
+    expect(engine.view().status).toBe('saved')
+  })
+
   it('a refused save shows an error and keeps the tick here', async () => {
     const fake = fakeCloud()
     const engine = engineFor(fake)
@@ -342,12 +360,33 @@ describe('after signing in', () => {
     expect(engine.view()).toMatchObject({ status: 'off', user: null })
     expect(fake.calls.signedOut).toBe(1)
     expect(localStorage.getItem(RECORD)).toBeNull()
-    expect(baseOf(CONAN)).toBeNull()
     writeStored(CONAN, conan(1, 2))
     fake.push(CONAN, conan(4))
     await wait()
     expect(fake.calls.writes).toHaveLength(1)
     expect(conanTicks()).toEqual(['1', '2'])
+  })
+
+  it('signing in again on this device: an untick made elsewhere meanwhile stays unticked', async () => {
+    const fake = fakeCloud({ data: { [CONAN]: conan(1, 2) } })
+    const engine = engineFor(fake)
+    await engine.signIn()
+    await engine.signOut()
+    fake.push(CONAN, conan(1)) // unticked 2 on the phone
+    writeStored(CONAN, conan(1, 2, 4)) // ticked 4 here, signed out
+    await engine.signIn()
+    expect(conanTicks()).toEqual(['1', '4'])
+    expect(ticks(fake.account(CONAN))).toEqual(['1', '4'])
+  })
+
+  it("another account's agreed copies are never used", async () => {
+    signedInBefore({ [CONAN]: { rev: 1, data: conan(1, 2) } })
+    localStorage.setItem(`${RECORD}:${CONAN}`, JSON.stringify({ uid: 'someone-else', rev: 1, data: conan(1, 2) }))
+    localStorage.removeItem(RECORD)
+    writeStored(CONAN, conan(1, 2))
+    const fake = fakeCloud({ data: { [CONAN]: conan(1) }, revs: { [CONAN]: 2 } })
+    await engineFor(fake).signIn()
+    expect(conanTicks()).toEqual(['1', '2']) // first sign-in for this account: both sides kept
   })
 
   it('leaving the page sends what is waiting at once', async () => {
@@ -374,6 +413,19 @@ describe('coming back to a device that synced before', () => {
     expect(conanTicks()).toEqual(['1', '2'])
     expect(fake.calls.writes).toEqual([])
     expect(baseOf(CONAN)).toEqual({ rev: 1, data: conan(1, 2) })
+  })
+
+  it("can't reach the account, nothing changed here: once it's back, the newer ticks come down", async () => {
+    signedInBefore({ [CONAN]: { rev: 1, data: conan(1) } })
+    writeStored(CONAN, conan(1))
+    const fake = fakeCloud({ current: peter, data: { [CONAN]: conan(1, 2) }, revs: { [CONAN]: 2 } })
+    fake.state.offline = true
+    const engine = engineFor(fake)
+    await engine.start()
+    fake.state.offline = false
+    await wait(100) // no "online" event
+    expect(conanTicks()).toEqual(['1', '2'])
+    expect(engine.view().status).toBe('saved')
   })
 
   it('a tick left unsent last time joins the newer ticks from another device', async () => {
@@ -432,7 +484,6 @@ describe('coming back to a device that synced before', () => {
     await engine.start()
     expect(engine.view().status).toBe('off')
     expect(localStorage.getItem(RECORD)).toBeNull()
-    expect(baseOf(CONAN)).toBeNull()
     expect(conanTicks()).toEqual(['1'])
   })
 
@@ -481,6 +532,15 @@ describe('more than one tab', () => {
     await wait()
     expect(engine.view()).toMatchObject({ status: 'saved', user: peter })
     expect(conanTicks()).toEqual(['4'])
+  })
+
+  it("a tab that hasn't caught up with another tab's sign-in leaves it alone", async () => {
+    const fake = fakeCloud({ current: null })
+    const engine = engineFor(fake)
+    fromOtherTab(RECORD, { uid: 'peter', name: 'Peter Mina' }) // this tab's sign-in service doesn't know yet
+    await wait()
+    expect(JSON.parse(localStorage.getItem(RECORD)!)).toEqual({ uid: 'peter', name: 'Peter Mina' })
+    expect(engine.view().status).toBe('off')
   })
 
   it('signing out in another tab stops syncing here', async () => {
