@@ -74,6 +74,10 @@
   .lists-nav a,
   .sync-line {
     color: #fff;
+    text-shadow:
+      0 0 3px #060c22,
+      0 0 6px #060c22,
+      0 0 6px #060c22; /* a long message can reach the lit tower */
   }
   .sync-line.saved::before {
     color: #7fdca4;

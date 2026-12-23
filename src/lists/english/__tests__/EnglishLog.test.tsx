@@ -169,6 +169,7 @@ describe('the English Log page', () => {
     expect(tab(/^To watch/)).toHaveAttribute('aria-selected', 'true')
     expect(card('Kung Fu Panda')).toHaveAttribute('aria-expanded', 'true')
     expect(document.activeElement).toBe(boxOf(third.id))
+    expect(nextUp().closest('.sign')!.querySelector('.still img')!.getAttribute('src')).toContain(third.id)
   })
 
   it('says when everything is watched', () => {
@@ -261,6 +262,44 @@ describe('keeping your place', () => {
     expect(scrollBy).toHaveBeenCalledExactlyOnceWith({ top: 400, behavior: 'instant' })
   })
 
+  it('ticks from the account do not move the lessons you are reading, whatever happens to the rows around them', () => {
+    renderWith()
+    fireEvent.click(card('The Lion King'))
+    // Rows of four, with the open movie's lessons under the first row. You have scrolled down to the lessons.
+    const rows = (el: Element) => {
+      const down = document.getElementById('now') ? 400 : 0
+      if (el.tagName === 'MAIN') return 500
+      if (el.closest('#now')) return 520
+      if (el.matches('.tick')) return 1100 + down
+      const i = [...document.querySelectorAll('.pick h3 button')].indexOf(el)
+      return (i < 4 ? 800 : 2000) + down
+    }
+    const scrollBy = layout(rows, 1000)
+    // Kung Fu Panda leaves the list, so the first movie under the lessons moves up to the row above them
+    act(() => writeStored(STORAGE_KEY, { watched: [first], last: first }, 'cloud'))
+    expect(scrollBy).toHaveBeenCalledExactlyOnceWith({ top: 400, behavior: 'instant' })
+  })
+
+  it('ticks from the account never take the keyboard, and forget what you clicked before', () => {
+    renderWith()
+    fireEvent.click(card('The Lion King'))
+    ;(document.activeElement as HTMLElement).blur()
+    const scrollBy = layout(places, 0)
+    act(() => writeStored(STORAGE_KEY, { watched: [first], last: first }, 'cloud'))
+    expect(scrollBy).not.toHaveBeenCalled() // The Lion King moved down, but that click is long done
+    expect(document.activeElement).toBe(document.body)
+  })
+
+  it('closing the only ticket, when it went back to To watch, takes the keyboard to the tab', () => {
+    renderWith(ids('Luca'))
+    openTab(/^Watched/)
+    fireEvent.click(card('Luca'))
+    click(boxOf(luca.lessons[0].id))
+    click(screen.getByRole('button', { name: 'Close Luca' }))
+    expect(screen.getByText(/No tickets yet/)).toBeInTheDocument()
+    expect(document.activeElement).toBe(tab(/^Watched/))
+  })
+
   it('and do not close or move the movie you have open', () => {
     renderWith()
     fireEvent.click(card('Kung Fu Panda'))
@@ -299,6 +338,14 @@ describe('searching', () => {
     expect(found()).toHaveLength(12)
 
     type('')
+    fireEvent.click(card('Luca'))
+    type('iron man') // what you see changes, so the open one closes
+    type('')
+    expect(card('Luca')).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(card('Luca'))
+    filter('Marvel')
+    filter('All')
+    expect(card('Luca')).toHaveAttribute('aria-expanded', 'false')
     filter('Marvel')
     expect(screen.getByRole('button', { name: 'Marvel' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByText('12 movies and series, 23 lessons.')).toBeInTheDocument()

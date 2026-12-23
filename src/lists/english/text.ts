@@ -96,7 +96,9 @@ export function resultText(r: SearchResult, filter: FilterId, query: string): st
         ? plural(n, 'movie')
         : filter === 'series'
           ? `${n} series`
-          : `${n} movies and series`
+          : n === 1
+            ? `1 ${r.groups[0].kind}`
+            : `${n} movies and series`
   const lessons = r.groups.reduce((sum, g) => sum + g.lessons.length, 0)
   return `${groups}, ${plural(lessons, 'lesson')}.`
 }

@@ -27,7 +27,7 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 - **Tags** (Conan Pace). A case shows if any of its tags is on. "No movies" hides every extra, and Movies, OVAs, Specials and Spin-offs choose which kinds show.
 - **Two orders** (Marvel Pace). Release order groups the titles by phase. Story order follows Marvel's official timeline, and the titles it leaves out come last.
 - **Switches** (Marvel Pace). Each group of titles has a switch, and "Turn all on" shows everything that's out.
-- **Watching now, and Watched** (English Log). A movie or series I start goes to the top, with how far I am and which lesson is next. When every lesson is ticked it becomes a cinema ticket in the Watched tab. One that's open stays where it is until I close it, so a wrong tick is easy to undo.
+- **Watching now, and Watched** (English Log). A movie or series I start goes to the top, with how far I am and which lesson is next. When every lesson is ticked it becomes a cinema ticket in the Watched tab. One I finish while it's open stays there until I close it, so a wrong tick is easy to undo.
 - **Search and filters** (English Log). Type a movie, a series or a word from a lesson, or pick Movies, Series, Marvel or Disney. When there's no lesson for what you typed, it says so and shows the close ones. Next up stays with the movie or series you ticked last until it's finished.
 - **Catch up fast** (One Pace Log). "I've watched up to" ticks everything up to the part you pick.
 - **Your ticks stay yours.** They're saved in your own browser (localStorage), and the site works fully without an account. "Save my ticks to a file" and "Load ticks from a file" move them to another browser.
@@ -57,7 +57,7 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 
 ### Tests
 
-Vitest and Testing Library, 330 tests, plus 11 for the security rules:
+Vitest and Testing Library, 335 tests, plus 11 for the security rules:
 
 - Both lists started as single HTML files. Each list's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.

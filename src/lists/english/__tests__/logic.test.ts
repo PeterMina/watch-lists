@@ -283,6 +283,15 @@ describe('the words', () => {
     expect(resultText(none, 'all', '')).toBe('You started everything in the list.')
     expect(resultText(none, 'marvel', '')).toBe('You started everything in Marvel.')
   })
+
+  it('counts one movie or one series by its own name', () => {
+    const only = (kind: 'movie' | 'series') => ({
+      groups: [list.groups.find((g) => g.kind === kind)!].map((g) => ({ ...g, lessons: g.lessons.slice(0, 1) })),
+      found: 'all' as const,
+    })
+    expect(resultText(only('movie'), 'all', '')).toBe('1 movie, 1 lesson.')
+    expect(resultText(only('series'), 'marvel', '')).toBe('1 series, 1 lesson.')
+  })
 })
 
 describe('saving', () => {

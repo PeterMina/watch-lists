@@ -35,6 +35,22 @@ describe('the stored event', () => {
     expect(parse.mock.calls.length).toBe(before)
   })
 
+  it('a change made right after one from the account or another tab keeps both', () => {
+    const list = (raw: unknown) => (Array.isArray(raw) ? (raw as string[]) : [])
+    const { result } = renderHook(() => useStoredState('ticks', list, (v: string[]) => v))
+    act(() => {
+      writeStored('ticks', ['cloud'], 'cloud')
+      result.current[1]((v) => [...v, 'mine'])
+    })
+    expect(JSON.parse(localStorage.getItem('ticks')!)).toEqual(['cloud', 'mine'])
+    act(() => {
+      localStorage.setItem('ticks', JSON.stringify(['cloud', 'mine', 'other tab']))
+      window.dispatchEvent(new StorageEvent('storage', { key: 'ticks' }))
+      result.current[1]((v) => [...v, 'mine too'])
+    })
+    expect(JSON.parse(localStorage.getItem('ticks')!)).toEqual(['cloud', 'mine', 'other tab', 'mine too'])
+  })
+
   it('useStoredState ignores cloud changes to other keys', () => {
     const { result } = renderHook(() => useStoredState('n', parseNumber, same))
     act(() => writeStored('other', 9, 'cloud'))

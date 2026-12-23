@@ -41,19 +41,17 @@ export function onStored(fn: (key: string, from: StoredFrom) => void): () => voi
  */
 export function useStoredState<T>(key: string, parse: (raw: unknown) => T, serialize: (value: T) => unknown) {
   const [value, setValue] = useState<T>(() => parse(readStored(key)))
+  /** The newest value, also before the page is drawn again: a tick right after one from the account keeps both. */
   const current = useRef(value)
 
   useEffect(() => {
-    current.current = value
-  }, [value])
-
-  useEffect(() => {
+    const read = () => setValue((current.current = parse(readStored(key))))
     const onStorage = (e: StorageEvent) => {
-      if (e.key === key || e.key === null) setValue(parse(readStored(key)))
+      if (e.key === key || e.key === null) read()
     }
     window.addEventListener('storage', onStorage)
     const stop = onStored((k, from) => {
-      if (k === key && from === 'cloud') setValue(parse(readStored(key)))
+      if (k === key && from === 'cloud') read()
     })
     return () => {
       window.removeEventListener('storage', onStorage)
