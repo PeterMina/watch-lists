@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
-import { downloadText, makeTicksFile, readTicksFile, replaceQuestion, savedMessage } from '../../../shared/ticksFile'
+import { downloadText, readTicksFile, replaceQuestion, savedMessage } from '../../../shared/ticksFile'
 import type { ConanList } from '../model'
 import type { ConanState } from '../progress'
-import { readFileSettings } from '../state'
+import { readFileSettings, ticksFileOf } from '../state'
 
 interface Props {
   list: ConanList
@@ -16,10 +16,7 @@ export function TicksFooter({ list, state, setState }: Props) {
   const fileInput = useRef<HTMLInputElement>(null)
 
   const save = () => {
-    const f = makeTicksFile('Conan Pace', 'conan-pace-ticks', state.watched, {
-      movies: state.movies,
-      tags: [...state.tags],
-    })
+    const f = ticksFileOf(state)
     downloadText(f.name, f.text)
     setMessage(savedMessage(f.count, f.name))
   }

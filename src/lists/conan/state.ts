@@ -1,6 +1,7 @@
 // Your ticks, "No movies" and tags for Conan Pace, as kept in this browser.
 
 import { readStored } from '../../shared/storage'
+import { makeTicksFile } from '../../shared/ticksFile'
 import type { ListSummary } from '../one-pace/state'
 import { conanList, isTagId, TAG_ORDER, type ConanList, type TagId } from './model'
 import { getProgress, summaryNext, type ConanSettings, type ConanState, type MoviesMode } from './progress'
@@ -34,6 +35,10 @@ export const serializeState = (s: ConanState) => ({
   movies: s.movies,
   tags: [...s.tags],
 })
+
+/** The file "Save my ticks to a file" makes. */
+export const ticksFileOf = (s: ConanState, today?: string) =>
+  makeTicksFile('Conan Pace', 'conan-pace-ticks', s.watched, { movies: s.movies, tags: [...s.tags] }, today)
 
 /** Reads "No movies" and the tags out of a ticks file. Only known tags count. */
 export function readFileSettings(data: Record<string, unknown>): Partial<ConanSettings> {

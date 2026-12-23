@@ -2,6 +2,7 @@
 
 import { readStored } from '../../shared/storage'
 import { isoDay } from '../../shared/format'
+import { makeTicksFile } from '../../shared/ticksFile'
 import type { ListSummary } from '../one-pace/state'
 import {
   buildList,
@@ -45,6 +46,10 @@ export const serializeState = (s: MarvelState) => ({
   order: s.order,
   switches: [...s.switches],
 })
+
+/** The file "Save my ticks to a file" makes. */
+export const ticksFileOf = (s: MarvelState, today?: string) =>
+  makeTicksFile('Marvel Pace', 'marvel-pace-ticks', s.watched, { order: s.order, switches: [...s.switches] }, today)
 
 /** Reads the order and the switches out of a ticks file. Only known switches count. */
 export function readFileSettings(data: Record<string, unknown>): Partial<Pick<MarvelState, 'order' | 'switches'>> {

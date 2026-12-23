@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { downloadText, makeTicksFile, readTicksFile, replaceQuestion, savedMessage } from '../../../shared/ticksFile'
+import { downloadText, readTicksFile, replaceQuestion, savedMessage } from '../../../shared/ticksFile'
 import { isOptional, itemLabel, type Item, type OnePaceList } from '../model'
-import { SWITCH_NAMES, type OnePaceState } from '../state'
+import { SWITCH_NAMES, ticksFileOf, type OnePaceState } from '../state'
 import { upToArcLabel } from '../text'
 
 interface Props {
@@ -48,11 +48,7 @@ export function Controls({ list, state, setState, startItem }: Props) {
   }
 
   const save = () => {
-    const f = makeTicksFile('One Pace Log', 'one-pace-log-ticks', state.watched, {
-      showTitles: state.showTitles,
-      showFiller: state.showFiller,
-      showFilms: state.showFilms,
-    })
+    const f = ticksFileOf(state)
     downloadText(f.name, f.text)
     setMessage(savedMessage(f.count, f.name))
   }

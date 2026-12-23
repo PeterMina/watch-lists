@@ -1,6 +1,7 @@
 // Your ticks and switches for One Pace Log, as kept in this browser.
 
 import { readStored } from '../../shared/storage'
+import { makeTicksFile } from '../../shared/ticksFile'
 import { onePaceList, type OnePaceList } from './model'
 import { getProgress, summaryNext, type Switches } from './progress'
 
@@ -33,6 +34,16 @@ export const serializeState = (s: OnePaceState) => ({
   showFiller: s.showFiller,
   showFilms: s.showFilms,
 })
+
+/** The file "Save my ticks to a file" makes. */
+export const ticksFileOf = (s: OnePaceState, today?: string) =>
+  makeTicksFile(
+    'One Pace Log',
+    'one-pace-log-ticks',
+    s.watched,
+    { showTitles: s.showTitles, showFiller: s.showFiller, showFilms: s.showFilms },
+    today,
+  )
 
 export interface ListSummary {
   next: string | null
