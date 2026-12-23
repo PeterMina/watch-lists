@@ -16,11 +16,11 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 
 ## What it does
 
-- **Next up** and a compass needle that moves as you tick. "Watched it" ticks the next part. "Show in list" opens its card.
-- **No spoilers.** Titles of parts, movies and specials you haven't reached are hidden until you get there.
-- **Optional extras.** Movies, TV specials and filler arcs have switches. Ticking them never changes "Next up".
+- **Next up** in both lists. It comes after the last thing you ticked, so a skipped movie never blocks you. In One Pace Log, a compass needle moves as you tick, "Watched it" ticks the next part and "Show in list" opens its card.
+- **No spoilers** (One Pace Log). Titles of parts, movies and specials you haven't reached are hidden until you get there.
+- **Optional extras** (One Pace Log). Movies, TV specials and filler arcs have switches. Ticking them never changes "Next up".
 - **Tags** (Conan Pace). A case shows if any of its tags is on. "No movies" hides every extra, and Movies, OVAs, Specials and Spin-offs choose which kinds show.
-- **Catch up fast.** "I've watched up to" ticks everything up to the part you pick.
+- **Catch up fast** (One Pace Log). "I've watched up to" ticks everything up to the part you pick.
 - **Your ticks stay yours.** They're saved in your own browser (localStorage), with no account and no server. "Save my ticks to a file" and "Load ticks from a file" move them to another browser.
 - **Links to one part.** `/one-pace-log#skypiea-05` opens that arc and scrolls to the part, and `/conan-pace#arc-5` jumps to an arc.
 - Works on a phone.
@@ -43,7 +43,7 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 Vitest and Testing Library, 122 tests:
 
 - Both lists started as single HTML files. Each list's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
-- Page tests draw each whole list and click through it: ticking, the switches and tags, "I've watched up to", clearing, and saving and loading a ticks file (including one saved by the old page).
+- Page tests draw each whole list and click through it: ticking, the switches and tags, "I've watched up to", clearing, and saving and loading a ticks file (including one in the old page's format).
 
 ```bash
 npm install
