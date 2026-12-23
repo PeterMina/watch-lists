@@ -2,6 +2,8 @@
 
 My watch lists in one place. Each list keeps my place, episode by episode: tick what I've watched, and it shows what's next.
 
+**Live site: https://petermina.github.io/watch-lists/**
+
 ![The home page: a card for each list, showing what's next and how far I am](docs/screenshots/home.jpg)
 
 ## The lists
@@ -54,7 +56,7 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 - Each list's logic is plain TypeScript with no React (`model.ts` and `text.ts` in each folder under `src/lists/`, plus `progress.ts` in the three ready-made lists). It builds the list and works out your progress and every text on the page, so it can be tested on its own.
 - `useStoredState` (`src/shared/storage.ts`) keeps state in localStorage and follows changes made in other tabs.
 - Styles are plain CSS, scoped to each page, so every list keeps its own look.
-- A **GitHub Actions** workflow runs lint, the format check, the tests and the build on every push. It can also publish the site to **GitHub Pages** (off for now). `404.html` is a copy of `index.html`, so links straight to a page work there.
+- A **GitHub Actions** workflow runs lint, the format check, the tests and the build on every push. When the checks pass on `main`, it publishes the site to **GitHub Pages**. `404.html` is a copy of `index.html`, so links straight to a page work there.
 
 ### Tests
 
