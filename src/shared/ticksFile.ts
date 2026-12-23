@@ -22,8 +22,9 @@ export function makeTicksFile(
   return { name: `${fileStem}-${today}.json`, text: JSON.stringify(data, null, 1), count: ids.length }
 }
 
-export const savedMessage = (count: number, name: string) =>
-  `Saved ${plural(count, 'tick')} to "${name}". Look in your Downloads folder.`
+/** `word` is what a list counts: ticks, or books. */
+export const savedMessage = (count: number, name: string, word = 'tick') =>
+  `Saved ${plural(count, word)} to "${name}". Look in your Downloads folder.`
 
 export type LoadResult<S = Record<string, boolean>> =
   { ok: false; message: string } | { ok: true; ids: string[]; switches: S; message: string }
@@ -41,6 +42,7 @@ export function readTicksFile<S = Record<string, boolean>>(
   text: string,
   isKnownId: (id: string) => boolean,
   settings: SettingsReader<S>,
+  word = 'tick',
 ): LoadResult<S> {
   let data: unknown = null
   try {
@@ -50,18 +52,18 @@ export function readTicksFile<S = Record<string, boolean>>(
   }
   const watched = (data as Partial<TicksFile> | null)?.watched
   if (!data || typeof data !== 'object' || !Array.isArray(watched)) {
-    return { ok: false, message: `"${fileName}" isn't a ticks file from this page. Nothing changed.` }
+    return { ok: false, message: `"${fileName}" isn't a ${word}s file from this page. Nothing changed.` }
   }
   const asText = watched.map((id: unknown) => (typeof id === 'number' ? String(id) : id))
   const ids = [...new Set(asText.filter((id): id is string => typeof id === 'string' && isKnownId(id)))]
   if (watched.length && !ids.length) {
-    return { ok: false, message: `None of the ticks in "${fileName}" match this list. Nothing changed.` }
+    return { ok: false, message: `None of the ${word}s in "${fileName}" match this list. Nothing changed.` }
   }
   const switches = readSettings(data as Record<string, unknown>, settings)
   const when = longDay((data as Partial<TicksFile>).saved)
   const left = watched.length - ids.length
   const message =
-    `Loaded ${plural(ids.length, 'tick')} from "${fileName}"${when ? `, saved on ${when}` : ''}.` +
+    `Loaded ${plural(ids.length, word)} from "${fileName}"${when ? `, saved on ${when}` : ''}.` +
     (left ? ` ${left} of them didn't match this list and ${left === 1 ? 'was' : 'were'} left out.` : '')
   return { ok: true, ids, switches, message }
 }
@@ -75,8 +77,8 @@ function readSettings<S>(data: Record<string, unknown>, settings: SettingsReader
   return switches as S
 }
 
-export const replaceQuestion = (have: number, incoming: number) =>
-  `Replace your ${plural(have, 'tick')} with the ${incoming} in this file?`
+export const replaceQuestion = (have: number, incoming: number, word = 'tick') =>
+  `Replace your ${plural(have, word)} with the ${incoming} in this file?`
 
 /** Starts a download of a text file in the browser. */
 export function downloadText(name: string, text: string): void {

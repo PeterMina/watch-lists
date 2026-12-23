@@ -12,7 +12,8 @@ service cloud.firestore {
 
     function isList(list) {
       // english-log-v1 was the first English Log. It stays, so a tab still open on it can save.
-      return list in ['conan-pace-v1', 'onepace-log-v1', 'marvel-pace-v1', 'english-lessons-v1', 'english-log-v1'];
+      return list in ['conan-pace-v1', 'onepace-log-v1', 'marvel-pace-v1', 'english-lessons-v1', 'english-log-v1',
+        'bootdev-log-v1', 'brilliant-log-v1', 'deepstash-log-v1'];
     }
 
     function goodShape() {

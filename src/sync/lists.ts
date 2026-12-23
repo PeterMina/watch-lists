@@ -1,12 +1,23 @@
-// The four lists that sync with the account, and what sync needs to know about each one.
+// The lists that sync with the account, and what sync needs to know about each one.
 
+import * as bootdev from '../lists/bootdev/state'
+import * as brilliant from '../lists/brilliant/state'
 import * as conan from '../lists/conan/state'
+import * as deepstash from '../lists/deepstash/state'
 import * as english from '../lists/english/state'
 import * as marvel from '../lists/marvel/state'
 import * as onePace from '../lists/one-pace/state'
 import { mergeFields, mergeSetting, mergeTickMap } from './merge'
 
-export const LIST_KEYS = [conan.STORAGE_KEY, onePace.STORAGE_KEY, marvel.STORAGE_KEY, english.STORAGE_KEY] as const
+export const LIST_KEYS = [
+  conan.STORAGE_KEY,
+  onePace.STORAGE_KEY,
+  marvel.STORAGE_KEY,
+  english.STORAGE_KEY,
+  bootdev.STORAGE_KEY,
+  brilliant.STORAGE_KEY,
+  deepstash.STORAGE_KEY,
+] as const
 export type ListKey = (typeof LIST_KEYS)[number]
 
 export const isListKey = (key: string): key is ListKey => (LIST_KEYS as readonly string[]).includes(key)
@@ -16,12 +27,20 @@ export interface SyncedList {
   normalize(raw: unknown): unknown
   /** Two cleaned copies (and the one they last agreed on, if any) made into one. See merge.ts. */
   merge(base: unknown, here: unknown, there: unknown): unknown
+  /** Does this cleaned copy hold anything that "Clear" takes away? */
+  hasTicks(stored: unknown): boolean
 }
 
 type ConanStored = ReturnType<typeof conan.serializeState>
 type OnePaceStored = ReturnType<typeof onePace.serializeState>
 type MarvelStored = ReturnType<typeof marvel.serializeState>
 type EnglishStored = ReturnType<typeof english.serializeState>
+type BootdevStored = ReturnType<typeof bootdev.serializeState>
+type BrilliantStored = ReturnType<typeof brilliant.serializeState>
+type DeepstashStored = ReturnType<typeof deepstash.serializeState>
+
+/** For the lists that keep their ticks in `watched`: ids in a list, or as Conan does, by name. */
+const hasWatched = (s: unknown) => Object.keys((s as { watched: object }).watched).length > 0
 
 /**
  * What Next up follows. The first sign-in on a device takes the account's, unless it has none yet.
@@ -35,18 +54,41 @@ export const SYNCED: Record<ListKey, SyncedList> = {
     normalize: (raw) => conan.serializeState(conan.parseState(raw)),
     merge: (b, h, t) =>
       mergeFields(b as ConanStored, h as ConanStored, t as ConanStored, [], { watched: mergeTickMap }),
+    hasTicks: hasWatched,
   },
   [onePace.STORAGE_KEY]: {
     normalize: (raw) => onePace.serializeState(onePace.parseState(raw)),
     merge: (b, h, t) => mergeFields(b as OnePaceStored, h as OnePaceStored, t as OnePaceStored, ['watched']),
+    hasTicks: hasWatched,
   },
   [marvel.STORAGE_KEY]: {
     normalize: (raw) => marvel.serializeState(marvel.parseState(raw)),
     merge: (b, h, t) => mergeFields(b as MarvelStored, h as MarvelStored, t as MarvelStored, ['watched']),
+    hasTicks: hasWatched,
   },
   [english.STORAGE_KEY]: {
     normalize: (raw) => english.serializeState(english.parseState(raw)),
     merge: (b, h, t) =>
       mergeFields(b as EnglishStored, h as EnglishStored, t as EnglishStored, ['watched'], { last: mergeLast }),
+    hasTicks: hasWatched,
+  },
+  [bootdev.STORAGE_KEY]: {
+    normalize: (raw) => bootdev.serializeState(bootdev.parseState(raw)),
+    merge: (b, h, t) => mergeFields(b as BootdevStored, h as BootdevStored, t as BootdevStored, ['watched']),
+    hasTicks: hasWatched,
+  },
+  [brilliant.STORAGE_KEY]: {
+    normalize: (raw) => brilliant.serializeState(brilliant.parseState(raw)),
+    merge: (b, h, t) =>
+      mergeFields(b as BrilliantStored, h as BrilliantStored, t as BrilliantStored, ['watched'], { last: mergeLast }),
+    hasTicks: hasWatched,
+  },
+  [deepstash.STORAGE_KEY]: {
+    normalize: (raw) => deepstash.serializeState(deepstash.parseState(raw)),
+    merge: (b, h, t) =>
+      mergeFields(b as DeepstashStored, h as DeepstashStored, t as DeepstashStored, ['finished', 'reading', 'added'], {
+        last: mergeLast,
+      }),
+    hasTicks: (s) => deepstash.bookCount(deepstash.parseState(s)) > 0,
   },
 }

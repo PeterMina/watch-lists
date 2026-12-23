@@ -1,4 +1,4 @@
-// Keeps the four lists in this browser in step with Peter's account.
+// Keeps the lists in this browser in step with Peter's account.
 // localStorage stays what every page reads: this only copies it to and from the account.
 //
 // For each list it remembers the copy both sides last agreed on, with the account's rev. A change on
@@ -360,8 +360,8 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
   function clearReaches(key: ListKey): ClearReaches {
     if (running || readRecord()) return 'now' // signed in: connected, still connecting, or offline
     const agreed = opts.ownerUid ? readBase(opts.ownerUid, key) : undefined
-    const { watched } = SYNCED[key].normalize(agreed?.data) as { watched: object }
-    return Object.keys(watched).length ? 'next-sign-in' : null
+    const list = SYNCED[key]
+    return list.hasTicks(list.normalize(agreed?.data)) ? 'next-sign-in' : null
   }
 
   const stopStored = onStored((key, from) => {
