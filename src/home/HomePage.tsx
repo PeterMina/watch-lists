@@ -109,7 +109,9 @@ export default function HomePage() {
           </article>
 
           <article className="show english">
-            <h2>English Log</h2>
+            <div className="sign">
+              <h2>English Log</h2>
+            </div>
             <p className="what">RealLife English lessons, by movie and series.</p>
             <Progress s={english} unit="lessons" />
             <Link className="open" to="/english-log">

@@ -213,41 +213,73 @@
     border-radius: 0;
   }
 
-  /* English Log: a white script page, Courier type and a red pencil */
+  /* English Log: a cinema at night, with its name on the lit sign */
   .english {
-    background: #fff;
-    color: #000;
-    border: 1px solid #c7cad0;
-    border-radius: 0;
-    box-shadow:
-      6px 6px 0 -1px #fff,
-      6px 6px 0 0 #c7cad0;
+    background: radial-gradient(120% 300px at 50% 0, #4b1a2c 0, #2f1320 45%, #1e0f17 100%) no-repeat #1e0f17;
+    color: #f6ecef;
+    border-radius: 12px;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
   }
+  .english .sign {
+    container-type: inline-size;
+    position: relative;
+    margin: -6px -4px 8px;
+    padding: 20px 12px;
+    border-radius: 8px;
+    background: #0d0609;
+    box-shadow: 0 0 60px #ffc24b33;
+  }
+  /* the bulbs: "round" fits whole ones only */
+  .english .sign::before,
+  .english .sign::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 12px;
+    background: radial-gradient(
+        circle at 50% 50%,
+        #fff6d8 0 2.5px,
+        #ffc24b 3px 4.5px,
+        #ffc24b55 5px 6px,
+        transparent 6.5px
+      )
+      0 0/22px 12px round;
+  }
+  .english .sign::before {
+    top: 4px;
+  }
+  .english .sign::after {
+    bottom: 4px;
+  }
+  /* the letters grow with the sign, so the name stays on one line at every width */
   .english h2 {
-    font-family: 'Courier Prime', 'Courier New', monospace;
-    font-weight: 700;
-    font-size: 40px;
+    padding: 12px 14px 10px;
+    border-radius: 3px;
+    background: #fffef8;
+    color: #120a0e;
+    font:
+      900 min(72px, calc(20cqw - 10px)) / 0.86 'Big Shoulders Display',
+      'Arial Narrow',
+      Impact,
+      sans-serif;
+    text-align: center;
     text-transform: uppercase;
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 8px;
   }
   .english .what,
   .english .count {
-    color: #5b5f66;
+    color: #cdb3bc;
   }
   .english .bar {
-    background: #eef0f2;
-    border-radius: 0;
+    background: #4a2a38;
   }
   .english .bar i {
-    background: #cf2e2e;
-    border-radius: 0;
+    background: #ffc24b;
   }
   .english .open {
-    background: #cf2e2e;
-    color: #fff;
-    border-radius: 0;
+    background: #ffc24b;
+    color: #120a0e;
+    border-radius: 6px;
   }
 
   footer {

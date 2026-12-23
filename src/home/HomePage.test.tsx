@@ -68,6 +68,13 @@ describe('the home page', () => {
     expect(screen.getByRole('link', { name: 'Open English Log' })).toHaveAttribute('href', '/english-log')
   })
 
+  it("puts the English Log's name on its cinema sign, still as the card's title", () => {
+    renderHome()
+    const title = screen.getByRole('heading', { name: 'English Log' })
+    expect(title.parentElement).toHaveClass('sign')
+    expect(title.closest('article')).toHaveClass('english')
+  })
+
   it('does not say all done after one finished movie in the English Log', () => {
     const only = englishList.groups.find((g) => g.lessons.length === 1)!.lessons[0].id
     localStorage.setItem('english-lessons-v1', JSON.stringify({ watched: [only], last: only }))
