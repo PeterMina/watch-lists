@@ -10,6 +10,7 @@ import { arcRows, conanList as list, KIND_TAGS, TAG_ORDER, type TagId } from './
 import { caseShown, entryShown, getProgress, progressSub, progressText, whereText } from './progress'
 import { parseState, serializeState, STORAGE_KEY } from './state'
 import { gridEntries } from './text'
+import tokyoTower from './photos/tokyo-tower.webp'
 import './conan.css'
 
 const parseConan = (raw: unknown) => parseState(raw)
@@ -51,6 +52,9 @@ export default function ConanPace() {
 
   return (
     <div className="conan-page">
+      <div className="art" aria-hidden="true">
+        <img src={tokyoTower} alt="" fetchPriority="high" />
+      </div>
       <div className="wrap">
         <ListsNav current="conan-pace" />
         <header className="hero">

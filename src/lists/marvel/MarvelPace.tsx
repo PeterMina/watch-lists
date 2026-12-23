@@ -79,6 +79,11 @@ export default function MarvelPace() {
       <div className="wrap">
         <ListsNav current="marvel-pace" />
         <header className="hero">
+          <div className="art" aria-hidden="true">
+            <i className="p1" />
+            <i className="p2" />
+            <i className="p3" />
+          </div>
           <div>
             <PrintedTitle />
             <p className="lede">Every Marvel Studios movie and show, in order.</p>

@@ -68,7 +68,8 @@ export function TicksFooter({ list, state, setState }: Props) {
         <p className="ticks-msg" role="status">
           {message}
         </p>
-        Made by Peter Mina in December 2026. A personal guide, not an official or One Pace project.
+        Made by Peter Mina in December 2026. A personal guide, not an official or One Pace project. Photo by{' '}
+        <a href="https://unsplash.com/photos/eiffel-tower-paris-during-nighttime-qbAgdPVDD3Y">Timo Volz</a> on Unsplash.
       </div>
     </footer>
   )

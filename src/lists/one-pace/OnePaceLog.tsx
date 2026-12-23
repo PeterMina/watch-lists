@@ -11,6 +11,7 @@ import { VoyageStrip } from './components/VoyageStrip'
 import { isOptional, onePaceList as list, type Arc } from './model'
 import { getProgress, needleAngle, nextUpText, progressRest } from './progress'
 import { STORAGE_KEY, parseState, serializeState } from './state'
+import ship from './photos/ship.webp'
 import './one-pace.css'
 
 /** The item a link points at (#orange-town-03), if it's on the main path. */
@@ -72,6 +73,10 @@ export default function OnePaceLog() {
 
   return (
     <div className={pageClass}>
+      <div className="art" aria-hidden="true">
+        <div className="sky" />
+        <img src={ship} alt="" fetchPriority="high" />
+      </div>
       <div className="wrap">
         <ListsNav current="one-pace-log" />
         <header className="hero">
@@ -138,7 +143,11 @@ export default function OnePaceLog() {
         </main>
 
         <Notes parts={list.items.filter((x) => x.kind === 'part').length} arcs={list.storyArcCount} />
-        <footer>Made by Peter Mina in December 2026.</footer>
+        <footer>
+          Made by Peter Mina in December 2026. Photo by{' '}
+          <a href="https://unsplash.com/photos/a-tall-ship-sails-on-the-ocean-at-sunset-NJCEGWjzA38">Rafael Garcin</a>{' '}
+          on Unsplash.
+        </footer>
       </div>
     </div>
   )

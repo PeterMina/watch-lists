@@ -70,6 +70,11 @@ export function TicksFooter({ list, state, setState }: Props) {
         </p>
         <p className="made">
           Made by Peter Mina in December 2026. A personal guide, not connected to Marvel, Disney or any other studio.
+          Photo by{' '}
+          <a href="https://unsplash.com/photos/a-city-with-a-body-of-water-in-the-background-0FckORbGMhU">
+            Nadja Uzelac
+          </a>{' '}
+          on Unsplash.
         </p>
       </div>
     </footer>
