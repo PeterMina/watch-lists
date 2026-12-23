@@ -1,5 +1,8 @@
 name: Test and deploy
 
+# Publishing is off: a GitHub Pages site is public even when its repo is private.
+# To publish later, turn on Pages (source: GitHub Actions) and set the repo variable PAGES to "on".
+
 on:
   push:
     branches: [main]
@@ -28,12 +31,12 @@ jobs:
       - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && vars.PAGES == 'on'
         with:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.PAGES == 'on'
     needs: build
     runs-on: ubuntu-24.04
     permissions:

@@ -36,7 +36,7 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 - Each list's logic is plain TypeScript with no React (`model.ts`, `progress.ts` and `text.ts` in `src/lists/one-pace/` and `src/lists/conan/`). It builds the list and works out your progress and every text on the page, so it can be tested on its own.
 - `useStoredState` (`src/shared/storage.ts`) keeps state in localStorage and follows changes made in other tabs.
 - Styles are plain CSS, scoped to each page, so every list keeps its own look.
-- Deployed to **GitHub Pages** by a GitHub Actions workflow. `404.html` is a copy of `index.html`, so links straight to a page still work.
+- A **GitHub Actions** workflow runs lint, the format check, the tests and the build on every push. It can also publish the site to **GitHub Pages** (off for now). `404.html` is a copy of `index.html`, so links straight to a page work there.
 
 ### Tests
 
