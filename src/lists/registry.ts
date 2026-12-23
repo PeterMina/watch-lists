@@ -1,0 +1,15 @@
+// Every list on the site. The home page and the bar at the top of each list read this.
+
+export type ListId = 'conan-pace' | 'one-pace-log'
+
+export interface ListInfo {
+  id: ListId
+  name: string
+  /** route on this site, or null while the list is still being moved here */
+  path: string | null
+}
+
+export const LISTS: ListInfo[] = [
+  { id: 'conan-pace', name: 'Conan Pace', path: null },
+  { id: 'one-pace-log', name: 'One Pace Log', path: '/one-pace-log' },
+]

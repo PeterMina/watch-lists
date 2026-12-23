@@ -1,0 +1,219 @@
+/* A shelf of my watch lists. Each card wears its own list's colors and title font,
+   so it looks like the page it opens. */
+.home-page {
+  --wall: #e3e7eb;
+  --ink: #1b2230;
+  --soft: #566171;
+  --line: #c3cad3;
+
+  min-height: 100vh;
+  background: var(--wall);
+  color: var(--ink);
+  font:
+    16px/1.55 'Figtree',
+    system-ui,
+    sans-serif;
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+  }
+  header {
+    padding: 56px 0 28px;
+    max-width: 640px;
+  }
+  h1 {
+    font-weight: 700;
+    font-size: clamp(36px, 6vw, 56px);
+    line-height: 1.05;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    margin: 0;
+    font-size: 18px;
+    color: var(--soft);
+  }
+
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+  .show {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 380px;
+    padding: 26px 24px 22px;
+    border-radius: 18px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .show h2 {
+    margin: 0;
+    font-weight: 400;
+    line-height: 1.02;
+  }
+  .show .what {
+    margin: 0;
+    font-size: 15px;
+  }
+  .show .next {
+    margin: auto 0 0;
+    font-size: 15px;
+  }
+  .show .next b {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .show .count {
+    margin: 0;
+    font-size: 14px;
+  }
+  .bar {
+    height: 8px;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+  }
+  .open {
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 9px 18px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .open:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 3px;
+  }
+
+  /* Conan Pace: navy jacket, red bow tie */
+  .conan {
+    background: #162447;
+    color: #fff;
+  }
+  .conan h2 {
+    font-family: 'Shippori Mincho B1', serif;
+    font-weight: 800;
+    font-size: 46px;
+  }
+  .conan h2::after {
+    content: '';
+    display: block;
+    width: 44px;
+    height: 14px;
+    margin-top: 12px;
+    background: #c1272d;
+    clip-path: polygon(0 0, 45% 40%, 55% 40%, 100% 0, 100% 100%, 55% 60%, 45% 60%, 0 100%);
+  }
+  .conan .what,
+  .conan .count {
+    color: #c9d2e3;
+  }
+  .conan .bar {
+    background: #2c3c66;
+  }
+  .conan .bar i {
+    background: #c1272d;
+  }
+  .conan .open {
+    background: #fff;
+    color: #162447;
+  }
+
+  /* One Pace Log: sea glass, straw hat, red route */
+  .onepace {
+    background: #d7eae5;
+    color: #0e2f44;
+    border: 2px solid #0e2f44;
+    box-shadow: 6px 6px 0 #0e2f44;
+  }
+  .onepace h2 {
+    font-family: 'Alfa Slab One', serif;
+    font-size: 48px;
+  }
+  .onepace h2 span {
+    color: #c9382a;
+  }
+  .onepace .what,
+  .onepace .count {
+    color: #4b6577;
+  }
+  .onepace .bar {
+    background: #f6fbf9;
+    border: 1px solid #b7d1c9;
+  }
+  .onepace .bar i {
+    background: #c9382a;
+  }
+  .onepace .open {
+    background: #0e2f44;
+    color: #f6fbf9;
+  }
+
+  /* the next list, not made yet */
+  .soon {
+    border: 2px dashed var(--line);
+    color: var(--soft);
+    justify-content: center;
+  }
+  .soon h2 {
+    font-weight: 700;
+    font-size: 34px;
+    color: var(--ink);
+  }
+
+  footer {
+    margin-top: 36px;
+    font-size: 14px;
+    color: var(--soft);
+  }
+  footer a {
+    color: inherit;
+  }
+
+  @media (max-width: 900px) {
+    .shelf {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .wrap {
+      padding: 0 14px 40px;
+    }
+    header {
+      padding: 34px 0 20px;
+    }
+    .shelf {
+      grid-template-columns: 1fr;
+    }
+    .show {
+      min-height: 0;
+    }
+    .show .next {
+      margin-top: 10px;
+    }
+    .conan h2 {
+      font-size: 38px;
+    }
+    .onepace h2 {
+      font-size: 40px;
+    }
+    .onepace {
+      box-shadow: 4px 4px 0 #0e2f44;
+    }
+  }
+}
