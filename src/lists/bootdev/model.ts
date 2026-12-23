@@ -97,15 +97,55 @@ export function countText(step: Step, done: number): string {
 export const nextLine = ({ step, item, number }: NextItem) =>
   step.own ? 'Make something of your own' : `Chapter ${number} of ${step.items.length}: ${item.name}`
 
+export const isFinished = (step: Step, watched: Ticks) => doneIn(step, watched) === step.items.length
+
+/** The path in three parts, each with its own wall. They are mine: Boot.dev has one long list. */
+export const STAGES = [
+  { id: 'python', name: 'Python and the basics', from: 1, to: 11 },
+  { id: 'go', name: 'Go, data and servers', from: 12, to: 18 },
+  { id: 'job', name: 'Ready for the job', from: 19, to: 24 },
+] as const
+export type StageId = (typeof STAGES)[number]['id']
+
+export const stepsOf = (path: BootdevPath, { from, to }: { from: number; to: number }) => path.steps.slice(from - 1, to)
+
+/** What you ask the mentor, what he does, and what he says. It follows your ticks. */
+export function talk(path: BootdevPath, watched: Ticks): { you: string; does: string; says: string } {
+  const next = nextItem(path, watched)
+  if (!next)
+    return {
+      you: 'I finished the whole path.',
+      does: 'Closes the big book and smiles',
+      says: `Every one of the ${path.steps.length} stops is done. Now go and build something.`,
+    }
+  const { step, item, number } = next
+  const before = path.steps[step.number - 2]
+  const you =
+    number > 1
+      ? `I finished chapter ${number - 1} of ${step.name}. What's next?`
+      : before
+        ? `I finished ${before.name}. What's next?`
+        : watched.size
+          ? 'What should I do next?'
+          : "I'm new here. Where do I start?"
+  if (step.own)
+    return {
+      you,
+      does: 'Puts a hammer on the table',
+      says: `${step.name}. No chapters this time: make something of your own, and tell me when it's finished.`,
+    }
+  const left = step.items.length - number
+  const after =
+    left === 0
+      ? "It's the last one here."
+      : `After that, ${left} more ${left === 1 ? 'chapter' : 'chapters'} in this ${step.kind === 'Course' ? 'course' : 'project'}.`
+  return {
+    you,
+    does: number === 1 ? 'Opens a new book' : 'Turns the page',
+    says: `${number === 1 ? `${step.name}, chapter 1` : `Chapter ${number}`}: ${item.name}. ${after}`,
+  }
+}
+
 /** On the home page card: "Learn Git, chapter 5: Branching" */
 export const summaryLine = ({ step, item, number }: NextItem) =>
   step.own ? step.name : `${step.name}, chapter ${number}: ${item.name}`
-
-/** The stops around where you are, for the home page card: how full each gem is, and which one is yours. */
-export function stopsAround(path: BootdevPath, watched: Ticks, size = 7): { fills: number[]; at: number } {
-  const next = nextItem(path, watched)
-  const here = next ? next.step.number - 1 : path.steps.length - 1
-  const from = Math.max(0, Math.min(here - (size >> 1), path.steps.length - size))
-  const fills = path.steps.slice(from, from + size).map((s) => doneIn(s, watched) / s.items.length)
-  return { fills, at: next ? here - from : -1 }
-}

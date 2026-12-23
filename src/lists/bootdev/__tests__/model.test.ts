@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countText, doneIn, nextItem, nextLine, setTick, stopsAround, summaryLine } from '../model'
+import { countText, doneIn, nextItem, nextLine, setTick, STAGES, stepsOf, summaryLine, talk } from '../model'
 import { bootdevPath as path, bootdevSummary, parseState, readFile, serializeState, ticksFileOf } from '../state'
 
 const { steps } = path
@@ -68,17 +68,47 @@ it('ticks and unticks without changing the old set', () => {
   expect(before.size).toBe(1)
 })
 
-describe('the seven gems on the home page', () => {
-  it('start at the first stop', () => {
-    expect(stopsAround(path, new Set())).toEqual({ fills: [0, 0, 0, 0, 0, 0, 0], at: 0 })
+describe('the three parts', () => {
+  it('hold every stop once, in order', () => {
+    expect(STAGES.flatMap((s) => stepsOf(path, s))).toEqual(steps)
   })
-  it('keep your stop in the middle', () => {
-    const watched = ticked(...steps.slice(0, 9).flatMap((s) => s.items.map((i) => i.id)))
-    expect(stopsAround(path, watched)).toEqual({ fills: [1, 1, 1, 0, 0, 0, 0], at: 3 })
+})
+
+describe('the talk with the mentor', () => {
+  const upTo = (count: number) => steps.slice(0, count).flatMap((s) => s.items.map((i) => i.id))
+  const at = (...ids: string[]) => talk(path, ticked(...ids))
+
+  it('starts with where to begin', () => {
+    expect(at()).toEqual({
+      you: "I'm new here. Where do I start?",
+      does: 'Opens a new book',
+      says: 'Learn Python for Beginners, chapter 1: Introduction. After that, 14 more chapters in this course.',
+    })
   })
-  it('are all lit at the end, with none marked as yours', () => {
-    expect(stopsAround(path, all)).toEqual({ fills: [1, 1, 1, 1, 1, 1, 1], at: -1 })
+
+  it('goes from chapter to chapter, and counts what is left', () => {
+    const { length } = idsOf(4)
+    expect(at(idsOf(1)[0]).you).toBe("I finished chapter 1 of Learn Python for Beginners. What's next?")
+    expect(at(...upTo(3), ...idsOf(4).slice(0, 4))).toEqual({
+      you: "I finished chapter 4 of Learn Git. What's next?",
+      does: 'Turns the page',
+      says: 'Chapter 5: Branching. After that, 6 more chapters in this course.',
+    })
+    expect(at(...upTo(3), ...idsOf(4).slice(0, length - 2)).says).toContain('1 more chapter in this course.')
+    expect(at(...upTo(3), ...idsOf(4).slice(0, length - 1)).says).toContain("It's the last one here.")
   })
+
+  it('names the stop before, when you start a new one', () => {
+    const t = at(...upTo(2))
+    expect(t.you).toBe("I finished Learn Linux. What's next?")
+    expect(t.says).toMatch(/^Build a BookBot, chapter 1: .* in this project\.$/)
+  })
+
+  it('has no chapters for a project of your own', () => {
+    expect(at(...upTo(10)).says).toMatch(/^Personal Project 1\. No chapters this time/)
+  })
+
+  it('ends when the path is done', () => expect(at(...all).says).toMatch(/^Every one of the 24 stops is done/))
 })
 
 describe('what is stored', () => {
@@ -96,7 +126,11 @@ describe('what is stored', () => {
   })
 
   it('makes the home page card', () => {
-    expect(bootdevSummary({ watched: ticked(...idsOf(1)) })).toMatchObject({ done: 15, total: 195 })
+    expect(bootdevSummary({ watched: ticked(...idsOf(1)) })).toEqual({
+      next: 'Learn Linux, chapter 1: The Command Line',
+      done: 15,
+      total: 195,
+    })
     expect(bootdevSummary({ watched: all })).toMatchObject({ next: null, done: 195 })
   })
 })

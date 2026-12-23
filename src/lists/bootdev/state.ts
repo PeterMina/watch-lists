@@ -3,7 +3,7 @@
 import { readStored } from '../../shared/storage'
 import { makeTicksFile, readTicksFile } from '../../shared/ticksFile'
 import raw from './data/bootdev-backend-2026-12-23.json'
-import { buildPath, nextItem, stopsAround, summaryLine, type BootdevPath } from './model'
+import { buildPath, nextItem, summaryLine, type BootdevPath } from './model'
 
 export const bootdevPath: BootdevPath = buildPath(raw)
 
@@ -34,14 +34,13 @@ export function readFile(fileName: string, text: string) {
   return r.ok ? { ...r, count: r.ids.length, state: parseState({ watched: r.ids }) } : r
 }
 
-/** For the home page card: what's next, how far you are, and the gems around you. */
+/** For the home page card: what's next, and how far you are. */
 export function bootdevSummary({ watched }: BootdevState) {
   const next = nextItem(bootdevPath, watched)
   return {
     next: next && summaryLine(next),
     done: watched.size,
     total: bootdevPath.total,
-    ...stopsAround(bootdevPath, watched),
   }
 }
 

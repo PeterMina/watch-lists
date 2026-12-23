@@ -37,7 +37,7 @@
 
   .shelf {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
     align-items: stretch;
   }
@@ -304,7 +304,7 @@
   .three .marvel h3 {
     font-size: 38px;
   }
-  /* Boot.dev: stone, a bronze beam and gems */
+  /* Boot.dev: stone, a bronze beam with the big gem, and the owl */
   .boot {
     overflow: hidden;
     background:
@@ -315,29 +315,41 @@
     border-radius: 4px;
     font-family: 'DM Sans', system-ui, sans-serif;
   }
-  .boot .stops {
-    margin: 8px -24px 20px;
+  .boot .beam {
+    position: relative;
+    flex: none;
     height: 14px;
+    margin: 6px -24px 26px;
     background: linear-gradient(#c98f4a 0 1px, #8a5a28 1px 4px, #5b3714 4px 6px, #7a4c20 6px 10px, #2c1a09);
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    padding: 0 12px;
+    box-shadow: 0 6px 14px #0009;
   }
   .boot .gem {
-    flex: none;
-    width: 36px;
-    height: 40px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 56px;
+    height: 62px;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 5px 7px #000a);
   }
-  .boot .now .gem {
-    width: 52px;
-    height: 57px;
-    filter: drop-shadow(0 0 9px #efbd43);
+  .boot .top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 12px;
+  }
+  .boot .top .what {
+    margin-top: 6px;
+    text-wrap: balance;
+  }
+  .boot .mentor {
+    flex: none;
+    width: 104px;
+    height: 104px;
   }
   .boot h3 {
-    margin-top: 14px;
     font:
-      800 54px/1 'Alegreya',
+      800 48px/1 'Alegreya',
       Georgia,
       serif;
     color: #e8ecf1;
@@ -364,63 +376,88 @@
     box-shadow: 0 10px 26px -8px #c1850099;
     color: #e8ecf1;
   }
-  /* Brilliant: white, calm, and the solid you're filling */
+  /* Brilliant: cream, a slab headline, and the pads of the path you're on with the cube on the next one */
   .bri {
-    --off: #dfe6ff;
-    --off2: #cfd9ff;
-    --off-line: #fff;
-    --edge: #456dff;
-    background: #fff;
+    --t1: #a9b8ff;
+    --t2: #7089ff;
+    --t3: #456dff;
+    --t4: #2b3fae;
+    --tick: #fff;
+    --pad: #dcdcdc;
+    --pad-side: #b4b4b4;
+    --pad-ring: #f4f4f4;
+    background: #f5f3f1;
     color: #000;
-    border-radius: 24px;
+    border-radius: 20px;
     font-family: 'Onest', system-ui, sans-serif;
   }
-  .bri .top {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 138px;
-    gap: 6px 14px;
-    align-items: center;
+  .bri.programming {
+    --t1: #cfb2ff;
+    --t2: #a673ff;
+    --t3: #8246e0;
+    --t4: #532aa3;
   }
-  .bri .shape {
-    width: 138px;
-    height: 138px;
-    grid-row: span 2;
+  .bri.data {
+    --t1: #ffcb98;
+    --t2: #ff9f47;
+    --t3: #e77a16;
+    --t4: #99500e;
+    --tick: #111;
+  }
+  .bri.science {
+    --t1: #ffe79a;
+    --t2: #f7c93a;
+    --t3: #d7a613;
+    --t4: #83640a;
+    --tick: #111;
   }
   .bri h3 {
-    align-self: end;
     font:
-      700 44px/1.05 'Onest',
-      system-ui,
-      sans-serif;
-    letter-spacing: -0.025em;
+      500 46px/1.05 'Aleo',
+      Georgia,
+      serif;
+    letter-spacing: -0.03em;
   }
-  .bri .top .what {
-    align-self: start;
+  .bri .pads {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: auto 0;
+    padding: 40px 0 12px;
+  }
+  .bri .pads span {
+    position: relative;
+    flex: 0 1 68px;
+    min-width: 0;
+  }
+  .bri .pads span:nth-child(4n + 2) {
+    top: -9px;
+  }
+  .bri .pads span:nth-child(4n) {
+    top: 9px;
+  }
+  .bri .pad {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .bri .guide {
+    position: absolute;
+    z-index: 1;
+    left: 14%;
+    bottom: 46%;
+    width: 72%;
+    height: auto;
   }
   .bri .what,
   .bri .count {
     color: #0009;
   }
   .bri .bar {
-    background: #eceef3;
+    background: #e3e0dc;
   }
   .bri .bar i {
-    background: var(--edge);
-  }
-  .bri.programming {
-    --off: #ebe0ff;
-    --off2: #ddcbff;
-    --edge: #874de5;
-  }
-  .bri.data {
-    --off: #ffe8d2;
-    --off2: #ffd9b5;
-    --edge: #e77a16;
-  }
-  .bri.science {
-    --off: #fdf1c9;
-    --off2: #fae5a0;
-    --edge: #d7a613;
+    background: var(--t3);
   }
   .bri .open {
     background: #12873a;
@@ -484,7 +521,7 @@
   @media (max-width: 900px) {
     .shelf,
     .three {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .three .show:last-child {
       grid-column: 1/-1;
@@ -524,40 +561,43 @@
       font-size: 26px;
     }
     .boot h3 {
-      font-size: 46px;
+      font-size: 38px;
+    }
+    .boot .top {
+      gap: 14px;
+    }
+    .boot .mentor {
+      width: 80px;
+      height: 80px;
     }
     .bri h3 {
-      font-size: 34px;
-    }
-    .bri .top {
-      grid-template-columns: minmax(0, 1fr) 112px;
-    }
-    .bri .shape {
-      width: 112px;
-      height: 112px;
+      font-size: 40px;
     }
     .deep h3 {
       font-size: 40px;
     }
   }
   @media (min-width: 601px) and (max-width: 900px) {
+    .boot h3 {
+      font-size: 36px;
+    }
+    .boot .top {
+      gap: 14px;
+    }
+    .boot .mentor {
+      width: 80px;
+      height: 80px;
+    }
     .bri h3 {
-      font-size: 32px;
-    }
-    .bri .top {
-      grid-template-columns: minmax(0, 1fr) 116px;
-    }
-    .bri .shape {
-      width: 116px;
-      height: 116px;
+      font-size: 40px;
     }
   }
   @media (max-width: 380px) {
     .bri h3 {
-      font-size: 29px;
+      font-size: 34px;
     }
     .boot h3 {
-      font-size: 42px;
+      font-size: 31px;
     }
     .deep .books i:nth-child(n + 9) {
       display: none;

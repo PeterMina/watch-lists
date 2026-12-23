@@ -69,15 +69,33 @@ export function nextCourse(list: BrilliantList, { watched, last }: BrilliantStat
   return null
 }
 
-/** Where every path stands: started ones on top (yours first), then the rest of a subject, then the finished ones. */
-export function sections(list: BrilliantList, { watched, last }: BrilliantState, subject: SubjectId) {
+/** The paths you started and didn't finish: the one you're on comes first. */
+export function startedPaths(list: BrilliantList, { watched, last }: BrilliantState): Path[] {
   const started = list.paths.filter((p) => doneIn(p, watched) > 0 && !isFinished(p, watched))
-  return {
-    now: [...started.filter((p) => p.id === last), ...started.filter((p) => p.id !== last)],
-    more: list.paths.filter((p) => !doneIn(p, watched) && p.subject === subject),
-    finished: list.paths.filter((p) => isFinished(p, watched)),
-  }
+  return [...started.filter((p) => p.id === last), ...started.filter((p) => p.id !== last)]
 }
+
+export interface SubjectCount {
+  id: SubjectId
+  name: string
+  done: number
+  total: number
+}
+
+/** The courses that belong to more than one subject. */
+export function sharedCourses(list: BrilliantList): string[] {
+  const subjects = new Map<string, Set<SubjectId>>()
+  for (const p of list.paths)
+    for (const c of p.courses) subjects.set(c.name, (subjects.get(c.name) ?? new Set<SubjectId>()).add(p.subject))
+  return [...subjects].filter(([, ids]) => ids.size > 1).map(([name]) => name)
+}
+
+/** How far you are in each subject. A course in two paths of one subject counts once there. */
+export const subjectCounts = (list: BrilliantList, watched: Ticks): SubjectCount[] =>
+  SUBJECTS.map((s) => {
+    const slugs = new Set(list.paths.filter((p) => p.subject === s.id).flatMap((p) => p.courses.map((c) => c.slug)))
+    return { ...s, done: [...slugs].filter((c) => watched.has(c)).length, total: slugs.size }
+  })
 
 export function setTick(state: BrilliantState, pathId: string, slug: string, on: boolean): BrilliantState {
   const watched = new Set(state.watched)

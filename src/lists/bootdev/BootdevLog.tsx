@@ -1,4 +1,4 @@
-import { useMemo, useState, type ChangeEvent } from 'react'
+import { Fragment, useMemo, useState, type ChangeEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { longDay } from '../../shared/format'
 import { ListsNav } from '../../shared/ListsNav'
@@ -7,9 +7,12 @@ import { TicksFooter } from '../../shared/TicksFooter'
 import { useHold } from '../../shared/useHold'
 import { useMedia } from '../../shared/useMedia'
 import { usePageSetup } from '../../shared/usePageSetup'
-import { Gem } from './components/Gem'
+import { Beam } from './components/Beam'
+import { Emblem } from './components/Emblem'
+import { Icon } from './components/Icon'
+import { Mentor } from './components/Mentor'
 import { StepCard } from './components/StepCard'
-import { countText, doneIn, nextItem, nextLine, setTick, shortKind, type Step } from './model'
+import { isFinished, nextItem, nextLine, setTick, shortKind, STAGES, stepsOf, talk, type Step } from './model'
 import {
   bootdevPath,
   emptyState,
@@ -24,8 +27,17 @@ import './bootdev.css'
 
 const { steps, total, checked } = bootdevPath
 const courses = steps.filter((s) => s.kind === 'Course').length
+/** Ticks on chapters: a project of your own has none */
+const chaptersDone = (watched: ReadonlySet<string>) =>
+  [...watched].filter((id) => !bootdevPath.byId[id].step.own).length
+/** "Python for Beginners, Linux, Git" */
+const listOf = (part: Step[]) =>
+  part
+    .filter((s) => s.kind === 'Course')
+    .map((s) => s.name.replace(/^Learn (How to )?/, ''))
+    .join(', ')
 
-/** Boot.dev Log: the Backend path with Python and Go, one gem for each course and project. */
+/** Boot.dev Log: the Backend path with Python and Go, made the way Boot.dev makes its own pages: a new wall for each part. */
 export default function BootdevLog() {
   usePageSetup('Boot.dev Log: the Backend path with Python and Go', '#202330')
   const [state, setState] = useStoredState<BootdevState>(STORAGE_KEY, parseState, serializeState)
@@ -62,7 +74,12 @@ export default function BootdevLog() {
     setState((s) => ({ watched: setTick(s.watched, id, true) }))
   }
 
-  /** A gem on the beam goes to its card, and opens it. */
+  const chapters = chaptersDone(watched)
+  const finished = steps.filter((s) => isFinished(s, watched))
+  const coursesDone = finished.filter((s) => s.kind === 'Course').length
+  const words = talk(bootdevPath, watched)
+
+  /** Goes to a card, and opens it. */
   const goTo = (step: Step) => {
     if (!isOpen(step.id)) flushSync(() => toggle(step.id))
     const card = document.getElementById(`step-${step.id}`)
@@ -84,27 +101,17 @@ export default function BootdevLog() {
             <span className="swash">Boot.dev Log</span>
           </h1>
           <p className="lead">The Backend path with Python and Go, from the first line of Python to finding a job.</p>
-          <section className="next" aria-labelledby="next-title">
-            {next ? (
-              <>
-                <h2 id="next-title">
-                  {watched.size ? 'Next up' : 'Start here'}: {next.step.name}
-                </h2>
-                <p>{nextLine(next)}</p>
-                <a className="gold" href={next.step.url} target="_blank" rel="noreferrer">
-                  Enter {shortKind(next.step)}
-                </a>
-                <button type="button" className="plain" onClick={finishNext}>
-                  I finished this {next.step.own ? 'project' : 'chapter'}
-                </button>
-              </>
-            ) : (
-              <>
-                <h2 id="next-title">You finished the path</h2>
-                <p>All {steps.length} gems are lit.</p>
-              </>
-            )}
-          </section>
+          {next && (
+            <>
+              <a className="gold" href={next.step.url} target="_blank" rel="noreferrer">
+                Enter {shortKind(next.step)}
+              </a>
+              <p className="aside">
+                ({next.step.name}
+                {!next.step.own && `, chapter ${next.number}`})
+              </p>
+            </>
+          )}
           <div className="prog">
             <div className="bar" aria-hidden="true">
               <i style={{ width: `${(100 * watched.size) / total}%` }} />
@@ -115,54 +122,147 @@ export default function BootdevLog() {
           </div>
         </div>
       </header>
+      <Beam fill={watched.size / total} />
 
-      <div className="beam">
-        <ol aria-label={`The ${steps.length} stops`}>
-          {steps.map((s) => {
-            const done = doneIn(s, watched)
-            const name = `${s.number}. ${s.name}`
-            return (
-              <li key={s.id} className={s.id === here ? 'now' : undefined}>
-                <button
-                  type="button"
-                  title={name}
-                  aria-label={`${name}, ${countText(s, done)}`}
-                  onClick={() => goTo(s)}
-                >
-                  <Gem fill={done / s.items.length} />
-                </button>
-              </li>
-            )
-          })}
-        </ol>
-      </div>
+      <main>
+        <section className="wall black" aria-labelledby="next-title">
+          <div className="wrap talk">
+            <h2 id="next-title">
+              <span className="swash">
+                {next ? (watched.size ? 'Next up' : 'Start here') : 'You finished the path'}
+              </span>
+            </h2>
+            {next && (
+              <p className="lead">
+                {next.step.name}
+                <br />
+                {nextLine(next)}
+              </p>
+            )}
+            <div className="line">
+              <span className="face me" aria-hidden="true">
+                P
+              </span>
+              <p>{words.you}</p>
+            </div>
+            <div className="line">
+              <Mentor />
+              <p>
+                <em>*{words.does}*</em>
+                {words.says}
+              </p>
+            </div>
+            {next && (
+              <button type="button" className="pill" onClick={finishNext}>
+                I finished this {next.step.own ? 'project' : 'chapter'}
+              </button>
+            )}
+          </div>
+        </section>
+        <Beam />
 
-      <main className="path">
-        <header className="wrap">
-          <h2>
-            <span className="swash">Backend path</span>
-          </h2>
-          <p>
-            {courses} courses and {steps.length - courses} projects. A gem fills with light as you finish its chapters.
-          </p>
-        </header>
-        <div className="wrap">
-          <ol className="cards">
-            {steps.map((s) => (
-              <StepCard
-                key={s.id}
-                step={s}
-                watched={watched}
-                now={s.id === here}
-                folds={folds}
-                open={isOpen(s.id)}
-                onToggle={toggle}
-                onTick={tick}
-              />
-            ))}
-          </ol>
-        </div>
+        <section className="wall blue" aria-labelledby="sofar-title">
+          <div className="wrap">
+            <h2 id="sofar-title">
+              <span className="swash">What you have done so far</span>
+            </h2>
+            <ul className="tiles">
+              {(
+                [
+                  ['chapters', chapters, `${chapters === 1 ? 'chapter' : 'chapters'} done`],
+                  ['courses', coursesDone, `of ${courses} courses done`],
+                  ['projects', finished.length - coursesDone, `of ${steps.length - courses} projects done`],
+                ] as const
+              ).map(([icon, n, label]) => (
+                <li key={icon}>
+                  <Icon name={icon} />
+                  <div>
+                    <b>{n}</b>
+                    <span>{label}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {finished.length > 0 && (
+              <ul className="won">
+                {finished.map((s) => (
+                  <li key={s.id}>
+                    <button type="button" onClick={() => goTo(s)}>
+                      <Emblem id={s.id} />
+                      <b>{s.name}</b>
+                      <span>{s.own ? 'Your own project' : `All ${s.items.length} chapters`}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+
+        {STAGES.map((stage, i) => (
+          <Fragment key={stage.id}>
+            <Beam />
+            <section
+              className={`wall ${stage.id}`}
+              id={`stage-${stage.id}`}
+              aria-labelledby={`stage-${stage.id}-title`}
+            >
+              {i === 0 && (
+                <div className="wrap map">
+                  <h2>
+                    <span className="swash">Backend path</span>
+                  </h2>
+                  <p className="lead">
+                    {courses} courses and {steps.length - courses} projects, in three parts
+                  </p>
+                  <ul>
+                    {STAGES.map((st) => {
+                      const mine = stepsOf(bootdevPath, st)
+                      const done = mine.filter((s) => isFinished(s, watched)).length
+                      return (
+                        <li key={st.id}>
+                          <button type="button" onClick={() => goTo(mine.find((s) => s.id === here) ?? mine[0])}>
+                            <b>
+                              <Icon name={st.id} />
+                              {st.name}
+                            </b>
+                            <span>
+                              Stops {st.from} to {st.to}: {listOf(mine)}
+                            </span>
+                            <span>
+                              {done} of {mine.length} done
+                            </span>
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              )}
+              <div className="wrap">
+                <h2 id={`stage-${stage.id}-title`} className={i === 0 ? 'small' : undefined}>
+                  <span className="swash">{stage.name}</span>
+                </h2>
+                <ol className="cards" start={stage.from}>
+                  {stepsOf(bootdevPath, stage).map((s) => (
+                    <StepCard
+                      key={s.id}
+                      step={s}
+                      watched={watched}
+                      now={s.id === here}
+                      folds={folds}
+                      open={isOpen(s.id)}
+                      onToggle={toggle}
+                      onTick={tick}
+                    />
+                  ))}
+                </ol>
+              </div>
+            </section>
+          </Fragment>
+        ))}
       </main>
+      <Beam />
 
       <footer className="log-footer">
         <div className="wrap">
@@ -172,14 +272,18 @@ export default function BootdevLog() {
             makeFile={() => ticksFileOf(state)}
             readFile={readFile}
             onLoad={setState}
-            onClear={() => setState(emptyState)}
+            onClear={() => {
+              setState(emptyState)
+              setFlipped(new Set())
+            }}
           >
             <p className="made">
               The courses and chapters are the ones on Boot.dev's Backend path with Python and Go, as of{' '}
               {longDay(checked)}.
             </p>
             <p className="made">
-              Made by Peter Mina in December 2026, in the style of Boot.dev. Boot.dev did not make this page.
+              Made by Peter Mina in December 2026, in the style of Boot.dev. Boot.dev did not make this page, and the
+              owl is not their character.
             </p>
           </TicksFooter>
         </div>

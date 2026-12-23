@@ -1,29 +1,7 @@
 import type { ChangeEvent } from 'react'
 import { countText, doneIn, shortKind, type Step } from '../model'
-import { Gem } from './Gem'
-
-/** A book for a course, tools for a project. */
-const KindIcon = ({ step }: { step: Step }) => (
-  <svg
-    viewBox="0 0 24 24"
-    width="20"
-    height="20"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.6"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path
-      d={
-        step.kind === 'Course'
-          ? 'M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13'
-          : 'M4 20 15 9M13 7l4 4 3-3-4-4zM5 4l4 4M4 9l5-5M15 15l5 5'
-      }
-    />
-  </svg>
-)
+import { Emblem } from './Emblem'
+import { Icon } from './Icon'
 
 interface Props {
   step: Step
@@ -59,11 +37,15 @@ export function StepCard({ step, watched, now, folds, open, onToggle, onTick }: 
     </ul>
   )
   return (
-    <li className={`card${now ? ' now' : ''}${open ? ' open' : ''}`} id={`step-${step.id}`} tabIndex={-1}>
-      <Gem fill={done / step.items.length} />
+    <li
+      className={`card${now ? ' now' : ''}${done === step.items.length ? ' done' : ''}${open ? ' open' : ''}`}
+      id={`step-${step.id}`}
+      tabIndex={-1}
+    >
+      <Emblem id={step.id} />
       <div>
         <p className="kind">
-          <KindIcon step={step} />
+          <Icon name={step.kind === 'Course' ? 'book' : 'projects'} />
           <span>
             {step.kind}
             {folds && `, ${count.replace(' chapters', '')}`}
@@ -83,7 +65,12 @@ export function StepCard({ step, watched, now, folds, open, onToggle, onTick }: 
       </div>
       {folds && chapters}
       <div className="foot">
-        <span>{count}</span>
+        <div className="meter">
+          <i aria-hidden="true">
+            <i style={{ width: `${(100 * done) / step.items.length}%` }} />
+          </i>
+          <span>{count}</span>
+        </div>
         <a className="pill" href={step.url} target="_blank" rel="noreferrer">
           Enter {shortKind(step)}
         </a>

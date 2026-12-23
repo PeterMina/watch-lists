@@ -103,6 +103,33 @@ describe('the home page', () => {
     expect(screen.getByText('1 of 68 courses finished')).toBeInTheDocument()
   })
 
+  it('shows the path as pads on the Brilliant card, with the cube on the next course', () => {
+    localStorage.setItem('brilliant-log-v1', JSON.stringify({ watched: ['thinking-in-python'], last: 'python' }))
+    renderHome()
+    const card = screen.getByRole('heading', { name: 'Brilliant Log' }).closest('article')!
+    const pads = [...card.querySelectorAll('.pads > span')]
+    expect(card).toHaveClass('programming')
+    expect(pads).toHaveLength(6)
+    expect(pads.map((p) => p.querySelector('.pad')!.innerHTML.includes('var(--t2)'))).toEqual([
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+    ])
+    expect(pads.map((p) => !!p.querySelector('.guide'))).toEqual([false, true, false, false, false, false])
+  })
+
+  it('has the owl and one gem on the Boot.dev card, and the gem fills', () => {
+    localStorage.setItem('bootdev-log-v1', JSON.stringify({ watched: ['learn-git/setup'] }))
+    renderHome()
+    const card = screen.getByRole('heading', { name: 'Boot.dev Log' }).closest('article')!
+    expect(card.querySelectorAll('.mentor')).toHaveLength(1)
+    expect(card.querySelectorAll('.beam .gem')).toHaveLength(1)
+    expect(card.querySelector('.beam .gem clipPath')).not.toBeNull()
+  })
+
   it("shows the book I'm reading, before any is finished", () => {
     const { id } = deepstashList.books.find((b) => b.name === 'Deep Work')!
     localStorage.setItem('deepstash-log-v1', JSON.stringify({ reading: [id], last: id }))

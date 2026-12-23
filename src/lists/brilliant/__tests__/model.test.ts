@@ -4,8 +4,10 @@ import {
   courseUrl,
   isFinished,
   nextCourse,
-  sections,
   setTick,
+  sharedCourses,
+  startedPaths,
+  subjectCounts,
   SUBJECTS,
   type BrilliantState,
 } from '../model'
@@ -66,33 +68,43 @@ describe("what's next", () => {
   })
 })
 
-describe('where the paths stand', () => {
-  it('all of a subject, before you start', () => {
-    const s = sections(list, emptyState, 'Programming')
-    expect(names(s.now)).toEqual([])
-    expect(names(s.more)).toEqual(['computer-science', 'python', 'technology'])
-    expect(names(s.finished)).toEqual([])
+describe('the paths you are on', () => {
+  it('are none before you start', () => expect(startedPaths(list, emptyState)).toEqual([]))
+
+  it('have the one you ticked last on top', () => {
+    const now = names(startedPaths(list, state([slugs('algebra')[0], slugs('science')[0]], 'science')))
+    expect(now[0]).toBe('science')
+    expect(now).toContain('algebra')
+    expect(new Set(now).size).toBe(now.length)
   })
 
-  it('the one you ticked last is on top', () => {
-    const s = sections(list, state([slugs('algebra')[0], slugs('science')[0]], 'science'), 'Math')
-    expect(names(s.now)[0]).toBe('science')
-    expect(names(s.now)).toContain('algebra')
-    expect(names(s.more)).not.toContain('algebra')
+  it('drop a path when it is finished', () => {
+    const st = state(slugs('algebra'), 'algebra')
+    expect(isFinished(path('algebra'), st.watched)).toBe(true)
+    expect(names(startedPaths(list, st))).not.toContain('algebra')
+  })
+})
+
+describe('how far you are in each subject', () => {
+  it('counts a course once in a subject, also when two of its paths have it', () => {
+    const counts = subjectCounts(list, new Set(list.courses))
+    for (const c of counts) {
+      const own = list.paths.filter((p) => p.subject === c.id).flatMap((p) => slugs(p.id))
+      expect(c, c.id).toMatchObject({ done: new Set(own).size, total: new Set(own).size })
+    }
+    expect(counts.map((c) => c.name)).toEqual(['Math', 'CS', 'Data', 'Science'])
   })
 
-  it('a finished path moves to Finished', () => {
-    const s = sections(list, state(slugs('algebra'), 'algebra'), 'Math')
-    expect(names(s.finished)).toContain('algebra')
-    expect(names(s.now)).not.toContain('algebra')
-    expect(isFinished(path('algebra'), new Set(slugs('algebra')))).toBe(true)
+  it('names the courses that count in more than one subject', () => {
+    const shared = sharedCourses(list)
+    expect(shared).toEqual(['Digital Circuits', 'Quantum Computing'])
+    const extra = subjectCounts(list, new Set()).reduce((n, c) => n + c.total, 0) - list.courses.size
+    expect(extra).toBeGreaterThanOrEqual(shared.length)
   })
 
-  it('every path is in one place only', () => {
-    const st = state([...slugs('algebra'), slugs('python')[0]], 'python')
-    const everywhere = SUBJECTS.flatMap((t) => names(sections(list, st, t.id).more))
-    const { now, finished } = sections(list, st, 'Math')
-    expect([...everywhere, ...names(now), ...names(finished)].sort()).toEqual(names(list.paths).sort())
+  it('moves only the subject of the course you tick', () => {
+    const counts = subjectCounts(list, new Set([slugs('data-analysis')[0]]))
+    expect(counts.filter((c) => c.done).map((c) => c.id)).toEqual(['Data'])
   })
 })
 
@@ -126,8 +138,14 @@ describe('what is stored', () => {
 
   it('makes the home page card', () => {
     const s = brilliantSummary(state(slugs('python').slice(0, 2), 'python'))
-    expect(s).toMatchObject({ done: 2, total: 68, subject: 'Programming' })
-    expect(s.next).toBe(`Python, ${path('python').courses[2].name}`)
-    expect(s.faces).toEqual([true, true, false, false, false, false])
+    expect(s).toEqual({
+      next: `Python, ${path('python').courses[2].name}`,
+      done: 2,
+      total: 68,
+      subject: 'Programming',
+      pads: [true, true, false, false, false, false],
+      at: 2,
+    })
+    expect(brilliantSummary(state([...list.courses]))).toMatchObject({ next: null, at: -1 })
   })
 })

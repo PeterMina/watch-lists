@@ -4,6 +4,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import BootdevLog from '../BootdevLog'
+import { STAGES } from '../model'
 import { bootdevPath, STORAGE_KEY } from '../state'
 
 const { steps } = bootdevPath
@@ -21,7 +22,8 @@ function draw(watched?: string[]) {
 const stored = () => JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')?.watched
 const card = (number: number) => document.getElementById(`step-${steps[number - 1].id}`)!
 const box = (number: number, name: RegExp) => within(card(number)).getByRole('checkbox', { name })
-const gem = (name: RegExp) => within(screen.getByRole('list', { name: 'The 24 stops' })).getByRole('button', { name })
+const part = (name: string) => screen.getByRole('region', { name })
+const button = (within_: string, name: RegExp) => within(part(within_)).getByRole('button', { name })
 
 /** jsdom has no screen sizes: this one says yes to the phone question. */
 const phone = () =>
@@ -36,8 +38,8 @@ afterEach(() => vi.unstubAllGlobals())
 describe('before you start', () => {
   it('points at the first chapter, and nothing is ticked', () => {
     draw()
-    expect(screen.getByRole('heading', { name: 'Start here: Learn Python for Beginners' })).toBeInTheDocument()
-    expect(screen.getByText('Chapter 1 of 15: Introduction')).toBeInTheDocument()
+    expect(part('Start here')).toHaveTextContent('Learn Python for BeginnersChapter 1 of 15: Introduction')
+    expect(part('Start here')).toHaveTextContent("I'm new here. Where do I start?")
     expect(screen.getByText('0 of 195 chapters and projects done')).toBeInTheDocument()
     expect(screen.getAllByRole('checkbox')).toHaveLength(195)
     expect(screen.queryAllByRole('checkbox', { checked: true })).toHaveLength(0)
@@ -55,9 +57,11 @@ describe('before you start', () => {
 describe('ticking', () => {
   it('"I finished this chapter" ticks it and goes on to the next one', () => {
     draw([...idsOf(1), ...idsOf(2), ...idsOf(3), ...idsOf(4).slice(0, 4)])
-    expect(screen.getByRole('heading', { name: 'Next up: Learn Git' })).toBeInTheDocument()
+    expect(part('Next up')).toHaveTextContent('Learn GitChapter 5 of 11: Branching')
+    expect(part('Next up')).toHaveTextContent("I finished chapter 4 of Learn Git. What's next?")
     fireEvent.click(screen.getByRole('button', { name: 'I finished this chapter' }))
-    expect(screen.getByText('Chapter 6 of 11: Merge')).toBeInTheDocument()
+    expect(part('Next up')).toHaveTextContent('Chapter 6 of 11: Merge')
+    expect(part('Next up')).toHaveTextContent("I finished chapter 5 of Learn Git. What's next?")
     expect(box(4, /Branching/)).toBeChecked()
     expect(stored()).toContain('learn-git/branching')
   })
@@ -67,9 +71,47 @@ describe('ticking', () => {
     fireEvent.click(box(4, /Setup/))
     expect(stored()).toEqual(['learn-git/setup'])
     expect(within(card(4)).getByText('1 of 11 chapters')).toBeInTheDocument()
-    expect(gem(/^4\. Learn Git, 1 of 11 chapters$/)).toBeInTheDocument()
     fireEvent.click(box(4, /Setup/))
     expect(stored()).toEqual([])
+  })
+
+  it('counts the first chapter in the singular', () => {
+    draw(idsOf(1).slice(0, 1))
+    expect(part('What you have done so far')).toHaveTextContent('1chapter done')
+  })
+
+  it('does not call you new when you ticked something further on', () => {
+    draw(['learn-git/setup'])
+    expect(part('Next up')).not.toHaveTextContent("I'm new here")
+    expect(part('Next up')).toHaveTextContent('What should I do next?')
+  })
+
+  it('Clear, after a Yes, empties the page and what is stored', () => {
+    vi.spyOn(window, 'confirm').mockReturnValueOnce(true)
+    draw([...idsOf(1), ...idsOf(2)])
+    fireEvent.click(screen.getByRole('button', { name: 'Clear my ticks' }))
+    expect(stored()).toEqual([])
+    expect(screen.queryAllByRole('checkbox', { checked: true })).toHaveLength(0)
+    expect(part('Start here')).toBeInTheDocument()
+  })
+
+  it('what you tick stays under your finger when the page above it grows', () => {
+    draw(idsOf(1).slice(1))
+    const chapter = box(1, /Introduction/)
+    const tops = [300, 500]
+    chapter.getBoundingClientRect = () => ({ top: tops.shift() }) as DOMRect
+    fireEvent.click(chapter)
+    expect(window.scrollBy).toHaveBeenCalledWith({ top: 200, behavior: 'instant' })
+  })
+
+  it('the gem and the bars fill with your ticks', () => {
+    const { container } = draw([...idsOf(1), ...idsOf(4).slice(0, 1)])
+    const light = container.querySelector('.beam .gem clipPath rect')!
+    expect(Number(light.getAttribute('y'))).toBeCloseTo(39 - (34 * 16) / 195)
+    const width = (sel: string) => parseFloat(container.querySelector<HTMLElement>(sel)!.style.width)
+    expect(width('.prog .bar i')).toBeCloseTo(1600 / 195)
+    expect(width(`#step-${steps[0].id} .meter i i`)).toBe(100)
+    expect(width(`#step-${steps[3].id} .meter i i`)).toBeCloseTo(100 / 11)
   })
 
   it('says where you are, and what is done', () => {
@@ -81,17 +123,74 @@ describe('ticking', () => {
 
   it('a project of your own is one tick', () => {
     draw(steps.slice(0, 10).flatMap((s) => s.items.map((i) => i.id)))
-    expect(screen.getByText('Make something of your own')).toBeInTheDocument()
+    expect(part('Next up')).toHaveTextContent('Personal Project 1Make something of your own')
     fireEvent.click(screen.getByRole('button', { name: 'I finished this project' }))
     expect(within(card(11)).getByText('Finished')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Next up: Learn Go' })).toBeInTheDocument()
+    expect(part('Next up')).toHaveTextContent('Learn GoChapter 1 of 17')
   })
 
   it('says so when the whole path is done', () => {
     draw(all)
-    expect(screen.getByRole('heading', { name: 'You finished the path' })).toBeInTheDocument()
+    expect(part('You finished the path')).toHaveTextContent('Every one of the 24 stops is done.')
+    expect(screen.queryByRole('button', { name: /^I finished this/ })).toBeNull()
     expect(screen.getByText('195 of 195 chapters and projects done')).toBeInTheDocument()
     expect(screen.queryByText('You are here')).toBeNull()
+  })
+})
+
+describe('the walls', () => {
+  it('count what you have done, with a gold card for each finished stop', () => {
+    draw([...idsOf(1), ...idsOf(3), ...idsOf(4).slice(0, 2)])
+    const sofar = part('What you have done so far')
+    const [tiles, gold] = within(sofar).getAllByRole('list')
+    expect(
+      within(tiles)
+        .getAllByRole('listitem')
+        .map((li) => li.textContent),
+    ).toEqual(['20chapters done', '1of 16 courses done', '1of 8 projects done'])
+    expect(
+      within(gold)
+        .getAllByRole('button')
+        .map((b) => b.textContent),
+    ).toEqual(['Learn Python for BeginnersAll 15 chapters', 'Build a BookBotAll 3 chapters'])
+  })
+
+  it('a project of your own is not a chapter', () => {
+    draw(idsOf(11))
+    const sofar = part('What you have done so far')
+    expect(sofar).toHaveTextContent('0chapters done0of 16 courses done1of 8 projects done')
+    expect(within(sofar).getByRole('button', { name: /Your own project$/ })).toBeInTheDocument()
+  })
+
+  it('have no gold cards before anything is finished', () => {
+    draw(idsOf(1).slice(1))
+    expect(within(part('What you have done so far')).queryByRole('button')).toBeNull()
+  })
+
+  it('split the path in three, every stop once and in order', () => {
+    draw(idsOf(1))
+    const numbers = STAGES.flatMap((s) =>
+      within(part(s.name))
+        .getAllByRole('heading', { level: 3 })
+        .map((h) => parseInt(h.textContent!)),
+    )
+    expect(numbers).toEqual(steps.map((s) => s.number))
+    expect(button('Python and the basics', /^Python and the basics/)).toHaveTextContent('1 of 11 done')
+    expect(button('Python and the basics', /^Ready for the job/)).toHaveTextContent('0 of 6 done')
+  })
+
+  it('the box of the part you are in goes to the stop you are at', () => {
+    draw([...idsOf(1), ...idsOf(2)])
+    fireEvent.click(button('Python and the basics', /^Python and the basics/))
+    expect(card(3)).toHaveFocus()
+  })
+
+  it('draw a different emblem for every stop', () => {
+    const { container } = draw()
+    const drawings = [...container.querySelectorAll('.card > .emblem')].map((e) => e.innerHTML)
+    expect(drawings).toHaveLength(24)
+    expect(new Set(drawings).size).toBe(24)
+    expect(drawings).not.toContain('')
   })
 })
 
@@ -116,10 +215,27 @@ describe('on a phone', () => {
     expect(head(3)).toHaveAttribute('aria-expanded', 'true')
   })
 
-  it('a gem opens its card and goes to it', () => {
+  it('a box of the path opens its first card and goes to it', () => {
     draw()
-    fireEvent.click(gem(/^12\. Learn Go/))
+    fireEvent.click(button('Python and the basics', /^Go, data and servers/))
     expect(head(12)).toHaveAttribute('aria-expanded', 'true')
     expect(card(12)).toHaveFocus()
+  })
+
+  it('Clear opens the first card again, also when you had closed it', () => {
+    vi.spyOn(window, 'confirm').mockReturnValueOnce(true)
+    draw(idsOf(1))
+    fireEvent.click(head(1))
+    fireEvent.click(screen.getByRole('button', { name: 'Clear my ticks' }))
+    expect(head(1)).toHaveAttribute('aria-expanded', 'true')
+  })
+
+  it('a gold card opens the card of that course, and never closes it', () => {
+    draw(idsOf(1))
+    for (let i = 0; i < 2; i++) {
+      fireEvent.click(button('What you have done so far', /^Learn Python for Beginners/))
+      expect(head(1)).toHaveAttribute('aria-expanded', 'true')
+      expect(card(1)).toHaveFocus()
+    }
   })
 })

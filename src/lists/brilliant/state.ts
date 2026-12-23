@@ -31,7 +31,7 @@ export function readFile(fileName: string, text: string) {
   return r.ok ? { ...r, count: r.ids.length, state: parseState({ watched: r.ids, last: r.switches.last }) } : r
 }
 
-/** For the home page card: what's next, how far you are, and the shape of the path you're on. */
+/** For the home page card: what's next, how far you are, and the pads of the path you're on. */
 export function brilliantSummary(state: BrilliantState) {
   const next = nextCourse(brilliantList, state)
   const path = next?.path ?? brilliantList.paths[0]
@@ -40,7 +40,9 @@ export function brilliantSummary(state: BrilliantState) {
     done: state.watched.size,
     total: brilliantList.courses.size,
     subject: path.subject,
-    faces: path.courses.map((c) => state.watched.has(c.slug)),
+    pads: path.courses.map((c) => state.watched.has(c.slug)),
+    /** The pad you're at, or -1 when every course is done */
+    at: next ? next.number - 1 : -1,
   }
 }
 

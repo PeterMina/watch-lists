@@ -1,10 +1,10 @@
 // Draws the whole Brilliant Log page in a test browser, with the real courses, and clicks through it.
 
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import BrilliantLog from '../BrilliantLog'
-import { brilliantList, STORAGE_KEY } from '../state'
+import { brilliantList, STORAGE_KEY, ticksFileOf } from '../state'
 
 const slugs = (id: string) => brilliantList.paths.find((p) => p.id === id)!.courses.map((c) => c.slug)
 
@@ -18,84 +18,247 @@ function draw(watched?: string[], last = '') {
 }
 const stored = () => JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')
 const part = (name: string) => screen.getByRole('region', { name })
-const pathsIn = (name: string) =>
-  within(part(name))
-    .getAllByRole('heading', { level: 3 })
-    .map((h) => within(h).getByRole('button').textContent)
-const path = (name: string) => screen.getByRole('button', { name })
-const tab = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+const inList = () => within(part('All learning paths'))
+const path = (name: string) =>
+  inList()
+    .getAllByRole('button', { name })
+    .find((b) => b.hasAttribute('aria-expanded'))!
+const hero = () => screen.getByRole('heading', { level: 1 }).parentElement!
+const pads = (name = 'Learning now') => within(part(name))
+const pad = (name: string, where?: string) => pads(where).getByRole('checkbox', { name })
+const pills = (where?: string) =>
+  pads(where)
+    .queryAllByRole('button')
+    .map((b) => `${b.textContent}${b.getAttribute('aria-pressed') === 'true' ? '*' : ''}`)
+const bigCards = () =>
+  within(hero())
+    .getAllByRole('listitem')
+    .map((li) => within(li).getByRole('button'))
 
-beforeEach(() => vi.stubGlobal('scrollBy', vi.fn()))
-afterEach(() => vi.unstubAllGlobals())
+const scrolled = vi.fn()
+beforeEach(() => {
+  vi.stubGlobal('scrollBy', vi.fn())
+  Element.prototype.scrollIntoView = function () {
+    scrolled(this.id)
+  }
+})
+afterEach(() => {
+  vi.unstubAllGlobals()
+  scrolled.mockReset()
+  delete (Element.prototype as Partial<Element>).scrollIntoView
+})
 
 describe('before you start', () => {
-  it('shows every math path closed, and where to start', () => {
+  it('shows all 13 paths closed, and where to start', () => {
     draw()
-    expect(screen.getByText('0 of 68 courses done')).toBeInTheDocument()
-    expect(screen.getByText('Start here, or anywhere')).toBeInTheDocument()
-    expect(pathsIn('All learning paths')).toHaveLength(8)
-    expect(screen.queryByRole('checkbox')).toBeNull()
+    expect(hero()).toHaveTextContent('13 learning paths and 68 courses')
+    expect(hero()).toHaveTextContent('None done yet.')
+    expect(part('Next up: Fractions')).toHaveTextContent('Math Foundations is a good place to start.')
+    expect(inList().getAllByRole('heading', { level: 3 })).toHaveLength(13)
+    expect(inList().queryByRole('checkbox')).toBeNull()
     expect(screen.queryByRole('region', { name: 'Learning now' })).toBeNull()
+    expect(pads('Start here').getAllByRole('checkbox')).toHaveLength(6)
   })
 
-  it('shows the paths of another subject', () => {
+  it('a card at the top shows its path as pads', () => {
     draw()
-    tab('CS')
-    expect(pathsIn('All learning paths')).toEqual(['Programming & CS', 'Python', 'Technology'])
-    tab('Science')
-    expect(pathsIn('All learning paths')).toEqual(['Science'])
+    const card = bigCards().find((b) => b.textContent!.startsWith('Calculus'))!
+    fireEvent.click(card)
+    expect(pads('Start here').getByRole('heading', { level: 3 })).toHaveTextContent('Calculus')
+    expect(scrolled).toHaveBeenLastCalledWith('learning')
+    expect(part('Start here')).toHaveFocus()
+    expect(stored()).toBeNull()
+  })
+
+  it('a subject button goes to that part of the list', () => {
+    draw()
+    fireEvent.click(inList().getByRole('button', { name: 'CS' }))
+    expect(scrolled).toHaveBeenLastCalledWith('subject-Programming')
+    expect(inList().getByRole('group', { name: 'CS' })).toHaveFocus()
   })
 })
 
 describe('ticking', () => {
-  it('a path you start moves up, stays open, and is what comes next', () => {
+  it('a pad starts its path, and the next course takes over', () => {
     draw()
-    tab('CS')
+    fireEvent.click(bigCards().find((b) => b.textContent!.startsWith('Calculus'))!)
+    const [first, second] = brilliantList.paths.find((p) => p.id === 'advanced-math')!.courses
+    pad(first.name, 'Start here').focus()
+    fireEvent.click(pad(first.name, 'Start here'))
+    expect(pad(first.name)).toBeChecked()
+    expect(pad(first.name)).toHaveFocus()
+    expect(part(`Next up: ${second.name}`)).toHaveTextContent('Course 2 of 5 in Calculus')
+    expect(stored()).toEqual({ watched: [first.slug], last: 'advanced-math' })
+    expect(bigCards()[0]).toHaveTextContent(/^Calculus.*1 of 5 courses done$/)
+  })
+
+  it('ticking in the list moves the pads there too, and its card stays open', () => {
+    draw(slugs('science').slice(0, 1), 'science')
     fireEvent.click(path('Python'))
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Thinking in Python' }))
-    expect(pathsIn('Learning now')[0]).toBe('Python')
+    const box = inList().getByRole('checkbox', { name: 'Thinking in Python' })
+    box.focus()
+    fireEvent.click(box)
     expect(path('Python')).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByRole('checkbox', { name: 'Thinking in Python' })).toHaveFocus()
-    expect(within(part('Functions in Python')).getByText('Python, course 2 of 6')).toBeInTheDocument()
-    expect(stored()).toEqual({ watched: ['thinking-in-python'], last: 'python' })
+    expect(box).toHaveFocus()
+    expect(box).toBeChecked()
+    expect(pads().getByRole('heading', { level: 3 })).toHaveTextContent('Python')
+    expect(pad('Thinking in Python')).toBeChecked()
+    expect(stored()).toEqual({ watched: [slugs('science')[0], 'thinking-in-python'], last: 'python' })
   })
 
   it('"I finished it" ticks the course and goes on', () => {
     draw(slugs('python').slice(0, 2), 'python')
+    expect(part('Next up: Recursion in Python')).toHaveTextContent('You did 2 of 6 courses in Python.')
     fireEvent.click(screen.getByRole('button', { name: 'I finished it' }))
     expect(stored().watched).toEqual(slugs('python').slice(0, 3))
-    expect(screen.getByText('3 of 68 courses done')).toBeInTheDocument()
+    expect(part('Next up: Algorithms in Python')).toHaveTextContent('You did 3 of 6 courses in Python.')
+    expect(screen.getByRole('heading', { name: '65 courses to go' })).toBeInTheDocument()
   })
 
-  it('a finished path goes to Finished', () => {
-    draw(slugs('science').slice(1), 'science')
-    fireEvent.click(screen.getByRole('button', { name: 'I finished it' }))
-    expect(pathsIn('Finished')).toContain('Science')
-    expect(within(part('Finished')).getAllByText('Done').length).toBeGreaterThan(0)
-    expect(screen.getByRole('link', { name: 'Open on Brilliant' }).getAttribute('href')).toMatch(
-      /^https:\/\/brilliant\.org\/courses\//,
-    )
+  it('a path you finish says so on its pads and in the list, and stays until you go on', () => {
+    draw(slugs('science').slice(0, -1), 'science')
+    const last = brilliantList.paths.find((p) => p.id === 'science')!.courses.at(-1)!
+    fireEvent.click(pad(last.name))
+    expect(pads('Finished').getByText('You finished this path')).toBeInTheDocument()
+    expect(within(path('Science').closest('article')!).getByText('Done')).toBeInTheDocument()
+    expect(pills('Finished')).toContain('Science*')
+  })
+
+  it('finishing the only path you started offers the next one', () => {
+    const [math, algebra] = brilliantList.paths
+    draw(slugs(math.id).slice(0, -1), math.id)
+    fireEvent.click(pad(math.courses.at(-1)!.name))
+    expect(pills('Finished')).toEqual([algebra.name, `${math.name}*`])
+    fireEvent.click(pads('Finished').getByRole('button', { name: algebra.name }))
+    expect(pads('Start here').getByRole('heading', { level: 3 })).toHaveTextContent(algebra.name)
+  })
+
+  it('counts one in the singular', () => {
+    draw(slugs('python').slice(0, 1), 'python')
+    expect(hero()).toHaveTextContent('1 is done.')
+  })
+
+  it('counts the last one in the singular too', () => {
+    draw([...brilliantList.courses].slice(1), 'python')
+    expect(screen.getByRole('heading', { name: '1 course to go' })).toBeInTheDocument()
   })
 
   it('an untick is kept too', () => {
     draw(slugs('python').slice(0, 1), 'python')
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Thinking in Python' }))
+    fireEvent.click(pad('Thinking in Python'))
     expect(stored().watched).toEqual([])
+    expect(hero()).toHaveTextContent('None done yet.')
   })
 
   it('says so when you did all of them', () => {
     draw([...brilliantList.courses], 'python')
     expect(screen.getByRole('heading', { name: 'All 68 courses are done' })).toBeInTheDocument()
-    expect(screen.getByText('You already started every path here.')).toBeInTheDocument()
-    expect(pathsIn('Finished')).toHaveLength(13)
+    expect(screen.getByRole('heading', { name: 'Nothing left to learn here' })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Learning now' })).toBeNull()
+    expect(inList().getAllByText('Done')).toHaveLength(13)
+    expect(screen.queryByRole('button', { name: 'I finished it' })).toBeNull()
   })
 })
 
-it('a path opens and closes', () => {
+describe('the paths you are on', () => {
+  it('have a button each: it shows that path, and changes no ticks', () => {
+    const watched = [slugs('python')[0], slugs('science')[0]]
+    draw(watched, 'python')
+    expect(pills()[0]).toBe('Python*')
+    fireEvent.click(pads().getByRole('button', { name: 'Science' }))
+    expect(pills()).toContain('Science*')
+    expect(pads().getByRole('heading', { level: 3 })).toHaveTextContent('Science')
+    expect(stored()).toEqual({ watched, last: 'python' })
+    expect(part('Next up: Functions in Python')).toBeInTheDocument()
+  })
+
+  it('"I finished it" brings back the pads of the path you finished it in', () => {
+    draw([slugs('python')[0], slugs('science')[0]], 'python')
+    fireEvent.click(pads().getByRole('button', { name: 'Science' }))
+    fireEvent.click(screen.getByRole('button', { name: 'I finished it' }))
+    expect(pads().getByRole('heading', { level: 3 })).toHaveTextContent('Python')
+    expect(pad('Functions in Python')).toBeChecked()
+  })
+
+  it('"See the whole path" goes back to the one that is next', () => {
+    draw([slugs('python')[0], slugs('science')[0]], 'python')
+    fireEvent.click(pads().getByRole('button', { name: 'Science' }))
+    fireEvent.click(screen.getByRole('button', { name: 'See the whole path' }))
+    expect(pads().getByRole('heading', { level: 3 })).toHaveTextContent('Python')
+    expect(scrolled).toHaveBeenLastCalledWith('learning')
+  })
+})
+
+it('a path in the list opens and closes', () => {
   draw()
   fireEvent.click(path('Calculus'))
   expect(path('Calculus')).toHaveAttribute('aria-expanded', 'true')
-  expect(screen.getAllByRole('checkbox')).toHaveLength(5)
+  expect(inList().getAllByRole('checkbox')).toHaveLength(5)
   fireEvent.click(path('Calculus'))
-  expect(screen.queryByRole('checkbox')).toBeNull()
+  expect(inList().queryByRole('checkbox')).toBeNull()
+})
+
+describe('what must never go wrong with ticks', () => {
+  it('Clear, after a Yes, empties the page and what is stored', () => {
+    vi.spyOn(window, 'confirm').mockReturnValueOnce(true)
+    draw(slugs('python').slice(0, 2), 'python')
+    fireEvent.click(screen.getByRole('button', { name: 'Clear my ticks' }))
+    expect(stored()).toEqual({ watched: [], last: '' })
+    expect(screen.queryAllByRole('checkbox', { checked: true })).toHaveLength(0)
+    expect(hero()).toHaveTextContent('None done yet.')
+  })
+
+  it('a loaded file shows its own path, not the one you looked at before', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const { container } = draw([slugs('python')[0], slugs('science')[0]], 'python')
+    fireEvent.click(pads().getByRole('button', { name: 'Science' }))
+    const { name, text } = ticksFileOf({ watched: new Set(slugs('algebra').slice(0, 1)), last: 'algebra' })
+    fireEvent.change(container.querySelector('input[type=file]')!, { target: { files: [new File([text], name)] } })
+    await waitFor(() => expect(stored().last).toBe('algebra'))
+    expect(pads().getByRole('heading', { level: 3 })).toHaveTextContent('Algebra Fundamentals')
+  })
+
+  it('every checkbox has its own id, with all paths open', () => {
+    const { container } = draw(slugs('python').slice(0, 2), 'python')
+    for (const p of brilliantList.paths) fireEvent.click(path(p.name))
+    const ids = [...container.querySelectorAll('input[type=checkbox]')].map((e) => e.id)
+    expect(ids).toHaveLength(72 + 6)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('what you tick stays under your finger when the page above it grows', () => {
+    draw(slugs('python').slice(0, 1), 'python')
+    const box = pad('Functions in Python')
+    const tops = [300, 380]
+    box.getBoundingClientRect = () => ({ top: tops.shift() }) as DOMRect
+    fireEvent.click(box)
+    expect(window.scrollBy).toHaveBeenCalledWith({ top: 80, behavior: 'instant' })
+  })
+})
+
+it('the pictures follow the ticks', () => {
+  const { container } = draw(slugs('python').slice(0, 2), 'python')
+  const ways = [...container.querySelectorAll('.way li')]
+  const done = (li: Element) => li.querySelector('.pad')!.innerHTML.includes('var(--t2)')
+  expect(ways.map(done)).toEqual([true, true, false, false, false, false, false])
+  expect(ways.map((li) => !!li.querySelector('.guide'))).toEqual([false, false, true, false, false, false, false])
+  const heights = [...container.querySelectorAll<HTMLElement>('.col i')].map((i) => parseFloat(i.style.height))
+  expect(heights.map((h) => h > 0)).toEqual([false, true, false, false])
+})
+
+it('every course goes to its own page on Brilliant, in a new tab', () => {
+  draw(slugs('python').slice(0, 2), 'python')
+  const link = pads().getByRole('link', { name: 'Recursion in Python' })
+  expect(link).toHaveAttribute('href', `https://brilliant.org/courses/${slugs('python')[2]}/`)
+  for (const name of ['Keep learning', 'Open it on Brilliant'])
+    expect(screen.getByRole('link', { name })).toHaveAttribute('href', link.getAttribute('href'))
+  expect(link).toHaveAttribute('target', '_blank')
+})
+
+it('counts each subject, and draws a different picture for every path', () => {
+  const { container } = draw(slugs('data-analysis'), 'data-analysis')
+  expect(part('See how far you are in each subject')).toHaveTextContent('Data5 of 5')
+  const drawings = [...container.querySelectorAll('.path .picture')].map((e) => e.innerHTML)
+  expect(drawings).toHaveLength(13)
+  expect(new Set(drawings).size).toBe(13)
 })

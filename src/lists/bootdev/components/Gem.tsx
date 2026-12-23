@@ -10,7 +10,7 @@ const Facets = ({ fill: [a, b, c, d, e] }: { fill: string[] }) => (
   </>
 )
 
-/** A stop on the path. It fills with light as its chapters get done: `fill` is 0 to 1. */
+/** The gem on the beam. It fills with light as you get on with the path: `fill` is 0 to 1. */
 export function Gem({ fill }: { fill: number }) {
   const id = useId()
   return (

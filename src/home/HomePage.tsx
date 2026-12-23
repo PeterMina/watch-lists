@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { Gem } from '../lists/bootdev/components/Gem'
+import { Beam } from '../lists/bootdev/components/Beam'
+import { Mentor } from '../lists/bootdev/components/Mentor'
 import { bootdevSummary, readBootdevState } from '../lists/bootdev/state'
-import { Shape } from '../lists/brilliant/components/Shape'
+import { Guide } from '../lists/brilliant/components/Guide'
+import { Pad } from '../lists/brilliant/components/Pad'
 import { brilliantSummary, readBrilliantState } from '../lists/brilliant/state'
 import { conanSummary, readConanState } from '../lists/conan/state'
 import { deepstashSummary, readDeepstashState } from '../lists/deepstash/state'
@@ -152,15 +154,14 @@ export default function HomePage() {
             </article>
 
             <article className="show boot">
-              <div className="stops" aria-hidden="true">
-                {bootdev.fills.map((fill, i) => (
-                  <span key={i} className={i === bootdev.at ? 'now' : undefined}>
-                    <Gem fill={fill} />
-                  </span>
-                ))}
+              <Beam fill={bootdev.done / bootdev.total} />
+              <div className="top">
+                <Mentor />
+                <div>
+                  <h3>Boot.dev Log</h3>
+                  <p className="what">The Backend path with Python and Go, in order.</p>
+                </div>
               </div>
-              <h3>Boot.dev Log</h3>
-              <p className="what">The Backend path with Python and Go, in order.</p>
               <Progress s={bootdev} unit="chapters and projects done" />
               <Link className="open" to="/bootdev-log">
                 Open Boot.dev Log
@@ -168,10 +169,15 @@ export default function HomePage() {
             </article>
 
             <article className={`show bri ${brilliant.subject.toLowerCase()}`}>
-              <div className="top">
-                <h3>Brilliant Log</h3>
-                <Shape faces={brilliant.faces} subject={brilliant.subject} />
-                <p className="what">Brilliant's courses, one shape for each learning path.</p>
+              <h3>Brilliant Log</h3>
+              <p className="what">Brilliant's 13 learning paths, course by course.</p>
+              <div className="pads" aria-hidden="true">
+                {brilliant.pads.map((done, i) => (
+                  <span key={i}>
+                    {i === brilliant.at && <Guide />}
+                    <Pad done={done} />
+                  </span>
+                ))}
               </div>
               <Progress s={brilliant} unit="courses finished" />
               <Link className="open" to="/brilliant-log">
