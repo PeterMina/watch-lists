@@ -2,25 +2,34 @@
 // tests use one kept in memory.
 
 import type { ListKey } from './lists'
-import type { Snapshot } from './plan'
 
 export interface CloudUser {
   uid: string
   name: string
 }
 
+/** A list as the account keeps it. `rev` goes up by one with every write, so old copies can be told apart. */
+export interface Stored {
+  rev: number
+  data: unknown
+}
+
 export interface Cloud {
   /** Who is signed in on this device, once the sign-in service has looked. */
   currentUser(): Promise<CloudUser | null>
-  /** Opens Google's sign-in window. */
-  signIn(): Promise<CloudUser>
+  /** Opens Google's sign-in window. `isNew`: this sign-in made the account. */
+  signIn(): Promise<{ user: CloudUser; isNew: boolean }>
   signOut(): Promise<void>
-  /** Removes the account that just signed in (used for anyone who isn't Peter). */
+  /** Removes the account that just signed in (used for a new account that isn't Peter's). */
   deleteUser(): Promise<void>
-  readAll(uid: string): Promise<Snapshot>
-  write(uid: string, key: ListKey, data: unknown): Promise<void>
-  /** Calls `onChange` when a list changes on another device. Returns a function that stops it. */
-  watch(uid: string, onChange: (key: ListKey, data: unknown) => void, onError: (e: unknown) => void): () => void
+  /**
+   * Reads one list from the server (never from a copy kept on this device) and, if `next` gives a
+   * value, writes it as the next rev, in one go. If another device writes in between, it starts
+   * again, so `next` can be called more than once. Gives what the account has afterwards.
+   */
+  update(uid: string, key: ListKey, next: (current: Stored | undefined) => unknown): Promise<Stored | undefined>
+  /** Calls `onChange` with a list each time the server confirms a change to it. Returns a function that stops it. */
+  watch(uid: string, onChange: (key: ListKey, stored: Stored) => void, onError: (e: unknown) => void): () => void
 }
 
 /** The code on a Firebase error, like "auth/popup-blocked", or "". */

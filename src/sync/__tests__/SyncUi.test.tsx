@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -17,7 +17,7 @@ const SIGN_IN = 'Sign in with Google to keep my ticks on every device'
 
 /** An engine whose state the test sets by hand. */
 function stubEngine(start: Partial<SyncView> = {}) {
-  let view: SyncView = { status: 'off', user: null, conflict: null, message: '', ...start }
+  let view: SyncView = { status: 'off', user: null, message: '', ...start }
   const listeners = new Set<() => void>()
   const engine: SyncEngine = {
     view: () => view,
@@ -29,7 +29,6 @@ function stubEngine(start: Partial<SyncView> = {}) {
     preload: vi.fn(),
     signIn: vi.fn(async () => {}),
     signOut: vi.fn(async () => {}),
-    choose: vi.fn(async () => {}),
     stop: vi.fn(),
   }
   const set = (patch: Partial<SyncView>) =>
@@ -126,40 +125,5 @@ describe('on a list page', () => {
     expect(confirm).toHaveBeenLastCalledWith(
       'Clear all your ticks on this page? This also clears them in your account.',
     )
-  })
-})
-
-describe('which ticks to keep', () => {
-  const conan = (...eps: number[]) => ({ watched: Object.fromEntries(eps.map((e) => [String(e), true])) })
-  const english = (...names: string[]) => ({
-    entries: names.map((name, i) => ({ id: `e${i}`, kind: 'movie', name, seasons: [1], watched: [] })),
-  })
-  const conflict = {
-    keys: ['conan-pace-v1', 'english-log-v1'] as const,
-    account: { 'conan-pace-v1': conan(1, 2), 'english-log-v1': english('Up', 'Big') },
-    browser: { 'conan-pace-v1': conan(1), 'english-log-v1': english('Up') },
-  }
-
-  it("the dialog shows each list's count and each button calls choose", () => {
-    const { engine } = stubEngine({ status: 'ask', user: peter, conflict: { ...conflict, keys: [...conflict.keys] } })
-    renderWith(engine, <HomePage />)
-    const dialog = screen.getByRole('dialog', { name: 'Which ticks should I keep?' })
-    const account = within(dialog).getByRole('button', { name: /Keep my account's ticks/ })
-    const browser = within(dialog).getByRole('button', { name: /Use this browser's ticks/ })
-    expect(account).toHaveTextContent('Conan Pace: 2 ticks, English Log: 2 things')
-    expect(browser).toHaveTextContent('Conan Pace: 1 tick, English Log: 1 thing')
-    expect(account).toHaveFocus()
-    fireEvent.click(account)
-    expect(engine.choose).toHaveBeenCalledWith('account')
-    fireEvent.click(browser)
-    expect(engine.choose).toHaveBeenCalledWith('browser')
-  })
-
-  it('"Not now" signs out and changes nothing', () => {
-    const { engine } = stubEngine({ status: 'ask', user: peter, conflict: { ...conflict, keys: [...conflict.keys] } })
-    renderWith(engine, <HomePage />)
-    fireEvent.click(screen.getByRole('button', { name: 'Not now, sign out' }))
-    expect(engine.signOut).toHaveBeenCalled()
-    expect(engine.choose).not.toHaveBeenCalled()
   })
 })

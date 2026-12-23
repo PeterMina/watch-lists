@@ -2,7 +2,6 @@ import { useEffect, type ReactNode } from 'react'
 import { syncConfig } from './config'
 import { SyncContext } from './context'
 import { createSyncEngine, type SyncEngine } from './engine'
-import { KeepDialog } from './KeepDialog'
 
 let appEngine: SyncEngine | null | undefined
 
@@ -26,10 +25,5 @@ export function SyncProvider({ engine, children }: { engine?: SyncEngine | null;
   useEffect(() => {
     void e?.start()
   }, [e])
-  return (
-    <SyncContext value={e}>
-      {children}
-      <KeepDialog />
-    </SyncContext>
-  )
+  return <SyncContext value={e}>{children}</SyncContext>
 }

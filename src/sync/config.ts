@@ -4,17 +4,23 @@
 
 import type { FirebaseOptions } from 'firebase/app'
 
-const env = import.meta.env
-
-const firebase = {
-  apiKey: env.VITE_FIREBASE_API_KEY,
-  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: env.VITE_FIREBASE_PROJECT_ID,
-  appId: env.VITE_FIREBASE_APP_ID,
+export interface SyncConfig {
+  firebase: FirebaseOptions
+  ownerUid: string | null
 }
 
-const complete = Object.values(firebase).every((v) => typeof v === 'string' && v.length > 0)
+/** Spaces or a new line pasted around a value are dropped: a wrong owner id must never look like someone else. */
+const clean = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
 
-export const syncConfig: { firebase: FirebaseOptions; ownerUid: string | null } | null = complete
-  ? { firebase: firebase as FirebaseOptions, ownerUid: (env.VITE_OWNER_UID as string | undefined) || null }
-  : null
+export function readSyncConfig(env: Record<string, unknown>): SyncConfig | null {
+  const firebase = {
+    apiKey: clean(env.VITE_FIREBASE_API_KEY),
+    authDomain: clean(env.VITE_FIREBASE_AUTH_DOMAIN),
+    projectId: clean(env.VITE_FIREBASE_PROJECT_ID),
+    appId: clean(env.VITE_FIREBASE_APP_ID),
+  }
+  if (!Object.values(firebase).every(Boolean)) return null
+  return { firebase, ownerUid: clean(env.VITE_OWNER_UID) || null }
+}
+
+export const syncConfig = readSyncConfig(import.meta.env)

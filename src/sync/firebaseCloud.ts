@@ -1,12 +1,29 @@
 // The account, in Firebase: Google sign-in, and one Firestore document per list at
-// users/{uid}/lists/{list key}, holding the list as JSON text. Loaded only when needed.
+// users/{uid}/lists/{list key}: { data: the list as JSON text, rev: 1, 2, 3…, updatedAt }.
+// Every read that decides anything comes from the server, never from a copy on this device.
+// Loaded only when needed.
 
 import { initializeApp, type FirebaseOptions } from 'firebase/app'
-import { deleteUser, getAuth, GoogleAuthProvider, signInWithPopup, signOut, type User } from 'firebase/auth'
-import { collection, doc, getDocs, getFirestore, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore'
-import type { Cloud, CloudUser } from './cloud'
+import {
+  deleteUser,
+  getAdditionalUserInfo,
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  type User,
+} from 'firebase/auth'
+import {
+  collection,
+  doc,
+  getFirestore,
+  onSnapshot,
+  runTransaction,
+  serverTimestamp,
+  type DocumentData,
+} from 'firebase/firestore'
+import type { Cloud, CloudUser, Stored } from './cloud'
 import { isListKey } from './lists'
-import type { Snapshot } from './plan'
 
 const toUser = (u: User): CloudUser => ({ uid: u.uid, name: u.displayName || u.email || 'Signed in' })
 
@@ -17,6 +34,11 @@ const fromText = (text: unknown): unknown => {
     return null
   }
 }
+
+const toStored = (d: DocumentData): Stored => ({
+  rev: Number.isInteger(d.rev) ? (d.rev as number) : 0,
+  data: fromText(d.data),
+})
 
 export function createFirebaseCloud(options: FirebaseOptions): Cloud {
   const app = initializeApp(options)
@@ -29,30 +51,35 @@ export function createFirebaseCloud(options: FirebaseOptions): Cloud {
       await auth.authStateReady()
       return auth.currentUser ? toUser(auth.currentUser) : null
     },
-    signIn: async () => toUser((await signInWithPopup(auth, new GoogleAuthProvider())).user),
+    signIn: async () => {
+      const cred = await signInWithPopup(auth, new GoogleAuthProvider())
+      return { user: toUser(cred.user), isNew: getAdditionalUserInfo(cred)?.isNewUser === true }
+    },
     signOut: () => signOut(auth),
     deleteUser: async () => {
       if (auth.currentUser) await deleteUser(auth.currentUser)
     },
-    readAll: async (uid) => {
-      const out: Snapshot = {}
-      ;(await getDocs(lists(uid))).forEach((d) => {
-        if (isListKey(d.id)) out[d.id] = fromText(d.data().data)
-      })
-      return out
-    },
-    write: (uid, key, data) =>
-      setDoc(doc(lists(uid), key), { data: JSON.stringify(data), updatedAt: serverTimestamp() }),
+    // A transaction always reads from the server, and fails (instead of guessing) when it can't.
+    update: (uid, key, next) =>
+      runTransaction(db, async (tx) => {
+        const ref = doc(lists(uid), key)
+        const snap = await tx.get(ref)
+        const current = snap.exists() ? toStored(snap.data()) : undefined
+        const value = next(current)
+        if (value === undefined) return current
+        const rev = (current?.rev ?? 0) + 1
+        tx.set(ref, { data: JSON.stringify(value), rev, updatedAt: serverTimestamp() })
+        return { rev, data: value }
+      }),
     watch: (uid, onChange, onError) =>
       onSnapshot(
         lists(uid),
+        { includeMetadataChanges: true },
         (snap) => {
-          for (const change of snap.docChanges()) {
-            const d = change.doc
-            // our own writes come back first as "pending": the engine already has them
-            if (change.type === 'removed' || d.metadata.hasPendingWrites || !isListKey(d.id)) continue
-            onChange(d.id, fromText(d.data().data))
-          }
+          if (snap.metadata.fromCache) return // only what the server confirmed
+          snap.forEach((d) => {
+            if (isListKey(d.id) && !d.metadata.hasPendingWrites) onChange(d.id, toStored(d.data()))
+          })
         },
         onError,
       ),

@@ -56,20 +56,20 @@ My watch lists in one place. Each list keeps my place, episode by episode: tick 
 - **React 19 + TypeScript**, built with **Vite**, with **React Router** for the pages.
 - Each list's logic is plain TypeScript with no React (`model.ts` and `text.ts` in each folder under `src/lists/`, plus `progress.ts` in the three ready-made lists). It builds the list and works out your progress and every text on the page, so it can be tested on its own.
 - `useStoredState` (`src/shared/storage.ts`) keeps state in localStorage and follows changes made in other tabs, or from my account.
-- **Sync** (`src/sync/`): localStorage stays what every page reads. A small engine copies each list to and from Cloud Firestore (`users/{uid}/lists/{list}`). It reads the account before it sends anything, so an empty phone never wipes my ticks. It sends a change after a short pause, keeps unsent changes marked for the next visit, and asks which side to keep the first time both have different ticks. The engine talks to a small `Cloud` interface, so it's tested with a pretend account in memory. The Firebase code is a separate chunk that loads only on sign-in.
-- **Security rules** (`firestore.rules`): only my account can read or write, only the four lists, only the two fields, at most 200,000 characters, the server's time, and no deleting.
+- **Sync** (`src/sync/`): localStorage stays what every page reads. A small engine copies each list to and from Cloud Firestore (`users/{uid}/lists/{list}`). Each list remembers the copy both sides last agreed on, so ticks added on either side are all kept, and an untick on either side stays unticked. Every send reads the account's copy from the server and writes in one go (a transaction), so a weak connection or another device writing at the same moment never loses a tick. If the account can't be reached, nothing changes on either side and it tries again later. The engine talks to a small `Cloud` interface, so it's tested with a pretend account in memory. The Firebase code is a separate chunk that loads only on sign-in.
+- **Security rules** (`firestore.rules`): only my account can read or write, only the four lists, only the three fields, each write the next version (`rev`), at most 200,000 characters, the server's time, and no deleting.
 - Styles are plain CSS, scoped to each page, so every list keeps its own look.
 - A **GitHub Actions** workflow runs lint, the format check, the tests, the build and the security rules tests on every push. When the checks pass on `main`, it publishes the site to **GitHub Pages**. `404.html` is a copy of `index.html`, so links straight to a page work there.
 
 ### Tests
 
-Vitest and Testing Library, 223 tests, plus 8 for the security rules:
+Vitest and Testing Library, 243 tests, plus 11 for the security rules:
 
 - Both lists started as single HTML files. Each list's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.
 - English Log's tests check the form and its messages, Next up, changing an entry without losing ticks, and reading a log file with broken parts in it.
 - Page tests draw each whole list and click through it: ticking, adding and changing things, the switches and tags, story order, "I've watched up to", clearing, and saving and loading a ticks file (including one in the old page's format).
-- Sync's tests use a pretend account: the first sign-in on an empty device, a new account, both sides different, changes from another device, going offline and back, a refused save, a closed or blocked sign-in window, signing out, and coming back with unsent changes.
+- Sync's tests use a pretend account that works like the server: the first sign-in on an empty device, a new account, both sides different, a connection that fails (nothing may change), changes from another device, another device writing at the same moment, an old copy arriving late, a tab closing before the account answers, two tabs, going offline and back, a refused save, signing out, and only a new account that isn't mine ever being deleted. The merge has its own tests for every list's ticks, settings and English Log entries.
 - The security rules tests run in Firebase's emulator on GitHub (it needs Java): `npx firebase-tools emulators:exec --only firestore --project demo-watch-lists "npx vitest run --config vitest.rules.config.ts"`.
 
 ```bash

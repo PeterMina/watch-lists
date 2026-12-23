@@ -1,26 +1,21 @@
 // Keeps the four lists in this browser in step with Peter's account.
 // localStorage stays what every page reads: this only copies it to and from the account.
-// The rule that matters most: a device never sends a list before it has read the account.
+//
+// For each list it remembers the copy both sides last agreed on, with the account's rev. A change on
+// either side is then plain to see, ticks from both sides are kept, and an old copy is never taken
+// for a new one. Nothing is ever decided from a copy the server didn't just give: when the account
+// can't be reached, nothing changes on either side, and it tries again later.
 
 import { onStored, readStored, writeStored } from '../shared/storage'
-import { downloadText } from '../shared/ticksFile'
-import { errorCode, type Cloud, type CloudUser } from './cloud'
+import { errorCode, type Cloud, type CloudUser, type Stored } from './cloud'
 import { isListKey, LIST_KEYS, SYNCED, type ListKey } from './lists'
-import { firstSync, resumeSync, sameList, type Snapshot } from './plan'
+import { reconcile, sameList } from './plan'
 
-export type SyncStatus = 'off' | 'starting' | 'saving' | 'saved' | 'offline' | 'ask' | 'setup' | 'not-owner' | 'error'
-
-/** Both sides of the lists that differ, for "Which ticks should I keep?". */
-export interface Conflict {
-  keys: ListKey[]
-  account: Snapshot
-  browser: Snapshot
-}
+export type SyncStatus = 'off' | 'starting' | 'saving' | 'saved' | 'offline' | 'setup' | 'not-owner' | 'error'
 
 export interface SyncView {
   status: SyncStatus
   user: CloudUser | null
-  conflict: Conflict | null
   message: string
 }
 
@@ -33,7 +28,6 @@ export interface SyncEngine {
   preload(): void
   signIn(): Promise<void>
   signOut(): Promise<void>
-  choose(choice: 'account' | 'browser'): Promise<void>
   stop(): void
 }
 
@@ -42,7 +36,8 @@ export interface EngineOptions {
   /** Only this account may sync. Without it, signing in only shows the account id (setup). */
   ownerUid: string | null
   delayMs?: number
-  download?: (name: string, text: string) => void
+  /** How long to wait before trying again when the account couldn't be reached. */
+  retryMs?: number
 }
 
 export const MESSAGES = {
@@ -55,42 +50,60 @@ export const MESSAGES = {
   blocked: 'Your browser blocked the sign-in window. Allow pop-ups for this site, then try again.',
   signInFailed: "Sign-in didn't work. Nothing changed.",
   noService: "Couldn't reach the sign-in page. Check your connection and try again.",
-  readFailed: "Couldn't read your account. Nothing changed here.",
   writeFailed: "Couldn't save to your account. Your ticks are safe on this device.",
   watchFailed: 'Lost the link to your account. Reload the page to try again.',
   setup: (uid: string) => `Signed in, but syncing isn't switched on yet. Your account id is ${uid}.`,
 }
 
-/** Which account this browser syncs with, and which lists changed here but weren't sent yet. */
+/** Which account this browser syncs with. Each list's agreed copy is kept next to it. */
 const RECORD_KEY = 'watch-lists-sync-v1'
+const baseKey = (key: ListKey) => `${RECORD_KEY}:${key}`
 interface SyncRecord {
   uid: string
-  dirty: ListKey[]
+  name: string
 }
 
-function readRecord(): SyncRecord | null {
+function readJson(key: string): unknown {
   try {
-    const r = JSON.parse(localStorage.getItem(RECORD_KEY) ?? 'null') as Partial<SyncRecord> | null
-    if (r && typeof r.uid === 'string' && r.uid && Array.isArray(r.dirty)) {
-      return { uid: r.uid, dirty: r.dirty.filter((k): k is ListKey => typeof k === 'string' && isListKey(k)) }
-    }
+    return JSON.parse(localStorage.getItem(key) ?? 'null')
   } catch {
-    // broken or blocked: treat as never signed in
+    return null // broken or blocked: as if it was never there
   }
-  return null
 }
 
-function saveRecord(r: SyncRecord | null) {
+function keep(key: string, value: unknown) {
   try {
-    if (r) localStorage.setItem(RECORD_KEY, JSON.stringify(r))
-    else localStorage.removeItem(RECORD_KEY)
+    if (value === null) localStorage.removeItem(key)
+    else localStorage.setItem(key, JSON.stringify(value))
   } catch {
     // blocked (private mode): sync still works until the page closes
   }
 }
 
-const readLocal = (): Snapshot => Object.fromEntries(LIST_KEYS.map((k) => [k, readStored(k)]))
-const pick = (s: Snapshot, keys: ListKey[]): Snapshot => Object.fromEntries(keys.map((k) => [k, s[k]]))
+function readRecord(): SyncRecord | null {
+  const r = readJson(RECORD_KEY) as Partial<SyncRecord> | null
+  return r && typeof r.uid === 'string' && r.uid ? { uid: r.uid, name: typeof r.name === 'string' ? r.name : '' } : null
+}
+
+/** Forgetting the account forgets every agreed copy with it. */
+function saveRecord(r: SyncRecord | null) {
+  if (!r) LIST_KEYS.forEach((k) => keep(baseKey(k), null))
+  keep(RECORD_KEY, r)
+}
+
+function readBase(key: ListKey): Stored | undefined {
+  const b = readJson(baseKey(key)) as Partial<Stored> | null
+  return b && Number.isInteger(b.rev) && (b.rev as number) >= 0 ? { rev: b.rev as number, data: b.data } : undefined
+}
+
+/** Changed here and not agreed with the account yet. */
+const unsent = (key: ListKey) => {
+  const base = readBase(key)
+  return !base || !sameList(key, readStored(key), base.data)
+}
+
+/** Codes that mean "couldn't reach the account, try again later" rather than "the account said no". */
+const AWAY = new Set(['unavailable', 'deadline-exceeded', 'aborted', 'resource-exhausted', ''])
 
 function signInMessage(e: unknown) {
   const code = errorCode(e)
@@ -101,32 +114,27 @@ function signInMessage(e: unknown) {
 
 export function createSyncEngine(opts: EngineOptions): SyncEngine {
   const delay = opts.delayMs ?? 800
-  const saveFile = opts.download ?? downloadText
+  const retryDelay = opts.retryMs ?? 30_000
   const online = () => navigator.onLine !== false
   const listeners = new Set<() => void>()
   const timers = new Map<ListKey, ReturnType<typeof setTimeout>>()
-  /** Goes up on every change here, so a slow upload doesn't mark a newer change as sent. */
-  const versions = new Map<ListKey, number>()
-  let view: SyncView = { status: 'off', user: null, conflict: null, message: '' }
-  let record = readRecord()
+  /** Lists the account refused to save. */
+  const refused = new Set<ListKey>()
+  let view: SyncView = { status: 'off', user: null, message: '' }
   let cloudPromise: Promise<Cloud> | null = null
+  let running: { cloud: Cloud; uid: string } | null = null
   let stopWatch: (() => void) | null = null
-  let pending: {
-    user: CloudUser
-    data: Snapshot
-    upload: ListKey[]
-    download: ListKey[]
-    conflicts: ListKey[]
-  } | null = null
-  let writing = 0
-  let failed = false
+  let sending = 0
+  /** The last try couldn't reach the account. */
+  let away = false
+  let watchBroken = false
   let starting = false
+  let retry: ReturnType<typeof setTimeout> | null = null
 
   const set = (patch: Partial<SyncView>) => {
     view = { ...view, ...patch }
     listeners.forEach((fn) => fn())
   }
-  const active = () => record !== null && stopWatch !== null
 
   function loadCloud(): Promise<Cloud> {
     if (!cloudPromise) {
@@ -138,49 +146,73 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
     return cloudPromise
   }
 
-  /** The status line after uploads: offline, saving, error or saved. */
+  /** The status line: offline, saving, error or saved. */
   function settle() {
-    if (!active()) return
-    if (!online()) set({ status: 'offline', message: MESSAGES.offline })
-    else if (writing) set({ status: 'saving', message: MESSAGES.saving })
-    else if (failed) set({ status: 'error', message: MESSAGES.writeFailed })
+    if (!running) return
+    if (watchBroken) set({ status: 'error', message: MESSAGES.watchFailed })
+    else if (!online() || away) set({ status: 'offline', message: MESSAGES.offline })
+    else if (sending || timers.size) set({ status: 'saving', message: MESSAGES.saving })
+    else if (refused.size) set({ status: 'error', message: MESSAGES.writeFailed })
     else set({ status: 'saved', message: MESSAGES.saved })
   }
 
-  function markDirty(key: ListKey) {
-    if (!record) return
-    versions.set(key, (versions.get(key) ?? 0) + 1)
-    if (!record.dirty.includes(key)) {
-      record = { ...record, dirty: [...record.dirty, key] }
-      saveRecord(record)
-    }
+  function tryAgainLater() {
+    if (retry) return
+    retry = setTimeout(() => {
+      retry = null
+      void (running ? syncUnsent() : start())
+    }, retryDelay)
   }
 
-  function clearDirty(key: ListKey, version: number) {
-    if (!record || (versions.get(key) ?? 0) !== version) return
-    record = { ...record, dirty: record.dirty.filter((k) => k !== key) }
-    saveRecord(record)
+  function cancelRetry() {
+    if (retry) clearTimeout(retry)
+    retry = null
   }
 
-  async function upload(key: ListKey) {
-    if (!record || !active()) return
+  /**
+   * The account now has `after`. If this device changed the list since `seen` was read,
+   * those changes are kept on top and sent next.
+   */
+  function agree(key: ListKey, after: Stored, seen: unknown) {
+    const base = readBase(key)
+    if (base && after.rev < base.rev) return // a newer copy from the account was already taken in
+    const agreed = SYNCED[key].normalize(after.data)
+    const step = reconcile(key, seen, readStored(key), agreed)
+    if (step.setLocal !== undefined) writeStored(key, step.setLocal, 'cloud')
+    keep(baseKey(key), { rev: after.rev, data: agreed })
+    if (step.send !== undefined) schedule(key)
+  }
+
+  /** Reads the account's copy from the server, merges it with this device's, and writes what's new, in one go. */
+  async function syncKey(key: ListKey) {
+    const run = running
+    if (!run) return
     if (!online()) return settle()
-    const cloud = await loadCloud()
-    const uid = record.uid
-    const version = versions.get(key) ?? 0
-    writing++
+    let seen: unknown = null
+    sending++
     settle()
     try {
-      await cloud.write(uid, key, SYNCED[key].normalize(readStored(key)))
-      clearDirty(key, version)
-    } catch {
-      failed = true
+      const after = await run.cloud.update(run.uid, key, (current) => {
+        seen = readStored(key)
+        return reconcile(key, readBase(key)?.data, seen, current?.data).send
+      })
+      if (running !== run) return // signed out meanwhile
+      agree(key, after ?? { rev: 0, data: undefined }, seen)
+      refused.delete(key)
+      away = false
+    } catch (e) {
+      if (running !== run) return
+      if (!online() || AWAY.has(errorCode(e))) {
+        away = true
+        tryAgainLater()
+      } else refused.add(key)
     } finally {
-      writing--
+      sending--
+      settle()
     }
-    if (record && !record.dirty.length) failed = false
-    settle()
   }
+
+  const syncUnsent = () => Promise.all(LIST_KEYS.filter(unsent).map(syncKey))
 
   function schedule(key: ListKey) {
     clearTimeout(timers.get(key))
@@ -188,125 +220,104 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
       key,
       setTimeout(() => {
         timers.delete(key)
-        void upload(key)
+        void syncKey(key)
       }, delay),
     )
-  }
-
-  async function flush() {
-    if (!record) return
-    await Promise.all(record.dirty.map((k) => upload(k)))
     settle()
   }
 
-  function watch(cloud: Cloud, uid: string) {
-    stopWatch?.()
-    stopWatch = cloud.watch(
-      uid,
-      (key, data) => {
-        if (!record || record.dirty.includes(key)) return // a change made here wins until it's sent
-        if (sameList(key, readStored(key), data)) return
-        writeStored(key, SYNCED[key].normalize(data), 'cloud')
-      },
-      () => set({ status: 'error', message: MESSAGES.watchFailed }),
-    )
+  /** A change the server confirmed (from another device, or this one's own write coming back). */
+  function fromAccount(key: ListKey, stored: Stored) {
+    if (!running) return
+    const base = readBase(key)
+    if (base && stored.rev <= base.rev) return // already agreed on, or an old copy
+    const step = reconcile(key, base?.data, readStored(key), stored.data)
+    if (step.setLocal !== undefined) writeStored(key, step.setLocal, 'cloud')
+    keep(baseKey(key), { rev: stored.rev, data: SYNCED[key].normalize(stored.data) })
+    if (step.send !== undefined) schedule(key)
+    settle()
   }
 
-  /** Downloads first, then remembers the account, then sends what's left. */
-  async function begin(cloud: Cloud, user: CloudUser, up: ListKey[], down: ListKey[], data: Snapshot) {
-    for (const key of down) writeStored(key, SYNCED[key].normalize(data[key]), 'cloud')
-    record = { uid: user.uid, dirty: [...new Set([...(record?.dirty ?? []), ...up])] }
-    saveRecord(record)
-    set({ user, conflict: null })
-    watch(cloud, user.uid)
-    await flush()
+  /** Brings every list into line with the account, then listens for changes from other devices. */
+  async function begin(cloud: Cloud, user: CloudUser) {
+    const rec = readRecord()
+    if (rec?.uid !== user.uid) {
+      saveRecord(null)
+      saveRecord({ uid: user.uid, name: user.name })
+    }
+    const run = { cloud, uid: user.uid }
+    running = run
+    set({ user })
+    await Promise.all(LIST_KEYS.map(syncKey))
+    if (running !== run) return
+    stopWatch = cloud.watch(user.uid, fromAccount, () => {
+      watchBroken = true
+      settle()
+    })
+    settle()
+  }
+
+  /** Stops syncing in this tab. */
+  function halt() {
+    stopWatch?.()
+    stopWatch = null
+    running = null
+    timers.forEach((t) => clearTimeout(t))
+    timers.clear()
+    cancelRetry()
+    refused.clear()
+    away = false
+    watchBroken = false
   }
 
   async function signIn() {
-    if (view.status === 'starting' || active()) return
-    set({ status: 'starting', message: MESSAGES.starting, conflict: null })
+    if (starting || running || view.status === 'starting') return
+    set({ status: 'starting', message: MESSAGES.starting })
     let cloud: Cloud
     let user: CloudUser
+    let isNew: boolean
     try {
       cloud = await loadCloud()
     } catch {
-      return set({ status: 'off', message: MESSAGES.noService })
+      return set({ status: 'off', user: null, message: MESSAGES.noService })
     }
     try {
-      user = await cloud.signIn()
+      ;({ user, isNew } = await cloud.signIn())
     } catch (e) {
       return set({ status: 'off', user: null, message: signInMessage(e) })
     }
     if (!opts.ownerUid) return set({ status: 'setup', user, message: MESSAGES.setup(user.uid) })
     if (user.uid !== opts.ownerUid) {
-      await cloud.deleteUser().catch(() => {})
+      // only an account this sign-in just made is removed, never one that was there before
+      if (isNew) await cloud.deleteUser().catch(() => {})
       await cloud.signOut().catch(() => {})
       return set({ status: 'not-owner', user: null, message: MESSAGES.notOwner })
     }
-    let data: Snapshot
-    try {
-      data = await cloud.readAll(user.uid)
-    } catch {
-      return set({ status: 'error', user, message: MESSAGES.readFailed })
-    }
-    const plan = firstSync(readLocal(), data)
-    if (plan.conflicts.length) {
-      pending = { user, data, ...plan }
-      const conflict = {
-        keys: plan.conflicts,
-        account: pick(data, plan.conflicts),
-        browser: pick(readLocal(), plan.conflicts),
-      }
-      return set({ status: 'ask', user, message: '', conflict })
-    }
-    await begin(cloud, user, plan.upload, plan.download, data)
-  }
-
-  async function choose(choice: 'account' | 'browser') {
-    if (!pending) return
-    const p = pending
-    pending = null
-    const cloud = await loadCloud()
-    const local = readLocal()
-    const keepAccount = choice === 'account'
-    for (const key of p.conflicts) {
-      const f = SYNCED[key].backupFile(keepAccount ? local[key] : p.data[key])
-      saveFile(f.name, f.text)
-    }
-    const up = keepAccount ? p.upload : [...p.upload, ...p.conflicts]
-    const down = keepAccount ? [...p.download, ...p.conflicts] : p.download
-    await begin(cloud, p.user, up, down, p.data)
+    await begin(cloud, user)
   }
 
   async function start() {
-    if (!record || starting || active()) return
+    const rec = readRecord()
+    if (!rec || starting || running) return
     starting = true
+    cancelRetry()
     try {
-      set({ status: 'starting', message: MESSAGES.starting })
+      set({ status: 'starting', user: { uid: rec.uid, name: rec.name }, message: MESSAGES.starting })
       let cloud: Cloud
       let user: CloudUser | null
       try {
         cloud = await loadCloud()
         user = await cloud.currentUser()
       } catch {
-        return set({ status: 'offline', message: MESSAGES.offline })
+        set({ status: 'offline', message: MESSAGES.offline })
+        return tryAgainLater()
       }
-      if (!record) return
-      if (!user || user.uid !== record.uid) {
-        record = null
+      if (!readRecord()) return set({ status: 'off', user: null, message: '' }) // signed out in another tab
+      if (!user || user.uid !== rec.uid) {
         saveRecord(null)
         return set({ status: 'off', user: null, message: '' })
       }
-      let data: Snapshot
-      try {
-        data = await cloud.readAll(user.uid)
-      } catch (e) {
-        const away = !online() || errorCode(e) === 'unavailable'
-        return set({ status: away ? 'offline' : 'error', user, message: away ? MESSAGES.offline : MESSAGES.readFailed })
-      }
-      if (!record) return
-      const plan = resumeSync(readLocal(), data, record.dirty)
-      await begin(cloud, user, plan.upload, plan.download, data)
+      await begin(cloud, user)
     } finally {
       starting = false
     }
@@ -314,36 +325,42 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
 
   async function signOut() {
     const cloud = cloudPromise ? await cloudPromise.catch(() => null) : null
-    stopWatch?.()
-    stopWatch = null
-    timers.forEach((t) => clearTimeout(t))
-    timers.clear()
-    record = null
+    halt()
     saveRecord(null)
-    pending = null
-    failed = false
-    set({ status: 'off', user: null, conflict: null, message: '' })
+    set({ status: 'off', user: null, message: '' })
     await cloud?.signOut().catch(() => {})
   }
 
   const stopStored = onStored((key, from) => {
-    if (from !== 'page' || !isListKey(key) || !record) return
-    markDirty(key)
-    if (active()) schedule(key)
+    if (from === 'page' && isListKey(key) && running) schedule(key)
   })
-  const onOnline = () => void (active() ? flush() : start())
+  const onOnline = () => {
+    away = false
+    void (running ? syncUnsent() : start())
+  }
   const onOffline = () => settle()
-  /** Leaving the page: send what's waiting now. If it doesn't arrive, it's still marked to send next time. */
+  /** Leaving the page: send what's waiting now. If it doesn't arrive, it's still unsent next time. */
   const onHide = () => {
     for (const [key, t] of timers) {
       clearTimeout(t)
       timers.delete(key)
-      void upload(key)
+      void syncKey(key)
+    }
+  }
+  /** Signing in or out in another tab of the site. */
+  const onStorage = (e: StorageEvent) => {
+    if (e.key !== RECORD_KEY && e.key !== null) return
+    const rec = readRecord()
+    if (rec && !running) void start()
+    else if (!rec && running) {
+      halt()
+      set({ status: 'off', user: null, message: '' })
     }
   }
   window.addEventListener('online', onOnline)
   window.addEventListener('offline', onOffline)
   window.addEventListener('pagehide', onHide)
+  window.addEventListener('storage', onStorage)
 
   return {
     view: () => view,
@@ -355,14 +372,13 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
     preload: () => void loadCloud().catch(() => {}),
     signIn,
     signOut,
-    choose,
     stop() {
       stopStored()
-      stopWatch?.()
-      timers.forEach((t) => clearTimeout(t))
+      halt()
       window.removeEventListener('online', onOnline)
       window.removeEventListener('offline', onOffline)
       window.removeEventListener('pagehide', onHide)
+      window.removeEventListener('storage', onStorage)
     },
   }
 }
