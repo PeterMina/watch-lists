@@ -779,6 +779,10 @@
     }
   }
   @media (max-width: 760px) {
+    /* on the left, away from the lit tower */
+    .sync-line {
+      text-align: left;
+    }
     .hero .lede,
     .hero .small {
       max-width: 340px;

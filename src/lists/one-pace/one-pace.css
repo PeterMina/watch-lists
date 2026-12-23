@@ -655,6 +655,16 @@
     padding: 0 0 40px;
   }
 
+  .sync-line.error {
+    color: #8a1710; /* dark enough for the orange sky */
+    opacity: 1;
+  }
+  /* the account line sits beside the title: it must not push the words down onto the dark clouds */
+  @media (min-width: 1101px) {
+    .sync-line {
+      margin-bottom: calc(-8px - 1lh);
+    }
+  }
   @media (max-width: 1100px) {
     /* the ship sails below the words */
     .art {
