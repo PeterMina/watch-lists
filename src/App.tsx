@@ -5,6 +5,7 @@ import ConanPace from './lists/conan/ConanPace'
 import EnglishLog from './lists/english/EnglishLog'
 import MarvelPace from './lists/marvel/MarvelPace'
 import OnePaceLog from './lists/one-pace/OnePaceLog'
+import { SyncProvider } from './sync/SyncProvider'
 
 /** A new page starts at the top, unless the link points somewhere in it (#part-id). */
 function ScrollToTop() {
@@ -30,14 +31,16 @@ export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/conan-pace" element={<ConanPace />} />
-        <Route path="/one-pace-log" element={<OnePaceLog />} />
-        <Route path="/marvel-pace" element={<MarvelPace />} />
-        <Route path="/english-log" element={<EnglishLog />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <SyncProvider>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/conan-pace" element={<ConanPace />} />
+          <Route path="/one-pace-log" element={<OnePaceLog />} />
+          <Route path="/marvel-pace" element={<MarvelPace />} />
+          <Route path="/english-log" element={<EnglishLog />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </SyncProvider>
     </BrowserRouter>
   )
 }
