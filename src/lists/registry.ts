@@ -10,6 +10,6 @@ export interface ListInfo {
 }
 
 export const LISTS: ListInfo[] = [
-  { id: 'conan-pace', name: 'Conan Pace', path: null },
+  { id: 'conan-pace', name: 'Conan Pace', path: '/conan-pace' },
   { id: 'one-pace-log', name: 'One Pace Log', path: '/one-pace-log' },
 ]

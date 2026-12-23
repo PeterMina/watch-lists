@@ -1,0 +1,4754 @@
+{
+ "source": "Conan Pace list, as built by the old single-file page on 23 December 2026. Sources are on the page itself.",
+ "arcs": [
+  {
+   "title": "Shrunk",
+   "blurb": "Where it all starts: high-school detective Shinichi Kudo is turned into a child.",
+   "cases": [
+    {
+     "eps": [
+      1
+     ],
+     "title": "Roller Coaster Murder Case",
+     "en": "1",
+     "manga": "Vol. 1, File 1",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      2
+     ],
+     "title": "Company President's Daughter Kidnapping Case",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      4
+     ],
+     "title": "The Coded Map of the City Case",
+     "en": "4",
+     "manga": "Vol. 4, Files 7–10",
+     "note": "Ran asks Conan who he really is.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      5
+     ],
+     "title": "The Shinkansen's Bomb Case",
+     "en": "5",
+     "manga": "Vol. 4, Files 4–6",
+     "note": "In the manga, this is where Conan learns the names Gin and Vodka. The TV version swapped the two men for look-alikes and cut that part, so on TV the names just come up in episode 54.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      7
+     ],
+     "title": "Once-A-Month Present Threat Case",
+     "en": "7",
+     "manga": "Vol. 3, Files 7–10",
+     "note": "Ran wonders if Conan is Shinichi. In the manga, this is the first time.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      11
+     ],
+     "title": "Moonlight Sonata Murder Case",
+     "special": "1-hour TV special",
+     "slots": {
+      "11": 2
+     },
+     "manga": "Vol. 7, Files 2–7",
+     "note": "Must-see. #1 in the Japanese vote, 8.9 on IMDb. Remade in 2021 as episodes 1000–1001; you only need one.",
+     "tags": [
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      27,
+      28
+     ],
+     "title": "Kogoro's Class Reunion Murder Case",
+     "parts": [
+      "Part 1",
+      "Part 2"
+     ],
+     "manga": "Vol. 9, Files 4–6",
+     "note": "#13 in the Japanese vote, 8.4 on IMDb.",
+     "tags": [
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      34,
+      35
+     ],
+     "title": "Mountain Villa Bandaged Man Murder Case",
+     "parts": [
+      "Part 1",
+      "Part 2"
+     ],
+     "manga": "Vol. 5, Files 1–5",
+     "note": "8.6 on IMDb. Fans call it one of the scariest.",
+     "tags": [
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      43
+     ],
+     "title": "Conan Edogawa Kidnapping Case",
+     "manga": "Vol. 5, File 10 to Vol. 6, File 1",
+     "note": "A big case for Conan's secret. #26 in the Japanese vote, 8.5 on IMDb.",
+     "tags": [
+      "main",
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      48,
+      49
+     ],
+     "title": "Diplomat Murder Case",
+     "thread": "Heiji and Kazuha",
+     "en": "49–50",
+     "manga": "Vol. 10, Files 2–6",
+     "note": "First appearance: Heiji Hattori. Shinichi is back in his own body for a short time.",
+     "tags": [
+      "main",
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      50
+     ],
+     "title": "Library Murder Case",
+     "manga": "Vol. 10, Files 6–8",
+     "note": "#15 in the Japanese vote. Fans call it one of the scariest.",
+     "tags": [
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      54
+     ],
+     "title": "Game Company Murder Case",
+     "en": "56",
+     "manga": "Vol. 12, Files 4–6",
+     "note": "On TV, this is where the names Gin and Vodka first come up.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      57,
+      58
+     ],
+     "title": "Holmes Freak Murder Case",
+     "en": "59–60",
+     "manga": "Vol. 12, File 7 to Vol. 13, File 1",
+     "note": "Heiji works out that Conan is Shinichi.",
+     "tags": [
+      "main",
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      76
+     ],
+     "title": "Conan vs. Kaitou Kid",
+     "special": "1-hour TV special",
+     "slots": {
+      "76": 2
+     },
+     "thread": "Kaitou Kid",
+     "en": "78–79",
+     "manga": "Vol. 16, Files 6–9",
+     "note": "First appearance: Kaitou Kid",
+     "tags": [
+      "main",
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      96
+     ],
+     "title": "The Cornered Famous Detective! Two Big Murder Cases",
+     "special": "2-hour TV special",
+     "slots": {
+      "96": 4
+     },
+     "en": "99–102",
+     "manga": "Vol. 14, Files 1–8",
+     "note": "Ran wonders if Conan is Shinichi.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      118
+     ],
+     "title": "The Naniwa Serial Murder Case",
+     "special": "1-hour TV special",
+     "slots": {
+      "118": 2
+     },
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 19, Files 5–8",
+     "note": "#20 in the Japanese vote. First appearance: Kazuha Toyama",
+     "tags": [
+      "heiji",
+      "fav"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ai Haibara",
+   "blurb": "A case from the Organization's side, then a new girl joins Conan's class.",
+   "cases": [
+    {
+     "eps": [
+      128
+     ],
+     "title": "The Black Organization: One Billion Yen Robbery Case",
+     "en": "135",
+     "manga": "Vol. 2, Files 4–7",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      129
+     ],
+     "title": "The Girl from the Black Organization and the University Professor Murder Case",
+     "special": "2-hour TV special",
+     "slots": {
+      "129": 4
+     },
+     "en": "136–139",
+     "manga": "Vol. 18, File 6 to Vol. 19, File 1",
+     "note": "First appearance: Ai Haibara",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      132,
+      133,
+      134
+     ],
+     "title": "Magic Lover's Murder Case",
+     "parts": [
+      "The Case",
+      "The Suspicion",
+      "The Resolution"
+     ],
+     "thread": "Kaitou Kid",
+     "en": "142–144",
+     "manga": "Vol. 20, Files 2–6",
+     "tags": [
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      141,
+      142
+     ],
+     "title": "The Night Before the Wedding Locked Room Case",
+     "thread": "Heiji and Kazuha",
+     "en": "151–152",
+     "manga": "Vol. 21, File 11 to Vol. 22, File 3",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      146,
+      147
+     ],
+     "title": "Metropolitan Police Detective Love Story",
+     "thread": "Sato and Takagi",
+     "en": "156–157",
+     "manga": "Vol. 21, Files 8–10",
+     "tags": [
+      "sato"
+     ]
+    },
+    {
+     "eps": [
+      156,
+      157
+     ],
+     "title": "Metropolitan Police Detective Love Story 2",
+     "thread": "Sato and Takagi",
+     "en": "166–167",
+     "manga": "Vol. 23, File 10 to Vol. 24, File 2",
+     "tags": [
+      "sato"
+     ]
+    },
+    {
+     "eps": [
+      166,
+      167,
+      168
+     ],
+     "title": "Tottori Spider Mansion Demon",
+     "parts": [
+      "The Case",
+      "The Suspicion",
+      "The Resolution"
+     ],
+     "thread": "Heiji and Kazuha",
+     "en": "177–179",
+     "manga": "Vol. 25, Files 4–8",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      170,
+      171
+     ],
+     "title": "The Blind Spot in the Darkness",
+     "en": "181–182",
+     "manga": "Vol. 24, Files 3–6",
+     "note": "First appearance: Tomoaki Araide",
+     "tags": [
+      "small"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Reunion",
+   "blurb": "Conan runs into the men in black again.",
+   "cases": [
+    {
+     "eps": [
+      176,
+      177,
+      178
+     ],
+     "title": "Reunion with the Black Organization",
+     "parts": [
+      "Haibara",
+      "Conan",
+      "The Resolution"
+     ],
+     "en": "190–192",
+     "manga": "Vol. 24, Files 7–11",
+     "note": "First appearance: Vermouth",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      184
+     ],
+     "title": "A Cursed Mask Coldly Laughs",
+     "special": "1-hour TV special",
+     "slots": {
+      "184": 2
+     },
+     "note": "The fans' favorite filler: made for TV, not from the manga. #37 in the Japanese vote.",
+     "tags": [
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      188,
+      189,
+      190,
+      191,
+      192,
+      193
+     ],
+     "title": "The Desperate Revival",
+     "parts": [
+      "The Cavern of the Detective Boys",
+      "The Wounded Great Detective",
+      "The Third Choice",
+      "The Black Knight",
+      "Shinichi's Return",
+      "The Promised Place"
+     ],
+     "manga": "Vol. 25, File 9 to Vol. 26, File 7",
+     "note": "Shinichi is back in his own body for a while. #16 in the Japanese vote, up to 8.4 on IMDb.",
+     "tags": [
+      "main",
+      "heiji",
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      205,
+      206
+     ],
+     "title": "Metropolitan Police Detective Love Story 3",
+     "thread": "Sato and Takagi",
+     "en": "220–221",
+     "manga": "Vol. 27, Files 4–6",
+     "tags": [
+      "sato"
+     ]
+    },
+    {
+     "eps": [
+      219
+     ],
+     "title": "The Gathering of the Detectives! Shinichi Kudo vs. Kaitou Kid",
+     "special": "2-hour TV special",
+     "slots": {
+      "219": 4
+     },
+     "thread": "Kaitou Kid",
+     "manga": "Vol. 30, Files 4–7, plus a Magic Kaito story",
+     "note": "Must-see. #3 in the Japanese vote, 8.4 on IMDb.",
+     "tags": [
+      "kid",
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      222,
+      223,
+      224
+     ],
+     "title": "And Then There Were No Mermaids",
+     "parts": [
+      "The Case",
+      "The Deduction",
+      "The Resolution"
+     ],
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 28, Files 6–10",
+     "note": "#4 in the Japanese vote.",
+     "tags": [
+      "heiji",
+      "fav"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "New Faces",
+   "blurb": "New faces show up around Conan.",
+   "cases": [
+    {
+     "eps": [
+      226,
+      227
+     ],
+     "title": "The Battle Game Trap",
+     "en": "245–246",
+     "manga": "Vol. 27, Files 7–9",
+     "note": "First appearance: Jodie Starling",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      230,
+      231
+     ],
+     "title": "The Mysterious Passenger",
+     "en": "249–250",
+     "manga": "Vol. 29, Files 3–5",
+     "note": "First appearance: Shuichi Akai",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      238,
+      239
+     ],
+     "title": "The 3 \"K\"s of Osaka Case",
+     "parts": [
+      "Part 1",
+      "Part 2"
+     ],
+     "manga": "Vol. 29, Files 9–11",
+     "note": "#14 in the Japanese vote.",
+     "tags": [
+      "heiji",
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      253,
+      254
+     ],
+     "title": "Metropolitan Police Detective Love Story 4",
+     "thread": "Sato and Takagi",
+     "en": "272–273",
+     "manga": "Vol. 32, File 11 to Vol. 33, File 2",
+     "tags": [
+      "sato"
+     ]
+    },
+    {
+     "eps": [
+      258,
+      259
+     ],
+     "title": "The Man from Chicago",
+     "en": "277–278",
+     "manga": "Vol. 32, Files 8–10",
+     "note": "First appearance: James Black",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      263
+     ],
+     "title": "The Osaka Double Mystery: The Naniwa Swordsman and Toyotomi's Castle",
+     "special": "2-hour TV special",
+     "slots": {
+      "263": 4
+     },
+     "thread": "Heiji and Kazuha",
+     "en": "282–285",
+     "manga": "Vol. 31, File 8 to Vol. 32, File 4",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      271,
+      272
+     ],
+     "title": "The Secret Rushed Omission",
+     "en": "293–294",
+     "manga": "Vol. 33, File 10 to Vol. 34, File 1",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      286,
+      287,
+      288
+     ],
+     "title": "Shinichi Kudo's New York Case",
+     "parts": [
+      "The Case",
+      "The Deduction",
+      "The Resolution"
+     ],
+     "manga": "Vol. 34, File 11 to Vol. 35, File 4",
+     "note": "A flashback the Organization story comes back to later. #17 in the Japanese vote, 8.4 on IMDb.",
+     "tags": [
+      "main",
+      "fav"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Contact",
+   "blurb": "Conan gets closer to the Organization than ever before.",
+   "cases": [
+    {
+     "eps": [
+      289,
+      290
+     ],
+     "title": "Mitsuhiko's Mystifying Forest",
+     "en": "311–312",
+     "manga": "Vol. 35, Files 8–10",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      291,
+      292,
+      293
+     ],
+     "title": "Solitary Island of the Princess and the Dragon King's Palace",
+     "parts": [
+      "The Case",
+      "The Pursuit",
+      "The Resolution"
+     ],
+     "manga": "Vol. 35, File 11 to Vol. 36, File 4",
+     "note": "Up to 8.7 on IMDb.",
+     "tags": [
+      "heiji",
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      301,
+      302
+     ],
+     "title": "Parade of Malice and Saint",
+     "thread": "Sato and Takagi",
+     "en": "323–324",
+     "manga": "Vol. 36, Files 5–7",
+     "note": "First appearance: Jinpei Matsuda",
+     "tags": [
+      "sato"
+     ]
+    },
+    {
+     "eps": [
+      304
+     ],
+     "title": "The Trembling Police Headquarters: 12 Million Hostages",
+     "special": "2-hour TV special",
+     "slots": {
+      "304": 4
+     },
+     "thread": "Sato and Takagi",
+     "manga": "Vol. 36, File 8 to Vol. 37, File 1",
+     "note": "Must-see. #2 in the Japanese vote, 9.1 on IMDb. Fans say: watch it before Movie 25.",
+     "tags": [
+      "sato",
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      307,
+      308
+     ],
+     "title": "On the Trail of a Silent Witness",
+     "en": "332–333",
+     "manga": "Vol. 37, Files 5–7",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      309,
+      310,
+      311
+     ],
+     "title": "Contact with the Black Organization",
+     "parts": [
+      "The Negotiation",
+      "The Pursuit",
+      "Desperation"
+     ],
+     "en": "334–336",
+     "manga": "Vol. 37, File 8 to Vol. 38, File 1",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      323,
+      324
+     ],
+     "title": "Heiji Hattori's Desperate Situation!",
+     "thread": "Heiji and Kazuha",
+     "en": "348–349",
+     "manga": "Vol. 38, Files 8–10",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      325,
+      326,
+      327
+     ],
+     "title": "The Red Horse within the Flames",
+     "parts": [
+      "The Case",
+      "The Investigation",
+      "The Resolution"
+     ],
+     "thread": "Heiji and Kazuha",
+     "en": "350–352",
+     "manga": "Vol. 39, Files 1–5",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      329,
+      330
+     ],
+     "title": "A Friendship That Can't Be Bought",
+     "en": "354–355",
+     "manga": "Vol. 39, Files 6–8",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      338,
+      339
+     ],
+     "title": "The Four Porsches",
+     "en": "363–364",
+     "manga": "Vol. 41, Files 7–9",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      340,
+      341
+     ],
+     "title": "Hidden Bathroom Secret",
+     "en": "365–366",
+     "manga": "Vol. 41, File 10 to Vol. 42, File 1",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      343,
+      344
+     ],
+     "title": "The Convenience Store Trap",
+     "en": "369–370",
+     "manga": "Vol. 42, Files 2–4",
+     "tags": [
+      "small"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Full Moon Night",
+   "blurb": "One long special on the night of a full moon, then a clue about the boss.",
+   "cases": [
+    {
+     "eps": [
+      345
+     ],
+     "title": "Head-to-Head Match with the Black Organization: Two Mysteries on a Full Moon Night",
+     "special": "2.5-hour TV special",
+     "slots": {
+      "345": 5
+     },
+     "en": "371–375",
+     "manga": "Vol. 42, Files 5–10",
+     "tags": [
+      "main",
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      356
+     ],
+     "title": "Kaitou Kid's Miraculous Midair Walk",
+     "special": "1-hour TV special",
+     "slots": {
+      "356": 2
+     },
+     "thread": "Kaitou Kid",
+     "en": "386–387",
+     "manga": "Vol. 44, Files 7–10",
+     "note": "First appearance: Jirokichi Suzuki",
+     "tags": [
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      358,
+      359
+     ],
+     "title": "Metropolitan Police Detective Love Story 5",
+     "thread": "Sato and Takagi",
+     "en": "389–390",
+     "manga": "Vol. 40, Files 1–3",
+     "tags": [
+      "sato"
+     ]
+    },
+    {
+     "eps": [
+      381,
+      382
+     ],
+     "title": "Which One's Deduction Show",
+     "thread": "Heiji and Kazuha",
+     "en": "412–413",
+     "manga": "Vol. 43, Files 6–9",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      385,
+      386,
+      387
+     ],
+     "title": "The Dissonance of the Stradivarius",
+     "parts": [
+      "Prelude",
+      "Interlude",
+      "Postlude"
+     ],
+     "en": "419–421",
+     "manga": "Vol. 46, Files 2–6",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      390,
+      391
+     ],
+     "title": "Metropolitan Police Detective Love Story 6",
+     "thread": "Sato and Takagi",
+     "en": "424–425",
+     "manga": "Vol. 44, Files 4–6",
+     "tags": [
+      "sato"
+     ]
+    },
+    {
+     "eps": [
+      394,
+      395,
+      396
+     ],
+     "title": "Big Adventure in the Eccentric Mansion",
+     "parts": [
+      "The Seal",
+      "The Mechanism",
+      "The Resolution"
+     ],
+     "thread": "Kaitou Kid",
+     "en": "428–430",
+     "manga": "Vol. 46, Files 7–10",
+     "tags": [
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      400
+     ],
+     "title": "Ran's Suspicions",
+     "en": "434",
+     "manga": "Vol. 47, File 4",
+     "note": "Ran wonders if Conan is Shinichi.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      406,
+      407,
+      408
+     ],
+     "title": "Conan and Heiji's Deduction Magic",
+     "parts": [
+      "The Trick",
+      "The Mansion",
+      "The Resolution"
+     ],
+     "thread": "Heiji and Kazuha",
+     "en": "440–442",
+     "manga": "Vol. 47, Files 8–11",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      421,
+      422
+     ],
+     "title": "Ginkgo-Colored First Love",
+     "parts": [
+      "Part 1",
+      "Part 2"
+     ],
+     "manga": "Vol. 40, Files 7–9",
+     "note": "#18 in the Japanese vote, up to 8.3 on IMDb.",
+     "tags": [
+      "fav"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Black Impact",
+   "blurb": "Another long special, then three cases in the Organization's shadow.",
+   "cases": [
+    {
+     "eps": [
+      425
+     ],
+     "title": "Black Impact! The Moment the Black Organization Reaches Out",
+     "special": "2.5-hour TV special",
+     "slots": {
+      "425": 5
+     },
+     "en": "459–463",
+     "manga": "Vol. 48, File 9 to Vol. 49, File 4",
+     "note": "First appearance: Rena Mizunashi",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      429,
+      430
+     ],
+     "title": "Two People Who Can't Return",
+     "en": "467–468",
+     "manga": "Vol. 49, Files 8–10",
+     "note": "First appearance: Eisuke Hondou",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      431,
+      432
+     ],
+     "title": "Metropolitan Police Detective Love Story 7",
+     "thread": "Sato and Takagi",
+     "en": "469–470",
+     "manga": "Vol. 50, Files 1–4",
+     "tags": [
+      "sato"
+     ]
+    },
+    {
+     "eps": [
+      449
+     ],
+     "title": "Metropolitan Police Detective Love Story: Fake Wedding",
+     "special": "1-hour TV special",
+     "slots": {
+      "449": 2
+     },
+     "thread": "Sato and Takagi",
+     "en": "487–488",
+     "manga": "Vol. 52, Files 3–5",
+     "tags": [
+      "sato"
+     ]
+    },
+    {
+     "eps": [
+      462,
+      463,
+      464,
+      465
+     ],
+     "title": "The Shadow of the Black Organization",
+     "parts": [
+      "The Young Witness",
+      "The Strange Illumination",
+      "The Mystery of the Big Reward",
+      "Shining Star of Pearl"
+     ],
+     "en": "502–505",
+     "manga": "Vol. 53, File 7 to Vol. 54, File 2",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      469,
+      470
+     ],
+     "title": "Kaitou Kid and the Four Masterpieces",
+     "thread": "Kaitou Kid",
+     "en": "509–510",
+     "manga": "Vol. 53, Files 1–4",
+     "tags": [
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      472,
+      473
+     ],
+     "title": "Shinichi Kudo's Childhood Adventure",
+     "parts": [
+      "Part 1",
+      "Part 2"
+     ],
+     "manga": "Vol. 55, Files 6–9",
+     "note": "Up to 8.7 on IMDb.",
+     "tags": [
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      479
+     ],
+     "title": "Three Days with Heiji Hattori",
+     "special": "2-hour TV special",
+     "slots": {
+      "479": 4
+     },
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 54, File 6 to Vol. 55, File 2",
+     "note": "#19 in the Japanese vote.",
+     "tags": [
+      "heiji",
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      484,
+      485
+     ],
+     "title": "Whereabouts of the Dark Photograph",
+     "en": "527–528",
+     "manga": "Vol. 56, Files 7–9",
+     "tags": [
+      "main",
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      487
+     ],
+     "title": "Metropolitan Police Detective Love Story 8: The Left Hand's Ring Finger",
+     "special": "1-hour TV special",
+     "slots": {
+      "487": 2
+     },
+     "thread": "Sato and Takagi",
+     "en": "530–531",
+     "manga": "Vol. 56, Files 1–3",
+     "tags": [
+      "sato"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Clash of Red and Black",
+   "blurb": "Fourteen episodes in a row, one of the biggest stretches of the story, then a new neighbor moves in.",
+   "cases": [
+    {
+     "eps": [
+      491,
+      492,
+      493,
+      494,
+      495,
+      496,
+      497,
+      498,
+      499,
+      500,
+      501,
+      502,
+      503,
+      504
+     ],
+     "title": "Clash of Red and Black",
+     "parts": [
+      "The Beginning",
+      "Blood Relative",
+      "Exclamation",
+      "Hades",
+      "Coma",
+      "Invasion",
+      "Awakening",
+      "Disturbance",
+      "Disguise",
+      "Testament",
+      "Suspicion",
+      "Innocence",
+      "Ready to Die",
+      "Killed in the Line of Duty"
+     ],
+     "en": "538–551",
+     "manga": "Vol. 56, File 10 to Vol. 59, File 1",
+     "note": "Episode 491 has Heiji.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      507,
+      508
+     ],
+     "title": "The Blind Spot in the Karaoke Box",
+     "manga": "Vol. 59, File 11 to Vol. 60, File 2",
+     "note": "Someone turns out to know Conan's secret.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      509,
+      510,
+      511
+     ],
+     "title": "Red, White, Yellow, and the Detective Boys / Shinichi vs. Subaru Okiya",
+     "parts": [
+      "Red, White, Yellow, and the Detective Boys",
+      "Conan vs. Double Code Mystery",
+      "Deduction Showdown! Shinichi vs. Subaru Okiya"
+     ],
+     "manga": "Vol. 60, Files 3–5 and Vol. 61, Files 8–10",
+     "note": "First appearance: Subaru Okiya",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      515
+     ],
+     "title": "Kaitou Kid's Teleportation Magic",
+     "special": "1-hour TV special",
+     "slots": {
+      "515": 2
+     },
+     "thread": "Kaitou Kid",
+     "manga": "Vol. 61, Files 1–4",
+     "tags": [
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      521
+     ],
+     "title": "Murderer, Shinichi Kudo",
+     "special": "1-hour TV special",
+     "slots": {
+      "521": 2
+     },
+     "manga": "Vol. 62, Files 5–8",
+     "note": "Shinichi is back in his own body for a while. 8.5 on IMDb.",
+     "tags": [
+      "main",
+      "heiji",
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      522
+     ],
+     "title": "Shinichi's True Face and Ran's Tears",
+     "special": "1-hour TV special",
+     "slots": {
+      "522": 2
+     },
+     "manga": "Vol. 62, Files 9–11",
+     "note": "Part two of the same story. 9.0 on IMDb.",
+     "tags": [
+      "main",
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      523
+     ],
+     "title": "What She Truly Wants to Ask",
+     "manga": "Vol. 63, Files 1–2",
+     "note": "The end of the story from episodes 521 and 522.",
+     "tags": [
+      "main",
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      537,
+      538
+     ],
+     "title": "Kaitou Kid vs. the Strongest Safe",
+     "thread": "Kaitou Kid",
+     "manga": "Vol. 64, File 11 to Vol. 65, File 2",
+     "tags": [
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      563,
+      564
+     ],
+     "title": "Detective Boys vs. Robber Group",
+     "parts": [
+      "Turmoil",
+      "Silence"
+     ],
+     "manga": "Vol. 65, Files 3–5",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      573,
+      574
+     ],
+     "title": "The Whereabouts of the Embarrassing Charm",
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 66, Files 8–10",
+     "note": "Ran wonders about Conan again.",
+     "tags": [
+      "main",
+      "heiji"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Thirteen",
+   "blurb": "A four-part Organization case, then another new face arrives.",
+   "cases": [
+    {
+     "eps": [
+      578,
+      579,
+      580,
+      581
+     ],
+     "title": "The Crisis Beckoned by the Red Omen / The Suggestion of Black Thirteen / The Black Time Limit Drawing Near / The Red Shaking Target",
+     "manga": "Vol. 67, Files 3–8",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      586,
+      587
+     ],
+     "title": "The Kirin's Horn That Vanished into the Dark / Kid vs. the Four Divine Detective Boys",
+     "thread": "Kaitou Kid",
+     "manga": "Vol. 68, Files 5–8",
+     "tags": [
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      608,
+      609
+     ],
+     "title": "White Day of Betrayal",
+     "thread": "Sato and Takagi",
+     "manga": "Vol. 69, Files 7–9",
+     "tags": [
+      "sato"
+     ]
+    },
+    {
+     "eps": [
+      616,
+      617,
+      618,
+      619,
+      620,
+      621
+     ],
+     "title": "Holmes' Revelation",
+     "parts": [
+      "Holmes' Apprentice",
+      "Love is 0",
+      "Satan",
+      "Code Break",
+      "Grass Court Queen",
+      "0 is Start"
+     ],
+     "manga": "Vol. 71, File 3 to Vol. 72, File 1",
+     "note": "Shinichi is back in his own body for a while. Must-see. #9 in the Japanese vote, up to 8.7 on IMDb.",
+     "tags": [
+      "main",
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      627,
+      628
+     ],
+     "title": "Conan & Kid's Battle For Ryoma's Treasure",
+     "thread": "Kaitou Kid",
+     "manga": "Vol. 70, Files 2–4",
+     "tags": [
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      646,
+      647
+     ],
+     "title": "Deduction Showdown at the Haunted Hotel",
+     "note": "First appearance: Masumi Sera",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      651
+     ],
+     "title": "Conan vs. Heiji, Deduction Battle Between the Detectives of the East and West",
+     "special": "1-hour TV special",
+     "slots": {
+      "651": 2
+     },
+     "manga": "Vol. 74, Files 5–7",
+     "note": "Someone turns out to know Conan's secret.",
+     "tags": [
+      "main",
+      "heiji"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mystery Train",
+   "blurb": "A new face appears, then a trip on the Jet-Black Mystery Train.",
+   "cases": [
+    {
+     "eps": [
+      667,
+      668
+     ],
+     "title": "Wedding Eve",
+     "note": "First appearance: Tooru Amuro",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      671,
+      672,
+      673,
+      674
+     ],
+     "title": "Detectives' Nocturne",
+     "parts": [
+      "The Case",
+      "Kidnapping",
+      "Deduction",
+      "Bourbon"
+     ],
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      675,
+      676
+     ],
+     "title": "Won't Forgive Even One Millimetre",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      681,
+      682,
+      683
+     ],
+     "title": "The Life-Threatening Broadcast of Love",
+     "parts": [
+      "Begin Broadcasting",
+      "Desperate Situation",
+      "Enter the Scene"
+     ],
+     "thread": "Sato and Takagi",
+     "manga": "Vol. 76, File 9 to Vol. 77, File 2",
+     "note": "First appearance: Wataru Date",
+     "tags": [
+      "small",
+      "sato"
+     ]
+    },
+    {
+     "eps": [
+      690,
+      691
+     ],
+     "title": "Yusaku Kudo's Cold Case",
+     "manga": "Vol. 77, Files 6–8",
+     "note": "Someone new finds out Conan's secret.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      694
+     ],
+     "title": "The Missing Sweets in the Old Shop",
+     "note": "Made for TV, not from the manga. A lead-in to Movie 17, so the movie comes right after it here. It is also the bonus episode on the movie's special edition disc (Japan).",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      699,
+      700
+     ],
+     "title": "The Shadow Approaching Haibara's Secret",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      701,
+      702,
+      703,
+      704
+     ],
+     "title": "The Jet-Black Mystery Train",
+     "parts": [
+      "Departure",
+      "Tunnel",
+      "Junction",
+      "Final Destination"
+     ],
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      705
+     ],
+     "title": "Conan in a Locked Room",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      706
+     ],
+     "title": "Bourbon Figures It Out",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      722,
+      723
+     ],
+     "title": "Sweet and Cold Delivery Service",
+     "manga": "Vol. 80, Files 2–4",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      724,
+      725
+     ],
+     "title": "Kaitou Kid and the Blush Mermaid",
+     "thread": "Kaitou Kid",
+     "manga": "Vol. 78, File 11 to Vol. 79, File 2",
+     "tags": [
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      731,
+      732
+     ],
+     "title": "The Ex-Boyfriend Living Next to a Crime Scene",
+     "manga": "Vol. 80, Files 8–10",
+     "note": "First appearance: Shukichi Haneda",
+     "tags": [
+      "small"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Scarlet",
+   "blurb": "Everything builds to the five-part Scarlet series.",
+   "cases": [
+    {
+     "eps": [
+      734
+     ],
+     "title": "Jodie's Memories and the Cherry Blossom Viewing Trap",
+     "special": "1-hour TV special",
+     "slots": {
+      "734": 2
+     },
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      735
+     ],
+     "title": "The Coded Invitation",
+     "note": "Made for TV, not from the manga. A lead-in to Movie 18, but the movie comes later here so it doesn't spoil the Scarlet story. It is also the bonus episode on the movie's special edition disc (Japan).",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      738,
+      739
+     ],
+     "title": "Kogoro in the Bar",
+     "manga": "Vol. 81, Files 3–5",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      742
+     ],
+     "title": "Promise with a J-Leaguer",
+     "note": "Made for TV, not from the manga. A follow-up to Movie 16, written by the movie's writer, with a character from the movie.",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      746,
+      747
+     ],
+     "title": "Kaitou Kid VS Makoto Kyogoku",
+     "thread": "Kaitou Kid",
+     "manga": "Vol. 82, Files 1–3",
+     "tags": [
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      748,
+      749
+     ],
+     "title": "Metropolitan Police Detective Love Story",
+     "parts": [
+      "Confession",
+      "Truth"
+     ],
+     "thread": "Sato and Takagi",
+     "manga": "Vol. 82, Files 8–10",
+     "tags": [
+      "sato"
+     ]
+    },
+    {
+     "eps": [
+      754,
+      755,
+      756
+     ],
+     "title": "The Tragedy of the Red Woman",
+     "parts": [
+      "Steam",
+      "Evil Spirit",
+      "Revenge"
+     ],
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      763,
+      764
+     ],
+     "title": "Conan and Heiji, Code of Love",
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 83, Files 7–9",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      770,
+      771
+     ],
+     "title": "The Tense Tea Party",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      772,
+      773
+     ],
+     "title": "Shinichi Kudo's Aquarium Case",
+     "parts": [
+      "Part 1",
+      "Part 2"
+     ],
+     "manga": "Vol. 83, File 10 to Vol. 84, File 2",
+     "note": "Up to 9.0 on IMDb. Episode 1187 (2026) is a 1-hour special of the same case.",
+     "tags": [
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      774
+     ],
+     "title": "Munch's Missing Scream",
+     "note": "Made for TV, not from the manga. A lead-in to Movie 19, so the movie comes right after it here. It is also the bonus episode on the movie's special edition disc (Japan).",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      779,
+      780,
+      781,
+      782,
+      783
+     ],
+     "title": "The Scarlet series",
+     "parts": [
+      "The Scarlet Prologue",
+      "The Scarlet Pursuit",
+      "The Scarlet Intersection",
+      "The Scarlet Return",
+      "The Scarlet Truth"
+     ],
+     "tags": [
+      "main"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rum",
+   "blurb": "The hunt for Rum: new faces, an old murder, and short Organization moments inside normal cases, building to a three-part case.",
+   "cases": [
+    {
+     "eps": [
+      792,
+      793
+     ],
+     "title": "Three First Discoverers",
+     "manga": "Vol. 86, Files 2–4",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      810,
+      811,
+      812
+     ],
+     "title": "The Darkness of the Prefectural Police",
+     "manga": "Vol. 86, File 9 to Vol. 87, File 2",
+     "note": "First appearance: Hyoue Kuroda",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      813
+     ],
+     "title": "The Shadow Approaching Amuro",
+     "note": "Made for TV, not from the manga. A lead-in to Movie 20, so the movie comes right after it here. It is also the bonus episode on the movie's special edition disc (Japan).",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      830,
+      831,
+      832
+     ],
+     "title": "A Cottage Surrounded by Zombies",
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 88, Files 5–9",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      836,
+      837
+     ],
+     "title": "The Unfriendly Girls Band",
+     "manga": "Vol. 88, File 10 to Vol. 89, File 1",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      849,
+      850
+     ],
+     "title": "The Marriage Registration's Password",
+     "manga": "Vol. 89, Files 8–10",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      853,
+      854
+     ],
+     "title": "Memories from Sakura Class",
+     "parts": [
+      "Ran GIRL",
+      "Shinichi BOY"
+     ],
+     "manga": "Vol. 87, Files 6–9",
+     "note": "Up to 9.3 on IMDb.",
+     "tags": [
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      855
+     ],
+     "title": "The Mystery of the Vanished Black Belt",
+     "note": "Made for TV, not from the manga. A lead-in to Movie 21, so the movie comes right after it here. It is also the bonus episode on the movie's special edition disc (Japan).",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      861,
+      862
+     ],
+     "title": "Just Like a 17 Years Old Crime Scene",
+     "manga": "Vol. 89, File 11 to Vol. 90, File 2",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      863,
+      864
+     ],
+     "title": "The Spirit Detective's Murder",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      866,
+      867
+     ],
+     "title": "The Traitor's Stage",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      872,
+      873,
+      874
+     ],
+     "title": "Conan and Heiji's Nue Legend",
+     "parts": [
+      "Squealing",
+      "Claw",
+      "Resolution"
+     ],
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 90, File 10 to Vol. 91, File 3",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      881,
+      882
+     ],
+     "title": "The Wizard of the Ripples",
+     "manga": "Vol. 92, Files 2–4",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      885,
+      886
+     ],
+     "title": "Solving Mysteries at the Poirot Café",
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 92, File 11 to Vol. 93, File 2",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      887,
+      888
+     ],
+     "title": "Kaitou Kid and the Trick Box",
+     "thread": "Kaitou Kid",
+     "manga": "Vol. 91, Files 4–6",
+     "tags": [
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      889,
+      890
+     ],
+     "title": "The New Teacher's Skeleton Case",
+     "manga": "Vol. 91, Files 7–9",
+     "note": "First appearance: Rumi Wakasa",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      894,
+      895
+     ],
+     "title": "The Tokyo-Style Detective Show Next Door",
+     "manga": "Vol. 92, Files 5–7",
+     "note": "First case with Kanenori Wakita",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      898
+     ],
+     "title": "The Melting Cake!",
+     "note": "Made for TV, not from the manga. This is the bonus \"The Cake Melted!\" on the Movie 22 deluxe disc. No murder: a cake mystery at Café Poirot with Amuro. Aired the week before Movie 22, as a lead-in to it.",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      901,
+      902
+     ],
+     "title": "Lawyer Kisaki's SOS",
+     "manga": "Vol. 93, Files 3–5",
+     "note": "Ran wonders if Conan is Shinichi.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      909,
+      910
+     ],
+     "title": "Mystery of the Burning Tent",
+     "manga": "Vol. 93, Files 6–8",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      916,
+      917
+     ],
+     "title": "The Kendo Tournament of Love and Mystery",
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 93, File 9 to Vol. 94, File 1",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      919,
+      920
+     ],
+     "title": "The High School Girl Trio's Secret Café",
+     "manga": "Vol. 94, Files 2–4",
+     "note": "Ran wonders about Conan again.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      927,
+      928
+     ],
+     "title": "The Scarlet School Trip",
+     "parts": [
+      "Bright Red Arc",
+      "Red Love Arc"
+     ],
+     "special": "two 1-hour TV specials",
+     "slots": {
+      "927": 2,
+      "928": 2
+     },
+     "manga": "Vol. 94, File 8 to Vol. 95, File 2",
+     "note": "Shinichi is back in his own body for a while. Must-see. #12 in the Japanese vote, 8.9 on IMDb.",
+     "tags": [
+      "main",
+      "heiji",
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      936
+     ],
+     "title": "Intrigue at the Food Court",
+     "note": "Made for TV, not from the manga. A spin-off of Movie 23, and the bonus episode on the movie's special edition disc (Japan).",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      941,
+      942
+     ],
+     "title": "Search for Maria-chan!",
+     "manga": "Vol. 95, Files 3–5",
+     "note": "A big Organization moment, even though the Organization is only in it for a short time.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      952,
+      953,
+      954
+     ],
+     "title": "The Unsolved Cocktail Case",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      971,
+      972,
+      973,
+      974
+     ],
+     "title": "The Target is the Metropolitan Police Traffic Department",
+     "parts": [
+      "Part 1",
+      "Part 2",
+      "Part 3",
+      "Part 4"
+     ],
+     "manga": "Vol. 95, File 10 to Vol. 96, File 3",
+     "note": "#31 in the Japanese vote, up to 9.3 on IMDb.",
+     "tags": [
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      983,
+      984
+     ],
+     "title": "Kid vs. Komei: The Targeted Lips",
+     "parts": [
+      "Part 1",
+      "Part 2"
+     ],
+     "thread": "Kaitou Kid",
+     "manga": "Vol. 96, Files 4–7",
+     "note": "#34 in the Japanese vote, up to 9.0 on IMDb.",
+     "tags": [
+      "kid",
+      "heiji",
+      "fav"
+     ]
+    },
+    {
+     "eps": [
+      993,
+      994,
+      995
+     ],
+     "title": "Makoto Kyogoku the Understudy",
+     "manga": "Vol. 96, File 8 to Vol. 97, File 1",
+     "note": "Ran wonders about Conan again.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      1002
+     ],
+     "title": "The Beika City Shopping Center Garbage Bin Mystery",
+     "note": "Made for TV, not from the manga. A lead-in to Movie 24, so the movie comes right after it here. It is also the bonus episode on the movie's special edition disc (Japan).",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      1003,
+      1004,
+      1005
+     ],
+     "title": "The 36-Cell Perfect Game",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      1018,
+      1019,
+      1020
+     ],
+     "title": "The Antique Tray Can't Be Hidden",
+     "manga": "Vol. 97, File 10 to Vol. 98, File 2",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      1024,
+      1025
+     ],
+     "title": "Momiji Ooka's Challenge",
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 98, Files 3–6",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      1029
+     ],
+     "title": "Police Academy, part 1",
+     "note": "From the Wild Police Story spin-off manga: part 1 of 5 of the Police Academy story, set years before the main story. The real titles name the friends at the academy. They are left out here because some give away twists. Watch the parts where they are here, not earlier.",
+     "tags": [
+      "police"
+     ]
+    },
+    {
+     "eps": [
+      1033,
+      1034,
+      1035
+     ],
+     "title": "Taiko Meijin's Shogi Board",
+     "parts": [
+      "Opening Move",
+      "Brilliant Move",
+      "Checkmate"
+     ],
+     "manga": "Vol. 98, Files 7–10",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      1038
+     ],
+     "title": "Police Academy, part 2",
+     "note": "Part 2 of 5 of the Police Academy story (Wild Police Story spin-off manga).",
+     "tags": [
+      "police"
+     ]
+    },
+    {
+     "eps": [
+      1039
+     ],
+     "title": "The Flying Jack-o'-lantern",
+     "note": "Made for TV, not from the manga. A lead-in to Movie 25, so the movie comes right after it here. It is also the bonus episode on the movie's special edition disc (Japan).",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      1042
+     ],
+     "title": "Police Academy, part 3",
+     "note": "Part 3 of 5 of the Police Academy story (Wild Police Story spin-off manga).",
+     "tags": [
+      "police"
+     ]
+    },
+    {
+     "eps": [
+      1045,
+      1046
+     ],
+     "title": "The Birthday Party of Divine Punishment",
+     "manga": "Vol. 98, File 11 to Vol. 99, File 3",
+     "note": "Someone new works out Conan's secret.",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      1053,
+      1054
+     ],
+     "title": "The Spark That Fell on the Ranch",
+     "manga": "Vol. 99, Files 4–7",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      1061
+     ],
+     "title": "Police Academy, part 4",
+     "note": "Part 4 of 5 of the Police Academy story (Wild Police Story spin-off manga). Part 5 has no episode number, so it is with the movies and extras, after episode 1076.",
+     "tags": [
+      "police"
+     ]
+    },
+    {
+     "eps": [
+      1071,
+      1072
+     ],
+     "title": "Yusaku Kudo's Detective Show",
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      1077,
+      1078,
+      1079
+     ],
+     "title": "The Black Organization's Scheme",
+     "parts": [
+      "Hunt",
+      "Landing",
+      "Identity"
+     ],
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      1080
+     ],
+     "title": "The Cameras Targeting Haibara",
+     "note": "Made for TV, not from the manga. A lead-in to Movie 26, so the movie comes right after it here. It is also the bonus episode on the movie's special edition disc (Japan).",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      1085,
+      1086
+     ],
+     "title": "The Inauspicious Matchmaking",
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 100, Files 9–11",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      1093,
+      1094
+     ],
+     "title": "Akemi Miyano's Time Capsule",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      1105,
+      1106
+     ],
+     "title": "Kid vs. Amuro: Queen's Bang",
+     "thread": "Kaitou Kid",
+     "manga": "Vol. 101, Files 7–9",
+     "tags": [
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      1109,
+      1110
+     ],
+     "title": "Takagi and Date and the Notebook Promise",
+     "thread": "Sato and Takagi",
+     "manga": "Vol. 101, File 10 to Vol. 102, File 1",
+     "tags": [
+      "sato"
+     ]
+    },
+    {
+     "eps": [
+      1120
+     ],
+     "title": "Mystery of the Lost Treasure",
+     "note": "Made for TV, not from the manga. A lead-in to Movie 27, so the movie comes right after it here. It is also the bonus episode on the movie's special edition disc (Japan).",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      1135,
+      1136
+     ],
+     "title": "Momiji Ooka's Sweet Trap",
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 102, Files 8–10",
+     "tags": [
+      "small",
+      "heiji"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The 17-Year-Old Truth",
+   "blurb": "The newest big case: what really happened seventeen years ago.",
+   "cases": [
+    {
+     "eps": [
+      1150,
+      1151
+     ],
+     "title": "Kaitou Kid and the Crown Trick",
+     "thread": "Kaitou Kid",
+     "tags": [
+      "main",
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      1161
+     ],
+     "title": "The Secret's Afterimage",
+     "note": "Made for TV, not from the manga. Also the bonus episode on the special edition disc of Movie 28 (Japan). Watch it after Movie 28, as placed here: a picture at the very end gives away the movie's culprit.",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      1164,
+      1165,
+      1166,
+      1167
+     ],
+     "title": "The 17-Year-Old Truth",
+     "parts": [
+      "The Bloody Knight",
+      "The Perceptive Devil",
+      "The Far-Sighted Bishop",
+      "The Queen's Gambit"
+     ],
+     "tags": [
+      "main"
+     ]
+    },
+    {
+     "eps": [
+      1169,
+      1170
+     ],
+     "title": "The Mystery of the Man-Eating Classroom",
+     "tags": [
+      "small"
+     ]
+    },
+    {
+     "eps": [
+      1178,
+      1179
+     ],
+     "title": "The Crimson Skeleton of Mt. Washio",
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 105, Files 3–5",
+     "tags": [
+      "heiji"
+     ]
+    },
+    {
+     "eps": [
+      1193,
+      1194
+     ],
+     "title": "Kid VS Hakuba: The Azure Throne",
+     "thread": "Kaitou Kid",
+     "manga": "Vol. 105, Files 6–9",
+     "note": "Ran wonders about Conan again.",
+     "tags": [
+      "main",
+      "kid"
+     ]
+    },
+    {
+     "eps": [
+      1197
+     ],
+     "title": "The Cosplay Rider of the Wind",
+     "note": "Made for TV, not from the manga. A lead-in to Movie 29, so the movie comes right after it here. It is also the bonus episode on the movie's special edition disc (Japan).",
+     "tags": [
+      "bonus"
+     ]
+    },
+    {
+     "eps": [
+      1214,
+      1215,
+      1216
+     ],
+     "title": "The Crimson Closing Day",
+     "parts": [
+      "Opening Day",
+      "The Penultimate Show",
+      "The Final Show"
+     ],
+     "thread": "Heiji and Kazuha",
+     "manga": "Vol. 106, Files 6–10",
+     "tags": [
+      "heiji"
+     ]
+    }
+   ]
+  }
+ ],
+ "films": [
+  {
+   "key": "m1",
+   "type": "movie",
+   "n": 1,
+   "title": "The Time-Bombed Skyscraper",
+   "out": "April 1997",
+   "mins": 95,
+   "after": 54,
+   "tags": [
+    "movies"
+   ]
+  },
+  {
+   "key": "m2",
+   "type": "movie",
+   "n": 2,
+   "title": "The Fourteenth Target",
+   "out": "April 1998",
+   "mins": 100,
+   "after": 97,
+   "tags": [
+    "movies"
+   ]
+  },
+  {
+   "key": "ss1",
+   "type": "ova",
+   "extra": true,
+   "label": "Short-story OVA",
+   "title": "The Wandering Red Butterfly",
+   "out": "December 1998",
+   "rel": "On TV December 1998, on video March 1999",
+   "after": 128,
+   "note": "From \"Gosho Aoyama's Collection of Short Stories\", short anime of the author's other stories. This one stars Yusaku Kudo, Shinichi's father, who has to work out where his wife Yukiko is waiting for him. Only 7 minutes. Hard to find: it came out only in Japan, on tape in 1999. A 2011 Japanese edition of the short-story book came with a DVD, but I couldn't check what is on it.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "m3",
+   "type": "movie",
+   "n": 3,
+   "title": "The Last Wizard of the Century",
+   "out": "April 1999",
+   "mins": 100,
+   "after": 140,
+   "story": true,
+   "note": "Ran wonders if Conan is Shinichi. Kaitou Kid is in it too.",
+   "tags": [
+    "main",
+    "kid",
+    "heiji",
+    "movies"
+   ]
+  },
+  {
+   "key": "ss2",
+   "type": "ova",
+   "extra": true,
+   "label": "Short-story OVA",
+   "title": "The Ten Planets in the Night Sky",
+   "out": "December 1999",
+   "rel": "Out on video December 1999",
+   "after": 173,
+   "note": "From the same short-story collection as \"The Wandering Red Butterfly\". Yukiko Kudo, Shinichi's mother, is the star: her husband Yusaku disappears and leaves her clues. Hard to find: it came out only in Japan, on tape.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "ss3",
+   "type": "ova",
+   "extra": true,
+   "label": "Short-story OVA",
+   "title": "The Mysterious Murder Plan (The Making of Conan)",
+   "out": "December 1999",
+   "rel": "Out on video December 1999",
+   "after": 173,
+   "note": "The extra on the same tape as \"The Ten Planets in the Night Sky\", with Conan and the Detective Boys. Hard to find: it came out only in Japan, on tape.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "m4",
+   "type": "movie",
+   "n": 4,
+   "title": "Captured in Her Eyes",
+   "out": "April 2000",
+   "mins": 100,
+   "after": 186,
+   "pick": true,
+   "note": "#2 in a 2026 fan vote of all 28 movies.",
+   "tags": [
+    "sato",
+    "fav",
+    "movies"
+   ]
+  },
+  {
+   "key": "o1",
+   "type": "ova",
+   "extra": true,
+   "label": "OVA 1",
+   "title": "Conan vs. Kid vs. Yaiba: The Grand Battle for the Treasure Sword!!",
+   "out": "October 2000",
+   "after": 208,
+   "pick": true,
+   "note": "A Kaitou Kid OVA.",
+   "tags": [
+    "kid",
+    "ovas"
+   ]
+  },
+  {
+   "key": "m5",
+   "type": "movie",
+   "n": 5,
+   "title": "Countdown to Heaven",
+   "out": "April 2001",
+   "mins": 100,
+   "after": 230,
+   "story": true,
+   "tags": [
+    "main",
+    "movies"
+   ]
+  },
+  {
+   "key": "o2",
+   "type": "ova",
+   "extra": true,
+   "label": "OVA 2",
+   "title": "16 Suspects!?",
+   "out": "January 2002",
+   "after": 264,
+   "tags": [
+    "heiji",
+    "ovas"
+   ]
+  },
+  {
+   "key": "m6",
+   "type": "movie",
+   "n": 6,
+   "title": "The Phantom of Baker Street",
+   "out": "April 2002",
+   "mins": 108,
+   "after": 274,
+   "pick": true,
+   "note": "#3 in a 2026 fan vote of all 28 movies.",
+   "tags": [
+    "fav",
+    "movies"
+   ]
+  },
+  {
+   "key": "o3",
+   "type": "ova",
+   "extra": true,
+   "label": "OVA 3",
+   "title": "Conan, Heiji, and the Vanished Boy",
+   "out": "March 2003",
+   "after": 313,
+   "tags": [
+    "heiji",
+    "ovas"
+   ]
+  },
+  {
+   "key": "m7",
+   "type": "movie",
+   "n": 7,
+   "title": "Crossroad in the Ancient Capital",
+   "out": "April 2003",
+   "mins": 108,
+   "after": 315,
+   "story": true,
+   "note": "Shinichi is back in his own body for a short time.",
+   "tags": [
+    "main",
+    "heiji",
+    "movies"
+   ]
+  },
+  {
+   "key": "o4",
+   "type": "ova",
+   "extra": true,
+   "label": "OVA 4",
+   "title": "Conan, Kid, and the Crystal Mother",
+   "out": "March 2004",
+   "after": 353,
+   "pick": true,
+   "note": "A Kaitou Kid OVA.",
+   "tags": [
+    "kid",
+    "ovas"
+   ]
+  },
+  {
+   "key": "tv1",
+   "type": "tv",
+   "extra": true,
+   "label": "TV special",
+   "title": "Time Travel of the Silver Sky",
+   "out": "April 2004",
+   "after": 355,
+   "note": "Shown on TV one week before Movie 8.",
+   "tags": [
+    "specials"
+   ]
+  },
+  {
+   "key": "m8",
+   "type": "movie",
+   "n": 8,
+   "title": "Magician of the Silver Sky",
+   "out": "April 2004",
+   "mins": 109,
+   "after": 356,
+   "pick": true,
+   "note": "A Kaitou Kid movie.",
+   "tags": [
+    "kid",
+    "movies"
+   ]
+  },
+  {
+   "key": "o5",
+   "type": "ova",
+   "extra": true,
+   "label": "OVA 5",
+   "title": "The Target is Kogoro!! The Detective Boys' Secret Report",
+   "out": "March 2005",
+   "after": 391,
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "m9",
+   "type": "movie",
+   "n": 9,
+   "title": "Strategy Above the Depths",
+   "out": "April 2005",
+   "mins": 108,
+   "after": 393,
+   "tags": [
+    "movies"
+   ]
+  },
+  {
+   "key": "td1",
+   "type": "3d",
+   "extra": true,
+   "label": "3D movie 1",
+   "title": "Conan vs. Kid: Shark & Jewel",
+   "out": "July 2005",
+   "rel": "In 3D cinemas in Japan from July 2005",
+   "after": 407,
+   "note": "A 16-minute Kaitou Kid movie made to be watched in 3D. It was shown only in a few cinemas in Japan, and again in 2009. Hard to find: it never came out on DVD or anything else, so I know of no way to watch it today (Detective Conan World calls it lost media).",
+   "tags": [
+    "kid",
+    "movies"
+   ]
+  },
+  {
+   "key": "o6",
+   "type": "ova",
+   "extra": true,
+   "label": "OVA 6",
+   "title": "Follow the Vanished Diamond! Conan & Heiji vs. Kid!",
+   "out": "March 2006",
+   "after": 433,
+   "pick": true,
+   "note": "A Kaitou Kid OVA.",
+   "tags": [
+    "kid",
+    "heiji",
+    "ovas"
+   ]
+  },
+  {
+   "key": "m10",
+   "type": "movie",
+   "n": 10,
+   "title": "The Private Eyes' Requiem",
+   "out": "April 2006",
+   "mins": 111,
+   "after": 434,
+   "tags": [
+    "heiji",
+    "movies"
+   ]
+  },
+  {
+   "key": "td2",
+   "type": "3d",
+   "extra": true,
+   "label": "3D movie 2",
+   "title": "Conan vs. Kid: The Pitch-Black Sniper",
+   "out": "July 2006",
+   "rel": "In 3D cinemas in Japan from July 2006",
+   "after": 446,
+   "note": "The second 16-minute 3D Kaitou Kid movie. It was shown only in a few cinemas in Japan, and again in 2009. Hard to find: like the first, it never came out on DVD or anything else.",
+   "tags": [
+    "kid",
+    "movies"
+   ]
+  },
+  {
+   "key": "ls1",
+   "type": "drama",
+   "label": "Live-action special",
+   "title": "A Challenge Letter to Shinichi Kudo ~Prologue Until Goodbye~",
+   "out": "October 2006",
+   "after": 452,
+   "note": "The first of four live-action specials, with real actors.",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "o7",
+   "type": "ova",
+   "extra": true,
+   "label": "OVA 7",
+   "title": "A Challenge from Agasa! Agasa vs. Conan and the Detective Boys",
+   "out": "March 2007",
+   "after": 468,
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "mf1",
+   "type": "ova",
+   "extra": true,
+   "label": "Magic File 1",
+   "title": "Magic File 1",
+   "out": "April 2007",
+   "after": 468,
+   "note": "A DVD sold only at 7-Eleven. It has no new story, just old episodes, plus a game disc. Watching in order, you can skip it.",
+   "tags": [
+    "heiji",
+    "ovas"
+   ]
+  },
+  {
+   "key": "m11",
+   "type": "movie",
+   "n": 11,
+   "title": "Jolly Roger in the Deep Azure",
+   "out": "April 2007",
+   "mins": 107,
+   "after": 469,
+   "tags": [
+    "movies"
+   ]
+  },
+  {
+   "key": "rc1",
+   "type": "recap",
+   "label": "Recap TV special",
+   "title": "Black History",
+   "out": "December 2007",
+   "rel": "On TV December 2007",
+   "mins": 25,
+   "after": 490,
+   "note": "A 25-minute recap of the Black Organization story so far, made from old episodes. Watching in order, you can skip it.",
+   "tags": [
+    "specials"
+   ]
+  },
+  {
+   "key": "ls2",
+   "type": "drama",
+   "label": "Live-action special",
+   "title": "Shinichi Kudo Returns! Confrontation with the Black Organization",
+   "out": "December 2007",
+   "after": 490,
+   "note": "The second live-action special, with real actors.",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "o8",
+   "type": "ova",
+   "extra": true,
+   "label": "OVA 8",
+   "title": "The Casebook of Female High-School Detective Sonoko Suzuki",
+   "out": "March 2008",
+   "after": 499,
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "m12",
+   "type": "movie",
+   "n": 12,
+   "title": "Full Score of Fear",
+   "out": "April 2008",
+   "mins": 116,
+   "after": 501,
+   "tags": [
+    "movies"
+   ]
+  },
+  {
+   "key": "mf2",
+   "type": "ova",
+   "extra": true,
+   "label": "Magic File 2",
+   "title": "Shinichi Kudo, The Case of the Mysterious Wall and the Black Lab",
+   "out": "April 2008",
+   "after": 501,
+   "note": "Came out on the same day as Movie 12 and ties in with it, so it comes right after.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "lupin-tv",
+   "type": "tv",
+   "label": "TV special",
+   "title": "Lupin III vs. Detective Conan",
+   "out": "March 2009",
+   "after": 529,
+   "pick": true,
+   "note": "A crossover with Lupin III. The Lupin movie later in the list follows on from it.",
+   "tags": [
+    "specials"
+   ]
+  },
+  {
+   "key": "o9",
+   "type": "ova",
+   "extra": true,
+   "label": "OVA 9",
+   "title": "The Stranger from Ten Years Later",
+   "out": "April 2009",
+   "after": 529,
+   "tags": [
+    "heiji",
+    "ovas"
+   ]
+  },
+  {
+   "key": "m13",
+   "type": "movie",
+   "n": 13,
+   "title": "The Raven Chaser",
+   "out": "April 2009",
+   "mins": 112,
+   "after": 529,
+   "story": true,
+   "tags": [
+    "main",
+    "heiji",
+    "sato",
+    "movies"
+   ]
+  },
+  {
+   "key": "mf3",
+   "type": "ova",
+   "extra": true,
+   "label": "Magic File 3",
+   "title": "Shinichi and Ran, Memories of Mahjong Tiles and Tanabata",
+   "out": "April 2009",
+   "after": 529,
+   "note": "Came out on the same day as Movie 13 and ties in with it, so it comes right after.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "o10",
+   "type": "ova",
+   "extra": true,
+   "label": "OVA 10",
+   "title": "Kid in Trap Island",
+   "out": "April 2010",
+   "after": 570,
+   "pick": true,
+   "note": "A Kaitou Kid OVA.",
+   "tags": [
+    "kid",
+    "ovas"
+   ]
+  },
+  {
+   "key": "m14",
+   "type": "movie",
+   "n": 14,
+   "title": "The Lost Ship in the Sky",
+   "out": "April 2010",
+   "mins": 103,
+   "after": 570,
+   "pick": true,
+   "note": "A Kaitou Kid movie.",
+   "tags": [
+    "kid",
+    "heiji",
+    "movies"
+   ]
+  },
+  {
+   "key": "mf4",
+   "type": "ova",
+   "extra": true,
+   "label": "Magic File 4",
+   "title": "The Osaka Okonomiyaki Odyssey",
+   "out": "April 2010",
+   "after": 570,
+   "note": "Starts the day after Movie 14, so it comes right after.",
+   "tags": [
+    "heiji",
+    "ovas"
+   ]
+  },
+  {
+   "key": "mkk1",
+   "series": "mkk",
+   "extra": true,
+   "n": 1,
+   "title": "The Revived Phantom Thief",
+   "out": "April 2010",
+   "after": 570,
+   "mins": 24,
+   "label": "Magic Kaito: Kid the Phantom Thief, special 1",
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "o11",
+   "type": "ova",
+   "extra": true,
+   "label": "OVA 11",
+   "title": "A Secret Order From London",
+   "out": "April 2011",
+   "after": 610,
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "ls3",
+   "type": "drama",
+   "label": "Live-action special",
+   "title": "A Challenge Letter to Shinichi Kudo ~The Mystery of the Legendary Bird~",
+   "out": "April 2011",
+   "after": 610,
+   "note": "The third live-action special, with the new cast of the live-action series.",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "m15",
+   "type": "movie",
+   "n": 15,
+   "title": "Quarter of Silence",
+   "out": "April 2011",
+   "mins": 110,
+   "after": 610,
+   "tags": [
+    "movies"
+   ]
+  },
+  {
+   "key": "mf5",
+   "type": "ova",
+   "extra": true,
+   "label": "Magic File 5",
+   "title": "Niigata~Tokyo Souvenir Capriccio",
+   "out": "April 2011",
+   "after": 610,
+   "note": "Came out on the same day as Movie 15 and ties in with it, so it comes right after.",
+   "tags": [
+    "heiji",
+    "ovas"
+   ]
+  },
+  {
+   "key": "dr1",
+   "series": "dr",
+   "extra": true,
+   "n": 1,
+   "title": "File 1",
+   "out": "July 2011",
+   "after": 622,
+   "mins": 0,
+   "label": "Challenge Letter to Shinichi Kudo, episode 1",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "dr2",
+   "series": "dr",
+   "extra": true,
+   "n": 2,
+   "title": "File 2",
+   "out": "July 2011",
+   "after": 622,
+   "mins": 0,
+   "label": "Challenge Letter to Shinichi Kudo, episode 2",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "dr3",
+   "series": "dr",
+   "extra": true,
+   "n": 3,
+   "title": "File 3",
+   "out": "July 2011",
+   "after": 622,
+   "mins": 0,
+   "label": "Challenge Letter to Shinichi Kudo, episode 3",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "dr4",
+   "series": "dr",
+   "extra": true,
+   "n": 4,
+   "title": "File 4",
+   "out": "July 2011",
+   "after": 622,
+   "mins": 0,
+   "label": "Challenge Letter to Shinichi Kudo, episode 4",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "dr5",
+   "series": "dr",
+   "extra": true,
+   "n": 5,
+   "title": "File 5",
+   "out": "August 2011",
+   "after": 622,
+   "mins": 0,
+   "label": "Challenge Letter to Shinichi Kudo, episode 5",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "dr6",
+   "series": "dr",
+   "extra": true,
+   "n": 6,
+   "title": "File 6",
+   "out": "August 2011",
+   "after": 622,
+   "mins": 0,
+   "label": "Challenge Letter to Shinichi Kudo, episode 6",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "dr7",
+   "series": "dr",
+   "extra": true,
+   "n": 7,
+   "title": "File 7",
+   "out": "August 2011",
+   "after": 622,
+   "mins": 0,
+   "label": "Challenge Letter to Shinichi Kudo, episode 7",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "dr8",
+   "series": "dr",
+   "extra": true,
+   "n": 8,
+   "title": "File 8",
+   "out": "August 2011",
+   "after": 622,
+   "mins": 0,
+   "label": "Challenge Letter to Shinichi Kudo, episode 8",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "dr9",
+   "series": "dr",
+   "extra": true,
+   "n": 9,
+   "title": "File 9",
+   "out": "September 2011",
+   "after": 622,
+   "mins": 0,
+   "label": "Challenge Letter to Shinichi Kudo, episode 9",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "dr10",
+   "series": "dr",
+   "extra": true,
+   "n": 10,
+   "title": "File 10",
+   "out": "September 2011",
+   "after": 622,
+   "mins": 0,
+   "label": "Challenge Letter to Shinichi Kudo, episode 10",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "dr11",
+   "series": "dr",
+   "extra": true,
+   "n": 11,
+   "title": "File 11",
+   "out": "September 2011",
+   "after": 622,
+   "mins": 0,
+   "label": "Challenge Letter to Shinichi Kudo, episode 11",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "dr12",
+   "series": "dr",
+   "extra": true,
+   "n": 12,
+   "title": "File 12",
+   "out": "September 2011",
+   "after": 622,
+   "mins": 0,
+   "label": "Challenge Letter to Shinichi Kudo, episode 12",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "dr13",
+   "series": "dr",
+   "extra": true,
+   "n": 13,
+   "title": "File 13",
+   "out": "September 2011",
+   "after": 622,
+   "mins": 0,
+   "label": "Challenge Letter to Shinichi Kudo, episode 13",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mkk2",
+   "series": "mkk",
+   "extra": true,
+   "n": 2,
+   "title": "Kaitou Kid's Busy Date",
+   "out": "August 2011",
+   "after": 626,
+   "mins": 24,
+   "label": "Magic Kaito: Kid the Phantom Thief, special 2",
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mkk3",
+   "series": "mkk",
+   "extra": true,
+   "n": 3,
+   "title": "The Princess Prefers Magic",
+   "out": "August 2011",
+   "after": 626,
+   "mins": 24,
+   "label": "Magic Kaito: Kid the Phantom Thief, special 3",
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mkk4",
+   "series": "mkk",
+   "extra": true,
+   "n": 4,
+   "title": "A Witch Sheds No Tears",
+   "out": "September 2011",
+   "after": 631,
+   "mins": 24,
+   "label": "Magic Kaito: Kid the Phantom Thief, special 4",
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mkk5",
+   "series": "mkk",
+   "extra": true,
+   "n": 5,
+   "title": "The Fated Blue Birthday",
+   "out": "October 2011",
+   "after": 634,
+   "mins": 24,
+   "label": "Magic Kaito: Kid the Phantom Thief, special 5",
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mkk6",
+   "series": "mkk",
+   "extra": true,
+   "n": 6,
+   "title": "Love on the Ski Slope on Christmas Eve",
+   "out": "December 2011",
+   "after": 641,
+   "mins": 24,
+   "label": "Magic Kaito: Kid the Phantom Thief, special 6",
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "o12",
+   "type": "ova",
+   "extra": true,
+   "label": "OVA 12",
+   "title": "The Miracle of Excalibur",
+   "out": "April 2012",
+   "after": 651,
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "ls4",
+   "type": "drama",
+   "label": "Live-action special",
+   "title": "Shinichi Kudo and the Kyoto Shinsengumi Murder Case",
+   "out": "April 2012",
+   "after": 651,
+   "note": "The fourth and last live-action special, with Heiji and Kazuha.",
+   "tags": [
+    "heiji",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "m16",
+   "type": "movie",
+   "n": 16,
+   "title": "The Eleventh Striker",
+   "out": "April 2012",
+   "mins": 111,
+   "after": 651,
+   "tags": [
+    "movies"
+   ]
+  },
+  {
+   "key": "bf1",
+   "type": "ova",
+   "extra": true,
+   "label": "Bonus File 1",
+   "title": "Flower of Fantasista",
+   "out": "April 2012",
+   "after": 651,
+   "note": "Came out on the same day as Movie 16, so it comes right after.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "mkk7",
+   "series": "mkk",
+   "extra": true,
+   "n": 7,
+   "title": "The Splendid Rivals",
+   "out": "August 2012",
+   "after": 666,
+   "mins": 24,
+   "label": "Magic Kaito: Kid the Phantom Thief, special 7",
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mkk8",
+   "series": "mkk",
+   "extra": true,
+   "n": 8,
+   "title": "The Secret of the Red Tear",
+   "out": "August 2012",
+   "after": 666,
+   "mins": 24,
+   "label": "Magic Kaito: Kid the Phantom Thief, special 8",
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mkk9",
+   "series": "mkk",
+   "extra": true,
+   "n": 9,
+   "title": "The Witch, the Detective, and the Phantom Thief",
+   "out": "September 2012",
+   "after": 670,
+   "mins": 24,
+   "label": "Magic Kaito: Kid the Phantom Thief, special 9",
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mkk10",
+   "series": "mkk",
+   "extra": true,
+   "n": 10,
+   "title": "The Reminiscent Golden Eye",
+   "out": "November 2012",
+   "after": 674,
+   "mins": 24,
+   "label": "Magic Kaito: Kid the Phantom Thief, special 10",
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mkk11",
+   "series": "mkk",
+   "extra": true,
+   "n": 11,
+   "title": "The Tearful Crystal Mother",
+   "out": "December 2012",
+   "after": 680,
+   "mins": 24,
+   "label": "Magic Kaito: Kid the Phantom Thief, special 11",
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mkk12",
+   "series": "mkk",
+   "extra": true,
+   "n": 12,
+   "title": "Tears of Love for the Dark Knight",
+   "out": "December 2012",
+   "after": 680,
+   "mins": 24,
+   "label": "Magic Kaito: Kid the Phantom Thief, special 12",
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "pl1",
+   "type": "planet",
+   "label": "Planetarium special",
+   "title": "The Magician of Starlight",
+   "out": "September 2012",
+   "mins": 25,
+   "after": 669,
+   "note": "Made to be shown only at planetariums in Japan. With Kaitou Kid. About 25 minutes, after a short look at the night sky.",
+   "tags": [
+    "kid",
+    "specials"
+   ]
+  },
+  {
+   "key": "m17",
+   "type": "movie",
+   "n": 17,
+   "title": "Private Eye in the Distant Sea",
+   "out": "April 2013",
+   "mins": 111,
+   "after": 693,
+   "placeAfter": 694,
+   "placeWhy": "Moved to right after its lead-in TV episode, so you see them in story order.",
+   "tags": [
+    "heiji",
+    "movies"
+   ]
+  },
+  {
+   "key": "lupin-movie",
+   "type": "movie",
+   "label": "Crossover movie",
+   "title": "Lupin III vs. Detective Conan: The Movie",
+   "out": "December 2013",
+   "mins": 107,
+   "after": 720,
+   "pick": true,
+   "note": "Watch the Lupin TV special first. It's near the end of arc 8.",
+   "tags": [
+    "sato",
+    "movies"
+   ]
+  },
+  {
+   "key": "m18",
+   "type": "movie",
+   "n": 18,
+   "title": "Dimensional Sniper",
+   "out": "April 2014",
+   "mins": 111,
+   "after": 734,
+   "placeAfter": 783,
+   "story": true,
+   "note": "Moved after the Scarlet series on purpose: its ending gives away a twist from those episodes.",
+   "tags": [
+    "main",
+    "movies"
+   ]
+  },
+  {
+   "key": "tv4",
+   "type": "tv",
+   "extra": true,
+   "label": "TV special",
+   "title": "Fugitive: Kogoro Mouri",
+   "out": "April 2014",
+   "after": 735,
+   "rel": "First shown on phones April 2014",
+   "note": "Made to celebrate Movie 18 coming out. Shown on TV in January 2015 as \"Happy New Year, Kogoro Mouri\", with a new scene added.",
+   "tags": [
+    "specials"
+   ]
+  },
+  {
+   "key": "mk1",
+   "series": "mk",
+   "extra": true,
+   "n": 1,
+   "title": "The Revived Phantom Thief Kid",
+   "out": "October 2014",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 1",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk2",
+   "series": "mk",
+   "extra": true,
+   "n": 2,
+   "title": "Blue Birthday",
+   "out": "October 2014",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 2",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk3",
+   "series": "mk",
+   "extra": true,
+   "n": 3,
+   "title": "Hustler vs. Magician",
+   "out": "October 2014",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 3",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk4",
+   "series": "mk",
+   "extra": true,
+   "n": 4,
+   "title": "A Great Detective Steps Into the Light",
+   "out": "October 2014",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 4",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk5",
+   "series": "mk",
+   "extra": true,
+   "n": 5,
+   "title": "A Temptation in Scarlet",
+   "out": "November 2014",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 5",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk6",
+   "series": "mk",
+   "extra": true,
+   "n": 6,
+   "title": "Black Star",
+   "out": "November 2014",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 6",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk7",
+   "series": "mk",
+   "extra": true,
+   "n": 7,
+   "title": "Kaito Kuroba's Busy Holiday",
+   "out": "November 2014",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 7",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk8",
+   "series": "mk",
+   "extra": true,
+   "n": 8,
+   "title": "The Adult's Charm",
+   "out": "November 2014",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 8",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk9",
+   "series": "mk",
+   "extra": true,
+   "n": 9,
+   "title": "The Phantom Lady Appears",
+   "out": "November 2014",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 9",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk10",
+   "series": "mk",
+   "extra": true,
+   "n": 10,
+   "title": "The Phantom Lady and Ryoma's Treasure",
+   "out": "December 2014",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 10",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk11",
+   "series": "mk",
+   "extra": true,
+   "n": 11,
+   "title": "Kid and Conan's Ryoma Treasure Illusion",
+   "out": "December 2014",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 11",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk12",
+   "series": "mk",
+   "extra": true,
+   "n": 12,
+   "title": "Christmas Eve - Two Kaitou Kids",
+   "out": "December 2014",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 12",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk13",
+   "series": "mk",
+   "extra": true,
+   "n": 13,
+   "title": "Stay Away From Him",
+   "out": "January 2015",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 13",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk14",
+   "series": "mk",
+   "extra": true,
+   "n": 14,
+   "title": "Crystal Mother",
+   "out": "January 2015",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 14",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk15",
+   "series": "mk",
+   "extra": true,
+   "n": 15,
+   "title": "The Princess and the Thief's Improv",
+   "out": "January 2015",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 15",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk16",
+   "series": "mk",
+   "extra": true,
+   "n": 16,
+   "title": "Kid Vs Conan, Miraculous Midair Walk",
+   "out": "January 2015",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 16",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk17",
+   "series": "mk",
+   "extra": true,
+   "n": 17,
+   "title": "Green Dream",
+   "out": "February 2015",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 17",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk18",
+   "series": "mk",
+   "extra": true,
+   "n": 18,
+   "title": "Golden Eye (Part 1): Challenge from Chat Noir",
+   "out": "February 2015",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 18",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk19",
+   "series": "mk",
+   "extra": true,
+   "n": 19,
+   "title": "Golden Eye (Part 2): Kid vs Chat Noir Showdown",
+   "out": "February 2015",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 19",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk20",
+   "series": "mk",
+   "extra": true,
+   "n": 20,
+   "title": "Dark Knight",
+   "out": "February 2015",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 20",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk21",
+   "series": "mk",
+   "extra": true,
+   "n": 21,
+   "title": "Kid vs Conan: Teleportation Under the Moonlight",
+   "out": "March 2015",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 21",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk22",
+   "series": "mk",
+   "extra": true,
+   "n": 22,
+   "title": "Red Tear",
+   "out": "March 2015",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 22",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk23",
+   "series": "mk",
+   "extra": true,
+   "n": 23,
+   "title": "Midnight Crow (Part 1): The Name is Phantom Thief Corbeau!",
+   "out": "March 2015",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 23",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "mk24",
+   "series": "mk",
+   "extra": true,
+   "n": 24,
+   "title": "Midnight Crow (Part 2): Clash! White or Black!?",
+   "out": "March 2015",
+   "after": 752,
+   "mins": 24,
+   "label": "Magic Kaito 1412, episode 24",
+   "pick": true,
+   "tags": [
+    "kid",
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "tv5",
+   "type": "tv",
+   "extra": true,
+   "label": "TV special",
+   "title": "The Disappearance of Conan Edogawa: The Worst Two Days in History",
+   "out": "December 2014",
+   "after": 762,
+   "tags": [
+    "specials"
+   ]
+  },
+  {
+   "key": "m19",
+   "type": "movie",
+   "n": 19,
+   "title": "Sunflowers of Inferno",
+   "out": "April 2015",
+   "mins": 113,
+   "after": 773,
+   "placeAfter": 774,
+   "placeWhy": "Moved to right after its lead-in TV episode, so you see them in story order.",
+   "pick": true,
+   "note": "A Kaitou Kid movie.",
+   "tags": [
+    "kid",
+    "movies"
+   ]
+  },
+  {
+   "key": "pl2",
+   "type": "planet",
+   "label": "Planetarium special",
+   "title": "Detectives' Starry Night",
+   "out": "April 2015",
+   "after": 775,
+   "note": "Made to be shown only at planetariums in Japan. With Shinichi's parents.",
+   "tags": [
+    "specials"
+   ]
+  },
+  {
+   "key": "m20",
+   "type": "movie",
+   "n": 20,
+   "title": "The Darkest Nightmare",
+   "out": "April 2016",
+   "mins": 112,
+   "after": 812,
+   "placeAfter": 813,
+   "placeWhy": "Moved to right after its lead-in TV episode, so you see them in story order.",
+   "story": true,
+   "tags": [
+    "main",
+    "movies"
+   ]
+  },
+  {
+   "key": "tv6",
+   "type": "tv",
+   "extra": true,
+   "label": "TV special",
+   "title": "Episode One: The Great Detective Turned Small",
+   "out": "December 2016",
+   "after": 841,
+   "note": "A new telling of how the story starts.",
+   "tags": [
+    "specials"
+   ]
+  },
+  {
+   "key": "m21",
+   "type": "movie",
+   "n": 21,
+   "title": "The Crimson Love Letter",
+   "out": "April 2017",
+   "mins": 112,
+   "after": 854,
+   "placeAfter": 855,
+   "placeWhy": "Moved to right after its lead-in TV episode, so you see them in story order.",
+   "tags": [
+    "heiji",
+    "movies"
+   ]
+  },
+  {
+   "key": "m22",
+   "type": "movie",
+   "n": 22,
+   "title": "Zero the Enforcer",
+   "out": "April 2018",
+   "mins": 111,
+   "after": 898,
+   "story": true,
+   "tags": [
+    "main",
+    "movies"
+   ]
+  },
+  {
+   "key": "m23",
+   "type": "movie",
+   "n": 23,
+   "title": "The Fist of Blue Sapphire",
+   "out": "April 2019",
+   "mins": 110,
+   "after": 935,
+   "pick": true,
+   "note": "A Kaitou Kid movie.",
+   "tags": [
+    "kid",
+    "movies"
+   ]
+  },
+  {
+   "key": "pl3",
+   "type": "planet",
+   "label": "Planetarium special",
+   "title": "The Burning Galaxy Railroad",
+   "out": "February 2020",
+   "after": 968,
+   "note": "Made to be shown only at planetariums in Japan. With Kaitou Kid.",
+   "tags": [
+    "kid",
+    "specials"
+   ]
+  },
+  {
+   "key": "rc2",
+   "type": "recap",
+   "label": "Recap movie",
+   "title": "The Scarlet Alibi",
+   "out": "February 2021",
+   "after": 996,
+   "note": "Shuichi Akai's story told again, made from old episodes. Watching in order, you can skip it.",
+   "tags": [
+    "specials"
+   ]
+  },
+  {
+   "key": "m24",
+   "type": "movie",
+   "n": 24,
+   "title": "The Scarlet Bullet",
+   "out": "April 2021",
+   "mins": 111,
+   "after": 1001,
+   "placeAfter": 1002,
+   "placeWhy": "Moved to right after its lead-in TV episode, so you see them in story order.",
+   "story": true,
+   "tags": [
+    "main",
+    "movies"
+   ]
+  },
+  {
+   "key": "zt1",
+   "series": "zt",
+   "extra": true,
+   "n": 1,
+   "title": "TIME.1",
+   "out": "April 2022",
+   "after": 1038,
+   "mins": 0,
+   "label": "Zero's Tea Time, episode 1",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "zt2",
+   "series": "zt",
+   "extra": true,
+   "n": 2,
+   "title": "TIME.2",
+   "out": "April 2022",
+   "after": 1038,
+   "mins": 0,
+   "label": "Zero's Tea Time, episode 2",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "zt3",
+   "series": "zt",
+   "extra": true,
+   "n": 3,
+   "title": "TIME.3",
+   "out": "April 2022",
+   "after": 1038,
+   "mins": 0,
+   "label": "Zero's Tea Time, episode 3",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "zt4",
+   "series": "zt",
+   "extra": true,
+   "n": 4,
+   "title": "TIME.4",
+   "out": "April 2022",
+   "after": 1038,
+   "mins": 0,
+   "label": "Zero's Tea Time, episode 4",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "zt5",
+   "series": "zt",
+   "extra": true,
+   "n": 5,
+   "title": "TIME.5",
+   "out": "May 2022",
+   "after": 1038,
+   "mins": 0,
+   "label": "Zero's Tea Time, episode 5",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "zt6",
+   "series": "zt",
+   "extra": true,
+   "n": 6,
+   "title": "TIME.6",
+   "out": "May 2022",
+   "after": 1038,
+   "mins": 0,
+   "label": "Zero's Tea Time, episode 6",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "rc3",
+   "type": "recap",
+   "label": "Recap TV special",
+   "title": "Love Story at Police Headquarters ~Wedding Eve~",
+   "out": "April 2022",
+   "rel": "On TV April 2022",
+   "after": 1038,
+   "note": "Sato and Takagi's story told again, made from old episodes plus some new scenes. Watching in order, you can skip it.",
+   "tags": [
+    "sato",
+    "specials"
+   ]
+  },
+  {
+   "key": "m25",
+   "type": "movie",
+   "n": 25,
+   "title": "The Bride of Halloween",
+   "out": "April 2022",
+   "mins": 111,
+   "after": 1038,
+   "placeAfter": 1039,
+   "placeWhy": "Moved to right after its lead-in TV episode, so you see them in story order.",
+   "story": true,
+   "tags": [
+    "main",
+    "sato",
+    "movies"
+   ]
+  },
+  {
+   "key": "hz1",
+   "series": "hz",
+   "extra": true,
+   "n": 1,
+   "title": "Along Came A Culprit",
+   "out": "October 2022",
+   "after": 1058,
+   "mins": 0,
+   "label": "The Culprit Hanzawa, episode 1",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "hz2",
+   "series": "hz",
+   "extra": true,
+   "n": 2,
+   "title": "Encountering People is Such A Mysterious Thing",
+   "out": "October 2022",
+   "after": 1058,
+   "mins": 0,
+   "label": "The Culprit Hanzawa, episode 2",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "hz3",
+   "series": "hz",
+   "extra": true,
+   "n": 3,
+   "title": "Inescapable Hell",
+   "out": "October 2022",
+   "after": 1058,
+   "mins": 0,
+   "label": "The Culprit Hanzawa, episode 3",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "hz4",
+   "series": "hz",
+   "extra": true,
+   "n": 4,
+   "title": "The Jet-Black Shower Scene",
+   "out": "October 2022",
+   "after": 1058,
+   "mins": 0,
+   "label": "The Culprit Hanzawa, episode 4",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "hz5",
+   "series": "hz",
+   "extra": true,
+   "n": 5,
+   "title": "Beika Town Rhapsody",
+   "out": "November 2022",
+   "after": 1058,
+   "mins": 0,
+   "label": "The Culprit Hanzawa, episode 5",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "hz6",
+   "series": "hz",
+   "extra": true,
+   "n": 6,
+   "title": "Countdown to Move Out",
+   "out": "November 2022",
+   "after": 1058,
+   "mins": 0,
+   "label": "The Culprit Hanzawa, episode 6",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "hz7",
+   "series": "hz",
+   "extra": true,
+   "n": 7,
+   "title": "The Part-Time Workers' Requiem",
+   "out": "November 2022",
+   "after": 1058,
+   "mins": 0,
+   "label": "The Culprit Hanzawa, episode 7",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "hz8",
+   "series": "hz",
+   "extra": true,
+   "n": 8,
+   "title": "Next Conan's Hint \"Hairball\"",
+   "out": "November 2022",
+   "after": 1058,
+   "mins": 0,
+   "label": "The Culprit Hanzawa, episode 8",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "hz9",
+   "series": "hz",
+   "extra": true,
+   "n": 9,
+   "title": "Dress Up Tonight",
+   "out": "November 2022",
+   "after": 1058,
+   "mins": 0,
+   "label": "The Culprit Hanzawa, episode 9",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "hz10",
+   "series": "hz",
+   "extra": true,
+   "n": 10,
+   "title": "Dimensional Visitor",
+   "out": "December 2022",
+   "after": 1058,
+   "mins": 0,
+   "label": "The Culprit Hanzawa, episode 10",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "hz11",
+   "series": "hz",
+   "extra": true,
+   "n": 11,
+   "title": "Oh! Fortune",
+   "out": "December 2022",
+   "after": 1058,
+   "mins": 0,
+   "label": "The Culprit Hanzawa, episode 11",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "hz12",
+   "series": "hz",
+   "extra": true,
+   "n": 12,
+   "title": "The First Target",
+   "out": "December 2022",
+   "after": 1058,
+   "mins": 0,
+   "label": "The Culprit Hanzawa, episode 12",
+   "tags": [
+    "spinoffs"
+   ]
+  },
+  {
+   "key": "rc4",
+   "type": "recap",
+   "label": "Recap movie",
+   "title": "The Story of Ai Haibara: Black Iron Mystery Train",
+   "out": "January 2023",
+   "after": 1067,
+   "note": "Ai Haibara's story, built around the Jet-Black Mystery Train (episodes 701–704), made from old episodes. Watching in order, you can skip it.",
+   "tags": [
+    "specials"
+   ]
+  },
+  {
+   "key": "pa5",
+   "type": "tv",
+   "extra": true,
+   "label": "Special episode",
+   "title": "Police Academy, part 5",
+   "out": "March 2023",
+   "rel": "On TV March 2023",
+   "after": 1076,
+   "note": "The last part of the Police Academy story (Wild Police Story spin-off manga). It was shown in Conan's TV slot but got no episode number, so it is here with the extras. Its real title is left out because it gives away a twist.",
+   "tags": [
+    "police",
+    "specials"
+   ]
+  },
+  {
+   "key": "m26",
+   "type": "movie",
+   "n": 26,
+   "title": "Black Iron Submarine",
+   "out": "April 2023",
+   "mins": 110,
+   "after": 1079,
+   "placeAfter": 1080,
+   "placeWhy": "Moved to right after its lead-in TV episode, so you see them in story order.",
+   "story": true,
+   "tags": [
+    "main",
+    "movies"
+   ]
+  },
+  {
+   "key": "rc5",
+   "type": "recap",
+   "label": "Recap movie",
+   "title": "Detective Conan vs. Kid the Phantom Thief",
+   "out": "January 2024",
+   "after": 1108,
+   "note": "Conan and Kaitou Kid, made from old episodes plus a few new scenes. Watching in order, you can skip it.",
+   "tags": [
+    "kid",
+    "specials"
+   ]
+  },
+  {
+   "key": "m27",
+   "type": "movie",
+   "n": 27,
+   "title": "The Million-dollar Pentagram",
+   "out": "April 2024",
+   "mins": 111,
+   "after": 1119,
+   "placeAfter": 1120,
+   "placeWhy": "Moved to right after its lead-in TV episode, so you see them in story order.",
+   "pick": true,
+   "note": "A Kaitou Kid movie. #8 in a 2026 fan vote of all 28 movies.",
+   "tags": [
+    "kid",
+    "heiji",
+    "movies"
+   ]
+  },
+  {
+   "key": "pl4",
+   "type": "planet",
+   "label": "Planetarium special",
+   "title": "The Shining Payload",
+   "out": "March 2025",
+   "after": 1155,
+   "note": "Made to be shown only at planetariums in Japan. With Heiji Hattori.",
+   "tags": [
+    "heiji",
+    "specials"
+   ]
+  },
+  {
+   "key": "m28",
+   "type": "movie",
+   "n": 28,
+   "title": "One-eyed Flashback",
+   "out": "April 2025",
+   "mins": 110,
+   "after": 1158,
+   "story": true,
+   "tags": [
+    "main",
+    "movies"
+   ]
+  },
+  {
+   "key": "m29",
+   "type": "movie",
+   "n": 29,
+   "title": "Fallen Angel of the Highway",
+   "out": "April 2026",
+   "after": 1196,
+   "placeAfter": 1197,
+   "placeWhy": "Moved to right after its lead-in TV episode, so you see them in story order.",
+   "tags": [
+    "movies"
+   ]
+  },
+  {
+   "key": "pc1",
+   "type": "guest",
+   "label": "Crossover episode",
+   "title": "Star Detectives Assemble",
+   "out": "May 2026",
+   "rel": "On TV May 2026",
+   "after": 1202,
+   "note": "Episode 18 of the Pretty Cure series Star Detective Pretty Cure!, made for the Conan anime's 30th anniversary. Conan, Ran and Kogoro are in it. It isn't part of the Conan story.",
+   "tags": [
+    "specials"
+   ]
+  },
+  {
+   "key": "pc2",
+   "type": "guest",
+   "label": "Crossover episode",
+   "title": "The Gold-Star Answer",
+   "out": "June 2026",
+   "rel": "On TV June 2026",
+   "after": 1202,
+   "note": "The Conan side of the crossover with the Pretty Cure series, a special episode for the Conan anime's 30th anniversary. With Kaitou Kid and the Detective Boys. Made only for TV, not from the manga.",
+   "tags": [
+    "kid",
+    "specials"
+   ]
+  },
+  {
+   "key": "tv8",
+   "type": "tv",
+   "extra": true,
+   "label": "TV special",
+   "title": "The Counterfeit Case of Ultra 30",
+   "out": "September 2026",
+   "after": 1213,
+   "tags": [
+    "heiji",
+    "specials"
+   ]
+  },
+  {
+   "key": "ed1",
+   "type": "edu",
+   "label": "Educational OVA",
+   "title": "Let's Try a Curious Experiment!",
+   "out": "July 1998",
+   "after": 109,
+   "note": "A short educational video, sold in Japan on VHS with a Shogakukan children's encyclopedia (science). Hard to find: I found no official way to watch it today.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "ed2",
+   "type": "edu",
+   "label": "Educational OVA",
+   "title": "The Mysterious Written Invitation Case",
+   "out": "September 1998",
+   "after": 116,
+   "note": "Part of the same Shogakukan encyclopedia video series. About 40 minutes. Hard to find: I found no official way to watch it today.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "ed3",
+   "type": "edu",
+   "label": "Educational OVA",
+   "title": "Let's Experience the Jomon Period!",
+   "out": "June 1999",
+   "after": 149,
+   "note": "A short educational video, sold in Japan on VHS with a Shogakukan children's encyclopedia (history). Hard to find: I found no official way to watch it today.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "ed4",
+   "type": "edu",
+   "label": "Educational OVA",
+   "title": "The Internet - The Mysterious E-mail Case",
+   "out": "June 2000",
+   "after": 195,
+   "note": "A short educational video, sold in Japan on VHS with a Shogakukan children's encyclopedia. Hard to find: I found no official way to watch it today.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "ed5",
+   "type": "edu",
+   "label": "Educational OVA",
+   "title": "A Written Challenge from the Pyramids!",
+   "out": "June 2001",
+   "after": 238,
+   "note": "A short educational video, sold in Japan on VHS with a Shogakukan children's encyclopedia (world heritage). Hard to find: I found no official way to watch it today.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "ed6",
+   "type": "edu",
+   "label": "Educational OVA",
+   "title": "Chase the Mysterious Comet Monster!",
+   "out": "November 2001",
+   "after": 256,
+   "note": "A short educational video, sold in Japan on VHS with a Shogakukan children's encyclopedia (space). Hard to find: I found no official way to watch it today.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "ed7",
+   "type": "edu",
+   "label": "Educational OVA",
+   "title": "Approaching the Mystery of the Ancient Dinosaurs!",
+   "out": "June 2002",
+   "after": 282,
+   "note": "A short educational video, sold in Japan on VHS with a Shogakukan children's encyclopedia Hard to find: I found no official way to watch it today.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "ed8",
+   "type": "edu",
+   "label": "Educational OVA",
+   "title": "Solve the Mystery of Heatstroke",
+   "out": "May 2003",
+   "rel": "Given to schools from May 2003",
+   "after": 319,
+   "note": "A video about heatstroke, made with Otsuka Pharmaceutical and given to schools in Japan from mid-May 2003. Never sold in shops. Hard to find: I found no official way to watch it today.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "ed9",
+   "type": "edu",
+   "label": "Educational OVA",
+   "title": "City Exploration! Get the Animal Mark!",
+   "out": "June 2003",
+   "after": 324,
+   "note": "A short educational video, sold in Japan on VHS with a Shogakukan children's encyclopedia. Hard to find: I found no official way to watch it today.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "ed10",
+   "type": "edu",
+   "label": "Educational OVA",
+   "title": "Crime Prevention Guide",
+   "out": "2008",
+   "rel": "Sold to schools in 2008",
+   "after": 520,
+   "note": "A quiz-style DVD about staying safe, sold to schools in 2008, not in shops. About 26 minutes. The month isn't known, so it's placed at the end of 2008. Hard to find: I found no official way to watch it today.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "ed11",
+   "type": "edu",
+   "label": "Educational OVA",
+   "title": "A Large Collection of Surprising Creatures!",
+   "out": "June 2013",
+   "rel": "Out on DVD June 2013",
+   "after": 699,
+   "note": "A short educational video, sold in Japan on DVD with a Shogakukan picture book. Hard to find: I found no official way to watch it today.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "wb1",
+   "type": "web",
+   "label": "Web short",
+   "title": "Fatuous Detective!? Kogoro Mouri",
+   "out": "April 2011",
+   "rel": "Online April 2011",
+   "after": 611,
+   "note": "A short web story made in 2011 to sell Hitachi's Wooo TVs. Hard to find: I found no official way to watch it today.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "wb2",
+   "type": "web",
+   "label": "Web short",
+   "title": "Television Personality Maomi Yuki's Worries",
+   "out": "June 2011",
+   "rel": "Online June 2011",
+   "after": 620,
+   "note": "The second short web story made in 2011 to sell Hitachi's Wooo TVs. Hard to find: I found no official way to watch it today.",
+   "tags": [
+    "ovas"
+   ]
+  },
+  {
+   "key": "as1",
+   "type": "ova",
+   "label": "Bonus OVA",
+   "title": "Amuro Secret Call",
+   "out": "October 2018",
+   "rel": "Out on DVD and Blu-ray October 2018",
+   "after": 915,
+   "note": "Two short parts about Amuro, about two minutes in all, made for Movie 22. Only on the bonus disc of the Japanese deluxe edition of Movie 22 (DVD and Blu-ray), not the normal edition. I found no stream.",
+   "tags": [
+    "ovas"
+   ]
+  }
+ ],
+ "series": {
+  "mkk": {
+   "name": "Magic Kaito: Kid the Phantom Thief",
+   "unit": "special",
+   "units": "specials",
+   "total": 12,
+   "note": "The older, shorter Magic Kaito. Magic Kaito 1412, later in the list, tells most of these stories again. If you want only one, skip these."
+  },
+  "dr": {
+   "name": "Challenge Letter to Shinichi Kudo",
+   "unit": "episode",
+   "units": "episodes",
+   "total": 13,
+   "mins": 0,
+   "about": "With real actors.",
+   "note": "The live-action TV series, 13 episodes. It takes place before Shinichi becomes Conan. It was on TV every week for three months, so it is one block at the point where it started. File 9 has Heiji and Kazuha."
+  },
+  "mk": {
+   "name": "Magic Kaito 1412",
+   "unit": "episode",
+   "units": "episodes",
+   "total": 24,
+   "note": "Starts from the beginning and tells most of the 2010 specials' stories again, plus more. If you want only one Magic Kaito, pick this one. Episodes 11, 16 and 21 have Conan in them."
+  },
+  "zt": {
+   "name": "Zero's Tea Time",
+   "unit": "episode",
+   "units": "episodes",
+   "total": 6,
+   "mins": 0,
+   "about": "About Amuro, made from the Zero's Tea Time manga.",
+   "note": "Six short episodes, each in a 15-minute TV slot: Amuro's everyday life, with cooking and Café Poirot. It gives away twists from the main story, so keep it here, after Movie 22. Netflix put it out worldwide in July 2022."
+  },
+  "hz": {
+   "name": "The Culprit Hanzawa",
+   "unit": "episode",
+   "units": "episodes",
+   "total": 12,
+   "mins": 0,
+   "about": "A comedy, made from the Hanzawa the Criminal manga.",
+   "note": "Twelve short episodes, each in a 10-minute TV slot. The all-black culprit figure from the anime moves to Beika City, planning a murder, and keeps getting caught up in daily life. It pokes fun at the show and is not part of the story, so you can skip it. Netflix put it out worldwide in February 2023."
+  }
+ },
+ "dubEps": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  7,
+  10,
+  43,
+  48,
+  49,
+  57,
+  58,
+  76,
+  128,
+  129,
+  162,
+  170,
+  171,
+  176,
+  177,
+  178,
+  188,
+  189,
+  190,
+  191,
+  192,
+  193,
+  219,
+  226,
+  227,
+  230,
+  231,
+  242,
+  258,
+  259,
+  277,
+  278,
+  279,
+  280,
+  286,
+  287,
+  288,
+  307,
+  308,
+  309,
+  310,
+  311,
+  335,
+  336,
+  338,
+  339,
+  340,
+  341,
+  345,
+  346,
+  347,
+  371,
+  372,
+  385,
+  386,
+  387,
+  425,
+  429,
+  430,
+  462,
+  463,
+  464,
+  465,
+  484,
+  485
+ ]
+}

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router'
 import HomePage from './home/HomePage'
+import ConanPace from './lists/conan/ConanPace'
 import OnePaceLog from './lists/one-pace/OnePaceLog'
 
 /** A new page starts at the top, unless the link points somewhere in it (#part-id). */
@@ -29,6 +30,7 @@ export default function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/conan-pace" element={<ConanPace />} />
         <Route path="/one-pace-log" element={<OnePaceLog />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

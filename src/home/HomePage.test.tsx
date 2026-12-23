@@ -11,10 +11,18 @@ const renderHome = () =>
   )
 
 describe('the home page', () => {
-  it('shows an empty card before anything is ticked', () => {
+  it('shows empty cards before anything is ticked', () => {
     renderHome()
+    expect(screen.getByRole('link', { name: 'Open Conan Pace' })).toHaveAttribute('href', '/conan-pace')
     expect(screen.getByRole('link', { name: 'Open One Pace Log' })).toHaveAttribute('href', '/one-pace-log')
-    expect(screen.getByText('Nothing ticked yet.')).toBeInTheDocument()
+    expect(screen.getAllByText('Nothing ticked yet.')).toHaveLength(2)
+  })
+
+  it("shows what's next in Conan Pace and how many episodes are done", () => {
+    localStorage.setItem('conan-pace-v1', JSON.stringify({ watched: { 1: true, 2: true, 4: true, 5: true } }))
+    renderHome()
+    expect(screen.getByText('Episode 7: Once-A-Month Present Threat Case')).toBeInTheDocument()
+    expect(screen.getByText('4 of 348 episodes watched')).toBeInTheDocument()
   })
 
   it("shows what's next in One Pace and how far you are", () => {
@@ -32,9 +40,8 @@ describe('the home page', () => {
     expect(screen.getByText('6 of 576 watched')).toBeInTheDocument()
   })
 
-  it('keeps a spot for the lists that are coming', () => {
+  it('keeps a spot for the list that is coming', () => {
     renderHome()
-    expect(screen.getByRole('heading', { name: 'Conan Pace' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Marvel Pace' })).toBeInTheDocument()
   })
 })

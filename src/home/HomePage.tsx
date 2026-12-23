@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { conanSummary, readConanState } from '../lists/conan/state'
 import { onePaceSummary, readOnePaceState, type ListSummary } from '../lists/one-pace/state'
 import { usePageSetup } from '../shared/usePageSetup'
 import './home.css'
 
 /** Reads every list's progress again when another tab changes it. */
 function useSummaries() {
-  const read = () => ({ onePace: onePaceSummary(readOnePaceState()) })
+  const read = () => ({ conan: conanSummary(readConanState()), onePace: onePaceSummary(readOnePaceState()) })
   const [summaries, setSummaries] = useState(read)
   useEffect(() => {
     const onStorage = () => setSummaries(read())
@@ -48,7 +49,7 @@ function Progress({ s, unit }: { s: ListSummary; unit?: string }) {
 /** "What I'm watching": a card for every list, showing where you are in it. */
 export default function HomePage() {
   usePageSetup("What I'm watching", '#e3e7eb')
-  const { onePace } = useSummaries()
+  const { conan, onePace } = useSummaries()
 
   return (
     <div className="home-page">
@@ -64,7 +65,10 @@ export default function HomePage() {
           <article className="show conan">
             <h2>Conan Pace</h2>
             <p className="what">The Black Organization story of Detective Conan, in order.</p>
-            <p className="next">Moving to this site next.</p>
+            <Progress s={conan} unit="episodes" />
+            <Link className="open" to="/conan-pace">
+              Open Conan Pace
+            </Link>
           </article>
 
           <article className="show onepace">
