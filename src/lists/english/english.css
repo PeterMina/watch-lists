@@ -343,7 +343,7 @@
     font-size: 14px;
     color: var(--soft);
   }
-  .now .name {
+  .now .movie .name {
     font-size: 20px;
   }
   .bar {
@@ -378,7 +378,7 @@
     width: calc(100% + 120px);
     height: calc(100% + 120px);
     object-fit: cover;
-    filter: blur(34px) saturate(1.25) brightness(0.42);
+    filter: blur(34px) saturate(1.25) brightness(0.36);
   }
   .panel-head {
     display: flex;
@@ -506,10 +506,21 @@
     outline: 4px solid #a3194b;
     outline-offset: -4px;
   }
+  /* as tall as the ticket, and never less than the cover's own shape */
   .ticket .pic {
-    height: 100%;
+    aspect-ratio: auto;
     border-radius: 0;
     box-shadow: none;
+  }
+  .ticket .pic::before {
+    content: '';
+    display: block;
+    padding-top: 56.25%;
+  }
+  /* YouTube's picture has black bars above and below: a tall ticket would show them */
+  .ticket .pic img {
+    top: -17%;
+    height: 134%;
   }
   .stub {
     display: flex;
@@ -618,7 +629,7 @@
       grid-template-rows: 1fr auto auto 1fr;
       column-gap: 14px;
     }
-    .now .pic {
+    .now .movie .pic {
       grid-row: 1/5;
       align-self: center;
     }
@@ -631,7 +642,7 @@
       margin: 0;
       font-size: 18px;
     }
-    .now .what {
+    .now .movie .what {
       grid-area: 4/2;
       margin-top: 6px;
     }

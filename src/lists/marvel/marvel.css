@@ -43,7 +43,7 @@
     padding: 56px 0 34px;
   }
   .hero > div:nth-child(2) {
-    max-width: 430px;
+    max-width: min(430px, calc(51vw - 48px)); /* the picture starts at 51% */
     min-height: 420px;
   }
 

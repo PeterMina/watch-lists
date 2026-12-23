@@ -655,21 +655,7 @@
     padding: 0 0 40px;
   }
 
-  @media (max-width: 820px) {
-    .pose > div {
-      display: block;
-    }
-    .pose .btn-row {
-      margin-top: 12px;
-    }
-    .notes {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 560px) {
-    .wrap {
-      padding: 0 14px;
-    }
+  @media (max-width: 1100px) {
     /* the ship sails below the words */
     .art {
       --down: linear-gradient(#0000, #000 34%);
@@ -699,6 +685,22 @@
     }
     .progress-line {
       color: #0b2436;
+    }
+  }
+  @media (max-width: 820px) {
+    .pose > div {
+      display: block;
+    }
+    .pose .btn-row {
+      margin-top: 12px;
+    }
+    .notes {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .wrap {
+      padding: 0 14px;
     }
     .pose {
       grid-template-columns: 96px 1fr;

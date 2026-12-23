@@ -771,9 +771,20 @@
     margin: 0;
   }
 
+  /* the tower stands on the right: the words stop before it */
+  @media (max-width: 1000px) {
+    .hero .lede,
+    .hero .small {
+      max-width: 460px;
+    }
+  }
   @media (max-width: 760px) {
+    .hero .lede,
+    .hero .small {
+      max-width: 340px;
+    }
     .art {
-      height: 700px;
+      height: 520px;
     }
     .art img {
       object-position: 60% 60%;
@@ -880,10 +891,12 @@
     }
   }
   @media (max-width: 560px) {
-    /* the tower stands on the right */
+    .art {
+      height: 700px;
+    }
     .hero .lede,
     .hero .small {
-      max-width: 276px;
+      max-width: min(276px, 71vw);
     }
   }
 }
