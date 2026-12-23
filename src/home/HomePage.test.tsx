@@ -15,7 +15,8 @@ describe('the home page', () => {
     renderHome()
     expect(screen.getByRole('link', { name: 'Open Conan Pace' })).toHaveAttribute('href', '/conan-pace')
     expect(screen.getByRole('link', { name: 'Open One Pace Log' })).toHaveAttribute('href', '/one-pace-log')
-    expect(screen.getAllByText('Nothing ticked yet.')).toHaveLength(2)
+    expect(screen.getByRole('link', { name: 'Open Marvel Pace' })).toHaveAttribute('href', '/marvel-pace')
+    expect(screen.getAllByText('Nothing ticked yet.')).toHaveLength(3)
   })
 
   it("shows what's next in Conan Pace and how many episodes are done", () => {
@@ -40,8 +41,10 @@ describe('the home page', () => {
     expect(screen.getByText('6 of 576 watched')).toBeInTheDocument()
   })
 
-  it('keeps a spot for the list that is coming', () => {
+  it("shows what's next in Marvel Pace and how many titles are done", () => {
+    localStorage.setItem('marvel-pace-v1', JSON.stringify({ watched: ['iron-man', 'the-incredible-hulk'] }))
     renderHome()
-    expect(screen.getByRole('heading', { name: 'Marvel Pace' })).toBeInTheDocument()
+    expect(screen.getByText('Iron Man 2 (2010)')).toBeInTheDocument()
+    expect(screen.getByText('2 of 55 watched')).toBeInTheDocument()
   })
 })

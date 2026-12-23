@@ -164,16 +164,41 @@
     color: #f6fbf9;
   }
 
-  /* the next list, not made yet */
-  .soon {
-    border: 2px dashed var(--line);
-    color: var(--soft);
-    justify-content: center;
+  /* Marvel Pace: comic printing inks on white paper */
+  .marvel {
+    background: #fbfbf8;
+    color: #000;
+    border: 2px solid #000;
+    border-radius: 0;
   }
-  .soon h2 {
-    font-weight: 700;
-    font-size: 34px;
-    color: var(--ink);
+  .marvel h2 {
+    font-family: 'Anybody', 'Arial Black', sans-serif;
+    font-weight: 900;
+    font-variation-settings: 'wdth' 116;
+    font-size: 44px;
+    line-height: 0.9;
+    text-shadow:
+      -3px -2px 0 #00a0e3,
+      3px 2px 0 #e5007d;
+  }
+  .marvel .what,
+  .marvel .count {
+    color: #55555f;
+  }
+  .marvel .bar {
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 0;
+  }
+  .marvel .bar i {
+    background: #e5007d;
+    border-radius: 0;
+  }
+  .marvel .open {
+    background: #ffe500;
+    color: #000;
+    border: 2px solid #000;
+    border-radius: 0;
   }
 
   footer {
@@ -214,6 +239,9 @@
     }
     .onepace {
       box-shadow: 4px 4px 0 #0e2f44;
+    }
+    .marvel h2 {
+      font-size: 38px;
     }
   }
 }

@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { conanSummary, readConanState } from '../lists/conan/state'
+import { marvelSummary, readMarvelState } from '../lists/marvel/state'
 import { onePaceSummary, readOnePaceState, type ListSummary } from '../lists/one-pace/state'
 import { usePageSetup } from '../shared/usePageSetup'
 import './home.css'
 
 /** Reads every list's progress again when another tab changes it. */
 function useSummaries() {
-  const read = () => ({ conan: conanSummary(readConanState()), onePace: onePaceSummary(readOnePaceState()) })
+  const read = () => ({
+    conan: conanSummary(readConanState()),
+    onePace: onePaceSummary(readOnePaceState()),
+    marvel: marvelSummary(readMarvelState()),
+  })
   const [summaries, setSummaries] = useState(read)
   useEffect(() => {
     const onStorage = () => setSummaries(read())
@@ -49,7 +54,7 @@ function Progress({ s, unit }: { s: ListSummary; unit?: string }) {
 /** "What I'm watching": a card for every list, showing where you are in it. */
 export default function HomePage() {
   usePageSetup("What I'm watching", '#e3e7eb')
-  const { conan, onePace } = useSummaries()
+  const { conan, onePace, marvel } = useSummaries()
 
   return (
     <div className="home-page">
@@ -82,9 +87,13 @@ export default function HomePage() {
             </Link>
           </article>
 
-          <article className="show soon">
+          <article className="show marvel">
             <h2>Marvel Pace</h2>
-            <p className="what">Coming next.</p>
+            <p className="what">Every Marvel Studios movie and show, in order.</p>
+            <Progress s={marvel} />
+            <Link className="open" to="/marvel-pace">
+              Open Marvel Pace
+            </Link>
           </article>
         </main>
 
