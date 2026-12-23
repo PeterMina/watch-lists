@@ -7,7 +7,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isOwner(uid) {
-      return request.auth != null && request.auth.uid == uid && uid == 'OWNER_UID_NOT_SET';
+      return request.auth != null && request.auth.uid == uid && uid == '5vi6VvXZwvgfNKz7XKwZhB6ptzU2';
     }
 
     function isList(list) {

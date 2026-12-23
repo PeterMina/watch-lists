@@ -20,7 +20,7 @@ import { readFileSync } from 'node:fs'
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest'
 
 const rules = readFileSync('firestore.rules', 'utf8')
-/** The owner's uid, as written in the rules (a placeholder until the first sign-in). */
+/** The owner's uid, as written in the rules. */
 const OWNER = /uid == '([^']+)'/.exec(rules)![1]
 
 let env: RulesTestEnvironment
