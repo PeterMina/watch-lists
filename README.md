@@ -17,13 +17,15 @@ Watching:
 Learning:
 
 - **English Log**: RealLife English's lessons, grouped by the movie or series they use. It has 444 lessons from 217 movies and series, so I can pick one, like Kung Fu Panda, and watch all its lessons. It looks like a cinema: a lit sign says what's next, and every movie, series and lesson has its own cover from YouTube. Each lesson links to RealLife's own video on YouTube, and to their app when they give a link.
-- **Boot.dev Log**: Boot.dev's Backend path with Python and Go, in order: 16 courses and 8 projects, 195 chapters and projects to tick. A beam carries one gem for each course or project, and a gem fills with light as its chapters get done.
-- **Brilliant Log**: Brilliant's 13 learning paths, 68 courses. Each path is a solid with one face for each course, and finishing a course lights its face. It's light or dark, as the device is set.
+- **Boot.dev Log**: Boot.dev's Backend path with Python and Go, in order: 16 courses and 8 projects, 195 chapters and projects to tick. It's built like Boot.dev's own pages, with a different stone wall for each part: an owl in a red hood says which chapter is next, a gem on the bronze beam fills as I go, a finished course gets a gold card, and every course and project has its own emblem.
+- **Brilliant Log**: Brilliant's 13 learning paths, 68 courses. It's built like Brilliant's own pages: a row of tilted cards, a small cube that says what's next in a chat, and the path I'm on as a winding way of round pads, where the cube stands on the next course. Every path has its own picture and its subject's colour. At night the course parts go dark, as they do on Brilliant.
 - **Deepstash Log**: a bookshelf. 31 books that Deepstash has ideas from stand on it, and I can add my own. A book I start lies open at the top, and a finished one goes to its own shelf.
 
-![Boot.dev Log: a stone wall, the next chapter, and a bronze beam with a gem for each course](docs/screenshots/bootdev-log.jpg)
+![Boot.dev Log: a stone wall with a gold button, a gem on a bronze beam, and the owl saying which chapter is next](docs/screenshots/bootdev-log.jpg)
 
-![Brilliant Log: the next course, and learning paths as solids whose faces light up](docs/screenshots/brilliant-log.jpg)
+![Brilliant Log: a slab headline, a row of tilted cards for the learning paths, and the next course](docs/screenshots/brilliant-log.jpg)
+
+![Brilliant Log: the Python path as a winding way of round pads, with the cube on the next course](docs/screenshots/brilliant-log-path.jpg)
 
 ![Deepstash Log: the book I'm reading, and a shelf of books to read](docs/screenshots/deepstash-log.jpg)
 
@@ -43,7 +45,7 @@ Learning:
 - **Switches** (Marvel Pace). Each group of titles has a switch, and "Turn all on" shows everything that's out.
 - **Watching now, and Watched** (English Log). A movie or series I start goes to the top, with how far I am and which lesson is next. When every lesson is ticked it becomes a cinema ticket in the Watched tab. One I finish while it's open stays there until I close it, so a wrong tick is easy to undo.
 - **Search and filters** (English Log). Type a movie, a series or a word from a lesson, or pick Movies, Series, Marvel or Disney. When there's no lesson for what you typed, it says so and shows the close ones. Next up stays with the movie or series you ticked last until it's finished.
-- **What I start goes to the top** (Brilliant Log and Deepstash Log). A learning path moves to Learning now with its first tick, and to Finished with its last one. A book moves between To read, Reading now and Finished.
+- **What I start goes to the top** (Brilliant Log and Deepstash Log). A learning path opens in Learning now with its first tick, and is marked Done in the list with its last one. A book moves between To read, Reading now and Finished.
 - **Catch up fast** (One Pace Log). "I've watched up to" ticks everything up to the part you pick.
 - **Your ticks stay yours.** They're saved in your own browser (localStorage), and the site works fully without an account. "Save my ticks to a file" and "Load ticks from a file" move them to another browser.
 - **My ticks on every device.** I can sign in with Google to keep my own ticks the same on my phone and my laptop (Firebase Authentication and Cloud Firestore). The security rules let only my account read or write them, and the Firebase code loads only when someone signs in.
@@ -72,7 +74,7 @@ Learning:
 
 ### Tests
 
-Vitest and Testing Library, 448 tests, plus 11 for the security rules:
+Vitest and Testing Library, 483 tests, plus 11 for the security rules:
 
 - One Pace Log and Conan Pace started as single HTML files. Each one's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.
@@ -109,6 +111,6 @@ To switch on "Sign in with Google", put the Firebase web app's settings in `.env
 
 - The three theme photos are free to use under the [Unsplash License](https://unsplash.com/license): [Tokyo Tower](https://unsplash.com/photos/eiffel-tower-paris-during-nighttime-qbAgdPVDD3Y) by Timo Volz, [the sailing ship](https://unsplash.com/photos/a-tall-ship-sails-on-the-ocean-at-sunset-NJCEGWjzA38) by Rafael Garcin and [New York](https://unsplash.com/photos/a-city-with-a-body-of-water-in-the-background-0FckORbGMhU) by Nadja Uzelac. Each page names its photographer.
 - English Log's covers are the lessons' own thumbnails. They load straight from YouTube (`i.ytimg.com`) while you look at the page, and no copy is kept here.
-- Boot.dev Log and Brilliant Log follow the look of the sites they're about. The stone wall, the gems, the solids, the icons and the books are my own drawings, in SVG and CSS.
+- Boot.dev Log and Brilliant Log follow the look of the sites they're about. The stone walls, the gem, the owl, the cube, the pads, the emblems, the path pictures and the books are my own drawings, in SVG and CSS. The owl and the cube are not Boot.dev's or Brilliant's characters.
 
 This is a personal project. It isn't connected to One Pace, Toei Animation, Shueisha, TMS Entertainment, Shogakukan, Marvel Studios, Disney, RealLife English, Boot.dev, Brilliant, Deepstash, Netflix or any streaming service, and the only videos it links to are RealLife English's own, on YouTube.
