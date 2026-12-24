@@ -572,6 +572,7 @@ describe('more than one tab', () => {
     // the other tab ticked 1 and 2 (this tab only sees the storage change), and its send of tick 1 comes back
     fromOtherTab(CONAN, conan(1, 2))
     fake.push(CONAN, conan(1))
+    await vi.waitFor(() => expect(ticks(fake.account(CONAN))).toEqual(['1', '2']))
     await wait()
     expect(conanTicks()).toEqual(['1', '2'])
     expect(ticks(fake.account(CONAN))).toEqual(['1', '2'])
