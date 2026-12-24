@@ -214,6 +214,11 @@
     font-weight: 900;
     font-variation-settings: 'wdth' 116;
   }
+  @media (min-width: 761px) {
+    .w-marvel-pace:is(:hover, :focus-visible) .name {
+      font-size: 46px;
+    }
+  }
   .w-english-log {
     --dusk: #0b0408d0;
     --lit: #ffc24b;
