@@ -132,7 +132,9 @@
     height: clamp(190px, 32cqw, 270px);
   }
   .done-line {
-    padding: 16px 28px 22px;
+    position: relative;
+    margin-top: -1px; /* no thin line under the scene */
+    padding: 17px 28px 22px;
     background: var(--floor);
   }
   .done-line p {
@@ -173,11 +175,11 @@
     color: var(--gold);
     font-weight: 700;
   }
-  .room.stage .by {
-    color: #cfc9ba;
+  .room.stage :is(.by, .now p) {
+    color: #f3eee2;
   }
   .room.stage small {
-    color: #f1d88f;
+    color: #fbeabb;
   }
   .room.stage .now b {
     font-weight: 900;
@@ -633,6 +635,9 @@
     }
     .done-line {
       padding-inline: 18px;
+    }
+    .room.film .said {
+      padding-top: calc(8.15cqw + 34px); /* below the corners of the picture */
     }
     .note {
       margin: 34px 0 20px;

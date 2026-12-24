@@ -3,6 +3,8 @@ import { lampAt } from './rigPlaces'
 
 /** The light of every lamp that is on (or half on) falls on the same spot. */
 export function Beams({ rig }: { rig: Lamp[] }) {
+  /** Each lamp adds light, but less and less: the words stay easy to read when they're all on. */
+  const share = rig.filter((lamp) => lamp !== 'off').length ** -0.4
   return (
     <svg className="beams" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <defs>
@@ -19,7 +21,14 @@ export function Beams({ rig }: { rig: Lamp[] }) {
       {rig.map((lamp, i) => {
         if (lamp === 'off') return null
         const { lens } = lampAt(i, rig.length)
-        return <polygon key={i} points={`${lens - 1.4},0 ${lens + 1.4},0 68,100 32,100`} fill={`url(#beam-${lamp})`} />
+        return (
+          <polygon
+            key={i}
+            points={`${lens - 1.4},0 ${lens + 1.4},0 68,100 32,100`}
+            fill={`url(#beam-${lamp})`}
+            opacity={share}
+          />
+        )
       })}
     </svg>
   )
