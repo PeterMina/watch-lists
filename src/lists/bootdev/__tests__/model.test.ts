@@ -21,6 +21,7 @@ import {
   bootdevPath as path,
   bootdevPaths as paths,
   bootdevSummary,
+  mergeStored,
   parseState,
   pathOf,
   readFile,
@@ -28,6 +29,7 @@ import {
   STORAGE_KEY,
   ticksFileOf,
   type BootdevState,
+  type BootdevStored,
 } from '../state'
 import firstIds from './first-ids.json'
 
@@ -82,12 +84,12 @@ describe('the ticks from before there were four paths', () => {
   })
 })
 
-it('a ticks file saved before there were four paths still loads, on the first path', () => {
+it('a ticks file saved before there were four paths still loads, and leaves you on your path', () => {
   const { text } = ticksFileOf(stateOf(firstIds.slice(0, 5)))
   const before = JSON.parse(text)
   delete before.path
-  const r = readFile('ticks.json', JSON.stringify(before))
-  expect(r).toMatchObject({ ok: true, count: 5, state: stateOf(firstIds.slice(0, 5)) })
+  const r = readFile('ticks.json', JSON.stringify(before), 'data')
+  expect(r).toMatchObject({ ok: true, count: 5, state: stateOf(firstIds.slice(0, 5), { path: 'data' }) })
 })
 
 describe('the four paths', () => {
@@ -245,6 +247,52 @@ describe('a tab still open on the older page', () => {
     const r = reconcile(STORAGE_KEY, before, before, before)
     expect([r.send, r.setLocal]).toEqual([undefined, undefined])
     expect(SYNCED[STORAGE_KEY].hasTicks(r.merged)).toBe(true)
+  })
+})
+
+describe('two devices that both changed a chapter', () => {
+  const item = Object.values(path.byId)
+    .map(({ step, index }) => step.items[index])
+    .find((i) => i.lessons.length === 4)!
+  const ids = item.lessons.map((l) => l.id)
+  /** The lessons in a number: its first bit is the first lesson */
+  const some = (bits: number) => ids.filter((_, i) => bits & (1 << i))
+  const saved = (bits: number) => serializeState(parseState({ watched: some(bits), path: 'go' }))
+  const back = (raw: unknown) => {
+    const m = parseState(raw)
+    return ids.reduce((n, id, i) => n + (m.watched.has(item.id) || m.lessons.has(id) ? 1 << i : 0), 0)
+  }
+
+  it('every lesson ends as the device that changed it left it, in all 4096 cases', () => {
+    const wrong = []
+    for (let base = 0; base < 16; base++)
+      for (let a = 0; a < 16; a++)
+        for (let b = 0; b < 16; b++) {
+          const merged = mergeStored(saved(base), saved(a), saved(b))
+          // a lesson one of them changed is changed; the others are as they were
+          if (back(merged) !== (base ^ ((base ^ a) | (base ^ b)))) wrong.push([base, a, b])
+          // and it is saved the short way: a whole chapter as the chapter
+          if (merged.watched.join() !== serializeState(parseState(merged)).watched.join())
+            wrong.push(['long', base, a, b])
+        }
+    expect(wrong).toEqual([])
+  })
+})
+
+describe('the path you follow, on two devices', () => {
+  const at = (p: string) => ({ watched: [], path: p }) as BootdevStored
+  it.each([
+    // agreed before, here, in the account, the result
+    ['', 'go', 'devops', 'devops'],
+    ['', 'devops', 'go', 'devops'],
+    [undefined, 'go', 'data', 'data'],
+    [undefined, 'data', 'go', 'data'],
+    [undefined, 'data', '', 'data'],
+    [undefined, 'data', 'devops', 'devops'],
+    ['devops', 'go', 'devops', 'go'],
+    ['devops', 'devops', 'go', 'go'],
+  ])('agreed on %j, %j here and %j in the account: %j', (base, here, there, result) => {
+    expect(mergeStored(base === undefined ? undefined : at(base), at(here), at(there)).path).toBe(result)
   })
 })
 

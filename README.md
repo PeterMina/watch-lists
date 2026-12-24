@@ -90,12 +90,12 @@ Faith:
 
 ### Tests
 
-Vitest and Testing Library, 759 tests, plus 11 for the security rules:
+Vitest and Testing Library, 769 tests, plus 11 for the security rules:
 
 - One Pace Log and Conan Pace started as single HTML files. Each one's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.
 - English Log's tests check search, Next up, the shelves (Watching now, to pick from, Watched) and every text on a small made-up list, and check the real list: 444 lessons, each once, good video links, and no two lessons that look the same.
-- The three newer learning lists check their real data (four paths, 53 courses and 3,029 lessons; 13 paths and 68 courses; 31 books), Next up, and what is stored, also when it's broken. Their sync tests change one list on two devices and check that both end up the same. Boot.dev Log began with one path: a test keeps the ids of its first 195 ticks, and another plays a tab still open on that older page, which must not undo the newer ticks.
+- The three newer learning lists check their real data (four paths, 53 courses and 3,029 lessons; 13 paths and 68 courses; 31 books), Next up, and what is stored, also when it's broken. Their sync tests change one list on two devices and check that both end up the same. Boot.dev Log began with one path: a test keeps the ids of its first 195 ticks, and another plays a tab still open on that older page, which saves without the ticks it doesn't know: they come back from the last copy both sides agreed on. Two devices that changed lessons of one chapter are tried in all 4,096 ways.
 - My Courses is tested with made-up lessons. Its tests check that no lesson, link or number reaches the page unless it's me (signed out, still signing in, someone else's account, signed out in another tab), that two devices end up the same, and that new lessons never take ticks away.
 - النهاردة's tests check the Coptic date of every day for 30 years against the calendar built into the browser, Easter in six years, and the real list: 365 days and 14 days that move, each with its own video.
 - The drawings have tests of their own: a tick must light the right stone, stamp the right arc and move the ship, and no island ahead may show its name.

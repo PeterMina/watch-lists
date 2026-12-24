@@ -1,4 +1,4 @@
-import { Fragment, useState, type ChangeEvent, type MouseEvent } from 'react'
+import { Fragment, useLayoutEffect, useRef, useState, type ChangeEvent, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { longDay } from '../../shared/format'
 import { ListsNav } from '../../shared/ListsNav'
@@ -35,6 +35,7 @@ import {
   bootdevPath,
   checked,
   emptyState,
+  itemOf,
   parseState,
   pathOf,
   readFile,
@@ -45,10 +46,6 @@ import {
 } from './state'
 import './bootdev.css'
 
-const itemOf = (id: string) => {
-  const { step, index } = bootdevPath.byId[id]
-  return step.items[index]
-}
 /** Ticks on chapters: a project of your own has none */
 const chaptersDone = (watched: ReadonlySet<string>) =>
   [...watched].filter((id) => !bootdevPath.byId[id].step.own).length
@@ -103,7 +100,16 @@ export default function BootdevLog() {
     change(e.target, item.id, (m) => markLesson(m, item, id, on))
   }
 
+  /** The button you just pressed may go away: the keyboard's place moves to the one that is left. */
+  const buttons = useRef<HTMLDivElement>(null)
+  const pressed = useRef(false)
+  useLayoutEffect(() => {
+    if (pressed.current && document.activeElement === document.body)
+      buttons.current?.querySelector('button')?.focus({ preventScroll: true })
+    pressed.current = false
+  })
   const finish = (mark: (m: Marks) => Marks) => {
+    pressed.current = true
     setFlipped(new Set())
     setState((s) => ({ ...s, ...mark(s) }))
   }
@@ -203,8 +209,8 @@ export default function BootdevLog() {
               </p>
             </div>
             {next && (
-              <div className="finish">
-                {lesson && lesson.number < next.item.lessons.length && (
+              <div className="finish" ref={buttons}>
+                {lesson && (
                   <button
                     type="button"
                     className="pill"
@@ -369,7 +375,7 @@ export default function BootdevLog() {
             listKey={STORAGE_KEY}
             count={watched.size + lessons.size}
             makeFile={() => ticksFileOf(state)}
-            readFile={readFile}
+            readFile={(name, text) => readFile(name, text, path.id)}
             onLoad={setState}
             onClear={() => {
               setState((s) => ({ ...emptyState, path: s.path }))

@@ -31,6 +31,11 @@ export interface BootdevState extends Marks {
 
 export const emptyState: BootdevState = { watched: new Set(), lessons: new Set(), path: bootdevPath.id }
 
+/** The chapter or project with this id */
+export const itemOf = (id: string) => {
+  const { step, index } = bootdevPath.byId[id]
+  return step.items[index]
+}
 /** The chapter each lesson is in */
 const chapterOf = new Map<string, Item>(
   Object.values(bootdevPath.byId).flatMap(({ step, index }) =>
@@ -73,27 +78,44 @@ export function cleanStored(stored: unknown): BootdevStored {
   return { ...serializeState(parseState(stored)), path: isPathId(path) ? path : '' }
 }
 
+/** The path you chose last. Before the two copies agreed on one, the path everybody starts on is not a choice. */
+function mergePath(base: BootdevStored['path'] | undefined, here: BootdevStored['path'], there: BootdevStored['path']) {
+  if (base) return mergeSetting({ value: base }, here, there)
+  return [there, here].find((p) => p && p !== emptyState.path) ?? (there || here)
+}
+
+/** A finished chapter as its lessons: one device may untick a lesson in it while another unticks the next. */
+const inLessons = ({ watched, path }: BootdevStored): BootdevStored => ({
+  path,
+  watched: watched.flatMap((id) => {
+    const lessons = isChapter(id) ? itemOf(id).lessons : []
+    return lessons.length ? lessons.map((l) => l.id) : [id]
+  }),
+})
+
 const first = new Set(bootdevPath.steps.flatMap((s) => s.items.map((i) => i.id)))
 /**
  * Two copies made into one. A tab that was left open on the older page knows only the chapters of the first path,
  * and saves without the rest. What it doesn't know it didn't untick, so that comes from the copy agreed on before.
+ * (Not when both tabs share one browser and that copy is already the older one: such a tab is best closed.)
  */
 export function mergeStored(base: BootdevStored | undefined, here: BootdevStored, there: BootdevStored): BootdevStored {
   const whole = (side: BootdevStored): BootdevStored =>
     base?.path && !side.path
       ? { watched: [...new Set([...side.watched, ...base.watched.filter((id) => !first.has(id))])], path: base.path }
       : side
-  return mergeFields(base, whole(here), whole(there), ['watched'], {
-    path: (b, h, t) => (b === undefined ? t || h : mergeSetting({ value: b }, h, t)),
+  const merged = mergeFields(base && inLessons(base), inLessons(whole(here)), inLessons(whole(there)), ['watched'], {
+    path: mergePath,
   })
+  return { ...merged, watched: idsOf(sortOut(merged.watched)) }
 }
 
 export const ticksFileOf = (s: BootdevState, today?: string) =>
   makeTicksFile('Boot.dev Log', 'bootdev-log-ticks', idsOf(s), { path: s.path }, today)
 
-/** Reads a ticks file into a new state. It changes nothing itself. */
-export function readFile(fileName: string, text: string) {
-  const r = readTicksFile(fileName, text, isKnown, (data) => ({ path: data.path }))
+/** Reads a ticks file into a new state. It changes nothing itself. A file without a path leaves you on yours. */
+export function readFile(fileName: string, text: string, onPath: PathId = emptyState.path) {
+  const r = readTicksFile(fileName, text, isKnown, (data) => ({ path: data.path ?? onPath }))
   return r.ok ? { ...r, count: r.ids.length, state: parseState({ watched: r.ids, path: r.switches.path }) } : r
 }
 

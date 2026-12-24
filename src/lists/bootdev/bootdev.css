@@ -488,11 +488,15 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    columns: 250px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-auto-flow: dense;
+    align-items: start;
     column-gap: 26px;
   }
-  .chs li {
-    break-inside: avoid;
+  /* a chapter keeps its place in the grid; its lessons open over the whole width, right under its row */
+  .chs > li {
+    display: contents;
   }
   .ch {
     display: flex;
@@ -532,26 +536,32 @@
   .ch button:hover {
     color: #efbd43;
   }
-  /* an open chapter takes the whole width of its card, with the lessons under it */
-  .chs > .open {
-    column-span: all;
-    margin: 6px 0;
-    padding: 4px 12px 8px;
-    border: 1px solid #3c424f;
-    border-radius: 4px;
-    background: #161822;
-  }
-  .chs > .open > .ch label {
+  .open > .ch label {
     font-weight: 600;
     color: #e8ecf1;
   }
   .lessons {
-    margin: 2px 0 0;
-    padding: 6px 0 0;
-    border-top: 1px solid #2b303c;
+    grid-column: 1/-1;
+    margin: 4px 0 10px;
+    padding: 6px 14px 8px;
+    border: 1px solid #3c424f;
+    border-radius: 4px;
+    background: #161822;
+  }
+  .lessons p {
+    margin: 0 0 2px;
+    font-size: 14px;
+    color: #8f9db0;
+  }
+  .lessons ol {
+    margin: 0;
+    padding: 0;
     list-style: none;
     columns: 230px;
     column-gap: 22px;
+  }
+  .lessons li {
+    break-inside: avoid;
   }
   .chs label {
     display: flex;
@@ -680,7 +690,7 @@
     .chs {
       grid-column: 1/-1;
       margin-top: 10px;
-      columns: 190px;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
     }
   }
   .card.fold:not(.open) :is(.chs, .foot) {
@@ -781,6 +791,9 @@
     }
     .more .cards {
       grid-template-columns: 1fr;
+    }
+    .lessons p {
+      display: none;
     }
     .chs label {
       min-height: 42px;

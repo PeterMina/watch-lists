@@ -415,22 +415,40 @@ describe('the lessons in a chapter', () => {
     )
   })
 
-  it('"I finished this lesson" ticks one, and makes way for the chapter button at the last one', () => {
+  it('"I finished this lesson" ticks one at a time, and with the last one the chapter', () => {
     const { length } = lessonsOf(1, 1)
     draw(
       lessonsOf(1, 1)
         .slice(0, length - 2)
         .map((l) => l.id),
     )
-    fireEvent.click(screen.getByRole('button', { name: 'I finished this lesson' }))
+    const press = () => fireEvent.click(screen.getByRole('button', { name: 'I finished this lesson' }))
+    press()
     expect(stored()).toEqual(
       lessonsOf(1, 1)
         .slice(0, length - 1)
         .map((l) => l.id),
     )
-    expect(screen.queryByRole('button', { name: 'I finished this lesson' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'I finished this chapter' }))
+    press()
     expect(stored()).toEqual([idsOf(1)[0]])
+    expect(part('Next up')).toHaveTextContent('Chapter 2 of 15')
+  })
+
+  it("the keyboard's place is not lost when the button you pressed goes away", () => {
+    // the last lesson before a project of your own, which has no lessons
+    const before = steps.slice(0, 10).flatMap((s) => s.items.map((i) => i.id))
+    draw([
+      ...before.slice(0, -1),
+      ...steps[9].items
+        .at(-1)!
+        .lessons.slice(0, -1)
+        .map((l) => l.id),
+    ])
+    const lessonButton = screen.getByRole('button', { name: 'I finished this lesson' })
+    lessonButton.focus()
+    fireEvent.click(lessonButton)
+    expect(screen.queryByRole('button', { name: 'I finished this lesson' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'I finished this project' })).toHaveFocus()
   })
 
   it('a project of your own has none', () => {

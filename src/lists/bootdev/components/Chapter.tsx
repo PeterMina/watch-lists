@@ -49,24 +49,27 @@ export function Chapter({ item, label, marks, now, onTick, onLesson }: Props) {
         )}
       </div>
       {open && lessons.length > 0 && (
-        <ol className="lessons" aria-label={`Lessons in ${item.name}`}>
-          {lessons.map((l, i) => (
-            <li key={l.id}>
-              <label>
-                <input
-                  type="checkbox"
-                  id={`lesson-${l.id}`}
-                  checked={whole || marks.lessons.has(l.id)}
-                  onChange={(e) => {
-                    setChosen(true) // it stays open under your finger, also when this was its last lesson
-                    onLesson(e, item, l.id)
-                  }}
-                />
-                {i + 1}. {l.name}
-              </label>
-            </li>
-          ))}
-        </ol>
+        <div className="lessons">
+          <p aria-hidden="true">{item.name}</p>
+          <ol aria-label={`Lessons in ${item.name}`}>
+            {lessons.map((l, i) => (
+              <li key={l.id}>
+                <label>
+                  <input
+                    type="checkbox"
+                    id={`lesson-${l.id}`}
+                    checked={whole || marks.lessons.has(l.id)}
+                    onChange={(e) => {
+                      setChosen(true) // it stays open under your finger, also when this was its last lesson
+                      onLesson(e, item, l.id)
+                    }}
+                  />
+                  {i + 1}. {l.name}
+                </label>
+              </li>
+            ))}
+          </ol>
+        </div>
       )}
     </li>
   )
