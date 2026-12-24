@@ -23,3 +23,26 @@
   font-weight: 700;
   text-decoration: none;
 }
+/* On a phone it's one line that you swipe, and it fades where there is more. */
+@media (max-width: 760px) {
+  .lists-nav {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+  }
+  .lists-nav > a {
+    flex: none;
+    padding: 13px 14px 12px 0;
+  }
+  .lists-nav span {
+    flex-wrap: nowrap;
+    gap: 0 20px;
+    overflow-x: auto;
+    padding: 13px 34px 12px 16px;
+    scrollbar-width: none;
+    white-space: nowrap;
+    -webkit-mask: linear-gradient(90deg, #0000, #000 18px calc(100% - 40px), #0000);
+    mask: linear-gradient(90deg, #0000, #000 18px calc(100% - 40px), #0000);
+  }
+}
