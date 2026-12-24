@@ -9,7 +9,9 @@ import { bootdevPath, STORAGE_KEY } from '../state'
 
 const { steps } = bootdevPath
 const idsOf = (number: number) => steps[number - 1].items.map((i) => i.id)
-const all = Object.keys(bootdevPath.byId)
+const all = steps.flatMap((s) => s.items.map((i) => i.id))
+const others = bootdevPath.more.flatMap((g) => g.steps)
+const learnC = others[0]
 
 function draw(watched?: string[]) {
   if (watched) localStorage.setItem(STORAGE_KEY, JSON.stringify({ watched }))
@@ -41,7 +43,7 @@ describe('before you start', () => {
     expect(part('Start here')).toHaveTextContent('Learn Python for BeginnersChapter 1 of 15: Introduction')
     expect(part('Start here')).toHaveTextContent("I'm new here. Where do I start?")
     expect(screen.getByText('0 of 195 chapters and projects done')).toBeInTheDocument()
-    expect(screen.getAllByRole('checkbox')).toHaveLength(195)
+    expect(screen.getAllByRole('checkbox', { hidden: true })).toHaveLength(Object.keys(bootdevPath.byId).length)
     expect(screen.queryAllByRole('checkbox', { checked: true })).toHaveLength(0)
     expect(document.title).toMatch(/^Boot\.dev Log/)
   })
@@ -147,7 +149,7 @@ describe('the walls', () => {
       within(tiles)
         .getAllByRole('listitem')
         .map((li) => li.textContent),
-    ).toEqual(['20chapters done', '1of 16 courses done', '1of 8 projects done'])
+    ).toEqual(['20chapters done', '1of 16 courses done', '1of 8 projects done', '0of 20 more done'])
     expect(
       within(gold)
         .getAllByRole('button')
@@ -185,11 +187,11 @@ describe('the walls', () => {
     expect(card(3)).toHaveFocus()
   })
 
-  it('draw a different emblem for every stop', () => {
+  it('draw a different emblem for every stop and every other course', () => {
     const { container } = draw()
     const drawings = [...container.querySelectorAll('.card > .emblem')].map((e) => e.innerHTML)
-    expect(drawings).toHaveLength(24)
-    expect(new Set(drawings).size).toBe(24)
+    expect(drawings).toHaveLength(44)
+    expect(new Set(drawings).size).toBe(44)
     expect(drawings).not.toContain('')
   })
 })
@@ -247,4 +249,62 @@ it('the gate has a stone for every step: gold when it is finished, blue where yo
   expect(stones()).toEqual(['stone lit', 'stone here', ...rest])
   fireEvent.click(screen.getByRole('button', { name: /^I finished this/ }))
   expect(stones()).toEqual(['stone lit', 'stone lit', 'stone here', ...rest.slice(1)])
+})
+
+describe('the courses beside the path', () => {
+  const cardC = () => document.getElementById(`step-${learnC.id}`)!
+  const head = () => within(cardC()).getByRole('button', { name: 'Learn C' })
+  const numbers = () => screen.getByText(/of 195 chapters and projects done/).textContent
+  const stones = () => [...document.querySelectorAll('.gate .stone')].map((s) => s.getAttribute('class'))
+
+  it('are in groups, folded on a computer too, while the path stays open', () => {
+    draw()
+    const more = part('More courses')
+    expect(within(more).getAllByRole('list', { name: /./ })).toHaveLength(bootdevPath.more.length)
+    expect(
+      within(more)
+        .getAllByRole('button')
+        .map((b) => b.getAttribute('aria-expanded')),
+    ).toEqual(Array(20).fill('false'))
+    expect(within(card(1)).queryByRole('button')).toBeNull()
+    expect(cardC()).toHaveClass('fold')
+    expect(card(1)).not.toHaveClass('fold')
+    fireEvent.click(head())
+    expect(head()).toHaveAttribute('aria-expanded', 'true')
+    expect(cardC()).toHaveClass('open')
+  })
+
+  it('a tick there is kept, and moves nothing on the path', () => {
+    draw(idsOf(1))
+    const before = [part('Next up').textContent, numbers(), stones()]
+    fireEvent.click(within(cardC()).getByRole('checkbox', { name: 'Ch 1. Variables and Types' }))
+    expect(stored()).toEqual([...idsOf(1), 'learn-c/variables-and-types'])
+    expect([part('Next up').textContent, numbers(), stones()]).toEqual(before)
+    expect(cardC()).toHaveTextContent('1 of 14 chapters')
+    expect(part('What you have done so far')).toHaveTextContent('16chapters done1of 16 courses done')
+  })
+
+  it('ticked before the path is started, the path still says Start here', () => {
+    draw(learnC.items.map((i) => i.id))
+    expect(part('Start here')).toHaveTextContent('Learn Python for Beginners')
+    expect(numbers()).toBe('0 of 195 chapters and projects done')
+  })
+
+  it('a finished one gets a gold card, which opens its own card', () => {
+    draw(learnC.items.map((i) => i.id))
+    const sofar = part('What you have done so far')
+    expect(sofar).toHaveTextContent('0of 16 courses done0of 8 projects done1of 20 more done')
+    fireEvent.click(within(sofar).getByRole('button', { name: /^Learn C/ }))
+    expect(head()).toHaveAttribute('aria-expanded', 'true')
+    expect(cardC()).toHaveFocus()
+  })
+
+  it('Clear takes their ticks away too, and folds them again', () => {
+    vi.spyOn(window, 'confirm').mockReturnValueOnce(true)
+    draw([learnC.items[0].id])
+    fireEvent.click(head())
+    fireEvent.click(screen.getByRole('button', { name: 'Clear my ticks' }))
+    expect(stored() ?? []).toEqual([])
+    expect(head()).toHaveAttribute('aria-expanded', 'false')
+  })
 })

@@ -13,10 +13,11 @@ import { Gate } from './components/Gate'
 import { Icon } from './components/Icon'
 import { Mentor } from './components/Mentor'
 import { StepCard } from './components/StepCard'
-import { isFinished, nextItem, nextLine, setTick, shortKind, STAGES, stepsOf, talk, type Step } from './model'
+import { isFinished, nextItem, nextLine, pathDone, setTick, shortKind, STAGES, stepsOf, talk, type Step } from './model'
 import {
   bootdevPath,
   emptyState,
+  moreChecked,
   parseState,
   readFile,
   serializeState,
@@ -26,7 +27,8 @@ import {
 } from './state'
 import './bootdev.css'
 
-const { steps, total, checked } = bootdevPath
+const { steps, more, total, checked } = bootdevPath
+const others = more.flatMap((g) => g.steps)
 const courses = steps.filter((s) => s.kind === 'Course').length
 /** Ticks on chapters: a project of your own has none */
 const chaptersDone = (watched: ReadonlySet<string>) =>
@@ -45,15 +47,17 @@ export default function BootdevLog() {
   const folds = useMedia('(max-width: 760px)')
   /** On a phone only the card you're at is open. These are the ones you opened or closed yourself. */
   const [flipped, setFlipped] = useState<ReadonlySet<string>>(new Set())
+  /** The other courses fold on every screen: there are twenty of them. */
+  const [opened, setOpened] = useState<ReadonlySet<string>>(new Set())
   const hold = useHold()
 
   const { watched } = state
   const next = useMemo(() => nextItem(bootdevPath, watched), [watched])
   const here = next?.step.id
-  const isOpen = (id: string) => flipped.has(id) !== (id === here)
+  const isOpen = ({ id, number }: Step) => (number ? flipped.has(id) !== (id === here) : opened.has(id))
 
-  const toggle = (id: string) =>
-    setFlipped((f) => {
+  const toggle = ({ id, number }: Step) =>
+    (number ? setFlipped : setOpened)((f) => {
       const n = new Set(f)
       if (!n.delete(id)) n.add(id)
       return n
@@ -76,13 +80,15 @@ export default function BootdevLog() {
   }
 
   const chapters = chaptersDone(watched)
+  const onPath = pathDone(bootdevPath, watched)
   const finished = steps.filter((s) => isFinished(s, watched))
   const coursesDone = finished.filter((s) => s.kind === 'Course').length
+  const othersDone = others.filter((s) => isFinished(s, watched))
   const words = talk(bootdevPath, watched)
 
   /** Goes to a card, and opens it. */
   const goTo = (step: Step) => {
-    if (!isOpen(step.id)) flushSync(() => toggle(step.id))
+    if (!isOpen(step)) flushSync(() => toggle(step))
     const card = document.getElementById(`step-${step.id}`)
     card?.scrollIntoView?.({ block: 'start' })
     card?.focus({ preventScroll: true })
@@ -116,23 +122,21 @@ export default function BootdevLog() {
           )}
           <div className="prog">
             <div className="bar" aria-hidden="true">
-              <i style={{ width: `${(100 * watched.size) / total}%` }} />
+              <i style={{ width: `${(100 * onPath) / total}%` }} />
             </div>
             <p>
-              {watched.size} of {total} chapters and projects done
+              {onPath} of {total} chapters and projects done
             </p>
           </div>
         </div>
       </header>
-      <Beam fill={watched.size / total} />
+      <Beam fill={onPath / total} />
 
       <main>
         <section className="wall black" aria-labelledby="next-title">
           <div className="wrap talk">
             <h2 id="next-title">
-              <span className="swash">
-                {next ? (watched.size ? 'Next up' : 'Start here') : 'You finished the path'}
-              </span>
+              <span className="swash">{next ? (onPath ? 'Next up' : 'Start here') : 'You finished the path'}</span>
             </h2>
             {next && (
               <p className="lead">
@@ -174,6 +178,7 @@ export default function BootdevLog() {
                   ['chapters', chapters, `${chapters === 1 ? 'chapter' : 'chapters'} done`],
                   ['courses', coursesDone, `of ${courses} courses done`],
                   ['projects', finished.length - coursesDone, `of ${steps.length - courses} projects done`],
+                  ['more', othersDone.length, `of ${others.length} more done`],
                 ] as const
               ).map(([icon, n, label]) => (
                 <li key={icon}>
@@ -185,9 +190,9 @@ export default function BootdevLog() {
                 </li>
               ))}
             </ul>
-            {finished.length > 0 && (
+            {finished.length + othersDone.length > 0 && (
               <ul className="won">
-                {finished.map((s) => (
+                {[...finished, ...othersDone].map((s) => (
                   <li key={s.id}>
                     <button type="button" onClick={() => goTo(s)}>
                       <Emblem id={s.id} />
@@ -239,6 +244,9 @@ export default function BootdevLog() {
                       )
                     })}
                   </ul>
+                  <p className="beside">
+                    Looking for C, AWS or AI? <a href="#more">{others.length} more courses</a> are under the path.
+                  </p>
                 </div>
               )}
               <div className="wrap">
@@ -253,7 +261,7 @@ export default function BootdevLog() {
                       watched={watched}
                       now={s.id === here}
                       folds={folds}
-                      open={isOpen(s.id)}
+                      open={isOpen(s)}
                       onToggle={toggle}
                       onTick={tick}
                     />
@@ -263,6 +271,36 @@ export default function BootdevLog() {
             </section>
           </Fragment>
         ))}
+        <Beam />
+        <section className="wall blue more" id="more" aria-labelledby="more-title">
+          <div className="wrap">
+            <h2 id="more-title">
+              <span className="swash">More courses</span>
+            </h2>
+            <p className="lead">
+              {others.length} more from Boot.dev. They aren't on the path, so take one whenever you like.
+            </p>
+            {more.map((g) => (
+              <Fragment key={g.id}>
+                <h3 id={`more-${g.id}`}>{g.name}</h3>
+                <ul className="cards" aria-labelledby={`more-${g.id}`}>
+                  {g.steps.map((s) => (
+                    <StepCard
+                      key={s.id}
+                      step={s}
+                      watched={watched}
+                      now={false}
+                      folds
+                      open={isOpen(s)}
+                      onToggle={toggle}
+                      onTick={tick}
+                    />
+                  ))}
+                </ul>
+              </Fragment>
+            ))}
+          </div>
+        </section>
       </main>
       <Beam />
 
@@ -277,11 +315,13 @@ export default function BootdevLog() {
             onClear={() => {
               setState(emptyState)
               setFlipped(new Set())
+              setOpened(new Set())
             }}
           >
             <p className="made">
               The courses and chapters are the ones on Boot.dev's Backend path with Python and Go, as of{' '}
-              {longDay(checked)}.
+              {longDay(checked)}. The {others.length} under them are its other courses, as of {longDay(moreChecked)},
+              without the TypeScript versions of the same ones.
             </p>
             <p className="made">
               Made by Peter Mina in December 2026, in the style of Boot.dev. Boot.dev did not make this page, and the

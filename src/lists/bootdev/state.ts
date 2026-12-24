@@ -3,9 +3,12 @@
 import { readStored } from '../../shared/storage'
 import { makeTicksFile, readTicksFile } from '../../shared/ticksFile'
 import raw from './data/bootdev-backend-2026-12-23.json'
-import { buildPath, nextItem, summaryLine, type BootdevPath } from './model'
+import more from './data/bootdev-more-2026-12-24.json'
+import { buildPath, nextItem, pathDone, summaryLine, type BootdevPath } from './model'
 
-export const bootdevPath: BootdevPath = buildPath(raw)
+export const bootdevPath: BootdevPath = buildPath(raw, more)
+/** The day the other courses were read from Boot.dev */
+export const moreChecked = more.checked
 
 export const STORAGE_KEY = 'bootdev-log-v1'
 
@@ -34,12 +37,12 @@ export function readFile(fileName: string, text: string) {
   return r.ok ? { ...r, count: r.ids.length, state: parseState({ watched: r.ids }) } : r
 }
 
-/** For the home page card: what's next, and how far you are. */
+/** For the home page card: what's next on the path, and how far you are on it. */
 export function bootdevSummary({ watched }: BootdevState) {
   const next = nextItem(bootdevPath, watched)
   return {
     next: next && summaryLine(next),
-    done: watched.size,
+    done: pathDone(bootdevPath, watched),
     total: bootdevPath.total,
   }
 }

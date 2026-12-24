@@ -5,6 +5,7 @@ const SHAPES = {
   book: 'M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13',
   python: 'M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16',
   go: 'M4 5h16v5H4zM4 14h16v5H4zM7.5 7.5h.01M7.5 16.5h.01',
+  more: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.5 13.5v6M13.5 16.5h6',
   job: 'M3 8h18v12H3zM8 8V4h8v4M3 13c6 3 12 3 18 0',
 }
 

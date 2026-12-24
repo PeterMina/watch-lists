@@ -52,7 +52,8 @@
   }
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     margin: 0;
     font-family: var(--serif);
     font-weight: 800;
@@ -254,8 +255,7 @@
     text-align: left;
   }
   .tiles {
-    grid-template-columns: repeat(3, 1fr);
-    max-width: 800px;
+    grid-template-columns: repeat(4, 1fr);
   }
   .tiles li {
     display: flex;
@@ -396,16 +396,16 @@
     color: #efbd43;
     font-weight: 600;
   }
-  .card h3 {
+  .card :is(h3, h4) {
     margin: 4px 0 6px;
     font-size: 26px;
     line-height: 1.15;
   }
-  .card h3 button {
+  .card :is(h3, h4) button {
     all: unset;
     cursor: pointer;
   }
-  .card h3 button:focus-visible {
+  .card :is(h3, h4) button:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 3px;
   }
@@ -493,6 +493,75 @@
   .pill:hover {
     background: #d7dee6;
   }
+  /* a card that folds: every card on a phone, and the courses beside the path everywhere */
+  .card.fold {
+    position: relative;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 0 14px;
+    padding: 14px;
+
+    > .emblem {
+      width: 40px;
+      height: 40px;
+      margin-top: 4px;
+    }
+    :is(h3, h4) {
+      margin: 2px 0 0;
+      padding-right: 26px;
+      font-size: 22px;
+    }
+    :is(h3, h4) button::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 76px;
+    }
+    :is(h3, h4) button::after {
+      content: '';
+      position: absolute;
+      right: 18px;
+      top: 44px;
+      width: 9px;
+      height: 9px;
+      border: solid #d69e02;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    :is(h3, h4) button[aria-expanded='true']::after {
+      transform: translateY(5px) rotate(225deg);
+    }
+    .chs {
+      grid-column: 1/-1;
+      margin-top: 10px;
+      columns: 190px;
+    }
+  }
+  .card.fold:not(.open) :is(.chs, .foot) {
+    display: none;
+  }
+
+  /* the courses beside the path */
+  .beside {
+    margin: 28px 0 0;
+    color: #a3b3c7;
+  }
+  .beside a {
+    color: #efbd43;
+    text-underline-offset: 4px;
+  }
+  .more {
+    scroll-margin: 0;
+  }
+  .more h3 {
+    margin-top: 44px;
+    font-size: 26px;
+    text-align: left;
+  }
+  .more .cards {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    margin-top: 14px;
+  }
   @media (max-width: 760px) {
     .wrap {
       padding: 0 16px;
@@ -553,46 +622,8 @@
     .cards {
       gap: 10px;
     }
-    .card {
-      position: relative;
-      grid-template-columns: 40px minmax(0, 1fr);
-      gap: 0 14px;
-      padding: 14px;
-    }
-    .card > .emblem {
-      width: 40px;
-      height: 40px;
-      margin-top: 4px;
-    }
-    .card h3 {
-      margin: 2px 0 0;
-      padding-right: 26px;
-      font-size: 22px;
-    }
-    .card h3 button::before {
-      content: '';
-      position: absolute;
-      inset: 0 0 auto;
-      height: 76px;
-    }
-    .card h3 button::after {
-      content: '';
-      position: absolute;
-      right: 18px;
-      top: 44px;
-      width: 9px;
-      height: 9px;
-      border: solid #d69e02;
-      border-width: 0 2px 2px 0;
-      transform: rotate(45deg);
-    }
-    .card h3 button[aria-expanded='true']::after {
-      transform: translateY(5px) rotate(225deg);
-    }
-    .chs {
-      grid-column: 1/-1;
-      margin-top: 10px;
-      columns: 190px;
+    .more .cards {
+      grid-template-columns: 1fr;
     }
     .chs label {
       min-height: 42px;
@@ -601,16 +632,6 @@
     input {
       width: 24px;
       height: 24px;
-    }
-    .card .chs,
-    .card .foot {
-      display: none;
-    }
-    .card.open .chs {
-      display: block;
-    }
-    .card.open .foot {
-      display: flex;
     }
   }
 

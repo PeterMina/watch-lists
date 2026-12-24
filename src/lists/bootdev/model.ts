@@ -1,10 +1,20 @@
-// Boot.dev's Backend path (Python and Go): 24 stops in order, each with its chapters. No React in here.
+// Boot.dev's Backend path (Python and Go): 24 stops in order, each with its chapters, and 20 more courses
+// that aren't on the path. No React in here.
 
 export type StepKind = 'Course' | 'Guided Project' | 'Portfolio Project'
 
+interface RawStep {
+  slug: string
+  kind: string
+  name: string
+  chapters: string[]
+}
 export interface RawPath {
   checked: string
-  steps: { slug: string; kind: string; name: string; chapters: string[] }[]
+  steps: RawStep[]
+}
+export interface RawMore {
+  groups: { id: string; name: string; courses: RawStep[] }[]
 }
 
 /** One thing to tick: a chapter, or "My project is finished" for a project of your own. */
@@ -16,6 +26,7 @@ export interface Item {
 
 export interface Step {
   id: string
+  /** Its place on the path, or 0 for a course that isn't on it */
   number: number
   kind: StepKind
   name: string
@@ -28,7 +39,11 @@ export interface Step {
 export interface BootdevPath {
   checked: string
   steps: Step[]
+  /** Courses next to the path, for when you like: Next up and the count of the path leave them out. */
+  more: { id: string; name: string; steps: Step[] }[]
+  /** Everything you can tick, on the path or not */
   byId: Record<string, { step: Step; index: number }>
+  /** Ticks on the path */
   total: number
 }
 
@@ -38,28 +53,36 @@ const slug = (text: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 
-export function buildPath(raw: RawPath): BootdevPath {
-  const steps = raw.steps.map((s, i): Step => {
-    const own = s.chapters.length === 0
-    return {
-      id: s.slug,
-      number: i + 1,
-      kind: s.kind as StepKind,
-      name: s.name,
-      url: `https://www.boot.dev/courses/${s.slug}`,
-      own,
-      items: own
-        ? [{ id: `${s.slug}/done`, name: 'My project is finished' }]
-        : s.chapters.map((name) => ({ id: `${s.slug}/${slug(name)}`, name })),
-    }
-  })
-  const byId = Object.fromEntries(steps.flatMap((step) => step.items.map((item, index) => [item.id, { step, index }])))
-  return { checked: raw.checked, steps, byId, total: steps.reduce((sum, s) => sum + s.items.length, 0) }
+function buildStep(s: RawStep, number: number): Step {
+  const own = s.chapters.length === 0
+  return {
+    id: s.slug,
+    number,
+    kind: s.kind as StepKind,
+    name: s.name,
+    url: `https://www.boot.dev/courses/${s.slug}`,
+    own,
+    items: own
+      ? [{ id: `${s.slug}/done`, name: 'My project is finished' }]
+      : s.chapters.map((name) => ({ id: `${s.slug}/${slug(name)}`, name })),
+  }
+}
+
+export function buildPath(raw: RawPath, extra: RawMore = { groups: [] }): BootdevPath {
+  const steps = raw.steps.map((s, i) => buildStep(s, i + 1))
+  const more = extra.groups.map(({ id, name, courses }) => ({ id, name, steps: courses.map((s) => buildStep(s, 0)) }))
+  const all = [...steps, ...more.flatMap((g) => g.steps)]
+  const byId = Object.fromEntries(all.flatMap((step) => step.items.map((item, index) => [item.id, { step, index }])))
+  return { checked: raw.checked, steps, more, byId, total: steps.reduce((sum, s) => sum + s.items.length, 0) }
 }
 
 type Ticks = ReadonlySet<string>
 
 export const doneIn = (step: Step, watched: Ticks) => step.items.filter((i) => watched.has(i.id)).length
+
+/** Ticks on the path itself: the other courses don't count here. */
+export const pathDone = (path: BootdevPath, watched: Ticks) =>
+  path.steps.reduce((sum, step) => sum + doneIn(step, watched), 0)
 
 export interface NextItem {
   step: Step
@@ -125,7 +148,7 @@ export function talk(path: BootdevPath, watched: Ticks): { you: string; does: st
       ? `I finished chapter ${number - 1} of ${step.name}. What's next?`
       : before
         ? `I finished ${before.name}. What's next?`
-        : watched.size
+        : pathDone(path, watched)
           ? 'What should I do next?'
           : "I'm new here. Where do I start?"
   if (step.own)

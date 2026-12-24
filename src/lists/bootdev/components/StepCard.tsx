@@ -8,17 +8,19 @@ interface Props {
   watched: ReadonlySet<string>
   /** You are here */
   now: boolean
-  /** On a phone the cards fold; on a computer they're always open. */
+  /** On a phone the cards fold; on a computer the ones on the path are always open. */
   folds: boolean
   open: boolean
-  onToggle: (id: string) => void
+  onToggle: (step: Step) => void
   onTick: (e: ChangeEvent<HTMLInputElement>, id: string) => void
 }
 
 export function StepCard({ step, watched, now, folds, open, onToggle, onTick }: Props) {
   const done = doneIn(step, watched)
   const count = countText(step, done)
-  const title = `${step.number}. ${step.name}`
+  const title = step.number ? `${step.number}. ${step.name}` : step.name
+  /** The other courses are in groups, each with a heading of its own */
+  const Heading = step.number ? 'h3' : 'h4'
   const chapters = (
     <ul className="chs">
       {step.items.map((item, i) => (
@@ -38,7 +40,7 @@ export function StepCard({ step, watched, now, folds, open, onToggle, onTick }: 
   )
   return (
     <li
-      className={`card${now ? ' now' : ''}${done === step.items.length ? ' done' : ''}${open ? ' open' : ''}`}
+      className={`card${now ? ' now' : ''}${done === step.items.length ? ' done' : ''}${folds ? ' fold' : ''}${open ? ' open' : ''}`}
       id={`step-${step.id}`}
       tabIndex={-1}
     >
@@ -52,15 +54,15 @@ export function StepCard({ step, watched, now, folds, open, onToggle, onTick }: 
           </span>
           {done === step.items.length ? <b>Done</b> : now && <b>You are here</b>}
         </p>
-        <h3>
+        <Heading>
           {folds ? (
-            <button type="button" aria-expanded={open} onClick={() => onToggle(step.id)}>
+            <button type="button" aria-expanded={open} onClick={() => onToggle(step)}>
               {title}
             </button>
           ) : (
             title
           )}
-        </h3>
+        </Heading>
         {!folds && chapters}
       </div>
       {folds && chapters}

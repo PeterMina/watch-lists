@@ -1,0 +1,366 @@
+{
+  "checked": "2026-12-24",
+  "source": "https://www.boot.dev/courses",
+  "groups": [
+    {
+      "id": "c",
+      "name": "C",
+      "courses": [
+        {
+          "slug": "learn-c",
+          "kind": "Course",
+          "name": "Learn C",
+          "chapters": [
+            "Variables and Types",
+            "Arithmetic",
+            "Conditionals",
+            "Functions",
+            "Loops",
+            "Structs",
+            "Pointers",
+            "Arrays",
+            "Strings",
+            "Enums and Bitwise Operators",
+            "Unions",
+            "The Stack",
+            "The Heap",
+            "Local Development"
+          ]
+        },
+        {
+          "slug": "learn-memory-management-c",
+          "kind": "Course",
+          "name": "Learn Memory Management in C",
+          "chapters": [
+            "Ownership",
+            "Objects",
+            "Arenas",
+            "Reference Counting",
+            "Mark and Sweep"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "further",
+      "name": "Next level",
+      "courses": [
+        {
+          "slug": "learn-data-structures-and-algorithms-python-2",
+          "kind": "Course",
+          "name": "Learn Data Structures and Algorithms 2 in Python",
+          "chapters": [
+            "Dijkstra's",
+            "Bellman-Ford",
+            "Heaps",
+            "A* Search",
+            "N Queens",
+            "Dynamic Programming",
+            "Edit Distance",
+            "Linear Programming"
+          ]
+        },
+        {
+          "slug": "learn-git-2",
+          "kind": "Course",
+          "name": "Learn Git 2",
+          "chapters": [
+            "Fork",
+            "Reflog",
+            "Merge Conflicts",
+            "Rebase Conflicts",
+            "Squash",
+            "Stash",
+            "Revert",
+            "Cherry Pick",
+            "Bisect",
+            "Worktrees",
+            "Tags"
+          ]
+        },
+        {
+          "slug": "learn-cryptography-golang",
+          "kind": "Course",
+          "name": "Learn Cryptography in Go",
+          "chapters": [
+            "Symmetric Encryption",
+            "Encoding",
+            "Brute Force",
+            "Caesar Cipher",
+            "XOR",
+            "Stream Ciphers",
+            "Block Ciphers",
+            "DES",
+            "AES",
+            "Asymmetric Encryption",
+            "RSA",
+            "Hash Functions",
+            "Digital Signatures",
+            "KDFs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Servers and cloud",
+      "courses": [
+        {
+          "slug": "learn-http-protocol-golang",
+          "kind": "Course",
+          "name": "Learn the HTTP Protocol in Go",
+          "chapters": [
+            "HTTP Streams",
+            "TCP",
+            "Requests",
+            "Request Lines",
+            "HTTP Headers",
+            "HTTP Body",
+            "HTTP Responses",
+            "Chunked Encoding",
+            "Binary Data"
+          ]
+        },
+        {
+          "slug": "learn-logging-observability-golang",
+          "kind": "Course",
+          "name": "Learn Logging and Observability in Go",
+          "chapters": [
+            "Observability",
+            "Logging",
+            "Structured Logging",
+            "Log Strategies",
+            "Logging Errors",
+            "Logging Context",
+            "Log Storage",
+            "Log Security",
+            "Metrics",
+            "Alerting",
+            "Profiling",
+            "Tracing"
+          ]
+        },
+        {
+          "slug": "learn-ci-cd-github-docker-golang",
+          "kind": "Course",
+          "name": "Learn CI/CD with GitHub Actions, Docker and Go",
+          "chapters": [
+            "Continuous Integration",
+            "Tests",
+            "Formatting",
+            "Linting",
+            "Security",
+            "Build",
+            "Deploy",
+            "Database"
+          ]
+        },
+        {
+          "slug": "learn-aws",
+          "kind": "Course",
+          "name": "Learn AWS",
+          "chapters": [
+            "Cloud Computing",
+            "Networking - VPCs",
+            "EC2 - Elastic Compute Cloud",
+            "RDS - Relational Database Service",
+            "IAM - Identity and Access Management",
+            "Monitoring - CloudWatch",
+            "DNS – Route 53",
+            "S3 - Simple Storage Service",
+            "CDN – CloudFront",
+            "ECS - Elastic Container Service",
+            "Serverless Functions – Lambda"
+          ]
+        },
+        {
+          "slug": "learn-kubernetes",
+          "kind": "Course",
+          "name": "Learn Kubernetes",
+          "chapters": [
+            "Pods",
+            "Pod Management",
+            "ConfigMaps",
+            "Services",
+            "Namespaces",
+            "Resources",
+            "Scaling",
+            "Health Checks",
+            "Local Cluster",
+            "Gateway",
+            "Jobs",
+            "Storage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "languages",
+      "name": "Other languages",
+      "courses": [
+        {
+          "slug": "learn-javascript",
+          "kind": "Course",
+          "name": "Learn JavaScript",
+          "chapters": [
+            "Variables",
+            "Comparisons",
+            "Functions",
+            "Objects",
+            "Classes",
+            "Prototypes",
+            "Loops",
+            "Arrays",
+            "Errors",
+            "Sets",
+            "Maps",
+            "Promises",
+            "The Event Loop",
+            "Runtimes",
+            "Modules"
+          ]
+        },
+        {
+          "slug": "learn-typescript",
+          "kind": "Course",
+          "name": "Learn TypeScript",
+          "chapters": [
+            "Types",
+            "Functions",
+            "Unions",
+            "Arrays",
+            "Objects",
+            "Tuples",
+            "Intersections",
+            "Interfaces",
+            "Enums",
+            "Type Narrowing",
+            "Classes",
+            "Utility Types",
+            "Generics",
+            "Conditional Types",
+            "Local Development"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "AI and data",
+      "courses": [
+        {
+          "slug": "learn-retrieval-augmented-generation",
+          "kind": "Course",
+          "name": "Learn Retrieval Augmented Generation",
+          "chapters": [
+            "Preprocessing",
+            "TF-IDF",
+            "Keyword Search",
+            "Semantic Search",
+            "Chunking",
+            "Hybrid Search",
+            "LLMs",
+            "Reranking",
+            "Evaluation",
+            "Augmented Generation",
+            "Agentic",
+            "Multimodal"
+          ]
+        },
+        {
+          "slug": "learn-pandas",
+          "kind": "Course",
+          "name": "Learn Pandas",
+          "chapters": [
+            "Data Manipulation",
+            "Data Formats",
+            "Pandas",
+            "Filtering and Sorting",
+            "Data Cleaning",
+            "Merging",
+            "Aggregation and Modeling",
+            "Events and Cohorts",
+            "Polars"
+          ]
+        },
+        {
+          "slug": "learn-power-bi",
+          "kind": "Course",
+          "name": "Learn Power BI",
+          "chapters": [
+            "Data Sources",
+            "Basic Charts",
+            "Color",
+            "Data Preparation",
+            "Data Modeling",
+            "DAX",
+            "More Charts",
+            "Dashboards",
+            "Collaboration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "name": "Small extras",
+      "courses": [
+        {
+          "slug": "build-maze-solver-python",
+          "kind": "Guided Project",
+          "name": "Build a Maze Solver in Python",
+          "chapters": [
+            "Tkinter",
+            "Cells",
+            "Maze",
+            "Solve"
+          ]
+        },
+        {
+          "slug": "build-web-scraper-python",
+          "kind": "Guided Project",
+          "name": "Build a Web Scraper in Python",
+          "chapters": [
+            "Setup",
+            "Crawling",
+            "Concurrency",
+            "Reporting"
+          ]
+        },
+        {
+          "slug": "build-web-scraper-golang",
+          "kind": "Guided Project",
+          "name": "Build a Web Scraper in Go",
+          "chapters": [
+            "Setup",
+            "Crawling",
+            "Concurrency",
+            "Reporting"
+          ]
+        },
+        {
+          "slug": "learn-http-clients-python",
+          "kind": "Course",
+          "name": "Learn HTTP Clients in Python",
+          "chapters": [
+            "Why HTTP?",
+            "DNS",
+            "URIs",
+            "Async",
+            "Headers",
+            "JSON",
+            "Methods",
+            "Paths",
+            "HTTPS"
+          ]
+        },
+        {
+          "slug": "build-personal-project-2",
+          "kind": "Portfolio Project",
+          "name": "Second Personal Project",
+          "chapters": []
+        }
+      ]
+    }
+  ]
+}

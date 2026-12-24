@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { countText, doneIn, nextItem, nextLine, setTick, STAGES, stepsOf, summaryLine, talk } from '../model'
+import { countText, doneIn, nextItem, nextLine, pathDone, setTick, STAGES, stepsOf, summaryLine, talk } from '../model'
 import { bootdevPath as path, bootdevSummary, parseState, readFile, serializeState, ticksFileOf } from '../state'
 
 const { steps } = path
-const all = new Set(Object.keys(path.byId))
+const all = new Set(steps.flatMap((s) => s.items.map((i) => i.id)))
+const others = path.more.flatMap((g) => g.steps)
+const extras = others.flatMap((s) => s.items.map((i) => i.id))
 const idsOf = (number: number) => steps[number - 1].items.map((i) => i.id)
 const ticked = (...ids: string[]) => new Set(ids)
 
@@ -30,6 +32,38 @@ describe('the real path', () => {
 
   it('names ids in words, so a chapter added later moves no ticks', () => {
     for (const id of all) expect(id).toMatch(/^[a-z0-9-]+\/[a-z0-9-]+$/)
+  })
+})
+
+describe('the courses beside the path', () => {
+  it('are 20, C first, and none of them is on the path', () => {
+    expect(others).toHaveLength(20)
+    expect(others[0].name).toBe('Learn C')
+    expect(others[0].items).toHaveLength(14)
+    expect(new Set([...steps, ...others].map((s) => s.url)).size).toBe(44)
+    for (const s of others) expect(s.url).toMatch(/^https:\/\/www\.boot\.dev\/courses\/[a-z0-9-]+$/)
+  })
+
+  it('have ids of their own, each known to the page', () => {
+    expect(new Set([...all, ...extras]).size).toBe(all.size + extras.length)
+    expect(Object.keys(path.byId)).toHaveLength(all.size + extras.length)
+    for (const id of extras) expect(id).toMatch(/^[a-z0-9-]+\/[a-z0-9-]+$/)
+  })
+
+  it('leave the path alone: what is next, the count and the talk stay', () => {
+    const some = idsOf(1)
+    const both = ticked(...some, ...extras)
+    expect(nextItem(path, both)).toEqual(nextItem(path, ticked(...some)))
+    expect(pathDone(path, both)).toBe(15)
+    expect(talk(path, ticked(...extras))).toEqual(talk(path, ticked()))
+    expect(bootdevSummary({ watched: both })).toEqual(bootdevSummary({ watched: ticked(...some) }))
+    expect(bootdevSummary({ watched: ticked(...all, ...extras) })).toEqual({ next: null, done: 195, total: 195 })
+  })
+
+  it('are kept with your ticks, in the browser and in a file', () => {
+    const state = { watched: ticked(idsOf(1)[0], extras[0]) }
+    expect(parseState(serializeState(state))).toEqual(state)
+    expect(readFile('x.json', ticksFileOf(state).text)).toMatchObject({ ok: true, count: 2, state })
   })
 })
 

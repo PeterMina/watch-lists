@@ -37,6 +37,13 @@ describe('Boot.dev Log on two devices', () => {
     const m = sync(BOOT, { watched: [a] }, { watched: [a, b] }, { watched: [c] }) as { watched: string[] }
     expect([...m.watched].sort()).toEqual([b, c].sort())
   })
+
+  it('keeps the ticks of the courses beside the path', () => {
+    const [on] = chapters
+    const beside = 'learn-c/pointers'
+    const m = sync(BOOT, { watched: [on] }, { watched: [on, beside] }, { watched: [on] }) as { watched: string[] }
+    expect([...m.watched].sort()).toEqual([on, beside].sort())
+  })
 })
 
 describe('النهاردة on two devices', () => {
