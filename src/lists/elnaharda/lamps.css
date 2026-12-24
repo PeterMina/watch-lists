@@ -1,5 +1,6 @@
 /* Oil lamps in front of the screen, and light that shines through the wood on the days watched. */
 .elnaharda-page {
+  overflow-x: clip; /* the light of the last lamp is wider than the page */
   background:
     radial-gradient(980px 620px at 50% 300px, #8a4a1c70, #0000 72%),
     radial-gradient(1500px 900px at 50% 520px, #5b2c1240, #0000 80%), var(--ebony);

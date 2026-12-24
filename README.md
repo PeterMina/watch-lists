@@ -1,48 +1,48 @@
 # Watch Lists
 
-What I'm watching and learning, in one place. Each list keeps my place: tick what I've done, and it shows what's next.
+What I'm watching and learning, in one place. Each list keeps my place: tick what I've done, and it shows what's next. On every page, my ticks draw the picture: an island turns green, a gem fills with colour, a lamp is lit.
 
 **Live site: https://petermina.github.io/watch-lists/**
 
-![The home page: a card for each list, showing what's next and how far I am](docs/screenshots/home.jpg)
+![The home page: nine tall slices, one for each list, and the open one says what's next; under them a card for each list](docs/screenshots/home.jpg)
 
 ## The lists
 
 Watching:
 
-- **One Pace Log**: every part of One Pace (a fan edit of the One Piece anime that cuts the filler and the slow bits), in order. It has 576 items, about 267 hours. The movies, TV specials and filler arcs are there too, as optional cards you can turn on.
-- **Conan Pace**: the Black Organization story of Detective Conan, in order, without the filler. It has 348 episodes in 170 cases, plus 156 movies, OVAs, specials and spin-offs, each placed where it came out. Tags choose what shows: main story, Kaitou Kid, Heiji and Kazuha, fan favorites and more.
-- **Marvel Pace**: every Marvel Studios movie and live-action show, in release order or in Marvel's own story order. It has 134 titles. Switches add the animated shows, the short films and specials, the Marvel TV and Netflix shows, the Fox X-Men movies and Sony's Spider-Man movies. Titles that aren't out yet show with their date, without a tick box.
+- **One Pace Log**: every part of One Pace (a fan edit of the One Piece anime that cuts the filler and the slow bits), in order. It has 576 items, about 267 hours. The movies, TV specials and filler arcs are there too, as optional cards you can turn on. A sea chart has an island for every arc: green when I've been there, with my ship waiting at the next one. Islands I haven't reached show only their number.
+- **Conan Pace**: the Black Organization story of Detective Conan, in order, without the filler. It has 348 episodes in 170 cases, plus 156 movies, OVAs, specials and spin-offs, each placed where it came out. Tags choose what shows: main story, Kaitou Kid, Heiji and Kazuha, fan favorites and more. The 13 arcs hang on a detective's board, joined by red string as far as I've got, and a finished arc gets a "Solved" stamp.
+- **Marvel Pace**: every Marvel Studios movie and live-action show, in release order or in Marvel's own story order. It has 134 titles. Switches add the animated shows, the short films and specials, the Marvel TV and Netflix shows, the Fox X-Men movies and Sony's Spider-Man movies. Titles that aren't out yet show with their date, without a tick box. Each phase is a gem that fills with colour as I watch it.
 
 Learning:
 
-- **English Log**: RealLife English's lessons, grouped by the movie or series they use. It has 444 lessons from 217 movies and series, so I can pick one, like Kung Fu Panda, and watch all its lessons. It looks like a cinema: a lit sign says what's next, and every movie, series and lesson has its own cover from YouTube. Each lesson links to RealLife's own video on YouTube, and to their app when they give a link.
-- **Boot.dev Log**: Boot.dev's Backend path with Python and Go, in order: 16 courses and 8 projects, 195 chapters and projects to tick. It's built like Boot.dev's own pages, with a different stone wall for each part: an owl in a red hood says which chapter is next, a gem on the bronze beam fills as I go, a finished course gets a gold card, and every course and project has its own emblem.
-- **Brilliant Log**: Brilliant's 13 learning paths, 68 courses. It's built like Brilliant's own pages: a row of tilted cards, a small cube that says what's next in a chat, and the path I'm on as a winding way of round pads, where the cube stands on the next course. Every path has its own picture and its subject's colour. At night the course parts go dark, as they do on Brilliant.
-- **Deepstash Log**: a bookshelf. 31 books that Deepstash has ideas from stand on it, and I can add my own. A book I start lies open at the top, and a finished one goes to its own shelf.
-- **My Courses**: two paid courses I want to finish, STAGE Academy by Vinh Giang and Ahmed Abo Zaid's content creation masterclass (in Arabic). They're two rooms, side by side. One is a stage: a circle of people, a microphone in the light, and a lamp that turns on for each part I finish. The other is a studio: a camera, a red chair, and a piece of the bar for each chapter. I tick a lesson when it's done and say when I tried it, and my first 100 videos go on a strip of film, ten at a time, each with its day. The lessons are private: visitors see only the two courses.
+- **English Log**: RealLife English's lessons, grouped by the movie or series they use. It has 444 lessons from 217 movies and series, so I can pick one, like Kung Fu Panda, and watch all its lessons. It looks like a cinema: a lit sign says what's next, its picture throws its colours on the walls and the seats, and every movie, series and lesson has its own cover from YouTube. Each lesson links to RealLife's own video on YouTube, and to their app when they give a link.
+- **Boot.dev Log**: Boot.dev's Backend path with Python and Go, in order: 16 courses and 8 projects, 195 chapters and projects to tick. It's built like Boot.dev's own pages, with a different stone wall for each part. A gate with torches has a stone for each of the 24 steps, and a finished one turns gold. An owl in a red hood says which chapter is next, a gem on the bronze beam fills as I go, a finished course gets a gold card, and every course and project has its own emblem.
+- **Brilliant Log**: Brilliant's 13 learning paths, 68 courses. It's built like Brilliant's own pages: a row of tilted cards, a small cube that says what's next in a chat, and the path I'm on as a winding way of round pads, where the cube stands on the next course. A city shows it all at once: a tower for each path, a block for each course, solid when it's done. Every path has its own picture and its subject's colour. At night the course parts go dark, as they do on Brilliant.
+- **Deepstash Log**: a bookshelf. 31 books that Deepstash has ideas from stand on it, and I can add my own. A book I start lies open on the desk, and a finished one goes to its own shelf, and on the pile where a cat sleeps.
+- **My Courses**: two paid courses I want to finish, STAGE Academy by Vinh Giang and Ahmed Abo Zaid's content creation masterclass (in Arabic). They're two rooms, side by side. One is a stage: a circle of people, a microphone in the light, a lamp that turns on for each part I finish, and a light held up in the crowd for each lesson. The other is a studio: a camera, a red chair, a wall of screens that come on one lesson at a time, and a piece of the bar for each chapter. I tick a lesson when it's done and say when I tried it, and my first 100 videos go on a strip of film, ten at a time, each with its day. The lessons are private: visitors see only the two courses.
 
 Faith:
 
-- **النهاردة** (in Arabic): an episode for every day of the Coptic year, from the programme of the same name with Father Angelos Girgis. It looks like the wooden screen of a Coptic church. The door in the middle opens on today's episode and the saints of the day, and moves on at midnight (but stays on an episode I opened, so a late tick lands on the right day). Each month is a panel in the wood, and every day I watch puts one ivory cross in it. Days that move with Easter have their own list, with this year's dates.
+- **النهاردة** (in Arabic): an episode for every day of the Coptic year, from the programme of the same name with Father Angelos Girgis. It looks like the wooden screen of a Coptic church. The door in the middle opens on today's episode and the saints of the day, and moves on at midnight (but stays on an episode I opened, so a late tick lands on the right day). Each month is a panel in the wood, and every day I watch puts one ivory cross in it, with light shining through the wood. An oil lamp for each month is lit when I start it, and bright when I've seen all of it. Days that move with Easter have their own list, with this year's dates.
 
-![Boot.dev Log: a stone wall with a gold button, a gem on a bronze beam, and the owl saying which chapter is next](docs/screenshots/bootdev-log.jpg)
+![Boot.dev Log: a stone gate between two torches, three of its 24 stones gold, and the owl saying which chapter is next](docs/screenshots/bootdev-log.jpg)
 
-![Brilliant Log: a slab headline, a row of tilted cards for the learning paths, and the next course](docs/screenshots/brilliant-log.jpg)
+![Brilliant Log: a city of block towers, one for each learning path, with the cube on the next block, and a row of tilted cards](docs/screenshots/brilliant-log.jpg)
 
 ![Brilliant Log: the Python path as a winding way of round pads, with the cube on the next course](docs/screenshots/brilliant-log-path.jpg)
 
-![Deepstash Log: the book I'm reading, and a shelf of books to read](docs/screenshots/deepstash-log.jpg)
+![Deepstash Log: the book I'm reading open on the desk, a cat asleep on the finished ones, and a shelf of books to read](docs/screenshots/deepstash-log.jpg)
 
-![My Courses with made-up lessons: a stage with lamps and a microphone, a studio with a camera and a red chair, and a strip of film for my first 100 videos](docs/screenshots/my-courses.jpg)
+![My Courses with made-up lessons: a stage with lamps, a microphone and lights in the crowd, a studio with a camera, a red chair and a wall of screens, and a strip of film for my first 100 videos](docs/screenshots/my-courses.jpg)
 
-![النهاردة: a carved wooden screen with a panel for each Coptic month, and today's saints on the red curtain in the door](docs/screenshots/elnaharda.jpg)
+![النهاردة: oil lamps over a carved wooden screen, light shining through the days I watched, and today's saints on the red curtain in the door](docs/screenshots/elnaharda.jpg)
 
-![One Pace Log: a sailing ship at sunset, the next part, and a compass whose needle follows your progress](docs/screenshots/one-pace-log.jpg)
+![One Pace Log: a sailing ship at sunset, the next part, a compass whose needle follows your progress, and a sea chart with a ship at the next island](docs/screenshots/one-pace-log.jpg)
 
-![Conan Pace: Tokyo Tower at night, progress in a capsule, and the tag buttons](docs/screenshots/conan-pace.jpg)
+![Conan Pace: Tokyo Tower at night over a detective's board, with a photo for each arc joined by red string](docs/screenshots/conan-pace.jpg)
 
-![Marvel Pace: New York cut into comic panels, progress, Next up, and a dot for every title](docs/screenshots/marvel-pace.jpg)
+![Marvel Pace: New York cut into comic panels, progress, Next up, and a gem for each phase that fills with colour](docs/screenshots/marvel-pace.jpg)
 
 ## What it does
 
@@ -61,7 +61,8 @@ Faith:
 - **Private lessons** (My Courses). The lessons of a paid course aren't mine to publish, so they aren't in this code. I load them once from a file on my computer, and they're kept in my browser and my account. The page shows them only when I'm signed in.
 - **The right day** (النهاردة). The Coptic date comes from the day on your own clock, leap years too, and Easter from the old church rule. On Easter, New Year's Day and the other days that move, the door offers that episode as well.
 - **Links to one part.** `/one-pace-log#skypiea-05` opens that arc and scrolls to the part, `/conan-pace#arc-5` jumps to an arc, and `/marvel-pace#phase-3` jumps to a phase.
-- Works on a phone.
+- Works on a phone. The menu is one line that you swipe, and it opens at the list you're on.
+- **Calm when you ask for it.** If your device asks for less motion, the flames, the lamps, the cat's tail and the rest stand still.
 
 <p>
   <img src="docs/screenshots/one-pace-log-arcs.jpg" alt="An opened arc card with ticked parts and the next part marked" width="62%">
@@ -85,7 +86,7 @@ Faith:
 
 ### Tests
 
-Vitest and Testing Library, 677 tests, plus 11 for the security rules:
+Vitest and Testing Library, 701 tests, plus 11 for the security rules:
 
 - One Pace Log and Conan Pace started as single HTML files. Each one's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.
@@ -93,6 +94,7 @@ Vitest and Testing Library, 677 tests, plus 11 for the security rules:
 - The three newer learning lists check their real data (24 stops and 195 ticks, 13 paths and 68 courses, 31 books), Next up, and what is stored, also when it's broken. Their sync tests change one list on two devices and check that both end up the same.
 - My Courses is tested with made-up lessons. Its tests check that no lesson, link or number reaches the page unless it's me (signed out, still signing in, someone else's account, signed out in another tab), that two devices end up the same, and that new lessons never take ticks away.
 - النهاردة's tests check the Coptic date of every day for 30 years against the calendar built into the browser, Easter in six years, and the real list: 365 days and 14 days that move, each with its own video.
+- The drawings have tests of their own: a tick must light the right stone, stamp the right arc and move the ship, and no island ahead may show its name.
 - Page tests draw each whole list and click through it: ticking, searching, a movie changing shelves without the page moving under your finger, the switches and tags, story order, "I've watched up to", clearing, and saving and loading a ticks file (including one in the old page's format).
 - Sync's tests use a pretend account that works like the server: the first sign-in on an empty device, a new account, both sides different, a connection that fails (nothing may change), changes from another device, another device writing at the same moment, an old copy arriving late, a tab closing before the account answers, two tabs, going offline and back, a refused save, signing out, what a Clear does to the account (asked on every list's page), and only a new account that isn't mine ever being deleted. The merge has its own tests for every list's ticks and settings.
 - The security rules tests run in Firebase's emulator on GitHub (it needs Java): `npx firebase-tools emulators:exec --only firestore --project demo-watch-lists "npx vitest run --config vitest.rules.config.ts"`.

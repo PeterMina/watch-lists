@@ -6,6 +6,7 @@
 .home-page .worlds {
   --cut: -5deg;
   --h: 620px;
+  --room: calc(34vw - 96px); /* for the words in the open slice */
 
   display: flex;
   gap: 7px;
@@ -23,6 +24,8 @@
     text-decoration: none;
   }
   .world:first-child {
+    --room: calc(34vw - 158px); /* it starts off the page */
+
     flex-grow: 4.2;
   }
   &:is(:hover, :focus-within) .world {
@@ -74,13 +77,17 @@
     z-index: 2;
     left: 44px;
     bottom: 26px;
-    width: 360px;
+    width: min(360px, var(--room));
     transform: skewX(calc(var(--cut) * -1));
     opacity: 0;
     transition: opacity 0.15s;
   }
   .peek b {
-    display: block;
+    /* two lines at most, or a long title climbs over the name; the card below has all of it */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
     font-size: 19px;
     line-height: 1.3;
     text-align: left;
@@ -88,6 +95,7 @@
   }
   .peek small {
     font-size: 15px;
+    white-space: nowrap;
     opacity: 0.86;
   }
   .line {
@@ -107,7 +115,7 @@
       bottom: 112px;
       writing-mode: horizontal-tb;
       transform: skewX(calc(var(--cut) * -1));
-      font-size: 56px;
+      font-size: min(56px, var(--room) / var(--wide));
     }
     .peek {
       opacity: 1;
@@ -127,7 +135,7 @@
     }
   }
 
-  @media (min-width: 761px) {
+  @media (min-width: 901px) {
     .world:first-child :is(.peek, .name) {
       margin-left: 62px;
     }
@@ -140,12 +148,25 @@
     }
   }
 
-  /* ---------- the nine ---------- */
+  /* narrow slices: the first and the last name keep off the edge of the page */
+  @media (min-width: 901px) and (max-width: 1280px) {
+    &:is(:hover, :focus-within) .world:first-child:not(:hover, :focus-visible) .name {
+      margin-left: 20px;
+      font-size: 32px;
+    }
+    .world:last-child:not(:hover, :focus-visible) .name {
+      margin-left: -20px;
+      font-size: 27px;
+    }
+  }
+
+  /* ---------- the nine ---------- (--wide: how long the name is, counted in its own font size) */
   .photo {
     inset: 0;
     background-size: cover;
   }
   .w-conan-pace {
+    --wide: 6.1;
     --dusk: #0b1430e6;
     --lit: #c1272d;
 
@@ -159,6 +180,7 @@
     font-weight: 800;
   }
   .w-one-pace-log {
+    --wide: 7.4;
     --dusk: #0e1a2ce0;
     --lit: #ffcf52;
 
@@ -171,6 +193,7 @@
     font-family: 'Alfa Slab One', serif;
   }
   .w-marvel-pace {
+    --wide: 8.7;
     --dusk: #14000ad0;
     --lit: #ffe500;
 
@@ -214,12 +237,8 @@
     font-weight: 900;
     font-variation-settings: 'wdth' 116;
   }
-  @media (min-width: 761px) {
-    .w-marvel-pace:is(:hover, :focus-visible) .name {
-      font-size: 46px;
-    }
-  }
   .w-english-log {
+    --wide: 4.8;
     --dusk: #0b0408d0;
     --lit: #ffc24b;
 
@@ -264,6 +283,7 @@
     text-transform: uppercase;
   }
   .w-bootdev-log {
+    --wide: 5.7;
     --dusk: #0c0e16e0;
     --lit: #efbd43;
 
@@ -292,6 +312,7 @@
     font-weight: 800;
   }
   .w-brilliant-log {
+    --wide: 5.8;
     --dusk: #f5f3f100;
     --lit: #12873a;
 
@@ -364,6 +385,7 @@
     font-weight: 500;
   }
   .w-deepstash-log {
+    --wide: 7.4;
     --dusk: #f6b7c600;
     --lit: #1c5140;
 
@@ -397,6 +419,7 @@
     font-family: 'Young Serif', serif;
   }
   .w-my-courses {
+    --wide: 5.6;
     --dusk: #050505d9;
     --lit: #dcb956;
 
@@ -425,6 +448,7 @@
     font-weight: 900;
   }
   .w-elnaharda {
+    --wide: 2.4;
     --dusk: #2b030ad0;
     --lit: #ffd27a;
 
@@ -505,10 +529,11 @@
     clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .home-page .worlds {
     --cut: 0deg;
     --h: 440px;
+    --slice: min(76vw, 340px);
 
     gap: 10px;
     margin: 0 0 40px;
@@ -522,7 +547,9 @@
     .world:first-child,
     &:is(:hover, :focus-within) .world,
     &:is(:hover, :focus-within) .world:is(:hover, :focus-visible) {
-      flex: 0 0 76vw;
+      --room: calc(var(--slice) - 44px);
+
+      flex: 0 0 var(--slice);
       border-radius: 16px;
       scroll-snap-align: start;
     }
@@ -535,7 +562,7 @@
       bottom: 92px;
       writing-mode: horizontal-tb;
       transform: none;
-      font-size: 42px;
+      font-size: min(42px, var(--room) / var(--wide));
     }
     .world .peek,
     .world:first-child .peek,
@@ -544,11 +571,14 @@
       margin: 0;
       left: 22px;
       bottom: 22px;
-      width: calc(76vw - 44px);
+      width: var(--room);
       opacity: 1;
     }
     .peek b {
       font-size: 16px;
+    }
+    .peek small {
+      font-size: min(15px, 3.8vw);
     }
     .art {
       top: -20px;

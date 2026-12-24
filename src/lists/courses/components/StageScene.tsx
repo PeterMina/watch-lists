@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 /** Right half of each person, 100 high with the feet at 0. The left half is its mirror. */
 const BODIES = [
   'M-.4-85h4.4l1 3q11 1 13 9l3 30q0 4-3 4l-3-1-3-20v14l-1 10 1 34q0 2-2 2h-7l-3.4-40z',
@@ -35,28 +37,29 @@ function Person({ x, y, tall, body, side }: { x: number; y: number; tall: number
 
 /** The circle of people around the light, and the microphone that waits in it. */
 export function StageScene() {
+  const id = useId() // the home page draws it twice
   return (
     <svg className="scene" viewBox="0 0 720 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
-        <linearGradient id="floor" x2="0" y2="1">
+        <linearGradient id={`${id}floor`} x2="0" y2="1">
           <stop stopColor="#1d1b18" stopOpacity="0" />
           <stop offset=".25" stopColor="#1d1b18" />
           <stop offset="1" stopColor="#100f0e" />
         </linearGradient>
-        <radialGradient id="pool">
+        <radialGradient id={`${id}pool`}>
           <stop stopColor="#fff3cf" stopOpacity=".95" />
           <stop offset=".45" stopColor="#e9c667" stopOpacity=".55" />
           <stop offset="1" stopColor="#dcb956" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect y="120" width="720" height="110" fill="url(#floor)" />
+      <rect y="120" width="720" height="110" fill={`url(#${id}floor)`} />
       <path
         d={Array.from({ length: 25 }, (_, i) => `M${360 + (i - 12) * 40} 138L${360 + (i - 12) * 96} 230`).join('')}
         stroke="#000"
         strokeOpacity=".5"
         strokeWidth="1.5"
       />
-      <ellipse className="pool" cx="360" cy="176" rx="170" ry="30" fill="url(#pool)" />
+      <ellipse className="pool" cx="360" cy="176" rx="170" ry="30" fill={`url(#${id}pool)`} />
       {HALF.map(([dx, y, tall, body]) => (
         <g key={dx}>
           <Person x={360 - dx} y={y} tall={tall} body={body} side={1} />
