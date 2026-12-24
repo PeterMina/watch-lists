@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import ConanPace from '../../lists/conan/ConanPace'
 import { arcRows, conanList } from '../../lists/conan/model'
 import MarvelPace from '../../lists/marvel/MarvelPace'
+import { writeStored } from '../storage'
 
 const show = (page: 'conan' | 'marvel') =>
   render(<MemoryRouter>{page === 'conan' ? <ConanPace /> : <MarvelPace />}</MemoryRouter>).container
@@ -137,6 +138,55 @@ it('a wrong tick taken back far down never opens an earlier chapter: the page wo
   await press(wrong)
   expect(document.querySelector('.arc.current')!.id).toBe('arc-1')
   expect(openOnes()).toEqual(['arc-5'])
+})
+
+describe('when it is not my own tick in the list that moves me on, only the chapter I am in is open', () => {
+  const next = { watched: Object.fromEntries(firstArc.map((k) => [k, true])) }
+
+  it('ticks from my other device arrive', () => {
+    conanTicks(firstArc.slice(0, 3))
+    show('conan')
+    expect(openOnes()).toEqual(['arc-1'])
+    act(() => writeStored('conan-pace-v1', next, 'cloud'))
+    expect(openOnes()).toEqual(['arc-2'])
+  })
+
+  it('they also take me back, when I took a tick away there', () => {
+    conanTicks(firstArc)
+    show('conan')
+    expect(openOnes()).toEqual(['arc-2'])
+    act(() => writeStored('conan-pace-v1', { watched: { [firstArc[0]]: true } }, 'cloud'))
+    expect(openOnes()).toEqual(['arc-1'])
+  })
+
+  it('a chapter I opened by hand stays open', async () => {
+    show('conan')
+    await press(title('arc-7'))
+    act(() => writeStored('conan-pace-v1', next, 'cloud'))
+    expect(openOnes()).toEqual(['arc-2', 'arc-7'])
+  })
+
+  it('a loaded ticks file, also after I ticked something', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    show('marvel')
+    await press(part('phase-1').querySelector('button[aria-pressed="false"]')!)
+    const text = JSON.stringify({ page: 'Marvel Pace', watched: ['thor-ragnarok'] })
+    await press(screen.getByRole('button', { name: /load/i }))
+    fireEvent.change(screen.getByTestId('load-file'), { target: { files: [new File([text], 'ticks.json')] } })
+    await screen.findByText(/^Loaded 1 tick/)
+    expect(document.querySelector('.section.current')!.id).toBe('phase-3')
+    expect(openOnes()).toEqual(['phase-3'])
+  })
+
+  it('there and back between the two orders of Marvel', async () => {
+    show('marvel')
+    await press(part('phase-1').querySelector('button[aria-pressed="false"]')!)
+    await press(screen.getByRole('button', { name: 'Story order' }))
+    const here = document.querySelector('.section.current')!.id
+    expect(openOnes()).toEqual([here])
+    await press(screen.getByRole('button', { name: 'Release order' }))
+    expect(openOnes()).toEqual(['phase-1'])
+  })
 })
 
 it('with the first arc done, the page starts with the second one open', () => {

@@ -12,12 +12,24 @@ export function useFolds(ids: readonly string[], current: string | null) {
     return new Set(first ? [first] : [])
   })
 
-  // The next chapter opens when one is finished. What is above me never changes by itself, because the page
-  // would jump under my finger: the finished chapter stays open, and an earlier one stays closed.
+  /** My last tap was inside a chapter, so I'm in the middle of the list */
+  const [inList, setInList] = useState(false)
+
+  // The chapter I'm in changed.
   const [was, setWas] = useState(current)
   if (current !== was) {
     setWas(current)
-    if (current && ids.indexOf(current) > ids.indexOf(was ?? '')) setOpen(new Set([...open, current]))
+    const next = new Set(open)
+    if (inList) {
+      // By my own tick: what is above me never changes, because the page would jump under my finger. The
+      // finished chapter stays open and the next one opens; an earlier one stays closed.
+      if (current && ids.indexOf(current) > ids.indexOf(was ?? '')) next.add(current)
+    } else {
+      // By ticks from my account or a file, a switch or a tag: the new one opens instead of the old one.
+      if (was) next.delete(was)
+      if (current) next.add(current)
+    }
+    setOpen(next)
   }
 
   const onOpen = useCallback((id: string, isOpen: boolean) => {
@@ -30,11 +42,13 @@ export function useFolds(ids: readonly string[], current: string | null) {
     })
   }, [])
 
-  /** For the whole page: a link to a chapter opens it first, then the browser goes there. */
-  const onLink = (e: MouseEvent) => {
-    const id = (e.target as Element).closest('a')?.getAttribute('href')?.replace(/^#/, '')
+  /** For the whole page. A link to a chapter opens it first, then the browser goes there. */
+  const onClick = (e: MouseEvent) => {
+    const el = e.target as Element
+    setInList(el.closest('.fold-body') !== null)
+    const id = el.closest('a')?.getAttribute('href')?.replace(/^#/, '')
     if (id && ids.includes(id)) flushSync(() => onOpen(id, true))
   }
 
-  return { open, onOpen, onLink }
+  return { open, onOpen, onClick }
 }

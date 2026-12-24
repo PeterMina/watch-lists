@@ -80,7 +80,7 @@ export default function MarvelPace() {
     }))
 
   return (
-    <div className="marvel-page" onClick={folds.onLink}>
+    <div className="marvel-page" onClick={folds.onClick}>
       <div className="wrap">
         <ListsNav current="marvel-pace" />
         <header className="hero">

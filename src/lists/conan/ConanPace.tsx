@@ -56,7 +56,7 @@ export default function ConanPace() {
   const ticks = (keys: string[]) => keys.map((k) => (state.watched.has(k) ? '1' : '0')).join('')
 
   return (
-    <div className="conan-page" onClick={folds.onLink}>
+    <div className="conan-page" onClick={folds.onClick}>
       <div className="art" aria-hidden="true">
         <img src={tokyoTower} alt="" fetchPriority="high" />
       </div>
