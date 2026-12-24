@@ -203,6 +203,14 @@ describe('a tick by mistake', () => {
 })
 
 describe('starting a list again', () => {
+  it('an old tick taken off yesterday and ticked again today counts today, on a page left open too', () => {
+    writeStored('marvel-pace-v1', marvel('iron-man', 'thor'), 'cloud')
+    writeStored('marvel-pace-v1', marvel('thor'))
+    vi.setSystemTime(new Date('2026-12-25T09:00:00'))
+    writeStored('marvel-pace-v1', marvel('thor', 'iron-man'))
+    expect(days()).toEqual(['2026-12-25 marvel'])
+  })
+
   it('cleared, and the same things ticked once more: that counts', () => {
     writeStored('elnaharda-v1', { watched: ['4-14', '4-15'] }, 'cloud') // last year
     writeStored('elnaharda-v1', { watched: [] })
