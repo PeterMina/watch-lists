@@ -632,6 +632,92 @@
   .courses .film .bar i {
     background: #e33b30;
   }
+
+  /* the wooden screen, with today in its door */
+  .naharda {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 40px;
+    padding-bottom: 0;
+    overflow: hidden;
+    background: #241109;
+    color: #f6ebd3;
+  }
+  .naharda .words {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 22px;
+  }
+  .naharda h3 {
+    font:
+      700 52px/1.1 Amiri,
+      serif;
+  }
+  .naharda .what {
+    color: #dcc4a4;
+  }
+  .naharda .next span {
+    display: block;
+    text-align: left;
+    font:
+      400 21px/1.4 Amiri,
+      serif;
+  }
+  .naharda .inlay {
+    max-width: 470px;
+  }
+  .naharda .open {
+    margin-top: 6px;
+    background: #f6ebd3;
+    color: #2b160c;
+  }
+  .naharda .open bdi,
+  .naharda .arch small {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+  }
+  .naharda .arch {
+    align-self: end;
+    width: 300px;
+    padding: 9px 9px 0;
+    border: 1px solid #7a4a2c;
+    border-bottom: 0;
+    border-radius: 150px 150px 0 0 / 130px 130px 0 0;
+    background: #3b2013;
+    text-align: center;
+  }
+  .naharda .arch div {
+    height: 270px;
+    padding: 44px 10px 0;
+    border-radius: 140px 140px 0 0 / 121px 121px 0 0;
+    outline: 2px solid #f6ebd3;
+    outline-offset: 3px;
+    background: repeating-linear-gradient(90deg, #7e1220 0 12px, #650c18 28px, #7e1220 46px);
+  }
+  .naharda .cross {
+    width: 40px;
+    fill: #e9b03c;
+  }
+  .naharda .arch p {
+    margin: 0;
+    font:
+      700 58px/1.15 Amiri,
+      serif;
+    white-space: nowrap;
+  }
+  .naharda .arch p.low {
+    padding-bottom: 0.3em;
+  }
+  /* Amiri's figures stand far apart at this size */
+  .naharda .arch p span {
+    margin-inline-end: 0.02em;
+    letter-spacing: -0.26em;
+  }
+  .naharda .arch small {
+    font-size: 15px;
+  }
+
   footer {
     margin-top: 36px;
     font-size: 14px;
@@ -707,6 +793,20 @@
     }
     .courses {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .naharda {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .naharda .next {
+      margin-top: 4px;
+    }
+    .naharda .arch {
+      justify-self: center;
+      width: 260px;
+    }
+    .naharda .arch div {
+      height: 210px;
+      padding-top: 30px;
     }
     .courses .open {
       grid-area: auto;

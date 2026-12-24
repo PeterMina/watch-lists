@@ -9,6 +9,7 @@ import { brilliantSummary, readBrilliantState } from '../lists/brilliant/state'
 import { conanSummary, readConanState } from '../lists/conan/state'
 import { coursesSummary, readCoursesState } from '../lists/courses/state'
 import { deepstashSummary, readDeepstashState } from '../lists/deepstash/state'
+import { readElnahardaState } from '../lists/elnaharda/state'
 import { englishSummary, readEnglishState } from '../lists/english/state'
 import { marvelSummary, readMarvelState } from '../lists/marvel/state'
 import { onePaceSummary, readOnePaceState, type ListSummary } from '../lists/one-pace/state'
@@ -18,6 +19,7 @@ import { AccountBar } from '../sync/AccountBar'
 import { useSync } from '../sync/context'
 import { SignInLink } from '../sync/SignInLink'
 import { CoursesCard } from './CoursesCard'
+import { ElnahardaCard } from './ElnahardaCard'
 import './home.css'
 
 /** Reads every list's progress again when another tab, or the account, changes it. */
@@ -31,6 +33,7 @@ function useSummaries() {
     brilliant: brilliantSummary(readBrilliantState()),
     deepstash: deepstashSummary(readDeepstashState()),
     courses: coursesSummary(readCoursesState()),
+    elnaharda: readElnahardaState(),
   })
   const [summaries, setSummaries] = useState(read)
   useEffect(() => {
@@ -96,10 +99,10 @@ const BOOKS: [string, number, number][] = [
   ['#fff6e4', 26, 68],
 ]
 
-/** A card for every list, showing where you are in it: what I watch, and what I learn. */
+/** A card for every list, showing where you are in it: what I watch, what I learn, and my faith. */
 export default function HomePage() {
   usePageSetup("What I'm watching and learning", '#e3e7eb')
-  const { conan, onePace, marvel, english, bootdev, brilliant, deepstash, courses } = useSummaries()
+  const { conan, onePace, marvel, english, bootdev, brilliant, deepstash, courses, elnaharda } = useSummaries()
   const { signedIn, isMe } = useSync()
 
   return (
@@ -212,6 +215,10 @@ export default function HomePage() {
             </article>
 
             <CoursesCard mine={isMe ? courses : []} />
+          </div>
+          <h2 className="group">Faith</h2>
+          <div className="shelf">
+            <ElnahardaCard watched={elnaharda.watched} />
           </div>
         </main>
 

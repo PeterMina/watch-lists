@@ -76,18 +76,26 @@ describe('the home page', () => {
     expect(title.closest('article')).toHaveClass('english')
   })
 
-  it('has my watch lists and my learning lists, each card with its own link', () => {
+  it('has my watch lists, my learning lists and my faith, each card with its own link', () => {
     renderHome()
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("What I'm watching and learning")
     const groups = screen.getAllByRole('heading', { level: 2 })
-    expect(groups.map((h) => h.textContent)).toEqual(['Watching', 'Learning'])
+    expect(groups.map((h) => h.textContent)).toEqual(['Watching', 'Learning', 'Faith'])
     for (const [name, path] of [
       ['Boot.dev Log', '/bootdev-log'],
+      ['النهاردة', '/elnaharda'],
       ['Brilliant Log', '/brilliant-log'],
       ['Deepstash Log', '/deepstash-log'],
       ['My Courses', '/my-courses'],
     ])
       expect(screen.getByRole('link', { name: `Open ${name}` })).toHaveAttribute('href', path)
+  })
+
+  it('puts the days I watched in the wood on the النهاردة card', () => {
+    localStorage.setItem('elnaharda-v1', JSON.stringify({ watched: ['4-1', '4-14', '1-1'] }))
+    renderHome()
+    const card = screen.getByRole('heading', { name: 'النهاردة' }).closest('article')!
+    expect(card.querySelectorAll('.day.in')).toHaveLength(2)
   })
 
   it("shows what's next in the Boot.dev Log", () => {

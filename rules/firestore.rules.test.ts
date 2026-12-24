@@ -49,6 +49,7 @@ describe('the owner', () => {
     await assertSucceeds(setDoc(list(db, OWNER, 'brilliant-log-v1'), good(1, '{"watched":[],"last":""}')))
     await assertSucceeds(setDoc(list(db, OWNER, 'deepstash-log-v1'), good(1, '{"finished":[]}')))
     await assertSucceeds(setDoc(list(db, OWNER, 'my-courses-v1'), good(1, '{"lessons":{}}')))
+    await assertSucceeds(setDoc(list(db, OWNER, 'elnaharda-v1'), good(1, '{"watched":[]}')))
     await assertSucceeds(getDoc(list(db, OWNER)))
     await assertSucceeds(getDocs(lists(db, OWNER)))
   })

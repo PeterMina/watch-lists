@@ -1,0 +1,27 @@
+/* The wood itself, on the page and on the home card */
+.inlay {
+  display: block;
+  width: 100%;
+  background: #241109;
+}
+.inlay .stars {
+  fill: #5a3420;
+}
+.inlay .dot {
+  fill: #a87a4e;
+}
+.inlay .day {
+  fill: #1b0b05;
+  transition: fill 0.4s;
+}
+.inlay .day.in {
+  fill: #f6ebd3;
+}
+.inlay .day.today {
+  fill: #e9b03c;
+}
+.inlay .day.today.in {
+  fill: #f6ebd3;
+  stroke: #e9b03c;
+  stroke-width: 2.5;
+}

@@ -6,6 +6,7 @@ import BootdevLog from '../../lists/bootdev/BootdevLog'
 import BrilliantLog from '../../lists/brilliant/BrilliantLog'
 import ConanPace from '../../lists/conan/ConanPace'
 import DeepstashLog from '../../lists/deepstash/DeepstashLog'
+import Elnaharda from '../../lists/elnaharda/Elnaharda'
 import EnglishLog from '../../lists/english/EnglishLog'
 import MarvelPace from '../../lists/marvel/MarvelPace'
 import OnePaceLog from '../../lists/one-pace/OnePaceLog'
@@ -87,6 +88,16 @@ const pages: [string, Page][] = [
       button: 'Clear my shelf',
       ask: 'Clear your shelf? Every book goes back to To read, and the books you added are removed.',
       ticked: { finished: [], reading: [], last: '', added: ['The Hobbit'] },
+    },
+  ],
+  [
+    'النهاردة',
+    {
+      key: 'elnaharda-v1',
+      page: Elnaharda,
+      button: 'Clear my ticks',
+      ask: ASK,
+      ticked: { watched: ['4-15'] },
     },
   ],
 ]

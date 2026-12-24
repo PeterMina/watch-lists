@@ -5,6 +5,7 @@ import * as brilliant from '../lists/brilliant/state'
 import * as conan from '../lists/conan/state'
 import * as courses from '../lists/courses/state'
 import * as deepstash from '../lists/deepstash/state'
+import * as elnaharda from '../lists/elnaharda/state'
 import * as english from '../lists/english/state'
 import * as marvel from '../lists/marvel/state'
 import * as onePace from '../lists/one-pace/state'
@@ -19,6 +20,7 @@ export const LIST_KEYS = [
   brilliant.STORAGE_KEY,
   deepstash.STORAGE_KEY,
   courses.STORAGE_KEY,
+  elnaharda.STORAGE_KEY,
 ] as const
 export type ListKey = (typeof LIST_KEYS)[number]
 
@@ -41,6 +43,7 @@ type BootdevStored = ReturnType<typeof bootdev.serializeState>
 type BrilliantStored = ReturnType<typeof brilliant.serializeState>
 type DeepstashStored = ReturnType<typeof deepstash.serializeState>
 type CoursesStored = ReturnType<typeof courses.serializeState>
+type ElnahardaStored = ReturnType<typeof elnaharda.serializeState>
 
 /** For the lists that keep their ticks in `watched`: ids in a list, or as Conan does, by name. */
 const hasWatched = (s: unknown) => Object.keys((s as { watched: object }).watched).length > 0
@@ -101,5 +104,10 @@ export const SYNCED: Record<ListKey, SyncedList> = {
         lessons: courses.mergeLessons,
       }),
     hasTicks: (s) => courses.tickCount(courses.parseState(s)) > 0,
+  },
+  [elnaharda.STORAGE_KEY]: {
+    normalize: (raw) => elnaharda.serializeState(elnaharda.parseState(raw)),
+    merge: (b, h, t) => mergeFields(b as ElnahardaStored, h as ElnahardaStored, t as ElnahardaStored, ['watched']),
+    hasTicks: hasWatched,
   },
 }

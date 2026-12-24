@@ -9,10 +9,13 @@ export type ListId =
   | 'brilliant-log'
   | 'deepstash-log'
   | 'my-courses'
+  | 'elnaharda'
 
 export interface ListInfo {
   id: ListId
   name: string
+  /** The name's language, when it isn't English */
+  lang?: string
   /** route on this site, or null while the list is still being moved here */
   path: string | null
 }
@@ -26,4 +29,5 @@ export const LISTS: ListInfo[] = [
   { id: 'brilliant-log', name: 'Brilliant Log', path: '/brilliant-log' },
   { id: 'deepstash-log', name: 'Deepstash Log', path: '/deepstash-log' },
   { id: 'my-courses', name: 'My Courses', path: '/my-courses' },
+  { id: 'elnaharda', name: 'النهاردة', lang: 'ar', path: '/elnaharda' },
 ]

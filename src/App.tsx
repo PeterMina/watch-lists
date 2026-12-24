@@ -6,6 +6,7 @@ import BrilliantLog from './lists/brilliant/BrilliantLog'
 import ConanPace from './lists/conan/ConanPace'
 import MyCourses from './lists/courses/MyCourses'
 import DeepstashLog from './lists/deepstash/DeepstashLog'
+import Elnaharda from './lists/elnaharda/Elnaharda'
 import EnglishLog from './lists/english/EnglishLog'
 import MarvelPace from './lists/marvel/MarvelPace'
 import OnePaceLog from './lists/one-pace/OnePaceLog'
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="/brilliant-log" element={<BrilliantLog />} />
           <Route path="/deepstash-log" element={<DeepstashLog />} />
           <Route path="/my-courses" element={<MyCourses />} />
+          <Route path="/elnaharda" element={<Elnaharda />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </SyncProvider>

@@ -12,11 +12,11 @@ export function ListsNav({ current }: { current: ListId }) {
         <span>
           {LISTS.filter((l) => l.path).map((l) =>
             l.id === current ? (
-              <Link key={l.id} to={l.path!} aria-current="page">
+              <Link key={l.id} to={l.path!} lang={l.lang} aria-current="page">
                 {l.name}
               </Link>
             ) : (
-              <Link key={l.id} to={l.path!}>
+              <Link key={l.id} to={l.path!} lang={l.lang}>
                 {l.name}
               </Link>
             ),

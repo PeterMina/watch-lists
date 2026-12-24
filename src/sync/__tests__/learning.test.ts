@@ -1,4 +1,4 @@
-// The three learning lists, on two devices with one account.
+// The three learning lists and النهاردة, on two devices with one account.
 
 import { describe, expect, it } from 'vitest'
 import { bootdevPath } from '../../lists/bootdev/state'
@@ -10,6 +10,7 @@ import { reconcile, sameList } from '../plan'
 const BOOT = 'bootdev-log-v1'
 const BRI = 'brilliant-log-v1'
 const DEEP = 'deepstash-log-v1'
+const DAY = 'elnaharda-v1'
 const chapters = Object.keys(bootdevPath.byId)
 const courses = [...brilliantList.courses]
 const books = deepstashList.books.map((b) => b.id)
@@ -35,6 +36,13 @@ describe('Boot.dev Log on two devices', () => {
     const [a, b, c] = chapters
     const m = sync(BOOT, { watched: [a] }, { watched: [a, b] }, { watched: [c] }) as { watched: string[] }
     expect([...m.watched].sort()).toEqual([b, c].sort())
+  })
+})
+
+describe('النهاردة on two devices', () => {
+  it('keeps the days of both, and an untick stays', () => {
+    const m = sync(DAY, { watched: ['4-14'] }, { watched: ['4-14', '4-15'] }, { watched: ['easter'] })
+    expect([...(m as { watched: string[] }).watched].sort()).toEqual(['4-15', 'easter'])
   })
 })
 
