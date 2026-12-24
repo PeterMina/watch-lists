@@ -6,12 +6,17 @@ import { TicksFooter } from '../../shared/TicksFooter'
 import { usePageSetup } from '../../shared/usePageSetup'
 import { Door } from './components/Door'
 import { Inlay } from './components/Inlay'
+import { Lamps, type Light } from './components/Lamps'
 import { MonthPage } from './components/MonthPage'
 import { CHECKED, countIn, MONTHS } from './model'
 import { emptyState, parseState, readFile, serializeState, STORAGE_KEY, ticksFileOf } from './state'
 import { ar } from './text'
 import { useDoor, useToday } from './useToday'
 import './elnaharda.css'
+import './lamps.css'
+
+/** A lamp is lit when you start its month, and bright when you've seen every day of it. */
+const light = (seen: number, of: number): Light => (seen === of ? 'on' : seen ? 'half' : 'off')
 
 const ENGLISH = { lang: 'en', dir: 'ltr' }
 
@@ -56,6 +61,7 @@ export default function Elnaharda() {
         <ListsNav current="elnaharda" />
       </div>
       <main>
+        <Lamps months={MONTHS.map((m) => light(countIn(m.days, watched), m.days.length))} />
         <div className="wrap screen">
           <Door today={today} day={day} onStay={stayOn} onToday={followToday} watched={watched} onTick={tick} />
           {MONTHS.map((m) => (

@@ -1,5 +1,6 @@
 // Wood inlay, as on the screen of a Coptic church: a cross for each day, set between eight-pointed stars.
 
+import { useId } from 'react'
 import './inlay.css'
 
 const SIZE = 24
@@ -34,6 +35,8 @@ interface Props {
 
 /** A panel of the screen. The first day is at the top right, as Arabic reads. */
 export function Inlay({ days, today, cols = 5 }: Props) {
+  const id = useId()
+  const at = (i: number) => [(cols - 1 - (i % cols)) * SIZE, Math.floor(i / cols) * SIZE]
   const rows = Math.ceil(days.length / cols)
   return (
     <svg className="inlay" viewBox={`0 0 ${cols * SIZE} ${rows * SIZE}`} aria-hidden="true">
@@ -41,11 +44,29 @@ export function Inlay({ days, today, cols = 5 }: Props) {
       {corners(cols, rows).map(([x, y]) => (
         <circle key={`${x} ${y}`} className="dot" cx={x} cy={y} r="1.7" />
       ))}
+      <radialGradient id={id}>
+        <stop stopColor="#ffd98a" stopOpacity=".95" />
+        <stop offset=".4" stopColor="#f0a03a" stopOpacity=".55" />
+        <stop offset="1" stopColor="#e07a1c" stopOpacity="0" />
+      </radialGradient>
+      {days.map(
+        (watched, i) =>
+          watched && (
+            <circle
+              key={i}
+              className="shine"
+              cx={at(i)[0] + SIZE / 2}
+              cy={at(i)[1] + SIZE / 2}
+              r={SIZE * 0.95}
+              fill={`url(#${id})`}
+            />
+          ),
+      )}
       {days.map((watched, i) => (
         <path
           key={i}
           className={['day', watched && 'in', i === today && 'today'].filter(Boolean).join(' ')}
-          transform={`translate(${(cols - 1 - (i % cols)) * SIZE} ${Math.floor(i / cols) * SIZE})`}
+          transform={`translate(${at(i).join(' ')})`}
           d={CROSS}
         />
       ))}
