@@ -4,7 +4,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import MarvelPace from '../MarvelPace'
-import { STORAGE_KEY } from '../state'
+import { marvelList, STORAGE_KEY } from '../state'
 
 // Marvel Pace hides titles that aren't out yet, so fix today's date before the list is built.
 vi.hoisted(() => vi.setSystemTime(new Date('2026-12-23T12:00:00')))
@@ -145,5 +145,54 @@ describe('the Marvel Pace page', () => {
       ),
     ).toBeInTheDocument()
     expect(stored()).toEqual({ watched: ['thor', 'loki-s1'], order: 'story', switches: ['movies', 'tv'] })
+  })
+})
+
+describe('the gems', () => {
+  const gems = () => within(screen.getByRole('list', { name: 'How full each part is' })).getAllByRole('listitem')
+  const says = () => gems().map((g) => g.textContent)
+  const phase1 = marvelList.release
+    .find((s) => s.id === 'phase-1')!
+    .items.filter((t) => t.group === 'studios-movie')
+    .map((t) => t.id)
+
+  it('one for each phase, with a dot for each title and a link to it', () => {
+    renderWith({ watched: phase1.slice(0, 2) })
+    expect(says()).toEqual([
+      'Phase 12 of 6',
+      'Phase 20 of 6',
+      'Phase 30 of 11',
+      expect.stringMatching(/^Phase 40 of/),
+      expect.stringMatching(/^Phase 50 of/),
+      expect.stringMatching(/^Phase 60 of/),
+    ])
+    expect(within(gems()[0]).getByRole('link')).toHaveAttribute('href', '#phase-1')
+    expect([...gems()[0].querySelectorAll('.titles i')].map((i) => i.className)).toEqual([
+      'on',
+      'on',
+      'next',
+      '',
+      '',
+      '',
+    ])
+  })
+
+  it('the colour rises with each tick, up to the top', () => {
+    renderWith({ watched: phase1.slice(0, 3) })
+    const level = () => Number(gems()[0].querySelector('clipPath rect')!.getAttribute('y'))
+    expect(level()).toBe(0) // the gem goes from 60 (empty) to -60 (full)
+    phase1.slice(3).forEach((id) => fireEvent.click(document.querySelector(`[data-id="${id}"] button`)!))
+    expect(says()[0]).toBe('Phase 16 of 6')
+    expect(level()).toBe(-60)
+    expect(gems()[0]).toHaveClass('full')
+  })
+
+  it('a switch that empties a phase takes its gem away', () => {
+    renderWith({ watched: [], switches: ['shows'] }) // the first three phases have only movies
+    expect(gems().map((g) => within(g).getByRole('link').getAttribute('href'))).toEqual([
+      '#phase-4',
+      '#phase-5',
+      '#phase-6',
+    ])
   })
 })

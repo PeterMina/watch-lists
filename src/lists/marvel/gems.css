@@ -35,7 +35,11 @@
   li::before {
     background:
       radial-gradient(circle at 50% 41%, #fff 0, #0000 46%),
-      repeating-conic-gradient(from 3deg at 50% 41%, var(--ink-of) 0 7deg, color-mix(in srgb, var(--ink-of) 62%, #000) 7deg 15deg);
+      repeating-conic-gradient(
+        from 3deg at 50% 41%,
+        var(--ink-of) 0 7deg,
+        color-mix(in srgb, var(--ink-of) 62%, #000) 7deg 15deg
+      );
   }
   li::after {
     background: radial-gradient(circle, #000 0 1.6px, #0000 2px) 0 0/8px 8px;

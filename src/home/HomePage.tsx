@@ -140,7 +140,12 @@ export default function HomePage() {
                 next: mine[0].next,
               }
             : { done: 0, total: 2, unit: 'courses finished' },
-          elnaharda: { done: elnaharda.watched.size, total: DAYS, unit: 'days watched', next: episodeOn(today)?.names[0] },
+          elnaharda: {
+            done: elnaharda.watched.size,
+            total: DAYS,
+            unit: 'days watched',
+            next: episodeOn(today)?.names[0],
+          },
         }}
       />
       <div className="wrap">

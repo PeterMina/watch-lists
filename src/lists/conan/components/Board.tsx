@@ -44,13 +44,17 @@ export function Board({ list, p, children }: Props) {
   const strung = (k: number) => (here < 0 ? arcs[k].s.done : k < here)
   return (
     <div className="board">
-      <div className="papers">{children}</div>
+      <div className="papers" aria-live="polite">
+        {children}
+      </div>
       <ol className="pics" aria-label="Arcs on the board" style={{ '--rows': rows } as CSSProperties}>
         {arcs.map(({ a, i, s }, k) => (
           <li
             key={i}
             className={s.done ? 'done' : s.current ? 'current' : s.doneEps ? 'open' : 'cold'}
-            style={{ left: `${pins[k].x}%`, top: `${pins[k].y}%`, '--tilt': `${TILT[i % TILT.length]}deg` } as CSSProperties}
+            style={
+              { left: `${pins[k].x}%`, top: `${pins[k].y}%`, '--tilt': `${TILT[i % TILT.length]}deg` } as CSSProperties
+            }
           >
             <a href={`#arc-${i + 1}`} aria-label={`Arc ${i + 1}: ${a.title}. ${s.doneEps} of ${s.eps} episodes`}>
               <span

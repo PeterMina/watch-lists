@@ -6,9 +6,7 @@
   border: 14px solid #2a1a10;
   border-image: linear-gradient(160deg, #6d4528, #2a180d 30%, #4c2e1a 60%, #1d1009) 1;
   background:
-    radial-gradient(90% 80% at 50% -8%, #ffe9b84d, #0000 62%),
-    linear-gradient(#0000 55%, #1a0c0466),
-    url('./cork.svg');
+    radial-gradient(90% 80% at 50% -8%, #ffe9b84d, #0000 62%), linear-gradient(#0000 55%, #1a0c0466), url('./cork.svg');
   box-shadow:
     0 30px 60px #0a123055,
     inset 0 0 0 2px #0006,
@@ -38,8 +36,7 @@
     transform: rotate(1.1deg);
     border-radius: 0 4px 4px 4px;
   }
-  .paper.file::before {
-    content: 'Next up';
+  .file .tab {
     position: absolute;
     left: 0;
     bottom: 100%;
@@ -125,7 +122,6 @@
   .cold .pic {
     background-blend-mode: luminosity;
     background-color: #141b33;
-    
   }
   .cold a {
     background: #e6e0d2;

@@ -68,9 +68,11 @@ describe.each(pages)('who sees the lessons on %s', (_name, page) => {
     localStorage.setItem(STORAGE_KEY, mine)
     return html
   }
+  /** React gives every drawing an id with a running number, so two drawings of one page differ in them. */
+  const withoutIds = (html: string) => html.replace(/_r_[0-9a-z]+_/g, 'id')
   const expectHidden = (html: string, view: Partial<SyncView> = {}) => {
     for (const s of secrets) expect(html).not.toContain(s)
-    expect(html).toBe(nothingStored(view))
+    expect(withoutIds(html)).toBe(withoutIds(nothingStored(view)))
   }
 
   it.each<[string, Partial<SyncView>]>([
@@ -444,4 +446,24 @@ it('lessons that arrive from the account show at once', () => {
   draw(engineWith({ status: 'saving', user: me }))
   act(() => writeStored(STORAGE_KEY, stored({ watched: ['hi'] }), 'cloud'))
   expect(stage().getByText('1.1 Stand')).toBeInTheDocument()
+})
+
+describe('the lights and the screens', () => {
+  const people = () => document.querySelectorAll('.crowd > g').length
+  const lights = () => document.querySelectorAll('.crowd .held').length
+  const screens = () => [...document.querySelectorAll('.screens li')].map((li) => li.className)
+
+  it('one light in the crowd and one screen on the wall for each lesson done', () => {
+    keep({ watched: ['hi', '1.1', 'f1-1'] })
+    draw()
+    expect([people(), lights()]).toEqual([8, 2])
+    expect(screens()).toEqual(['on', 'rec', ''])
+  })
+
+  it('a visitor sees the same dark rooms, however many lessons there are', () => {
+    keep({ watched: ['hi', '1.1', 'f1-1'] })
+    draw(engineWith({}))
+    expect([people(), lights()]).toEqual([60, 0])
+    expect(screens()).toEqual(Array(36).fill(''))
+  })
 })

@@ -2,8 +2,7 @@
 .elnaharda-page {
   background:
     radial-gradient(980px 620px at 50% 300px, #8a4a1c70, #0000 72%),
-    radial-gradient(1500px 900px at 50% 520px, #5b2c1240, #0000 80%),
-    var(--ebony);
+    radial-gradient(1500px 900px at 50% 520px, #5b2c1240, #0000 80%), var(--ebony);
 
   .lamps {
     display: flex;
@@ -123,8 +122,7 @@
   }
   .curtain {
     background:
-      radial-gradient(70% 46% at 50% 0, #ffcf7a57, #0000),
-      linear-gradient(#0000 62%, #2b030a8c),
+      radial-gradient(70% 46% at 50% 0, #ffcf7a57, #0000), linear-gradient(#0000 62%, #2b030a8c),
       repeating-linear-gradient(90deg, #8f1626 0 12px, #a81f31 22px, var(--fold) 40px, #570813 46px, #8f1626 58px);
     box-shadow: inset 0 0 50px #2b030a99;
   }

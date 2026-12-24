@@ -223,9 +223,7 @@
     --dusk: #0b0408d0;
     --lit: #ffc24b;
 
-    background:
-      radial-gradient(80% 50% at 50% 34%, #ffb95cb0, #a8322a70 46%, #0000 78%),
-      #1b070f;
+    background: radial-gradient(80% 50% at 50% 34%, #ffb95cb0, #a8322a70 46%, #0000 78%), #1b070f;
   }
   .w-english-log .film {
     left: calc(50% - 128px);
@@ -371,8 +369,7 @@
 
     background:
       radial-gradient(60% 42% at 50% 36%, #fff0cf, #0000 90%),
-      linear-gradient(#0000 calc(100% - 300px), #1c5140 calc(100% - 300px) calc(100% - 284px), #ee9fb2 0),
-      #f6b7c6;
+      linear-gradient(#0000 calc(100% - 300px), #1c5140 calc(100% - 300px) calc(100% - 284px), #ee9fb2 0), #f6b7c6;
     color: #2a1218;
   }
   .w-deepstash-log .books {

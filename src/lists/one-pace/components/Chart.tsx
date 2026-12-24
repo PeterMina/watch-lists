@@ -1,12 +1,11 @@
 import type { CSSProperties } from 'react'
 import { useMedia } from '../../../shared/useMedia'
-import type { Arc, OnePaceList } from '../model'
+import type { Arc } from '../model'
 import { hereText, type Progress } from '../progress'
 import { stopLabel, stopText, stopTitle } from '../text'
 import '../chart.css'
 
 interface Props {
-  list: OnePaceList
   /** the arcs the switches show */
   arcs: Arc[]
   watched: ReadonlySet<string>
@@ -73,7 +72,7 @@ function Ship() {
 }
 
 /** A sea chart: an island for each arc (bigger arcs, bigger islands), drawn in colour once you've been there. */
-export function Chart({ list, arcs, watched, progress: p, onOpenArc }: Props) {
+export function Chart({ arcs, watched, progress: p, onOpenArc }: Props) {
   const phone = useMedia('(max-width: 700px)')
   const cols = phone ? 4 : 9
   const at = places(arcs.length, cols)
@@ -108,7 +107,7 @@ export function Chart({ list, arcs, watched, progress: p, onOpenArc }: Props) {
             const t = a.items.length
             const w = seen[i]
             const r = 19 + Math.min(17, Math.sqrt(t) * 2.7)
-            const state = w === t ? 'done' : i === here ? 'here' : w ? 'part' : 'far'
+            const state = w === t ? 'done' : a === hereArc ? 'here' : w ? 'part' : 'far'
             return (
               <li key={a.slug} className={state} style={{ left: `${at[i].x}%`, top: `${at[i].y}%` }}>
                 <button type="button" title={stopTitle(a)} aria-label={stopLabel(a, w, t)} onClick={() => onOpenArc(a)}>
@@ -139,7 +138,7 @@ export function Chart({ list, arcs, watched, progress: p, onOpenArc }: Props) {
           </>
         ) : (
           <>
-            <b>All {list.storyArcCount}</b> arcs done.
+            <b>All {p.arcsMain}</b> arcs done.
           </>
         )}
       </p>

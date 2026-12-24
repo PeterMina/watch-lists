@@ -1,8 +1,6 @@
 /* The desk by the shelves: the book you're reading lies open in the light, the finished ones make a pile. */
 .deep-page {
-  background:
-    radial-gradient(760px 520px at calc(50% + 300px) 330px, #fff1cfd9, #ffdfc666 48%, #0000 76%),
-    #f6b7c6;
+  background: radial-gradient(760px 520px at calc(50% + 300px) 330px, #fff1cfd9, #ffdfc666 48%, #0000 76%), #f6b7c6;
 
   .hero {
     position: relative;
@@ -42,7 +40,14 @@
     border-radius: 3px 7px 7px 3px;
     background:
       linear-gradient(#ffffff2b 0 3px, #0000 3px calc(100% - 5px), #0003 calc(100% - 5px)),
-      linear-gradient(90deg, #0000 12px, var(--t) 12px 14px, #0000 14px calc(100% - 14px), var(--t) calc(100% - 14px) calc(100% - 12px), #0000 calc(100% - 12px)),
+      linear-gradient(
+        90deg,
+        #0000 12px,
+        var(--t) 12px 14px,
+        #0000 14px calc(100% - 14px),
+        var(--t) calc(100% - 14px) calc(100% - 12px),
+        #0000 calc(100% - 12px)
+      ),
       var(--c);
     color: var(--t);
     font: 400 15px/1.05 var(--serif);
@@ -101,7 +106,14 @@
     border: 0;
     border-radius: 4px;
     background:
-      linear-gradient(90deg, #0000 calc(50% - 64px), #6b401d1f calc(50% - 22px), #6b401d63 50%, #6b401d1a calc(50% + 20px), #0000 calc(50% + 58px)),
+      linear-gradient(
+        90deg,
+        #0000 calc(50% - 64px),
+        #6b401d1f calc(50% - 22px),
+        #6b401d63 50%,
+        #6b401d1a calc(50% + 20px),
+        #0000 calc(50% + 58px)
+      ),
       #fffaf0;
   }
   .card::after {
@@ -142,24 +154,31 @@
     position: relative;
     background:
       linear-gradient(90deg, #0000003d 0, #ffffff30 24%, #ffffff12 48%, #0000 70%, #00000040),
-      linear-gradient(#0000 11px, var(--t) 11px 12.5px, #0000 12.5px 16px, var(--t) 16px 17px, #0000 17px calc(100% - 17px), var(--t) calc(100% - 17px) calc(100% - 16px), #0000 calc(100% - 16px) calc(100% - 12.5px), var(--t) calc(100% - 12.5px) calc(100% - 11px), #0000 calc(100% - 11px)),
+      linear-gradient(
+        #0000 11px,
+        var(--t) 11px 12.5px,
+        #0000 12.5px 16px,
+        var(--t) 16px 17px,
+        #0000 17px calc(100% - 17px),
+        var(--t) calc(100% - 17px) calc(100% - 16px),
+        #0000 calc(100% - 16px) calc(100% - 12.5px),
+        var(--t) calc(100% - 12.5px) calc(100% - 11px),
+        #0000 calc(100% - 11px)
+      ),
       var(--c);
     padding-block: 24px;
     box-shadow: 5px 0 9px -4px #5a182b70;
   }
   .shelf {
-    background:
-      repeating-linear-gradient(
-        #0000 0 var(--h),
-        #2b6e58 var(--h) calc(var(--h) + 3px),
-        var(--shelf) calc(var(--h) + 3px) calc(var(--h) + 13px),
-        #123a2d calc(var(--h) + 13px) calc(var(--h) + 16px)
-      );
+    background: repeating-linear-gradient(
+      #0000 0 var(--h),
+      #2b6e58 var(--h) calc(var(--h) + 3px),
+      var(--shelf) calc(var(--h) + 3px) calc(var(--h) + 13px),
+      #123a2d calc(var(--h) + 13px) calc(var(--h) + 16px)
+    );
   }
   .done .spine {
-    background:
-      linear-gradient(90deg, #0000003d 0, #ffffff30 24%, #ffffff12 48%, #0000 70%, #00000040),
-      var(--c);
+    background: linear-gradient(90deg, #0000003d 0, #ffffff30 24%, #ffffff12 48%, #0000 70%, #00000040), var(--c);
   }
   @media (max-width: 900px) {
     .hero {

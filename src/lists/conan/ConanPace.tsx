@@ -76,7 +76,7 @@ export default function ConanPace() {
             </p>
           </div>
           <Board list={list} p={p}>
-            <div className="paper report" aria-live="polite">
+            <div className="paper report">
               <div
                 className="capsule"
                 role="progressbar"
@@ -97,6 +97,7 @@ export default function ConanPace() {
             </div>
             {p.next && (
               <div className="paper file" id="next-up">
+                <b className="tab">Next up</b>
                 <p className="file-ep">{p.next.label}</p>
                 <p className="file-case">{p.next.title}</p>
                 <p className="file-go">

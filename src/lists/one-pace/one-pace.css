@@ -216,84 +216,6 @@
     gap: 8px;
   }
 
-  /* ---------- Voyage strip ---------- */
-  .voyage {
-    border-top: 2px solid var(--ink);
-    border-bottom: 2px solid var(--ink);
-    padding: 16px 0;
-    margin: 8px 0 0;
-  }
-  .voyage ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 6px;
-    align-items: center;
-  }
-  .voyage li {
-    display: flex;
-    align-items: center;
-  }
-  .voyage li + li::before {
-    content: '';
-    width: 8px;
-    height: 2px;
-    background: var(--line);
-    margin-right: 6px;
-  }
-  .stop {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 2px solid var(--ink-soft);
-    background: var(--foam);
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    padding: 0;
-    color: var(--ink-soft);
-  }
-  .stop.done {
-    background: var(--kelp);
-    border-color: var(--kelp);
-    color: #fff;
-  }
-  .stop.part {
-    background: linear-gradient(90deg, var(--kelp-soft) 0 50%, var(--foam) 50%);
-    border-color: var(--kelp);
-    color: var(--ink);
-  }
-  .stop.here {
-    border: 3px solid var(--straw);
-    box-shadow: 0 0 0 3px var(--route);
-    color: var(--ink);
-  }
-  .stop.extra {
-    border-style: dashed;
-  }
-  .stop.movie {
-    width: 26px;
-    height: 26px;
-    font-size: 11px;
-    border-color: var(--route);
-    color: var(--route);
-  }
-  .stop.movie.done {
-    background: var(--route);
-    border-color: var(--route);
-    color: #fff;
-  }
-  .voyage p {
-    margin: 12px 0 0;
-    font-size: 15px;
-    color: var(--ink-soft);
-  }
-  .voyage p b {
-    color: var(--ink);
-  }
-
   /* ---------- Controls ---------- */
   .controls {
     display: flex;
@@ -386,18 +308,10 @@
   .gap.filler-box {
     border: 2px dotted var(--ink-soft);
   }
-  .stop.filler {
-    width: 24px;
-    height: 24px;
-    font-size: 10px;
-    border-style: dotted;
-  }
-  &.hide-filler details.filler-arc,
-  &.hide-filler .voyage li.filler-stop {
+  &.hide-filler details.filler-arc {
     display: none;
   }
-  &.hide-films details.movie-arc,
-  &.hide-films .voyage li.film-stop {
+  &.hide-films details.movie-arc {
     display: none;
   }
   details.arc > summary {
@@ -747,16 +661,6 @@
     }
     li.part .pd {
       grid-column: 3;
-    }
-    .stop {
-      width: 30px;
-      height: 30px;
-      font-size: 12px;
-    }
-    .stop.movie {
-      width: 24px;
-      height: 24px;
-      font-size: 10px;
     }
     .movie-arc .num svg {
       width: 30px;

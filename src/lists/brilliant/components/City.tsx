@@ -40,7 +40,7 @@ export function City({ paths, watched, next, onShow }: Props) {
   const rows = phone ? [3, 2, 3, 2, 3] : [4, 5, 4]
   const at = spots(paths.length, rows)
   return (
-    <ul className="city" style={{ '--rows': rows.length } as CSSProperties}>
+    <ul className="city" aria-label="Every path as a tower" style={{ '--rows': rows.length } as CSSProperties}>
       {paths.map((p, i) => {
         const n = p.courses.length
         const done = doneIn(p, watched)

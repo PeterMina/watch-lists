@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { writeStored } from '../../../shared/storage'
 import Elnaharda from '../Elnaharda'
+import { MONTHS } from '../model'
 import { STORAGE_KEY } from '../state'
 
 const at = (when: string) => vi.setSystemTime(new Date(when))
@@ -272,5 +273,22 @@ describe('for screen readers', () => {
   it('says the new day when the door moves', () => {
     draw()
     expect(door().getByRole('heading', { level: 2 }).parentElement).toHaveAttribute('aria-live', 'polite')
+  })
+})
+
+describe('the light', () => {
+  const lamps = () => [...document.querySelectorAll('.lamps > span')].map((l) => l.className)
+
+  it('shines through the wood on every day I watched', () => {
+    draw('4-1', '4-14', '1-1')
+    expect(document.querySelectorAll('.screen .shine')).toHaveLength(3)
+    expect(document.querySelectorAll('.screen .day.in')).toHaveLength(3)
+  })
+
+  it('lights the lamp of a month I started, and makes it bright when I have seen all of it', () => {
+    const nasi = MONTHS.at(-1)!
+    draw('1-1', ...nasi.days.map((d) => d.id))
+    expect(lamps()).toHaveLength(13)
+    expect(lamps()).toEqual(['half', ...Array(11).fill('off'), 'on'])
   })
 })

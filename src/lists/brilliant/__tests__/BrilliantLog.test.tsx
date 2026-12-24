@@ -31,9 +31,7 @@ const pills = (where?: string) =>
     .queryAllByRole('button')
     .map((b) => `${b.textContent}${b.getAttribute('aria-pressed') === 'true' ? '*' : ''}`)
 const bigCards = () =>
-  within(hero())
-    .getAllByRole('listitem')
-    .map((li) => within(li).getByRole('button'))
+  [...hero().querySelectorAll<HTMLElement>('.tilted li')].map((li) => within(li).getByRole('button'))
 
 const scrolled = vi.fn()
 beforeEach(() => {
@@ -261,4 +259,31 @@ it('counts each subject, and draws a different picture for every path', () => {
   const drawings = [...container.querySelectorAll('.path .picture')].map((e) => e.innerHTML)
   expect(drawings).toHaveLength(13)
   expect(new Set(drawings).size).toBe(13)
+})
+
+describe('the city', () => {
+  const towers = () => within(screen.getByRole('list', { name: 'Every path as a tower' })).getAllByRole('button')
+  const tower = (name: string) => towers().find((b) => b.textContent === name)!
+
+  it('has a block for every course: solid when it is done', () => {
+    draw(slugs('python').slice(0, 2), 'python')
+    expect(towers()).toHaveLength(13)
+    expect(document.querySelectorAll('.city svg > :is(.solid, .glass)')).toHaveLength(72) // 68 courses, four of them in two paths
+    expect(document.querySelectorAll('.city .solid')).toHaveLength(2)
+    expect(tower('Python').querySelectorAll('.solid')).toHaveLength(2)
+    expect(tower('Python')).toHaveAccessibleName('Python: 2 of 6 courses done')
+  })
+
+  it('the cube stands on the path you are on, and only there', () => {
+    draw(slugs('python').slice(0, 2), 'python')
+    expect(document.querySelectorAll('.city .cube')).toHaveLength(1)
+    expect(tower('Python').querySelector('.cube')).not.toBeNull()
+  })
+
+  it('a tower opens its path, like the cards do', () => {
+    draw()
+    fireEvent.click(tower('Calculus'))
+    expect(pads('Start here').getByRole('heading', { level: 3 })).toHaveTextContent('Calculus')
+    expect(scrolled).toHaveBeenLastCalledWith('learning')
+  })
 })

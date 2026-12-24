@@ -239,3 +239,12 @@ describe('on a phone', () => {
     }
   })
 })
+
+it('the gate has a stone for every step: gold when it is finished, blue where you are', () => {
+  draw([...idsOf(1), ...idsOf(2).slice(0, -1)])
+  const stones = () => [...document.querySelectorAll('.gate .stone')].map((s) => s.getAttribute('class')!.trim())
+  const rest = Array(steps.length - 2).fill('stone')
+  expect(stones()).toEqual(['stone lit', 'stone here', ...rest])
+  fireEvent.click(screen.getByRole('button', { name: /^I finished this/ }))
+  expect(stones()).toEqual(['stone lit', 'stone lit', 'stone here', ...rest.slice(1)])
+})

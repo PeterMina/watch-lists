@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { writeStored } from '../shared/storage'
@@ -16,26 +16,29 @@ const renderHome = () =>
     </MemoryRouter>,
   )
 
+/** The cards. The nine worlds above them say what's next too. */
+const cards = () => within(screen.getByRole('main'))
+
 describe('the home page', () => {
   it('shows empty cards before anything is ticked', () => {
     renderHome()
     expect(screen.getByRole('link', { name: 'Open Conan Pace' })).toHaveAttribute('href', '/conan-pace')
     expect(screen.getByRole('link', { name: 'Open One Pace Log' })).toHaveAttribute('href', '/one-pace-log')
     expect(screen.getByRole('link', { name: 'Open Marvel Pace' })).toHaveAttribute('href', '/marvel-pace')
-    expect(screen.getAllByText('Nothing ticked yet.')).toHaveLength(7)
+    expect(cards().getAllByText('Nothing ticked yet.')).toHaveLength(7)
   })
 
   it('updates a card when ticks arrive from the account', () => {
     renderHome()
     act(() => writeStored('marvel-pace-v1', { watched: ['iron-man'] }, 'cloud'))
-    expect(screen.getByText('1 of 55 watched')).toBeInTheDocument()
+    expect(cards().getByText('1 of 55 watched')).toBeInTheDocument()
   })
 
   it("shows what's next in Conan Pace and how many episodes are done", () => {
     localStorage.setItem('conan-pace-v1', JSON.stringify({ watched: { 1: true, 2: true, 4: true, 5: true } }))
     renderHome()
-    expect(screen.getByText('Episode 7: Once-A-Month Present Threat Case')).toBeInTheDocument()
-    expect(screen.getByText('4 of 348 episodes watched')).toBeInTheDocument()
+    expect(cards().getByText('Episode 7: Once-A-Month Present Threat Case')).toBeInTheDocument()
+    expect(cards().getByText('4 of 348 episodes watched')).toBeInTheDocument()
   })
 
   it("shows what's next in One Pace and how far you are", () => {
@@ -49,23 +52,23 @@ describe('the home page', () => {
     ]
     localStorage.setItem('onepace-log-v1', JSON.stringify({ watched: six }))
     renderHome()
-    expect(screen.getByText('Orange Town, part 3: Pirate Buggy "the Clown"')).toBeInTheDocument()
-    expect(screen.getByText('6 of 576 watched')).toBeInTheDocument()
+    expect(cards().getByText('Orange Town, part 3: Pirate Buggy "the Clown"')).toBeInTheDocument()
+    expect(cards().getByText('6 of 576 watched')).toBeInTheDocument()
   })
 
   it("shows what's next in Marvel Pace and how many titles are done", () => {
     localStorage.setItem('marvel-pace-v1', JSON.stringify({ watched: ['iron-man', 'the-incredible-hulk'] }))
     renderHome()
-    expect(screen.getByText('Iron Man 2 (2010)')).toBeInTheDocument()
-    expect(screen.getByText('2 of 55 watched')).toBeInTheDocument()
+    expect(cards().getByText('Iron Man 2 (2010)')).toBeInTheDocument()
+    expect(cards().getByText('2 of 55 watched')).toBeInTheDocument()
   })
 
   it("shows what's next in the English Log", () => {
     const panda = englishList.groups.find((g) => g.name === 'Kung Fu Panda')!.lessons.map((l) => l.id)
     localStorage.setItem('english-lessons-v1', JSON.stringify({ watched: panda.slice(0, 2), last: panda[1] }))
     renderHome()
-    expect(screen.getByText('Kung Fu Panda, Po Meets Shifu')).toBeInTheDocument()
-    expect(screen.getByText('2 of 444 lessons watched')).toBeInTheDocument()
+    expect(cards().getByText('Kung Fu Panda, Po Meets Shifu')).toBeInTheDocument()
+    expect(cards().getByText('2 of 444 lessons watched')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Open English Log' })).toHaveAttribute('href', '/english-log')
   })
 
@@ -101,15 +104,15 @@ describe('the home page', () => {
   it("shows what's next in the Boot.dev Log", () => {
     localStorage.setItem('bootdev-log-v1', JSON.stringify({ watched: ['learn-python-beginners/introduction'] }))
     renderHome()
-    expect(screen.getByText('Learn Python for Beginners, chapter 2: Variables')).toBeInTheDocument()
-    expect(screen.getByText('1 of 195 chapters and projects done')).toBeInTheDocument()
+    expect(cards().getByText('Learn Python for Beginners, chapter 2: Variables')).toBeInTheDocument()
+    expect(cards().getByText('1 of 195 chapters and projects done')).toBeInTheDocument()
   })
 
   it("shows what's next in the Brilliant Log", () => {
     localStorage.setItem('brilliant-log-v1', JSON.stringify({ watched: ['thinking-in-python'], last: 'python' }))
     renderHome()
-    expect(screen.getByText('Python, Functions in Python')).toBeInTheDocument()
-    expect(screen.getByText('1 of 68 courses finished')).toBeInTheDocument()
+    expect(cards().getByText('Python, Functions in Python')).toBeInTheDocument()
+    expect(cards().getByText('1 of 68 courses finished')).toBeInTheDocument()
   })
 
   it('shows the path as pads on the Brilliant card, with the cube on the next course', () => {
@@ -143,17 +146,17 @@ describe('the home page', () => {
     const { id } = deepstashList.books.find((b) => b.name === 'Deep Work')!
     localStorage.setItem('deepstash-log-v1', JSON.stringify({ reading: [id], last: id }))
     renderHome()
-    expect(screen.getByText('Reading now')).toBeInTheDocument()
-    expect(screen.getByText('Deep Work')).toBeInTheDocument()
-    expect(screen.getByText('0 of 31 books finished')).toBeInTheDocument()
+    expect(cards().getByText('Reading now')).toBeInTheDocument()
+    expect(cards().getByText('Deep Work')).toBeInTheDocument()
+    expect(cards().getByText('0 of 31 books finished')).toBeInTheDocument()
   })
 
   it('does not say all done after one finished movie in the English Log', () => {
     const only = englishList.groups.find((g) => g.lessons.length === 1)!.lessons[0].id
     localStorage.setItem('english-lessons-v1', JSON.stringify({ watched: [only], last: only }))
     renderHome()
-    expect(screen.getByText('Pick a movie or series')).toBeInTheDocument()
-    expect(screen.queryByText('All done')).toBeNull()
+    expect(cards().getByText('Pick a movie or series')).toBeInTheDocument()
+    expect(cards().queryByText('All done')).toBeNull()
   })
 
   it('lights the lamps on the My Courses card, and says the next lesson of each course', () => {

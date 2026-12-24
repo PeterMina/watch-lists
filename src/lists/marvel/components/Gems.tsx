@@ -63,9 +63,7 @@ export function Gem({ i, full }: { i: number; full: number }) {
       <g clipPath={`url(#gem-fill-${i})`}>
         <Facets edge={edge} ink={ink} />
       </g>
-      {full > 0 && full < 1 && (
-        <path className="level" clipPath={`url(#gem-edge-${i})`} d={`M-64 ${top}H64`} />
-      )}
+      {full > 0 && full < 1 && <path className="level" clipPath={`url(#gem-edge-${i})`} d={`M-64 ${top}H64`} />}
       {edge.map(([x, y], k) => (
         <path key={k} className="cut" d={`M${x} ${y}L${x * 0.55} ${y * 0.55}`} />
       ))}
@@ -102,7 +100,10 @@ export function Gems({ p, state }: { p: MarvelProgress; state: MarvelState }) {
                 {sec.items
                   .filter((t) => countable(state, t))
                   .map((t) => (
-                    <i key={t.id} className={state.watched.has(t.id) ? 'on' : p.next?.id === t.id ? 'next' : undefined} />
+                    <i
+                      key={t.id}
+                      className={state.watched.has(t.id) ? 'on' : p.next?.id === t.id ? 'next' : undefined}
+                    />
                   ))}
               </span>
             </a>

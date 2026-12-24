@@ -422,3 +422,13 @@ describe('saving, loading and clearing', () => {
     expect(within(nextUp()).getByRole('heading', { name: 'Pick a movie or series' })).toBeInTheDocument()
   })
 })
+
+it('the room takes the light of the film you watch next', () => {
+  renderWith([panda.lessons[0].id])
+  const covers = (where: string) => [...document.querySelectorAll<HTMLImageElement>(`${where} img`)].map((i) => i.src)
+  const next = panda.lessons[1].id
+  for (const where of ['.still', '.light', '.spill']) expect(covers(where)).toEqual([expect.stringContaining(next)])
+  fireEvent.click(within(nextUp()).getByRole('button', { name: 'Watched it' }))
+  for (const where of ['.still', '.light', '.spill'])
+    expect(covers(where)).toEqual([expect.stringContaining(panda.lessons[2].id)])
+})

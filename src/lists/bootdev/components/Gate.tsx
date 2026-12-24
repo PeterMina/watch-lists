@@ -37,7 +37,8 @@ function stones({ w, h, inner, thick, cy }: Shape, n: number) {
     const b = Math.PI + ((k + 1) / top) * Math.PI
     // the stone in the middle of the arch would be the key: both of them stand out a little
     const r2 = inner + thick + (k === top / 2 || k === top / 2 - 1 ? thick * 0.16 : 0)
-    const at = (r: number, t: number, g: number) => `${(cx + Math.cos(t + g / r) * r).toFixed(1)} ${(cy + Math.sin(t + g / r) * r).toFixed(1)}`
+    const at = (r: number, t: number, g: number) =>
+      `${(cx + Math.cos(t + g / r) * r).toFixed(1)} ${(cy + Math.sin(t + g / r) * r).toFixed(1)}`
     const [r, R] = [inner + gap, r2 - gap]
     out.push({
       d: `M${at(r, a, gap)}A${r} ${r} 0 0 1 ${at(r, b, -gap)}L${at(R, b, -gap)}A${R} ${R} 0 0 0 ${at(R, a, gap)}Z`,
@@ -53,8 +54,14 @@ export const Torch = ({ side }: { side: 'left' | 'right' }) => (
   <div className={`torch ${side}`}>
     <svg viewBox="0 0 60 150">
       <g className="flame">
-        <path d="M30 2C40 22 52 34 50 56 49 72 41 80 30 80S11 72 10 56C9 42 20 34 22 22c4 5 6 9 6 14C31 26 32 14 30 2z" fill="#ff8a1f" />
-        <path d="M31 24c5 12 12 20 11 33-1 11-6 17-12 17s-12-6-12-16c0-9 7-14 8-22 3 3 4 6 4 10 2-7 2-14 1-22z" fill="#ffc53d" />
+        <path
+          d="M30 2C40 22 52 34 50 56 49 72 41 80 30 80S11 72 10 56C9 42 20 34 22 22c4 5 6 9 6 14C31 26 32 14 30 2z"
+          fill="#ff8a1f"
+        />
+        <path
+          d="M31 24c5 12 12 20 11 33-1 11-6 17-12 17s-12-6-12-16c0-9 7-14 8-22 3 3 4 6 4 10 2-7 2-14 1-22z"
+          fill="#ffc53d"
+        />
         <path d="M30 46c4 6 7 10 6 17-1 6-3 9-6 9s-6-3-6-8c0-6 4-10 6-18z" fill="#fff3c4" />
       </g>
       <path d="M12 76h36l-6 16H18z" fill="#5b3714" stroke="#c98f4a" strokeWidth="2" />
@@ -86,11 +93,20 @@ export function Gate({ steps, watched, here }: { steps: Step[]; watched: Readonl
           </linearGradient>
         </defs>
         {['url(#gate-dark)', 'url(#gate-in)'].map((fill) => (
-          <path key={fill} d={`M${cx - inner} ${h}V${cy}A${inner} ${inner} 0 0 1 ${cx + inner} ${cy}V${h}Z`} fill={fill} />
+          <path
+            key={fill}
+            d={`M${cx - inner} ${h}V${cy}A${inner} ${inner} 0 0 1 ${cx + inner} ${cy}V${h}Z`}
+            fill={fill}
+          />
         ))}
         {/* steps going down behind the doorway */}
         {[0, 1, 2, 3].map((k) => (
-          <path key={k} className="stair" d={`M${cx - inner * (0.98 - k * 0.09)} ${h - 10 - k * 15}H${cx + inner * (0.98 - k * 0.09)}`} opacity={0.7 - k * 0.15} />
+          <path
+            key={k}
+            className="stair"
+            d={`M${cx - inner * (0.98 - k * 0.09)} ${h - 10 - k * 15}H${cx + inner * (0.98 - k * 0.09)}`}
+            opacity={0.7 - k * 0.15}
+          />
         ))}
         {stones(shape, steps.length).map(({ d, x, y }, i) => {
           const s = steps[i]

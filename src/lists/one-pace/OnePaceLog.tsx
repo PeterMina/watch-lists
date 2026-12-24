@@ -4,8 +4,8 @@ import { ListsNav } from '../../shared/ListsNav'
 import { useStoredState } from '../../shared/storage'
 import { usePageSetup } from '../../shared/usePageSetup'
 import { ArcCard } from './components/ArcCard'
-import { Controls } from './components/Controls'
 import { Chart } from './components/Chart'
+import { Controls } from './components/Controls'
 import { Compass } from './components/icons'
 import { Notes } from './components/Notes'
 import { isOptional, onePaceList as list, type Arc } from './model'
@@ -125,7 +125,6 @@ export default function OnePaceLog() {
         </header>
 
         <Chart
-          list={list}
           arcs={list.arcs.filter((a) => (state.showFiller || !a.filler) && (state.showFilms || !a.movies))}
           watched={watched}
           progress={p}

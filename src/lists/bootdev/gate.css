@@ -65,7 +65,10 @@
   }
   .stone text {
     fill: #161a25;
-    font: 400 27px 'Berkshire Swash', Georgia, serif;
+    font:
+      400 27px 'Berkshire Swash',
+      Georgia,
+      serif;
     text-anchor: middle;
     dominant-baseline: central;
     paint-order: stroke;

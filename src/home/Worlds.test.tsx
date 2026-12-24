@@ -1,0 +1,53 @@
+// The nine tall worlds at the top of the home page.
+
+import { act, render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import { describe, expect, it, vi } from 'vitest'
+import { LISTS } from '../lists/registry'
+import { writeStored } from '../shared/storage'
+import HomePage from './HomePage'
+
+vi.hoisted(() => vi.setSystemTime(new Date('2026-12-24T12:00:00')))
+
+const renderHome = () =>
+  render(
+    <MemoryRouter>
+      <HomePage />
+    </MemoryRouter>,
+  )
+const worlds = () => within(screen.getByRole('navigation', { name: 'Go to a list' })).getAllByRole('link')
+const world = (path: string) => worlds().find((a) => a.getAttribute('href') === path)!
+const line = (path: string) => world(path).querySelector<HTMLElement>('.line')!.style.width
+
+describe('the worlds', () => {
+  it('one for every list, in the same order as the menu', () => {
+    renderHome()
+    expect(worlds().map((a) => a.getAttribute('href'))).toEqual(LISTS.map((l) => l.path))
+    expect(worlds().map((a) => a.querySelector('.name')!.textContent)).toEqual(LISTS.map((l) => l.name))
+    expect(world('/elnaharda').querySelector('.name')).toHaveAttribute('lang', 'ar')
+  })
+
+  it("says what's next and how far I am, and follows my ticks", () => {
+    renderHome()
+    expect(world('/marvel-pace')).toHaveTextContent('Iron Man (2008)0 of 55 watched')
+    expect(line('/marvel-pace')).toBe('0%')
+    act(() => writeStored('marvel-pace-v1', { watched: ['iron-man'] }, 'cloud'))
+    expect(world('/marvel-pace')).toHaveTextContent('The Incredible Hulk (2008)1 of 55 watched')
+    expect(parseFloat(line('/marvel-pace'))).toBeCloseTo(100 / 55)
+  })
+
+  it('My Courses counts both courses together', () => {
+    const part = (id: string) => ({ id, title: id, lessons: [{ id: `${id}1`, title: `Lesson ${id}` }] })
+    const lessons = { stage: { parts: ['a', 'b', 'c'].map(part) }, film: { parts: [part('d')] } }
+    localStorage.setItem('my-courses-v1', JSON.stringify({ lessons, watched: ['a1', 'd1'] }))
+    renderHome()
+    expect(world('/my-courses')).toHaveTextContent('Lesson b2 of 4 lessons done')
+    expect(line('/my-courses')).toBe('50%')
+  })
+
+  it('My Courses has no lessons yet: two courses, none finished', () => {
+    renderHome()
+    expect(world('/my-courses')).toHaveTextContent('0 of 2 courses finished')
+    expect(line('/my-courses')).toBe('0%')
+  })
+})

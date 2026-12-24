@@ -125,9 +125,17 @@
     height: calc(var(--rows) * var(--step) + 96px);
 
     b {
+      max-width: 84px;
       margin-inline: -24px;
       padding-inline: 7px;
+      border-radius: 12px;
       font-size: 11px;
+      line-height: 1.2;
+      white-space: normal;
+    }
+    .cube {
+      width: calc(var(--w) * 0.52);
+      margin-left: calc(var(--w) * -0.26);
     }
   }
 }

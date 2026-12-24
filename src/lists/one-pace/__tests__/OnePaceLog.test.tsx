@@ -35,7 +35,7 @@ describe.each(golden.states.map((s) => [s.name, s] as const))('the page with the
     expect($('.next-arc').textContent).toBe(s.nextArc)
     expect($('.next-title').textContent).toBe(s.nextTitle)
     expect($('.next-meta').textContent).toBe(s.nextMeta)
-    expect($('.voyage p').innerHTML).toBe(s.voyageHtml)
+    expect($('.chart p').innerHTML).toBe(s.voyageHtml)
     expect(screen.getByRole('button', { name: 'Watched it' })).toHaveProperty('disabled', s.nextDoneDisabled)
 
     const page = $('.op-page')
@@ -43,7 +43,10 @@ describe.each(golden.states.map((s) => [s.name, s] as const))('the page with the
     expect(page.classList.contains('hide-films')).toBe(s.bodyClass.includes('hide-films'))
 
     const cards = [...container.querySelectorAll('details.arc')]
-    const stops = [...container.querySelectorAll('.voyage .stop')]
+    // an island for each arc that shows: the switches take filler and movies off the chart
+    const shown = golden.stat.arcs.filter((a) => (s.sw.f || !a.filler) && (s.sw.m || !a.movies))
+    const islands = within(screen.getByRole('navigation', { name: 'Arcs' })).getAllByRole('button')
+    expect(islands).toHaveLength(shown.length)
     expect(cards).toHaveLength(golden.stat.arcs.length)
     golden.stat.arcs.forEach((a, k) => {
       const [b, span, , stopCls, stopAria, here] = s.counts[k].split('|')
@@ -54,9 +57,17 @@ describe.each(golden.states.map((s) => [s.name, s] as const))('the page with the
         classSet(a.cls.replace(/\bdone-arc\b/, '') + ' ' + s.counts[k].split('|')[6]),
       )
       expect(!!cards[k].querySelector('.here-flag')).toBe(here === 'here')
-      expect(classSet(stops[k].className)).toEqual(classSet(stopCls))
-      expect(stops[k].getAttribute('aria-label')).toBe(stopAria)
-      expect(stops[k].parentElement!.className).toBe(a.stopLi)
+      const island = islands[shown.indexOf(a)]
+      if (!island) return
+      const was = classSet(stopCls)
+      const state = ['done', 'here', 'part'].find((c) => was.includes(c)) ?? 'far'
+      expect(island.parentElement!.className).toBe(state)
+      expect(island).toHaveAccessibleName(stopAria)
+      expect(island.title).toBe(a.stopTitle)
+      // the name of an island you haven't reached stays off the chart
+      const name = state === 'done' || state === 'here' ? a.title.replace(/^.*\.\.\. /, '') : ''
+      expect(island.textContent).toBe(a.stopText + name)
+      expect(!!island.parentElement!.querySelector('.ship')).toBe(here === 'here')
     })
 
     const titles = [...container.querySelectorAll('.pt')]
@@ -148,5 +159,40 @@ describe('using the page', () => {
     fireEvent.change(screen.getByTestId('load-file'), { target: { files: [file] } })
     await within(screen.getByRole('status')).findByText('Nothing changed.')
     expect(stored().watched).toEqual(['romance-dawn-01']) // still the old tick
+  })
+})
+
+describe('the sea chart', () => {
+  const chart = () => screen.getByRole('navigation', { name: 'Arcs' })
+
+  it('never writes the name of an island you have not reached', () => {
+    renderWith(golden.states[1].ids) // six ticks: in Orange Town
+    expect(within(chart()).getByText('Orange Town')).toBeInTheDocument()
+    const ahead = list.arcs.slice(2).map((a) => a.title)
+    expect(ahead.length).toBeGreaterThan(30)
+    for (const name of ahead) expect(within(chart()).queryByText(name)).toBeNull()
+  })
+
+  it('the ship sails on with a tick', () => {
+    renderWith(golden.states[1].ids)
+    const shipAt = () =>
+      chart().querySelector('.ship')!.closest('li')!.querySelector('button')!.getAttribute('aria-label')
+    expect(shipAt()).toMatch(/^Arc 2: Orange Town/)
+    fireEvent.click(screen.getByRole('button', { name: 'Watched it' }))
+    expect(shipAt()).toMatch(/^Arc 3:/)
+  })
+
+  it('an island opens its card', () => {
+    const scrolled = vi.fn()
+    Element.prototype.scrollIntoView = function () {
+      scrolled(this.id)
+    }
+    const { container } = renderWith([])
+    const card = container.querySelector<HTMLDetailsElement>('#arc-arlong-park')!
+    expect(card.open).toBe(false)
+    fireEvent.click(within(chart()).getByRole('button', { name: /^Arc 6: Arlong Park/ }))
+    expect(card.open).toBe(true)
+    expect(scrolled).toHaveBeenCalledWith('arc-arlong-park')
+    delete (Element.prototype as Partial<Element>).scrollIntoView
   })
 })

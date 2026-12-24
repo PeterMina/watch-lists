@@ -131,3 +131,16 @@ it('clearing the shelf asks first', () => {
   expect(stored()).toEqual({ finished: [], reading: [], last: '', added: [] })
   confirm.mockRestore()
 })
+
+it('a finished book lies on the pile under the cat, and the pile never gets higher than seven', () => {
+  const pile = () => [...document.querySelectorAll('.pile span')].map((b) => b.textContent)
+  const names = deepstashList.books.map((b) => b.name)
+  const { unmount } = draw({ finished: [id('Range')], reading: [id('Deep Work')], last: id('Deep Work') })
+  expect(pile()).toEqual(['Range'])
+  press(within(now()!), 'Finished it')
+  expect(pile().sort()).toEqual(['Deep Work', 'Range'])
+  unmount()
+  draw({ finished: names.slice(0, 10).map(id) })
+  expect(pile()).toHaveLength(7)
+  expect(shelf('Finished').getAllByRole('button')).toHaveLength(10)
+})

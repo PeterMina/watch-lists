@@ -31,6 +31,26 @@ const stored = () => JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')
 /** class names as a set: the old page added and removed them one by one, so their order differs */
 const classSet = (s: string | null) => [...new Set((s ?? '').split(/\s+/).filter(Boolean))].sort()
 
+/** What "Next up" says: which one, its title, and the link to its arc */
+function nextFacts(box: HTMLElement | null, label: string, title: string) {
+  if (!box) return null
+  const a = box.querySelector('a')!
+  return [
+    box.querySelector(label)!.textContent,
+    box.querySelector(title)!.textContent,
+    a.getAttribute('href'),
+    a.textContent,
+  ]
+}
+
+/** The old page said it in one line: "Next up: <b>Episode 7</b>, Its Title. <a>Go to arc 1</a>" */
+function oldNext(html: string | null) {
+  if (!html) return null
+  const box = document.createElement('div')
+  box.innerHTML = html.replace(/<\/b>, (.*)\. <a/, '</b><i>$1</i><a')
+  return nextFacts(box, 'b', 'i')
+}
+
 /** The same reading the old page got, with class names as sets */
 function snap(root: HTMLElement) {
   const $ = (sel: string) => root.querySelector<HTMLElement>(sel)!
@@ -68,7 +88,7 @@ function snap(root: HTMLElement) {
     now: $('.capsule').getAttribute('aria-valuenow'),
     progress: $('#progress-text').textContent,
     sub: $('#progress-sub').textContent,
-    next: $('#next-up').hidden ? null : $('#next-up').innerHTML,
+    next: nextFacts($('#next-up'), '.file-ep', '.file-case'),
   }
 }
 
@@ -77,6 +97,7 @@ type View = (typeof golden.states)[keyof typeof golden.states]['view']
 function goldenView(v: View) {
   return {
     ...v,
+    next: oldNext(v.next),
     arcs: v.arcs.map((a) => ({ ...a, cls: classSet(a.cls) })),
     track: v.track.map((t) => ({ ...t, cls: classSet(t.cls) })),
   }
@@ -140,7 +161,7 @@ describe('clicking', () => {
     fireEvent.click(ep1)
     expect(ep1).toHaveAttribute('aria-pressed', 'true')
     expect(stored().watched).toEqual({ 1: true })
-    expect(document.getElementById('next-up')!.textContent).toContain('Next up: Episode 2')
+    expect(document.getElementById('next-up')!.textContent).toMatch(/^Next upEpisode 2/)
     fireEvent.click(ep1)
     expect(stored().watched).toEqual({})
   })
@@ -203,5 +224,40 @@ describe('clicking', () => {
       movies: 'none',
       tags: ['main', 'kid'],
     })
+  })
+})
+
+describe('the board', () => {
+  const pics = () => within(screen.getByRole('list', { name: 'Arcs on the board' })).getAllByRole('link')
+  const tags = golden.states.empty.state.tags
+  const everything = golden.states.all.state.watched
+
+  it('has a picture for each arc that goes to it, and a question mark on the ones you have not started', () => {
+    renderWith({ watched: ['1'], tags, movies: 'story' })
+    expect(pics()).toHaveLength(13)
+    expect(pics().map((a) => a.getAttribute('href'))).toEqual(pics().map((_, i) => `#arc-${i + 1}`))
+    expect(pics()[0]).toHaveAccessibleName(/^Arc 1: Shrunk\. 1 of \d+ episodes$/)
+    expect(pics().map((a) => a.textContent!.startsWith('?'))).toEqual(pics().map((_, i) => i > 0))
+    expect(screen.queryByText('Solved')).toBeNull()
+  })
+
+  it('stamps an arc when its last episode is ticked, and the string goes on to the next', () => {
+    const arc = (n: number) => document.getElementById(`arc-${n}`)!
+    const strings = () => document.querySelectorAll('.string path.on').length
+    renderWith({ watched: [], tags, movies: 'none' })
+    const boxes = [...arc(1).querySelectorAll<HTMLElement>('.ep')]
+    boxes.slice(0, -1).forEach((b) => fireEvent.click(b))
+    expect([screen.queryByText('Solved'), strings()]).toEqual([null, 0])
+    fireEvent.click(boxes.at(-1)!)
+    expect(within(pics()[0]).getByText('Solved')).toBeInTheDocument()
+    expect(screen.getAllByText('Solved')).toHaveLength(1)
+    expect(strings()).toBe(1)
+  })
+
+  it('is all stamps when you have watched everything, with no file for a next one', () => {
+    renderWith({ watched: everything, tags, movies: 'all' })
+    expect(screen.getAllByText('Solved')).toHaveLength(13)
+    expect(document.querySelectorAll('.string path:not(.on)')).toHaveLength(0)
+    expect(document.getElementById('next-up')).toBeNull()
   })
 })
