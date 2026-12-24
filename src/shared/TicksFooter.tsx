@@ -10,11 +10,13 @@ interface Props<S> {
   word?: 'tick' | 'book'
   /** How many you have now */
   count: number
+  loadLabel?: string
   makeFile: () => { name: string; text: string; count: number }
+  /** `keeps`: your ticks stay as they are, so there's no question to ask. */
   readFile: (
     name: string,
     text: string,
-  ) => { ok: false; message: string } | { ok: true; message: string; count: number; state: S }
+  ) => { ok: false; message: string } | { ok: true; message: string; count: number; state: S; keeps?: boolean }
   onLoad: (state: S) => void
   clearLabel?: string
   clearQuestion?: string
@@ -28,6 +30,7 @@ export function TicksFooter<S>({
   listKey,
   word = 'tick',
   count,
+  loadLabel = `Load ${word}s from a file`,
   makeFile,
   readFile,
   onLoad,
@@ -50,7 +53,8 @@ export function TicksFooter<S>({
     if (!file) return
     const r = readFile(file.name, await file.text())
     if (r.ok) {
-      if (count && !window.confirm(replaceQuestion(count, r.count, word))) return setMessage('Nothing changed.')
+      if (count && !r.keeps && !window.confirm(replaceQuestion(count, r.count, word)))
+        return setMessage('Nothing changed.')
       onLoad(r.state)
     }
     setMessage(r.message)
@@ -67,7 +71,7 @@ export function TicksFooter<S>({
           Save my {word}s to a file
         </button>
         <button type="button" onClick={() => fileInput.current?.click()}>
-          Load {word}s from a file
+          {loadLabel}
         </button>
         <button type="button" onClick={clear}>
           {clearLabel}

@@ -7,6 +7,7 @@ import { Guide } from '../lists/brilliant/components/Guide'
 import { Pad } from '../lists/brilliant/components/Pad'
 import { brilliantSummary, readBrilliantState } from '../lists/brilliant/state'
 import { conanSummary, readConanState } from '../lists/conan/state'
+import { coursesSummary, readCoursesState } from '../lists/courses/state'
 import { deepstashSummary, readDeepstashState } from '../lists/deepstash/state'
 import { englishSummary, readEnglishState } from '../lists/english/state'
 import { marvelSummary, readMarvelState } from '../lists/marvel/state'
@@ -16,6 +17,7 @@ import { usePageSetup } from '../shared/usePageSetup'
 import { AccountBar } from '../sync/AccountBar'
 import { useSync } from '../sync/context'
 import { SignInLink } from '../sync/SignInLink'
+import { CoursesCard } from './CoursesCard'
 import './home.css'
 
 /** Reads every list's progress again when another tab, or the account, changes it. */
@@ -28,6 +30,7 @@ function useSummaries() {
     bootdev: bootdevSummary(readBootdevState()),
     brilliant: brilliantSummary(readBrilliantState()),
     deepstash: deepstashSummary(readDeepstashState()),
+    courses: coursesSummary(readCoursesState()),
   })
   const [summaries, setSummaries] = useState(read)
   useEffect(() => {
@@ -96,8 +99,8 @@ const BOOKS: [string, number, number][] = [
 /** A card for every list, showing where you are in it: what I watch, and what I learn. */
 export default function HomePage() {
   usePageSetup("What I'm watching and learning", '#e3e7eb')
-  const { conan, onePace, marvel, english, bootdev, brilliant, deepstash } = useSummaries()
-  const { signedIn } = useSync()
+  const { conan, onePace, marvel, english, bootdev, brilliant, deepstash, courses } = useSummaries()
+  const { signedIn, isMe } = useSync()
 
   return (
     <div className="home-page">
@@ -207,6 +210,8 @@ export default function HomePage() {
                 Open Deepstash Log
               </Link>
             </article>
+
+            <CoursesCard mine={isMe ? courses : []} />
           </div>
         </main>
 

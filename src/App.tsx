@@ -4,6 +4,7 @@ import HomePage from './home/HomePage'
 import BootdevLog from './lists/bootdev/BootdevLog'
 import BrilliantLog from './lists/brilliant/BrilliantLog'
 import ConanPace from './lists/conan/ConanPace'
+import MyCourses from './lists/courses/MyCourses'
 import DeepstashLog from './lists/deepstash/DeepstashLog'
 import EnglishLog from './lists/english/EnglishLog'
 import MarvelPace from './lists/marvel/MarvelPace'
@@ -44,6 +45,7 @@ export default function App() {
           <Route path="/bootdev-log" element={<BootdevLog />} />
           <Route path="/brilliant-log" element={<BrilliantLog />} />
           <Route path="/deepstash-log" element={<DeepstashLog />} />
+          <Route path="/my-courses" element={<MyCourses />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </SyncProvider>

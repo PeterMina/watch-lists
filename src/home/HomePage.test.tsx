@@ -85,6 +85,7 @@ describe('the home page', () => {
       ['Boot.dev Log', '/bootdev-log'],
       ['Brilliant Log', '/brilliant-log'],
       ['Deepstash Log', '/deepstash-log'],
+      ['My Courses', '/my-courses'],
     ])
       expect(screen.getByRole('link', { name: `Open ${name}` })).toHaveAttribute('href', path)
   })
@@ -145,5 +146,18 @@ describe('the home page', () => {
     renderHome()
     expect(screen.getByText('Pick a movie or series')).toBeInTheDocument()
     expect(screen.queryByText('All done')).toBeNull()
+  })
+
+  it('lights the lamps on the My Courses card, and says the next lesson of each course', () => {
+    const part = (id: string) => ({ id, title: id, lessons: [{ id: `${id}1`, title: `Lesson ${id}` }] })
+    const lessons = { stage: { parts: ['a', 'b', 'c'].map(part) }, film: { parts: [part('d')] } }
+    localStorage.setItem('my-courses-v1', JSON.stringify({ lessons, watched: ['a1', 'd1'] }))
+    renderHome()
+    const card = screen.getByRole('heading', { name: 'My Courses' }).closest('article')!
+    const lit = [...card.querySelectorAll('.on-wide ellipse')].map((l) => l.getAttribute('fill'))
+    expect(lit).toHaveLength(3)
+    expect(new Set(lit).size).toBe(3)
+    expect(card).toHaveTextContent('Next upLesson b1 of 3 lessons done')
+    expect(card).toHaveTextContent('All done1 of 1 lessons done')
   })
 })

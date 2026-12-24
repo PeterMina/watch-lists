@@ -1,7 +1,14 @@
 // Every list on the site. The home page and the bar at the top of each list read this.
 
 export type ListId =
-  'conan-pace' | 'one-pace-log' | 'marvel-pace' | 'english-log' | 'bootdev-log' | 'brilliant-log' | 'deepstash-log'
+  | 'conan-pace'
+  | 'one-pace-log'
+  | 'marvel-pace'
+  | 'english-log'
+  | 'bootdev-log'
+  | 'brilliant-log'
+  | 'deepstash-log'
+  | 'my-courses'
 
 export interface ListInfo {
   id: ListId
@@ -18,4 +25,5 @@ export const LISTS: ListInfo[] = [
   { id: 'bootdev-log', name: 'Boot.dev Log', path: '/bootdev-log' },
   { id: 'brilliant-log', name: 'Brilliant Log', path: '/brilliant-log' },
   { id: 'deepstash-log', name: 'Deepstash Log', path: '/deepstash-log' },
+  { id: 'my-courses', name: 'My Courses', path: '/my-courses' },
 ]

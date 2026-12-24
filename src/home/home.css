@@ -509,6 +509,79 @@
     color: #fff;
     border-radius: 7px;
   }
+  /* My Courses: the stage, across the whole shelf, with a place on it for each course */
+  .courses {
+    grid-column: 1/-1;
+    min-height: 0;
+    background: #1b2836;
+    color: #fff;
+    font-family: Lato, sans-serif;
+    border-radius: 6px;
+  }
+  .courses .rig {
+    display: block;
+    width: calc(100% + 48px);
+    height: auto;
+    margin: -6px -24px 10px;
+  }
+  .courses .on-phone {
+    display: none;
+  }
+  .courses h3 {
+    color: #e4b73f;
+    font:
+      900 46px/1 Lato,
+      sans-serif;
+  }
+  .courses .what,
+  .courses .by {
+    color: #c5d0db;
+  }
+  .courses .both {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 40px;
+    margin: 16px 0 10px;
+  }
+  .courses .both > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .courses h4 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.4;
+    text-align: left;
+  }
+  .courses [lang='ar'] {
+    font-family: 'IBM Plex Sans Arabic', Lato, sans-serif;
+  }
+  .courses h4[lang='ar'] {
+    font-weight: 700;
+  }
+  .courses .by {
+    margin: -6px 0 4px;
+    font-size: 15px;
+  }
+  .courses .next {
+    margin-top: 0;
+  }
+  .courses .bar {
+    background: #ffffff33;
+  }
+  .courses .bar i {
+    background: #e4b73f;
+  }
+  .courses .film .bar i {
+    background: #f4221f;
+  }
+  .courses .open {
+    background: #e4b73f;
+    color: #1b2836;
+    border-radius: 4px;
+  }
   footer {
     margin-top: 36px;
     font-size: 14px;
@@ -575,6 +648,18 @@
     }
     .deep h3 {
       font-size: 40px;
+    }
+    .courses h3 {
+      font-size: 38px;
+    }
+    .courses .both {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .courses .on-wide {
+      display: none;
+    }
+    .courses .on-phone {
+      display: block;
     }
   }
   @media (min-width: 601px) and (max-width: 900px) {
