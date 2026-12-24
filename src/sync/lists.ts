@@ -3,6 +3,7 @@
 import * as bootdev from '../lists/bootdev/state'
 import * as brilliant from '../lists/brilliant/state'
 import * as conan from '../lists/conan/state'
+import * as courses from '../lists/courses/state'
 import * as deepstash from '../lists/deepstash/state'
 import * as english from '../lists/english/state'
 import * as marvel from '../lists/marvel/state'
@@ -17,6 +18,7 @@ export const LIST_KEYS = [
   bootdev.STORAGE_KEY,
   brilliant.STORAGE_KEY,
   deepstash.STORAGE_KEY,
+  courses.STORAGE_KEY,
 ] as const
 export type ListKey = (typeof LIST_KEYS)[number]
 
@@ -38,6 +40,7 @@ type EnglishStored = ReturnType<typeof english.serializeState>
 type BootdevStored = ReturnType<typeof bootdev.serializeState>
 type BrilliantStored = ReturnType<typeof brilliant.serializeState>
 type DeepstashStored = ReturnType<typeof deepstash.serializeState>
+type CoursesStored = ReturnType<typeof courses.serializeState>
 
 /** For the lists that keep their ticks in `watched`: ids in a list, or as Conan does, by name. */
 const hasWatched = (s: unknown) => Object.keys((s as { watched: object }).watched).length > 0
@@ -90,5 +93,13 @@ export const SYNCED: Record<ListKey, SyncedList> = {
         last: mergeLast,
       }),
     hasTicks: (s) => deepstash.bookCount(deepstash.parseState(s)) > 0,
+  },
+  [courses.STORAGE_KEY]: {
+    normalize: (raw) => courses.serializeState(courses.parseState(raw)),
+    merge: (b, h, t) =>
+      mergeFields(b as CoursesStored, h as CoursesStored, t as CoursesStored, ['watched', 'tried', 'posted'], {
+        lessons: courses.mergeLessons,
+      }),
+    hasTicks: (s) => courses.tickCount(courses.parseState(s)) > 0,
   },
 }
