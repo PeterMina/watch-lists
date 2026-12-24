@@ -7,6 +7,7 @@ import { TicksFooter } from '../../shared/TicksFooter'
 import { useHold } from '../../shared/useHold'
 import { useMedia } from '../../shared/useMedia'
 import { usePageSetup } from '../../shared/usePageSetup'
+import { City } from './components/City'
 import { Guide } from './components/Guide'
 import { PadPath } from './components/PadPath'
 import { PathCard } from './components/PathCard'
@@ -106,6 +107,7 @@ export default function BrilliantLog() {
             See all paths
           </button>
         </div>
+        <City paths={paths} watched={watched} next={next} onShow={show} />
         <ul className="tilted">
           {row.map((p) => (
             <li key={p.id} className={subjectClass(p)}>

@@ -1,0 +1,138 @@
+/* The city of blocks. Each tower takes its subject's four tones, as the cards and pads do. */
+.bri-page .city {
+  --w: 132px;
+  --step: 128px;
+
+  position: relative;
+  isolation: isolate; /* the names stand in front of every tower */
+  max-width: 1160px;
+  height: calc(var(--rows) * var(--step) + 150px);
+  margin: 26px auto 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: absolute;
+    bottom: calc((var(--rows) - 1 - var(--row)) * var(--step));
+    width: var(--w);
+    margin-left: calc(var(--w) / -2);
+  }
+  button {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: center;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .tile {
+    fill: color-mix(in srgb, var(--t1) 26%, var(--paper));
+    stroke: color-mix(in srgb, var(--t1) 55%, var(--paper));
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .solid path {
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+  .solid .top {
+    fill: var(--t1);
+    stroke: var(--t1);
+  }
+  .solid .left {
+    fill: var(--t2);
+    stroke: var(--t2);
+  }
+  .solid .right {
+    fill: var(--t3);
+    stroke: var(--t3);
+  }
+  .glass path {
+    fill: color-mix(in srgb, var(--t1) 15%, #0000);
+    stroke: color-mix(in srgb, var(--t2) 48%, #fff);
+    stroke-width: 1.1;
+    stroke-linejoin: round;
+  }
+  .solid {
+    transition: opacity 0.3s;
+  }
+  b {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    margin: -9px -20px 0;
+    padding: 2px 11px 3px;
+    border-radius: 20px;
+    background: var(--paper);
+    box-shadow: 0 2px 0 light-dark(#dedbd8, #000);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .started b {
+    background: var(--t4);
+    box-shadow: none;
+    color: #fff;
+  }
+  button:hover svg {
+    transform: translateY(-5px);
+  }
+  button svg {
+    transition: transform 0.18s;
+  }
+  .cube {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    width: calc(var(--w) * 0.68);
+    margin-left: calc(var(--w) * -0.34);
+    animation: hop 2.6s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+  }
+  .cube .guide {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 8px 8px #0003);
+  }
+}
+@keyframes hop {
+  0%,
+  62%,
+  100% {
+    transform: none;
+  }
+  70% {
+    transform: scale(1.06, 0.92);
+  }
+  81% {
+    transform: translateY(-20px);
+  }
+  92% {
+    transform: scale(1.05, 0.94);
+  }
+}
+@media (max-width: 760px) {
+  .bri-page .city {
+    --w: 96px;
+    --step: 118px;
+
+    height: calc(var(--rows) * var(--step) + 96px);
+
+    b {
+      margin-inline: -24px;
+      padding-inline: 7px;
+      font-size: 11px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bri-page .city .cube {
+    animation: none;
+  }
+}
