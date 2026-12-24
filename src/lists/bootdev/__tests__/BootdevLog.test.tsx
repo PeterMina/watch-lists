@@ -441,3 +441,27 @@ describe('the lessons in a chapter', () => {
     expect(within(card(11)).queryByRole('button')).toBeNull()
   })
 })
+
+describe('the page stays under your finger', () => {
+  // every time the page asks where something is, it is 10 lower than before
+  const clickMovesBack = (el: Element) => {
+    let top = 0
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(() => ({ top: (top += 10) }) as DOMRect)
+    const scrollBy = vi.mocked(window.scrollBy)
+    scrollBy.mockClear()
+    fireEvent.click(el)
+    const calls = scrollBy.mock.calls.length
+    vi.restoreAllMocks()
+    return calls > 0
+  }
+
+  it.each([
+    ['ticking a lesson', '.lessons input'],
+    ['ticking a chapter', '.ch input'],
+    ['opening a chapter', '.ch button'],
+    ['choosing a path', '.paths li:last-child button'],
+  ])('when %s', (_, selector) => {
+    draw()
+    expect(clickMovesBack(document.querySelector(selector)!)).toBe(true)
+  })
+})

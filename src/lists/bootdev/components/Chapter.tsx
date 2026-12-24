@@ -1,4 +1,5 @@
 import { useState, type ChangeEvent } from 'react'
+import { useHold } from '../../../shared/useHold'
 import { lessonsDone, type Item, type Marks } from '../model'
 
 export interface TickHandlers {
@@ -20,6 +21,7 @@ export function Chapter({ item, label, marks, now, onTick, onLesson }: Props) {
   /** Opened or closed by you; until then only the chapter you're in is open. */
   const [chosen, setChosen] = useState<boolean | null>(null)
   const open = chosen ?? now
+  const hold = useHold()
   const { lessons } = item
   const done = lessonsDone(item, marks)
   const whole = marks.watched.has(item.id)
@@ -36,7 +38,11 @@ export function Chapter({ item, label, marks, now, onTick, onLesson }: Props) {
             className={done ? 'some' : undefined}
             aria-expanded={open}
             aria-label={`Lessons in ${item.name}: ${done} of ${lessons.length} done`}
-            onClick={() => setChosen(!open)}
+            id={`open-${item.id}`}
+            onClick={(e) => {
+              hold(e.currentTarget)
+              setChosen(!open)
+            }}
           >
             {done}/{lessons.length}
           </button>
@@ -49,6 +55,7 @@ export function Chapter({ item, label, marks, now, onTick, onLesson }: Props) {
               <label>
                 <input
                   type="checkbox"
+                  id={`lesson-${l.id}`}
                   checked={whole || marks.lessons.has(l.id)}
                   onChange={(e) => {
                     setChosen(true) // it stays open under your finger, also when this was its last lesson

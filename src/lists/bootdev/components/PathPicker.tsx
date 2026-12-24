@@ -14,7 +14,12 @@ export const PathPicker = ({ watched, chosen, onChoose }: Props) => (
   <ul className="paths" aria-label="Learning paths">
     {bootdevPaths.map((path) => (
       <li key={path.id}>
-        <button type="button" aria-pressed={path.id === chosen} onClick={(e) => onChoose(e, path.id)}>
+        <button
+          type="button"
+          id={`path-${path.id}`}
+          aria-pressed={path.id === chosen}
+          onClick={(e) => onChoose(e, path.id)}
+        >
           <Icon name={path.icon} />
           <b>{path.name}</b>
           <span>{sizeOf(path)}</span>
