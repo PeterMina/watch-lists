@@ -1,5 +1,6 @@
 import { COURSES, countIn, lamps, lessonsOf, nextLesson, type CourseLessons, type Lamp } from '../model'
 import { Beams } from './Beams'
+import { Crowd } from './Crowd'
 import { DoneLine } from './DoneLine'
 import { OpenCourse } from './OpenCourse'
 import { Rig } from './Rig'
@@ -34,6 +35,7 @@ export function StagePanel({ course, note, watched, tried, onList }: Props) {
         {course ? <Now course={course} watched={watched} onList={onList} /> : <p className="note">{note}</p>}
       </div>
       <StageScene />
+      <Crowd done={course && lessonsOf(course).map((l) => watched.has(l.id))} />
       {course && <DoneLine course={course} watched={watched} also={`${countIn(lessonsOf(course), tried)} tried`} />}
     </section>
   )

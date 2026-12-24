@@ -1,6 +1,7 @@
-import { COURSES, nextLesson, type CourseLessons } from '../model'
+import { COURSES, lessonsOf, nextLesson, type CourseLessons } from '../model'
 import { DoneLine } from './DoneLine'
 import { OpenCourse } from './OpenCourse'
+import { Screens } from './Screens'
 import { StudioScene } from './StudioScene'
 
 const { name, by, about } = COURSES[1]
@@ -16,6 +17,7 @@ interface Props {
 /** Abo Zaid's course is a studio, seen through the camera: a piece of the bar for each chapter. */
 export function FilmPanel({ course, note, watched, onList }: Props) {
   const next = course && nextLesson(course, watched)
+  const all = course && lessonsOf(course)
   return (
     <section className={`room film${course ? '' : ' dark'}`} aria-label="Content creation masterclass">
       <div className="said">
@@ -49,6 +51,7 @@ export function FilmPanel({ course, note, watched, onList }: Props) {
           <p className="note">{note}</p>
         )}
       </div>
+      <Screens done={all?.map((l) => watched.has(l.id))} next={next && all?.indexOf(next.lesson)} />
       <StudioScene />
       {course && (
         <DoneLine

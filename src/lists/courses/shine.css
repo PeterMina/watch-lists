@@ -1,0 +1,123 @@
+/* The rooms after dark: they fill the page to the top, and every lesson done is a light in one of them. */
+.courses-page {
+  background: linear-gradient(#0b0b0c 0 620px, #f7f7f6 620px);
+
+  > .wrap:first-child,
+  main > .wrap:first-child {
+    --line: #ffffff2e;
+    --accent: var(--gold);
+    color: #fff;
+  }
+  > .wrap:first-child :focus-visible {
+    outline-color: #fff;
+  }
+  main > .wrap:first-child .lede {
+    color: #c8c3b8;
+  }
+  main > .wrap:not(:first-child) {
+    background: #f7f7f6;
+  }
+  > .wrap:last-child {
+    background: #f7f7f6;
+  }
+
+  .crowd {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: calc(var(--scene) * 0.82);
+    margin-top: calc(var(--scene) * -0.17);
+    overflow: hidden;
+    background: linear-gradient(#0000 6%, #070605 62%);
+  }
+  .held {
+    animation: sway 4.2s ease-in-out infinite alternate;
+  }
+  .room.stage .done-line {
+    margin-top: -14px;
+    background: linear-gradient(#07060500, #070605 16px);
+  }
+  .room.stage .beams {
+    height: calc(100% - 6.4cqw - 78px - var(--scene) * 0.9);
+  }
+
+  /* the wall of screens */
+  .screens {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(max(34px, 6.4cqw), 1fr));
+    gap: 5px;
+    margin: 26px 34px 0;
+    padding: 0;
+    list-style: none;
+    perspective: 900px;
+  }
+  .screens li {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 4px;
+    background: linear-gradient(160deg, #33353a, #1d1e21 60%);
+    box-shadow: inset 0 0 0 1.5px #0b0c0d;
+  }
+  .screens .on {
+    --hue: calc(var(--n) * 7deg - 10deg);
+
+    background: linear-gradient(150deg, #ff8a63, #e33b30 45%, #8d1b1c);
+    filter: hue-rotate(var(--hue));
+    box-shadow:
+      inset 0 0 0 1.5px #ffffff30,
+      0 0 16px #ff4b3e99;
+  }
+  .screens .on::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 0;
+    border: solid #0000;
+    border-width: 5px 0 5px 8px;
+    border-left-color: #fff;
+    transform: translate(-40%, -50%);
+  }
+  .screens .rec {
+    box-shadow: inset 0 0 0 2px #fff;
+  }
+  .screens .rec::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff4b3e;
+    animation: rec 1.2s steps(2, jump-none) infinite;
+  }
+  .room.film .scene {
+    margin-top: -2.4cqw;
+  }
+  .room.film .said {
+    flex: 0 1 auto;
+  }
+  .room.film .screens {
+    margin-top: auto;
+    padding-top: 30px;
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-3.5deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+@keyframes rec {
+  50% {
+    opacity: 0.15;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .courses-page .held,
+  .courses-page .screens .rec::after {
+    animation: none;
+  }
+}

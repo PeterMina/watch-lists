@@ -22,6 +22,7 @@ import {
   type CoursesState,
 } from './state'
 import './courses.css'
+import './shine.css'
 
 /** What a panel says when there are no lessons to show in it. */
 function noteFor(isMe: boolean, status: string) {
@@ -35,7 +36,7 @@ const NOTHING = parseState(null)
 
 /** The courses I bought and want to finish. The lessons are private: everyone else sees only the two names. */
 export default function MyCourses() {
-  usePageSetup('My Courses', '#f7f7f6')
+  usePageSetup('My Courses', '#0b0b0c')
   const { isMe, status } = useSync()
   const [state, setState] = useStoredState<CoursesState>(STORAGE_KEY, parseState, serializeState)
   const [picked, setPicked] = useState<CourseId>('stage')
