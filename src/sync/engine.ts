@@ -335,6 +335,7 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
         cloud = await loadCloud()
         user = await cloud.currentUser()
       } catch {
+        if (!readRecord()) return set({ status: 'off', user: null, message: '' }) // signed out meanwhile
         set({ status: 'offline', message: MESSAGES.offline })
         return tryAgainLater()
       }
@@ -350,10 +351,11 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
   }
 
   async function signOut() {
-    const cloud = cloudPromise ? await cloudPromise.catch(() => null) : null
+    // this page first, without waiting: what only the owner may see goes away at the click
     halt()
     saveRecord(null)
     set({ status: 'off', user: null, message: '' })
+    const cloud = cloudPromise ? await cloudPromise.catch(() => null) : null
     await cloud?.signOut().catch(() => {})
   }
 
@@ -386,7 +388,8 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
     if (e.key !== RECORD_KEY && e.key !== null) return
     const rec = readRecord()
     if (rec && !running) void resume(true)
-    else if (!rec && running) {
+    else if (!rec && (running || view.user)) {
+      // also while still connecting or offline: a page may be showing what only the owner may see
       halt()
       set({ status: 'off', user: null, message: '' })
     }

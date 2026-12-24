@@ -609,4 +609,56 @@ describe('more than one tab', () => {
     await wait()
     expect(readStored(CONAN)).toBeNull()
   })
+
+  it('signing out in another tab is seen here while still connecting', async () => {
+    signedInBefore()
+    let answer: (c: Cloud) => void = () => {}
+    const engine = createSyncEngine({ ownerUid: 'peter', loadCloud: () => new Promise((ok) => (answer = ok)) })
+    engines.push(engine)
+    void engine.start()
+    expect(engine.view()).toMatchObject({ status: 'starting', user: { uid: 'peter' } })
+    fromOtherTab(RECORD, null)
+    expect(engine.view()).toMatchObject({ status: 'off', user: null })
+    answer(fakeCloud({ current: peter }).cloud)
+    await wait()
+    expect(engine.view()).toMatchObject({ status: 'off', user: null })
+  })
+
+  it('signing out in another tab is seen here while the account is out of reach', async () => {
+    signedInBefore()
+    const engine = createSyncEngine({ ownerUid: 'peter', loadCloud: () => Promise.reject(new Error('offline')) })
+    engines.push(engine)
+    await engine.start()
+    expect(engine.view()).toMatchObject({ status: 'offline', user: { uid: 'peter' } })
+    fromOtherTab(RECORD, null)
+    expect(engine.view()).toMatchObject({ status: 'off', user: null })
+  })
+
+  it('Sign out works at once, also while still connecting', async () => {
+    signedInBefore()
+    let answer: (c: Cloud) => void = () => {}
+    const engine = createSyncEngine({ ownerUid: 'peter', loadCloud: () => new Promise((ok) => (answer = ok)) })
+    engines.push(engine)
+    void engine.start()
+    void engine.signOut()
+    expect(engine.view()).toMatchObject({ status: 'off', user: null })
+    expect(localStorage.getItem(RECORD)).toBeNull()
+    const fake = fakeCloud({ current: peter })
+    answer(fake.cloud)
+    await wait()
+    expect(engine.view()).toMatchObject({ status: 'off', user: null })
+    expect(fake.calls.signedOut).toBe(1)
+  })
+
+  it('signed out in another tab, and then the account is out of reach: it stays signed out', async () => {
+    signedInBefore()
+    let fail: (e: Error) => void = () => {}
+    const engine = createSyncEngine({ ownerUid: 'peter', loadCloud: () => new Promise((_, no) => (fail = no)) })
+    engines.push(engine)
+    void engine.start()
+    fromOtherTab(RECORD, null)
+    fail(new Error('offline'))
+    await wait()
+    expect(engine.view()).toMatchObject({ status: 'off', user: null, message: '' })
+  })
 })
