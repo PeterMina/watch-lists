@@ -34,7 +34,7 @@
     fill: var(--ink);
   }
   .missed polygon {
-    fill: #cdd4dd;
+    fill: #a9b3c0;
   }
   .early polygon {
     fill: none;

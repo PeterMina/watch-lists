@@ -27,16 +27,17 @@ export interface StripDay {
 }
 
 const time = (day: string) => Date.parse(`${day}T00:00Z`)
-/** The day before this one ("2027-01-01" -> "2026-12-31"). Counted in UTC, where every day has 24 hours. */
-export const dayBefore = (day: string) => new Date(time(day) - 86_400_000).toISOString().slice(0, 10)
+/** `n` days before this one ("2027-01-01", 1 -> "2026-12-31"). Counted in UTC, where every day has 24 hours. */
+export const daysBefore = (day: string, n: number) => new Date(time(day) - n * 86_400_000).toISOString().slice(0, 10)
+export const dayBefore = (day: string) => daysBefore(day, 1)
 
 const STRIP = 14
 
 export function streakOf(marks: readonly string[], today: string) {
-  const lists = new Map<string, string[]>()
+  const lists = new Map<string, Set<string>>()
   for (const mark of marks) {
     const [day, list] = mark.split(' ')
-    if (day <= today) lists.set(day, [...(lists.get(day) ?? []), list])
+    if (day <= today) lists.set(day, (lists.get(day) ?? new Set()).add(list))
   }
   /** Days in a row, ending on this one */
   const runTo = (last: string) => {
@@ -60,7 +61,7 @@ export function streakOf(marks: readonly string[], today: string) {
     strip.unshift({
       day,
       letter: 'SMTWTFS'[new Date(time(day)).getUTCDay()],
-      lists: (lists.get(day) ?? []).sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)),
+      lists: [...(lists.get(day) ?? [])].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)),
       early: day < first,
     })
 

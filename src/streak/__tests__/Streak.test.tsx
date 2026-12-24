@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import HomePage from '../../home/HomePage'
@@ -67,7 +67,9 @@ describe('the strip', () => {
   it('says what each day was', () => {
     keep({ days: ['2026-12-21 nah', '2026-12-21 boot', '2026-12-23 chess'] })
     render(<Streak />)
-    expect(screen.getByRole('img', { name: 'The last 14 days: something ticked on 2 of them' })).toBeInTheDocument()
+    const strip = screen.getByRole('list', { name: 'The last 14 days' })
+    expect(within(strip).getAllByRole('listitem')).toHaveLength(14)
+    expect(within(strip).getAllByRole('listitem')[13]).toHaveAccessibleName('Today: nothing yet')
     expect(screen.getByText('Monday 21 December: Boot.dev Log and النهاردة')).toBeInTheDocument()
     expect(screen.getByText('Tuesday 22 December: nothing')).toBeInTheDocument()
     expect(screen.getByText('Wednesday 23 December: another list')).toBeInTheDocument()
@@ -81,6 +83,10 @@ describe('the strip', () => {
     expect(day(/Tuesday 22/)).toHaveClass('missed')
     expect(day(/Sunday 20/)).toHaveClass('early')
     expect(day(/^Today/)).toHaveClass('open')
+    // also without seeing colours: a missed day is low, a day with a tick is high
+    const top = (name: RegExp) => Number(day(name).querySelector('polygon')!.getAttribute('points')!.split(/[ ,]/)[1])
+    expect(top(/Monday 21/)).toBe(0)
+    expect(top(/Tuesday 22/)).toBeGreaterThan(60)
   })
 })
 

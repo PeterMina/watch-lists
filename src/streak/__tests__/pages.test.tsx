@@ -42,7 +42,11 @@ const pages: Page[] = [
   ['النهاردة', 'elnaharda-v1', Elnaharda, { watched: ['4-15'] }],
 ]
 
-const days = () => (readStored('streak-v1') as { days: string[] } | null)?.days ?? []
+/** The day and the list of each mark, once */
+const days = () => {
+  const marks = (readStored('streak-v1') as { days: string[] } | null)?.days ?? []
+  return [...new Set(marks.map((m) => m.split(' ').slice(0, 2).join(' ')))]
+}
 let stop = () => {}
 beforeEach(() => {
   localStorage.clear()

@@ -5,7 +5,9 @@ import { recordDays } from '../record'
 
 const STREAK = 'streak-v1'
 const BOOT = 'bootdev-log-v1'
-const days = () => (readStored(STREAK) as { days: string[] } | null)?.days ?? []
+const marks = () => (readStored(STREAK) as { days: string[] } | null)?.days ?? []
+/** The day and the list of each mark, once: "2026-12-24 boot" */
+const days = () => [...new Set(marks().map((m) => m.split(' ').slice(0, 2).join(' ')))]
 const marvel = (...watched: string[]) => ({ watched })
 
 let stop: () => void
@@ -66,7 +68,7 @@ describe('what counts on each list', () => {
     writeStored(key, before, 'cloud')
     writeStored(key, after)
     expect(days()).toEqual([`2026-12-24 ${name}`])
-    expect(JSON.stringify(readStored(STREAK)), 'only the list, never what was ticked').not.toContain('lesson')
+    expect(marks()[0], 'a short code, never what was ticked').toMatch(/^\S+ [a-z]+ [a-z0-9]{1,5}$/)
   })
 
   it('Deepstash: a finished book counts, taking one from the shelf or adding one does not', () => {
@@ -149,17 +151,46 @@ describe('a tick by mistake', () => {
   })
 
   it('never takes away a day that was already there', () => {
-    writeStored(STREAK, { days: ['2026-12-24 marvel'] }, 'cloud') // ticked on my phone
+    writeStored(STREAK, { days: ['2026-12-24 marvel x1'] }, 'cloud') // ticked on my phone
     writeStored('marvel-pace-v1', marvel('iron-man'))
+    expect(marks()).toHaveLength(2)
     writeStored('marvel-pace-v1', marvel())
-    expect(days()).toEqual(['2026-12-24 marvel'])
+    expect(marks()).toEqual(['2026-12-24 marvel x1'])
+  })
+
+  it('my phone ticks the same list offline: its day stays when the laptop takes its own tick back', () => {
+    // the phone: the laptop's tick is here already, and I tick another one
+    writeStored('marvel-pace-v1', marvel('iron-man'))
+    const laptop = marks()
+    writeStored('marvel-pace-v1', marvel('iron-man', 'thor'))
+    const both = marks()
+    expect(both).toHaveLength(2)
+    // the laptop took iron-man back, and that reaches the account: only its own mark is gone
+    expect(both.filter((m) => !laptop.includes(m))).toHaveLength(1)
+  })
+
+  it('a wrong tick, taken back, and the right one: they are two different marks', () => {
+    writeStored('marvel-pace-v1', marvel('iron-man'))
+    const wrong = marks()
+    writeStored('marvel-pace-v1', marvel())
+    writeStored('marvel-pace-v1', marvel('thor'))
+    expect(marks()).toHaveLength(1)
+    expect(marks()).not.toEqual(wrong)
+  })
+
+  it('can be taken back in another tab, or after a reload', () => {
+    writeStored('marvel-pace-v1', marvel('iron-man'))
+    stop()
+    stop = recordDays()
+    writeStored('marvel-pace-v1', marvel())
+    expect(days()).toEqual([])
   })
 
   it('never takes away today when my phone ticked something too', () => {
     writeStored('marvel-pace-v1', marvel('iron-man'))
     writeStored('marvel-pace-v1', marvel('iron-man', 'thor'), 'cloud') // thor: on my phone
+    writeStored(STREAK, { days: [...marks(), '2026-12-24 marvel x1'] }, 'cloud')
     writeStored('marvel-pace-v1', marvel('thor'))
-    writeStored('marvel-pace-v1', marvel())
     expect(days()).toHaveLength(1)
   })
 
@@ -168,6 +199,37 @@ describe('a tick by mistake', () => {
     vi.setSystemTime(new Date('2026-12-25T09:00:00'))
     writeStored('marvel-pace-v1', marvel())
     expect(days()).toEqual(['2026-12-24 marvel'])
+  })
+})
+
+describe('starting a list again', () => {
+  it('cleared, and the same things ticked once more: that counts', () => {
+    writeStored('elnaharda-v1', { watched: ['4-14', '4-15'] }, 'cloud') // last year
+    writeStored('elnaharda-v1', { watched: [] })
+    expect(days()).toEqual([])
+    writeStored('elnaharda-v1', { watched: ['4-15'] })
+    expect(days()).toEqual(['2026-12-24 nah'])
+  })
+})
+
+describe('two tabs of one browser', () => {
+  it('a switch here, after a file was loaded in the other tab, is still no tick', () => {
+    writeStored('marvel-pace-v1', { watched: [], order: 'story' })
+    // the other tab writes without an event in this one
+    localStorage.setItem('marvel-pace-v1', JSON.stringify(marvel('iron-man', 'thor')))
+    writeStored('marvel-pace-v1', { watched: ['iron-man', 'thor'], order: 'release' })
+    expect(days()).toEqual([])
+  })
+})
+
+describe('years of ticks', () => {
+  it('keeps one mark for each list of a day that is more than a week ago, so there is always room', () => {
+    const old = ['2026-12-01 boot a1', '2026-12-01 boot b2', '2026-12-01 nah c3', '2026-12-02 boot']
+    const week = ['2026-12-17 boot a1', '2026-12-17 boot b2']
+    writeStored(STREAK, { days: [...old, ...week] }, 'cloud')
+    writeStored('marvel-pace-v1', marvel('iron-man'))
+    expect(marks().slice(0, 5)).toEqual(['2026-12-01 boot', '2026-12-01 nah', '2026-12-02 boot', ...week])
+    expect(marks()).toHaveLength(6)
   })
 })
 

@@ -46,6 +46,21 @@ describe('the streak on two devices', () => {
     expect(sync(base, marks('2026-12-23 boot'), base)).toEqual(['2026-12-23 boot'])
   })
 
+  it("the laptop takes its tick back while the phone, offline, ticked the same list: the phone's day stays", () => {
+    const base = marks('2026-12-23 boot', '2026-12-24 boot a1')
+    const laptop = marks('2026-12-23 boot')
+    const phone = marks('2026-12-23 boot', '2026-12-24 boot a1', '2026-12-24 boot b2')
+    expect(sync(base, laptop, phone)).toEqual(['2026-12-23 boot', '2026-12-24 boot b2'])
+    expect(sync(base, phone, laptop)).toEqual(['2026-12-23 boot', '2026-12-24 boot b2'])
+  })
+
+  it('both make an old day shorter, or only one of them: the day stays', () => {
+    const long = marks('2026-12-01 boot a1', '2026-12-01 boot b2')
+    const short = marks('2026-12-01 boot')
+    expect(sync(long, short, long)).toEqual(['2026-12-01 boot'])
+    expect(sync(long, short, short)).toEqual(['2026-12-01 boot'])
+  })
+
   it('has nothing for "Clear my ticks" to take away', () => {
     expect(SYNCED[KEY].hasTicks(marks('2026-12-23 boot'))).toBe(false)
   })

@@ -13,8 +13,8 @@ import * as onePace from '../lists/one-pace/state'
 import { isoDay } from '../shared/format'
 import { onStored, readStored, writeStored } from '../shared/storage'
 import { isListKey, type ListKey } from '../sync/lists'
-import type { StreakList } from './model'
-import { markOf, parseState, STORAGE_KEY } from './state'
+import { daysBefore, type StreakList } from './model'
+import { markOf, parseState, shorten, STORAGE_KEY } from './state'
 
 /** For each list: its short name, and what I've done on it, one id for each tick. */
 const DONE: Record<Exclude<ListKey, typeof STORAGE_KEY>, [StreakList, (stored: unknown) => Iterable<string>]> = {
@@ -37,43 +37,33 @@ const DONE: Record<Exclude<ListKey, typeof STORAGE_KEY>, [StreakList, (stored: u
   [elnaharda.STORAGE_KEY]: ['nah', (v) => elnaharda.parseState(v).watched],
 }
 
-interface Seen {
-  day: string
-  /** What was ticked before today's own ticks on this page */
-  before: Set<string>
-  /** This page put today down, and nothing from elsewhere has come in since: it may take it back */
-  mine: boolean
-}
-
 /** Starts listening. Returns a function that stops it. */
 export function recordDays(): () => void {
-  const seen = new Map<ListKey, Seen>()
+  /** What was unticked here today and had been ticked before today: ticking it again is nothing new */
+  const old = new Set<string>()
+  let oldDay = ''
 
   return onStored((key, from, { before, fromFile }) => {
-    if (!isListKey(key) || key === STORAGE_KEY) return
-    const [name, doneIn] = DONE[key]
-    const now = [...doneIn(readStored(key))]
-    const day = isoDay()
-    let s = seen.get(key)
-    if (s?.day !== day) seen.set(key, (s = { day, before: new Set(doneIn(before)), mine: false }))
+    // what comes from the account was put down where it was ticked
+    if (from === 'cloud' || fromFile || !isListKey(key) || key === STORAGE_KEY) return
+    const [list, doneIn] = DONE[key]
+    const was = new Set(doneIn(before))
+    const now = new Set(doneIn(readStored(key)))
+    const ticked = [...now].filter((id) => !was.has(id))
+    const unticked = [...was].filter((id) => !now.has(id))
+    if (!ticked.length && !unticked.length) return
 
-    if (from === 'cloud' || fromFile) {
-      // not ticked here: my own ticks count from this point
-      now.forEach((id) => s.before.add(id))
-      s.mine = false
-      return
-    }
-    const mark = markOf(day, name)
+    const day = isoDay()
+    if (day !== oldDay) old.clear()
+    oldDay = day
     const { days } = parseState(readStored(STORAGE_KEY))
-    const isDown = days.includes(mark)
-    const isNew = now.some((id) => !s.before.has(id))
-    if (isNew && !isDown) {
-      s.mine = true
-      writeStored(STORAGE_KEY, parseState({ days: [...days, mark] }))
-    } else if (!isNew && isDown && s.mine) {
-      // a tick by mistake, taken back
-      s.mine = false
-      writeStored(STORAGE_KEY, { days: days.filter((d) => d !== mark) })
-    }
+    const marks = new Set(days)
+    for (const id of unticked) if (!marks.delete(markOf(day, list, id))) old.add(`${list} ${id}`)
+    // cleared: from here the list starts again
+    if (!now.size && unticked.length > 1) for (const o of old) if (o.startsWith(`${list} `)) old.delete(o)
+    for (const id of ticked) if (!old.delete(`${list} ${id}`)) marks.add(markOf(day, list, id))
+
+    if (marks.size !== days.length || days.some((m) => !marks.has(m)))
+      writeStored(STORAGE_KEY, shorten(marks, daysBefore(day, 7)))
   })
 }

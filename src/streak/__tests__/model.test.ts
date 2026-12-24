@@ -35,6 +35,12 @@ describe('days in a row', () => {
     expect(streakOf(marks, TODAY)).toMatchObject({ now: 3, longest: 9 })
   })
 
+  it('many ticks on one list are one colour in the strip', () => {
+    const { strip, now } = streakOf([`${TODAY} boot`, `${TODAY} boot a1`, `${TODAY} boot b2`, `${TODAY} nah c3`], TODAY)
+    expect(strip[13].lists).toEqual(['boot', 'nah'])
+    expect(now).toBe(1)
+  })
+
   it('many lists on one day are one day', () => {
     expect(streakOf([`${TODAY} boot`, `${TODAY} nah`, `${TODAY} eng`], TODAY)).toMatchObject({ now: 1, longest: 1 })
   })
@@ -85,8 +91,19 @@ describe('the strip', () => {
 
 describe('what is stored', () => {
   it('drops what is not a day and a list', () => {
-    const days = [`${TODAY} boot`, 'boot', TODAY, `${TODAY} `, `${TODAY} Boot dev`, '2026-02-30 boot', 7, null]
-    expect(parseState({ days })).toEqual({ days: [`${TODAY} boot`] })
+    const good = [`${TODAY} boot`, `${TODAY} boot a1`]
+    const days = [
+      ...good,
+      'boot',
+      TODAY,
+      `${TODAY} `,
+      `${TODAY} Boot`,
+      `${TODAY} boot a1 b2`,
+      '2026-02-30 boot',
+      7,
+      null,
+    ]
+    expect(parseState({ days })).toEqual({ days: good })
     for (const bad of [null, 5, 'x', {}, { days: {} }]) expect(parseState(bad)).toEqual({ days: [] })
   })
 
@@ -105,11 +122,11 @@ describe('what is stored', () => {
     const days: string[] = []
     let day = '2060-01-01'
     while (days.length < 20_000) {
-      days.push(`${day} marvel`, `${day} conan`)
+      days.push(`${day} abcdefghijkl zzzzz`, `${day} abcdefghijkl zzzzy`)
       day = dayBefore(day)
     }
     const kept = parseState({ days })
     expect(JSON.stringify(kept).length).toBeLessThan(200_000)
-    expect(kept.days.at(-1)).toBe('2060-01-01 marvel')
+    expect(kept.days.at(-1)).toBe('2060-01-01 abcdefghijkl zzzzz')
   })
 })
