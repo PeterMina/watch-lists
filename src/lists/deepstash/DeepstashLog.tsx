@@ -106,6 +106,18 @@ export default function DeepstashLog() {
               <Pile books={finished} />
             </div>
             <div>
+              {also.length > 0 && (
+                <ul className="also">
+                  <li>Also reading:</li>
+                  {also.map((b) => (
+                    <li key={b.id}>
+                      <button type="button" onClick={() => move(b.id, 'reading')}>
+                        {b.name}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
               {front && (
                 <div className="stack">
                   <section className="card" id="reading-now" aria-label="Reading now" tabIndex={-1}>
@@ -133,18 +145,6 @@ export default function DeepstashLog() {
                     </div>
                   </section>
                 </div>
-              )}
-              {also.length > 0 && (
-                <ul className="also">
-                  <li>Also reading:</li>
-                  {also.map((b) => (
-                    <li key={b.id}>
-                      <button type="button" onClick={() => move(b.id, 'reading')}>
-                        {b.name}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
               )}
             </div>
           </div>

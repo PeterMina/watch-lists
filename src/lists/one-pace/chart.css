@@ -125,7 +125,7 @@
   }
   .done .shoal,
   .here .shoal,
-  .part .shoal {
+  .begun .shoal {
     stroke: #2f7f92a6;
   }
   .done .land {
@@ -135,7 +135,7 @@
     stroke-width: 1.8;
   }
   .here .land,
-  .part .land {
+  .begun .land {
     fill: var(--straw);
     stroke: #8b4a10;
     stroke-dasharray: none;
@@ -148,7 +148,7 @@
     top: 55px;
     transform: translateY(-50%);
     font: 400 19px/1 var(--display);
-    color: #6b4220b3;
+    color: #6b4220;
   }
   .done button b,
   .here button b {

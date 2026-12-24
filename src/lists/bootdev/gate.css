@@ -184,6 +184,10 @@
   .boot-page .gate {
     width: 100%;
 
+    > svg {
+      filter: none; /* the stone you are at glows: with a shadow, a phone would redraw it all each time */
+    }
+
     .stone text {
       font-size: 14px;
     }

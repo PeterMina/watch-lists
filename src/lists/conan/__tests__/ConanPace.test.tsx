@@ -254,6 +254,20 @@ describe('the board', () => {
     expect(strings()).toBe(1)
   })
 
+  it('counts the extras too: with only those showing, an arc is solved when its last one is ticked', () => {
+    renderWith({ watched: [], tags: ['movies', 'ovas', 'specials', 'spinoffs'], movies: 'story' })
+    const marks = () => pics().map((a) => a.textContent!.startsWith('?'))
+    const first = document.getElementById('arc-1')!
+    const boxes = [...first.querySelectorAll<HTMLElement>('[data-film]')]
+    expect(boxes.length).toBeGreaterThan(1)
+    boxes.slice(0, -1).forEach((b) => fireEvent.click(b))
+    expect(marks()[0]).toBe(false)
+    expect(within(pics()[0]).queryByText('Solved')).toBeNull()
+    expect(pics()[0]).toHaveAccessibleName(`Arc 1: Shrunk. ${boxes.length - 1} of ${boxes.length} movies and extras`)
+    fireEvent.click(boxes.at(-1)!)
+    expect(within(pics()[0]).getByText('Solved')).toBeInTheDocument()
+  })
+
   it('is all stamps when you have watched everything, with no file for a next one', () => {
     renderWith({ watched: everything, tags, movies: 'all' })
     expect(screen.getAllByText('Solved')).toHaveLength(13)

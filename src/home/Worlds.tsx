@@ -19,6 +19,8 @@ export interface Where {
   /** What the numbers count */
   unit: string
   next?: string | null
+  /** `next` is in Arabic */
+  arabic?: boolean
 }
 
 const Tower = ({ subject, n, done, cube }: { subject: string; n: number; done: number; cube?: boolean }) => (
@@ -92,7 +94,7 @@ export function Worlds({ at }: { at: Record<ListId, Where> }) {
   return (
     <nav className="worlds" aria-label="Go to a list">
       {LISTS.map(({ id, name, lang, path }) => {
-        const { done, total, unit, next } = at[id]
+        const { done, total, unit, next, arabic } = at[id]
         return (
           <Link key={id} to={path!} className={`world w-${id}`}>
             <span className="art" aria-hidden="true">
@@ -102,7 +104,11 @@ export function Worlds({ at }: { at: Record<ListId, Where> }) {
               {name}
             </span>
             <span className="peek">
-              {next && <b dir="auto">{next}</b>}
+              {next && (
+                <b dir="auto" lang={arabic ? 'ar' : undefined}>
+                  {next}
+                </b>
+              )}
               <small>
                 {done} of {total} {unit}
               </small>

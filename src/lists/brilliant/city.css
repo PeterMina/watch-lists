@@ -16,6 +16,11 @@
     bottom: calc((var(--rows) - 1 - var(--row)) * var(--step));
     width: var(--w);
     margin-left: calc(var(--w) / -2);
+    pointer-events: none; /* the empty corners of a tower are the tower behind it */
+  }
+  button :is(path, b, .cube) {
+    pointer-events: auto;
+    cursor: pointer;
   }
   button {
     position: relative;
@@ -93,7 +98,7 @@
     left: 50%;
     width: calc(var(--w) * 0.68);
     margin-left: calc(var(--w) * -0.34);
-    animation: hop 2.6s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+    animation: city-hop 2.6s cubic-bezier(0.4, 0, 0.3, 1) infinite;
   }
   .cube .guide {
     width: 100%;
@@ -101,7 +106,7 @@
     filter: drop-shadow(0 8px 8px #0003);
   }
 }
-@keyframes hop {
+@keyframes city-hop {
   0%,
   62%,
   100% {

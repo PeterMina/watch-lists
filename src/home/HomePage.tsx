@@ -9,7 +9,7 @@ import { brilliantSummary, readBrilliantState } from '../lists/brilliant/state'
 import { conanSummary, readConanState } from '../lists/conan/state'
 import { coursesSummary, readCoursesState } from '../lists/courses/state'
 import { deepstashSummary, readDeepstashState } from '../lists/deepstash/state'
-import { episodeOn, MONTHS } from '../lists/elnaharda/model'
+import { countIn, DAYS, episodeOn } from '../lists/elnaharda/model'
 import { readElnahardaState } from '../lists/elnaharda/state'
 import { useToday } from '../lists/elnaharda/useToday'
 import { englishSummary, readEnglishState } from '../lists/english/state'
@@ -27,7 +27,6 @@ import './home.css'
 import './worlds.css'
 
 /** Every day of the Coptic year that has an episode */
-const DAYS = MONTHS.reduce((n, m) => n + m.days.length, 0)
 
 /** Reads every list's progress again when another tab, or the account, changes it. */
 function useSummaries() {
@@ -112,6 +111,7 @@ export default function HomePage() {
   const { conan, onePace, marvel, english, bootdev, brilliant, deepstash, courses, elnaharda } = useSummaries()
   const { signedIn, isMe } = useSync()
   const mine = isMe ? courses : []
+  const lesson = mine.find((c) => c.next)
   const today = useToday()
 
   return (
@@ -137,14 +137,17 @@ export default function HomePage() {
                 done: mine.reduce((n, c) => n + c.done, 0),
                 total: mine.reduce((n, c) => n + c.total, 0),
                 unit: 'lessons done',
-                next: mine[0].next,
+                next: lesson?.next,
+                arabic: lesson?.id === 'film',
               }
             : { done: 0, total: 2, unit: 'courses finished' },
           elnaharda: {
-            done: elnaharda.watched.size,
-            total: DAYS,
+            // the days that move are extra: they aren't among the 365
+            done: countIn(DAYS, elnaharda.watched),
+            total: DAYS.length,
             unit: 'days watched',
             next: episodeOn(today)?.names[0],
+            arabic: true,
           },
         }}
       />

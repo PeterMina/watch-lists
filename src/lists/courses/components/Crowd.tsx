@@ -46,7 +46,7 @@ export function Crowd({ done = DARK }: { done?: readonly boolean[] }) {
           />
           <circle r="8.6" fill={['#3a3120', '#2d2518', '#1e1911', '#110e0a'][row]} />
           {on && (
-            <g className="held" style={{ animationDelay: `${-(i % 7) * 0.6}s` }}>
+            <g className={i % 6 ? 'held' : 'held sways'} style={{ animationDelay: `${-(i % 7) * 0.6}s` }}>
               <path d="M12 20 17-14" stroke="#1d1913" strokeWidth="5" strokeLinecap="round" />
               <circle cx="17" cy="-19" r="23" fill="url(#crowd-light)" />
               <circle cx="17" cy="-19" r="2.8" fill="#fffbe9" />

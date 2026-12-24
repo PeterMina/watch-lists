@@ -17,6 +17,7 @@
   --line: var(--rail);
 
   min-height: 100vh;
+  overflow-x: clip; /* the room is as wide as the window, scrollbar and all */
   background: radial-gradient(120% 620px at 50% 0, #4b1a2c 0, #2f1320 45%, var(--wall) 100%) no-repeat var(--wall);
   color: var(--text);
   font: 400 16px/1.5 var(--ui);

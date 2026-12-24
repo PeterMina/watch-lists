@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { useMedia } from '../../../shared/useMedia'
 import type { ConanList } from '../model'
-import type { ConanProgress } from '../progress'
+import type { ArcStat, ConanProgress } from '../progress'
 import tokyoTower from '../photos/tokyo-tower.webp'
 import '../board.css'
 
@@ -23,6 +23,9 @@ function pinPlaces(n: number, cols: number) {
   })
 }
 
+/** An arc that shows only movies and extras is solved when those are ticked. */
+const solved = (s: ArcStat) => s.done || (!s.eps && s.nf > 0 && s.doneFilms === s.nf)
+
 interface Props {
   list: ConanList
   p: ConanProgress
@@ -41,7 +44,7 @@ export function Board({ list, p, children }: Props) {
     return `M${a.x} ${a.y}Q${(a.x + b.x) / 2} ${Math.max(a.y, b.y) + 3} ${b.x} ${b.y}`
   }
   const rows = Math.ceil(arcs.length / (small ? 3 : 7))
-  const strung = (k: number) => (here < 0 ? arcs[k].s.done : k < here)
+  const strung = (k: number) => (here < 0 ? solved(arcs[k].s) : k < here)
   return (
     <div className="board">
       <div className="papers" aria-live="polite">
@@ -51,12 +54,15 @@ export function Board({ list, p, children }: Props) {
         {arcs.map(({ a, i, s }, k) => (
           <li
             key={i}
-            className={s.done ? 'done' : s.current ? 'current' : s.doneEps ? 'open' : 'cold'}
+            className={solved(s) ? 'done' : s.current ? 'current' : s.doneEps + s.doneFilms ? 'open' : 'cold'}
             style={
               { left: `${pins[k].x}%`, top: `${pins[k].y}%`, '--tilt': `${TILT[i % TILT.length]}deg` } as CSSProperties
             }
           >
-            <a href={`#arc-${i + 1}`} aria-label={`Arc ${i + 1}: ${a.title}. ${s.doneEps} of ${s.eps} episodes`}>
+            <a
+              href={`#arc-${i + 1}`}
+              aria-label={`Arc ${i + 1}: ${a.title}. ${s.eps ? `${s.doneEps} of ${s.eps} episodes` : `${s.doneFilms} of ${s.nf} movies and extras`}`}
+            >
               <span
                 className="pic"
                 style={{
@@ -64,8 +70,8 @@ export function Board({ list, p, children }: Props) {
                   backgroundPosition: `${CROPS[i % CROPS.length][0]}% ${CROPS[i % CROPS.length][1]}%`,
                 }}
               >
-                {s.done && <b className="stamp">Solved</b>}
-                {!s.done && !s.doneEps && !s.current && <b className="what">?</b>}
+                {solved(s) && <b className="stamp">Solved</b>}
+                {!s.doneEps && !s.doneFilms && !s.current && <b className="what">?</b>}
               </span>
               <span className="name">
                 <b>{i + 1}</b> {a.title}

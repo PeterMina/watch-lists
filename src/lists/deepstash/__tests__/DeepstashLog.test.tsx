@@ -66,6 +66,12 @@ describe('a book', () => {
     expect(stored()).toMatchObject({ last: id('Deep Work'), finished: [] })
   })
 
+  it('under "Also reading" comes before the open book, on the page and for the Tab key', () => {
+    draw({ reading: [id('Range'), id('Deep Work')], last: id('Range') })
+    const also = screen.getByRole('button', { name: 'Deep Work' })
+    expect(also.compareDocumentPosition(now()!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('that you finish stands on the other shelf, and can come back', () => {
     draw({ reading: [id('Range')], last: id('Range') })
     press(within(now()!), 'Finished it')

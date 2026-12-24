@@ -61,7 +61,8 @@ describe.each(golden.states.map((s) => [s.name, s] as const))('the page with the
       if (!island) return
       const was = classSet(stopCls)
       const state = ['done', 'here', 'part'].find((c) => was.includes(c)) ?? 'far'
-      expect(island.parentElement!.className).toBe(state)
+      // not "part": that is a row in the list, with a style of its own
+      expect(island.parentElement!.className).toBe(state === 'part' ? 'begun' : state)
       expect(island).toHaveAccessibleName(stopAria)
       expect(island.title).toBe(a.stopTitle)
       // the name of an island you haven't reached stays off the chart

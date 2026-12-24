@@ -36,6 +36,47 @@ describe('the worlds', () => {
     expect(parseFloat(line('/marvel-pace'))).toBeCloseTo(100 / 55)
   })
 
+  it.each([
+    ['/conan-pace', 'conan-pace-v1', { watched: { 1: 1 } }, /Episode \d+: .+1 of \d+ episodes watched/],
+    ['/one-pace-log', 'onepace-log-v1', {}, /Romance Dawn.*0 of \d+ watched/],
+    ['/marvel-pace', 'marvel-pace-v1', { watched: ['iron-man'] }, /The Incredible Hulk \(2008\)1 of 55 watched/],
+    ['/english-log', 'english-lessons-v1', {}, /0 of \d+ lessons watched/],
+    [
+      '/bootdev-log',
+      'bootdev-log-v1',
+      { watched: ['learn-python-beginners/introduction', 'learn-c/loops'] },
+      /Learn Python for Beginners, chapter 2: .+1 of 195 chapters and projects done/,
+    ],
+    ['/brilliant-log', 'brilliant-log-v1', {}, /0 of \d+ courses finished/],
+    ['/deepstash-log', 'deepstash-log-v1', {}, /0 of \d+ books finished/],
+    ['/my-courses', 'my-courses-v1', {}, /0 of 2 courses finished/],
+    ['/elnaharda', 'elnaharda-v1', { watched: ['easter', '4-15'] }, /1 of 365 days watched/],
+  ])('%s shows its own list', (path, key, stored, text) => {
+    localStorage.setItem(key, JSON.stringify(stored))
+    renderHome()
+    expect(world(path)).toHaveTextContent(text)
+  })
+
+  it('My Courses goes on to the other course when the first one is finished', () => {
+    const course = (id: string, n: number) => ({
+      parts: [
+        { id, title: id, lessons: Array.from({ length: n }, (_, i) => ({ id: `${id}${i}`, title: `${id} ${i}` })) },
+      ],
+    })
+    const lessons = { stage: course('voice', 2), film: course('light', 3) }
+    localStorage.setItem('my-courses-v1', JSON.stringify({ lessons, watched: ['voice0', 'voice1'] }))
+    renderHome()
+    expect(world('/my-courses')).toHaveTextContent('light 02 of 5 lessons done')
+    expect(within(world('/my-courses')).getByText('light 0')).toHaveAttribute('lang', 'ar')
+  })
+
+  it('reads the Arabic lines as Arabic, and only those', () => {
+    renderHome()
+    const next = (path: string) => world(path).querySelector('.peek b')
+    expect(next('/elnaharda')).toHaveAttribute('lang', 'ar')
+    expect(next('/marvel-pace')).not.toHaveAttribute('lang')
+  })
+
   it('My Courses counts both courses together', () => {
     const part = (id: string) => ({ id, title: id, lessons: [{ id: `${id}1`, title: `Lesson ${id}` }] })
     const lessons = { stage: { parts: ['a', 'b', 'c'].map(part) }, film: { parts: [part('d')] } }

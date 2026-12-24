@@ -107,7 +107,7 @@ export function Chart({ arcs, watched, progress: p, onOpenArc }: Props) {
             const t = a.items.length
             const w = seen[i]
             const r = 19 + Math.min(17, Math.sqrt(t) * 2.7)
-            const state = w === t ? 'done' : a === hereArc ? 'here' : w ? 'part' : 'far'
+            const state = w === t ? 'done' : a === hereArc ? 'here' : w ? 'begun' : 'far'
             return (
               <li key={a.slug} className={state} style={{ left: `${at[i].x}%`, top: `${at[i].y}%` }}>
                 <button type="button" title={stopTitle(a)} aria-label={stopLabel(a, w, t)} onClick={() => onOpenArc(a)}>

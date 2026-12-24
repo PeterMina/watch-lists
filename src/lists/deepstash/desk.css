@@ -73,7 +73,6 @@
     flex-direction: column;
   }
   .also {
-    order: -1;
     justify-content: center;
     margin: 0;
   }
@@ -221,7 +220,7 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .cat * {
+    .cat :is(.breath, .tail) {
       animation: none;
     }
   }

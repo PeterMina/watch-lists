@@ -45,6 +45,7 @@ export interface ArcStat {
   eps: number
   doneEps: number
   nf: number
+  doneFilms: number
   meta: string
 }
 
@@ -83,7 +84,7 @@ export const filmStop = (f: Film, arc: number): Stop => ({
 
 export function getProgress(list: ConanList, s: ConanState): ConanProgress {
   const order: Stop[] = []
-  const stats: { eps: number; done: number; nf: number }[] = []
+  const stats: { eps: number; done: number; nf: number; doneFilms: number }[] = []
   let films = 0
   let filmsDone = 0
   let filmMins = 0
@@ -96,6 +97,7 @@ export function getProgress(list: ConanList, s: ConanState): ConanProgress {
     let slots = 0
     let done = 0
     let nf = 0
+    let doneFilms = 0
     let fm = 0
     let arcAllMovies = true
     for (const row of arcRows(list, i)) {
@@ -120,13 +122,14 @@ export function getProgress(list: ConanList, s: ConanState): ConanProgress {
           filmMins += f.mins || 0
           if (s.watched.has(f.key)) {
             filmsDone++
+            doneFilms++
             filmMinsDone += f.mins || 0
           }
           order.push(filmStop(f, i))
         }
       }
     }
-    stats.push({ eps, done, nf })
+    stats.push({ eps, done, nf, doneFilms })
     metas.push(arcMeta({ eps, nf, slots, fm, done, allMovies: arcAllMovies }))
   })
 
@@ -145,6 +148,7 @@ export function getProgress(list: ConanList, s: ConanState): ConanProgress {
     eps: st.eps,
     doneEps: st.done,
     nf: st.nf,
+    doneFilms: st.doneFilms,
     meta: metas[i],
   }))
   const shownIdx = arcs.flatMap((a, i) => (a.hidden ? [] : [i]))
