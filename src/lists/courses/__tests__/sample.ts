@@ -35,7 +35,7 @@ export const sample = {
           { id: 'f1-2', title: 'أول 100 فيديو' },
         ],
       },
-      { id: 'f2', title: 'الفصل الثاني', lessons: [{ id: 'f2-1', title: 'المونتاج' }] },
+      { id: 'f2', title: 'الفصل الثاني', lessons: [{ id: 'f2-1', title: 'درس للتجربة' }] },
     ],
   },
 }

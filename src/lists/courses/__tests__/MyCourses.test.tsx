@@ -251,9 +251,9 @@ describe('the list of lessons', () => {
   it('shows one course at a time, the Arabic one from right to left', () => {
     keep()
     draw()
-    expect(list().queryByText('المونتاج')).toBeNull()
+    expect(list().queryByText('درس للتجربة')).toBeNull()
     click('See all lessons', film())
-    expect(list().getByText('المونتاج').closest('[dir]')).toHaveAttribute('dir', 'rtl')
+    expect(list().getByText('درس للتجربة').closest('[dir]')).toHaveAttribute('dir', 'rtl')
     expect(list().queryByText('1.1 Stand')).toBeNull()
     expect(list().getByRole('heading', { level: 2 })).toHaveFocus()
   })
@@ -290,7 +290,7 @@ describe('which lessons are below', () => {
     expect(pick.getByText('ماستركلاس صناعة المحتوى')).toHaveAttribute('lang', 'ar')
     click('ماستركلاس صناعة المحتوى', pick)
     expect(pressed()).toEqual(['false', 'true'])
-    expect(list().getByText('المونتاج')).toBeInTheDocument()
+    expect(list().getByText('درس للتجربة')).toBeInTheDocument()
     click('STAGE Academy', pick)
     expect(list().getByText('1.1 Stand')).toBeInTheDocument()
   })
@@ -299,7 +299,7 @@ describe('which lessons are below', () => {
     keep({ lessons: { film: sample.film } })
     draw()
     expect(screen.queryByRole('group', { name: 'Lessons of' })).toBeNull()
-    expect(list().getByText('المونتاج')).toBeInTheDocument()
+    expect(list().getByText('درس للتجربة')).toBeInTheDocument()
   })
 
   it('the small picture of a part is lit when the part is done, and half lit when I am in it', () => {
