@@ -15,7 +15,7 @@ interface Shape {
 const WIDE: Shape = { w: 1100, h: 730, inner: 330, thick: 74, cy: 418 }
 const PHONE: Shape = { w: 390, h: 590, inner: 158, thick: 30, cy: 196 }
 
-/** Stones on each side, then over the top: 6 up, 12 around, 6 down. */
+/** Stones on each side, then over the top: for 24 that is 6 up, 12 around, 6 down. */
 function stones({ w, h, inner, thick, cy }: Shape, n: number) {
   const side = Math.round(n / 4)
   const top = n - side * 2
@@ -35,8 +35,8 @@ function stones({ w, h, inner, thick, cy }: Shape, n: number) {
   for (let k = 0; k < top; k++) {
     const a = Math.PI + (k / top) * Math.PI
     const b = Math.PI + ((k + 1) / top) * Math.PI
-    // the stone in the middle of the arch would be the key: both of them stand out a little
-    const r2 = inner + thick + (k === top / 2 || k === top / 2 - 1 ? thick * 0.16 : 0)
+    // the key of the arch, or the two stones that share its place, stand out a little
+    const r2 = inner + thick + (Math.abs(k - (top - 1) / 2) < 1 ? thick * 0.16 : 0)
     const at = (r: number, t: number, g: number) =>
       `${(cx + Math.cos(t + g / r) * r).toFixed(1)} ${(cy + Math.sin(t + g / r) * r).toFixed(1)}`
     const [r, R] = [inner + gap, r2 - gap]

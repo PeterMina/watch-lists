@@ -233,9 +233,13 @@
     font-size: 26px;
     font-weight: 500;
   }
-  .talk .pill {
+  .finish {
     margin-top: 34px;
     cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
   }
 
   /* the tiles, and a gold card for everything you finished */
@@ -246,7 +250,7 @@
   }
   .tiles,
   .won,
-  .map ul {
+  .parts {
     display: grid;
     gap: 16px;
     margin: 40px auto 0;
@@ -299,7 +303,7 @@
     text-align: center;
   }
   .won button:hover,
-  .map button:hover {
+  .parts button:hover {
     background: #2b2416aa;
   }
   .won .emblem {
@@ -316,14 +320,85 @@
     color: #a3b3c7;
   }
 
+  /* the four paths. Yours has a gold frame and a gold ribbon at the foot. */
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .paths button {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    justify-items: center;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    padding: 24px 0 0;
+    border: 1px solid #606877;
+    background: #14161f99;
+    overflow: hidden;
+  }
+  .paths button:hover {
+    background: #2b2416aa;
+  }
+  .paths .icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 6px;
+    color: #a3b3c7;
+    stroke-width: 1.3;
+  }
+  .paths b {
+    padding: 0 12px;
+    font: 800 21px/1.15 var(--serif);
+    color: #e8ecf1;
+  }
+  .paths span {
+    padding: 0 12px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: #a3b3c7;
+  }
+  .paths em {
+    width: 100%;
+    margin-top: 14px;
+    padding: 9px 8px;
+    border-top: 1px solid #4e5564;
+    font-style: normal;
+    font-size: 15px;
+    color: #d7dee6;
+  }
+  .paths [aria-pressed='true'] {
+    border-color: #d69e02;
+    box-shadow: 0 4px 0 #6a4a06;
+  }
+  .paths [aria-pressed='true'] .icon {
+    color: #efbd43;
+  }
+  .paths [aria-pressed='true'] em {
+    border-color: #d69e02;
+    background: #d69e02;
+    color: #181b26;
+    font-weight: 700;
+  }
+  .map h3 {
+    margin-top: 48px;
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
   /* the three parts of the path, as boxes */
   .map {
     margin-bottom: 72px;
   }
-  .map ul {
+  .parts {
     grid-template-columns: repeat(3, 1fr);
+    margin-top: 20px;
   }
-  .map button {
+  .parts button {
     display: grid;
     align-content: start;
     gap: 12px;
@@ -334,7 +409,7 @@
     background: #14161f99;
     text-align: left;
   }
-  .map button b {
+  .parts button b {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -342,16 +417,16 @@
     font-weight: 600;
     color: #e8ecf1;
   }
-  .map .icon {
+  .parts .icon {
     width: 24px;
     height: 24px;
     color: #e5ae3c;
   }
-  .map button span {
+  .parts button span {
     font-size: 15px;
     color: #a3b3c7;
   }
-  .map button span:last-child {
+  .parts button span:last-child {
     color: #d7dee6;
   }
   .wall h2.small {
@@ -413,11 +488,70 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    columns: 210px;
-    column-gap: 18px;
+    columns: 250px;
+    column-gap: 26px;
   }
   .chs li {
     break-inside: avoid;
+  }
+  .ch {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ch label {
+    flex: 1;
+  }
+  .ch button {
+    /* how many of its lessons are done; it opens them */
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 6px;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    color: #8f9db0;
+  }
+  .ch button::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .ch button[aria-expanded='true']::after {
+    margin-top: 4px;
+    transform: rotate(225deg);
+  }
+  .ch button.some,
+  .ch button:hover {
+    color: #efbd43;
+  }
+  /* an open chapter takes the whole width of its card, with the lessons under it */
+  .chs > .open {
+    column-span: all;
+    margin: 6px 0;
+    padding: 4px 12px 8px;
+    border: 1px solid #3c424f;
+    border-radius: 4px;
+    background: #161822;
+  }
+  .chs > .open > .ch label {
+    font-weight: 600;
+    color: #e8ecf1;
+  }
+  .lessons {
+    margin: 2px 0 0;
+    padding: 6px 0 0;
+    border-top: 1px solid #2b303c;
+    list-style: none;
+    columns: 230px;
+    column-gap: 22px;
   }
   .chs label {
     display: flex;
@@ -442,6 +576,11 @@
     border-radius: 3px;
     background: #121620;
     cursor: pointer;
+  }
+  .lessons input {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
   }
   input:checked {
     border-color: #e5ae3c;
@@ -492,6 +631,14 @@
   }
   .pill:hover {
     background: #d7dee6;
+  }
+  .finish .pill + .pill {
+    border-color: #606877;
+    background: none;
+    color: #d7dee6;
+  }
+  .finish .pill + .pill:hover {
+    border-color: #d7dee6;
   }
   /* a card that folds: every card on a phone, and the courses beside the path everywhere */
   .card.fold {
@@ -598,8 +745,18 @@
       width: 76px;
       height: 76px;
     }
+    .paths {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .paths button {
+      padding-top: 16px;
+    }
+    .paths b {
+      font-size: 18px;
+    }
     .tiles,
-    .map ul {
+    .parts {
       grid-template-columns: 1fr;
       gap: 10px;
     }
@@ -616,7 +773,7 @@
     .map {
       margin-bottom: 52px;
     }
-    .map button {
+    .parts button {
       padding: 18px;
     }
     .cards {

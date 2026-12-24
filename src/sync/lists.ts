@@ -39,7 +39,6 @@ type ConanStored = ReturnType<typeof conan.serializeState>
 type OnePaceStored = ReturnType<typeof onePace.serializeState>
 type MarvelStored = ReturnType<typeof marvel.serializeState>
 type EnglishStored = ReturnType<typeof english.serializeState>
-type BootdevStored = ReturnType<typeof bootdev.serializeState>
 type BrilliantStored = ReturnType<typeof brilliant.serializeState>
 type DeepstashStored = ReturnType<typeof deepstash.serializeState>
 type CoursesStored = ReturnType<typeof courses.serializeState>
@@ -79,8 +78,9 @@ export const SYNCED: Record<ListKey, SyncedList> = {
     hasTicks: hasWatched,
   },
   [bootdev.STORAGE_KEY]: {
-    normalize: (raw) => bootdev.serializeState(bootdev.parseState(raw)),
-    merge: (b, h, t) => mergeFields(b as BootdevStored, h as BootdevStored, t as BootdevStored, ['watched']),
+    normalize: bootdev.cleanStored,
+    merge: (b, h, t) =>
+      bootdev.mergeStored(b as bootdev.BootdevStored, h as bootdev.BootdevStored, t as bootdev.BootdevStored),
     hasTicks: hasWatched,
   },
   [brilliant.STORAGE_KEY]: {

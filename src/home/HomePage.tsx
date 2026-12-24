@@ -203,7 +203,7 @@ export default function HomePage() {
                 <Mentor />
                 <div>
                   <h3>Boot.dev Log</h3>
-                  <p className="what">The Backend path with Python and Go, in order.</p>
+                  <p className="what">{bootdev.title[0].toUpperCase() + bootdev.title.slice(1)}, in order.</p>
                 </div>
               </div>
               <Progress s={bootdev} unit="chapters and projects done" />

@@ -4,12 +4,12 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import BootdevLog from '../BootdevLog'
-import { STAGES } from '../model'
 import { bootdevPath, STORAGE_KEY } from '../state'
 
-const { steps } = bootdevPath
+const { steps, stages } = bootdevPath
 const idsOf = (number: number) => steps[number - 1].items.map((i) => i.id)
 const all = steps.flatMap((s) => s.items.map((i) => i.id))
+const lessonsOf = (number: number, chapter: number) => steps[number - 1].items[chapter - 1].lessons
 const others = bootdevPath.more.flatMap((g) => g.steps)
 const learnC = others[0]
 
@@ -43,7 +43,9 @@ describe('before you start', () => {
     expect(part('Start here')).toHaveTextContent('Learn Python for BeginnersChapter 1 of 15: Introduction')
     expect(part('Start here')).toHaveTextContent("I'm new here. Where do I start?")
     expect(screen.getByText('0 of 195 chapters and projects done')).toBeInTheDocument()
-    expect(screen.getAllByRole('checkbox', { hidden: true })).toHaveLength(Object.keys(bootdevPath.byId).length)
+    // every chapter and project, and the lessons of the chapter you're in
+    expect(document.querySelectorAll('input[id^="tick-"]')).toHaveLength(Object.keys(bootdevPath.byId).length)
+    expect(document.querySelectorAll('.lessons input')).toHaveLength(lessonsOf(1, 1).length)
     expect(screen.queryAllByRole('checkbox', { checked: true })).toHaveLength(0)
     expect(document.title).toMatch(/^Boot\.dev Log/)
   })
@@ -149,7 +151,7 @@ describe('the walls', () => {
       within(tiles)
         .getAllByRole('listitem')
         .map((li) => li.textContent),
-    ).toEqual(['20chapters done', '1of 16 courses done', '1of 8 projects done', '0of 20 more done'])
+    ).toEqual(['20chapters done', '1of 16 courses done', '1of 8 projects done', '0of 29 more done'])
     expect(
       within(gold)
         .getAllByRole('button')
@@ -171,10 +173,8 @@ describe('the walls', () => {
 
   it('split the path in three, every stop once and in order', () => {
     draw(idsOf(1))
-    const numbers = STAGES.flatMap((s) =>
-      within(part(s.name))
-        .getAllByRole('heading', { level: 3 })
-        .map((h) => parseInt(h.textContent!)),
+    const numbers = stages.flatMap((s) =>
+      [...part(s.name).querySelectorAll('.card h3')].map((h) => parseInt(h.textContent!)),
     )
     expect(numbers).toEqual(steps.map((s) => s.number))
     expect(button('Python and the basics', /^Python and the basics/)).toHaveTextContent('1 of 11 done')
@@ -190,14 +190,15 @@ describe('the walls', () => {
   it('draw a different emblem for every stop and every other course', () => {
     const { container } = draw()
     const drawings = [...container.querySelectorAll('.card > .emblem')].map((e) => e.innerHTML)
-    expect(drawings).toHaveLength(44)
-    expect(new Set(drawings).size).toBe(44)
+    expect(drawings).toHaveLength(53)
+    expect(new Set(drawings).size).toBe(53)
     expect(drawings).not.toContain('')
   })
 })
 
 describe('on a phone', () => {
-  const head = (number: number) => within(card(number)).getByRole('button')
+  const head = (number: number) =>
+    within(card(number)).getByRole('button', { name: `${number}. ${steps[number - 1].name}` })
   beforeEach(phone)
 
   it('only the card you are at is open, and a card opens and closes', () => {
@@ -212,7 +213,7 @@ describe('on a phone', () => {
 
   it('finishing a stop opens the next one, and the one under your finger stays open', () => {
     draw([...idsOf(1), ...idsOf(2).slice(1)])
-    fireEvent.click(box(2, /Command Line/))
+    fireEvent.click(box(2, /^Ch 1\. The Command Line/))
     expect(head(2)).toHaveAttribute('aria-expanded', 'true')
     expect(head(3)).toHaveAttribute('aria-expanded', 'true')
   })
@@ -247,7 +248,7 @@ it('the gate has a stone for every step: gold when it is finished, blue where yo
   const stones = () => [...document.querySelectorAll('.gate .stone')].map((s) => s.getAttribute('class')!.trim())
   const rest = Array(steps.length - 2).fill('stone')
   expect(stones()).toEqual(['stone lit', 'stone here', ...rest])
-  fireEvent.click(screen.getByRole('button', { name: /^I finished this/ }))
+  fireEvent.click(screen.getByRole('button', { name: 'I finished this chapter' }))
   expect(stones()).toEqual(['stone lit', 'stone lit', 'stone here', ...rest.slice(1)])
 })
 
@@ -261,12 +262,10 @@ describe('the courses beside the path', () => {
     draw()
     const more = part('More courses')
     expect(within(more).getAllByRole('list', { name: /./ })).toHaveLength(bootdevPath.more.length)
-    expect(
-      within(more)
-        .getAllByRole('button')
-        .map((b) => b.getAttribute('aria-expanded')),
-    ).toEqual(Array(20).fill('false'))
-    expect(within(card(1)).queryByRole('button')).toBeNull()
+    expect(others.map((s) => within(more).getByRole('button', { name: s.name }).getAttribute('aria-expanded'))).toEqual(
+      Array(29).fill('false'),
+    )
+    expect(within(card(1)).queryByRole('button', { name: /Learn Python/ })).toBeNull()
     expect(cardC()).toHaveClass('fold')
     expect(card(1)).not.toHaveClass('fold')
     fireEvent.click(head())
@@ -293,7 +292,7 @@ describe('the courses beside the path', () => {
   it('a finished one gets a gold card, which opens its own card', () => {
     draw(learnC.items.map((i) => i.id))
     const sofar = part('What you have done so far')
-    expect(sofar).toHaveTextContent('0of 16 courses done0of 8 projects done1of 20 more done')
+    expect(sofar).toHaveTextContent('0of 16 courses done0of 8 projects done1of 29 more done')
     fireEvent.click(within(sofar).getByRole('button', { name: /^Learn C/ }))
     expect(head()).toHaveAttribute('aria-expanded', 'true')
     expect(cardC()).toHaveFocus()
@@ -306,5 +305,139 @@ describe('the courses beside the path', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Clear my ticks' }))
     expect(stored() ?? []).toEqual([])
     expect(head()).toHaveAttribute('aria-expanded', 'false')
+  })
+})
+
+describe('the paths', () => {
+  const choose = (name: string) =>
+    fireEvent.click(
+      within(screen.getByRole('list', { name: 'Learning paths' })).getByRole('button', {
+        name: new RegExp(`^${name}`),
+      }),
+    )
+  const chosen = () =>
+    within(screen.getByRole('list', { name: 'Learning paths' }))
+      .getAllByRole('button', { pressed: true })
+      .map((b) => b.querySelector('b')!.textContent)
+
+  it('start with the one it always was, and the whole page follows the one you choose', () => {
+    draw([...idsOf(1), ...idsOf(2)])
+    expect(chosen()).toEqual(['Backend with Go'])
+    choose('Data Analyst')
+    expect(chosen()).toEqual(['Data Analyst'])
+    expect(screen.getByText('22 of 136 chapters and projects done')).toBeInTheDocument()
+    expect(document.querySelectorAll('.gate .stone')).toHaveLength(17)
+    expect(part('Working with data')).toHaveTextContent('12. Learn Pandas')
+    expect(document.title).toMatch(/^Boot\.dev Log: the Data Analyst path/)
+    expect(within(part('More courses')).getByRole('button', { name: 'Learn Go' })).toBeInTheDocument()
+    expect(within(part('More courses')).queryByRole('button', { name: 'Learn Pandas' })).toBeNull()
+  })
+
+  it('are remembered, and change no tick', () => {
+    draw(idsOf(1))
+    choose('DevOps')
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!)).toEqual({ watched: idsOf(1), path: 'devops' })
+    choose('Backend with Go')
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!)).toEqual({ watched: idsOf(1), path: 'go' })
+  })
+
+  it('a course on two paths needs one tick', () => {
+    draw(idsOf(1))
+    choose('DevOps')
+    expect(card(1)).toHaveTextContent('15 of 15 chapters')
+    expect(part('Next up')).toHaveTextContent('Learn Linux')
+  })
+
+  it('Clear takes the ticks and leaves you on your path', () => {
+    vi.spyOn(window, 'confirm').mockReturnValueOnce(true)
+    draw(idsOf(1))
+    choose('DevOps')
+    fireEvent.click(screen.getByRole('button', { name: 'Clear my ticks' }))
+    expect(stored() ?? []).toEqual([])
+    expect(chosen()).toEqual(['DevOps'])
+  })
+})
+
+describe('the lessons in a chapter', () => {
+  const toggle = (number: number, chapter: string) =>
+    within(card(number)).getByRole('button', { name: new RegExp(`^Lessons in ${chapter}:`) })
+  const lessonsIn = (chapter: string) => screen.queryByRole('list', { name: `Lessons in ${chapter}` })
+  const lesson = (chapter: string, name: string) => within(lessonsIn(chapter)!).getByRole('checkbox', { name })
+
+  it('are open in the chapter you are in, and the others open with a click', () => {
+    draw()
+    expect(lessonsIn('Introduction')).toBeInTheDocument()
+    expect(lessonsIn('Variables')).toBeNull()
+    fireEvent.click(toggle(1, 'Variables'))
+    expect(within(lessonsIn('Variables')!).getAllByRole('checkbox')).toHaveLength(lessonsOf(1, 2).length)
+    fireEvent.click(toggle(1, 'Variables'))
+    expect(lessonsIn('Variables')).toBeNull()
+  })
+
+  it('a tick is kept and counted, and Next up goes on to the next lesson', () => {
+    draw(idsOf(1))
+    const [one, two] = lessonsOf(2, 1)
+    expect(part('Next up')).toHaveTextContent(`Lesson 1 of ${lessonsOf(2, 1).length}: ${one.name}`)
+    fireEvent.click(lesson('The Command Line', `1. ${one.name}`))
+    expect(stored()).toEqual([...idsOf(1), one.id])
+    expect(toggle(2, 'The Command Line')).toHaveTextContent(`1/${lessonsOf(2, 1).length}`)
+    expect(part('Next up')).toHaveTextContent(`Lesson 2 of ${lessonsOf(2, 1).length}: ${two.name}`)
+    expect(screen.getByText('15 of 195 chapters and projects done')).toBeInTheDocument()
+  })
+
+  it('the last tick finishes the chapter, which stays open, and the next chapter opens', () => {
+    const { length } = lessonsOf(2, 1)
+    draw([
+      ...idsOf(1),
+      ...lessonsOf(2, 1)
+        .slice(0, -1)
+        .map((l) => l.id),
+    ])
+    fireEvent.click(lesson('The Command Line', `${length}. ${lessonsOf(2, 1)[length - 1].name}`))
+    expect(stored()).toEqual([...idsOf(1), idsOf(2)[0]])
+    expect(box(2, /^Ch 1\./)).toBeChecked()
+    expect(lessonsIn('The Command Line')).toBeInTheDocument()
+    expect(lessonsIn(steps[1].items[1].name)).toBeInTheDocument()
+  })
+
+  it('an untick in a finished chapter takes the tick off the chapter and keeps the other lessons', () => {
+    draw(idsOf(1))
+    fireEvent.click(toggle(1, 'Introduction'))
+    fireEvent.click(lesson('Introduction', `1. ${lessonsOf(1, 1)[0].name}`))
+    expect(box(1, /^Ch 1\./)).not.toBeChecked()
+    expect(new Set(stored())).toEqual(
+      new Set([
+        ...idsOf(1).slice(1),
+        ...lessonsOf(1, 1)
+          .slice(1)
+          .map((l) => l.id),
+      ]),
+    )
+  })
+
+  it('"I finished this lesson" ticks one, and makes way for the chapter button at the last one', () => {
+    const { length } = lessonsOf(1, 1)
+    draw(
+      lessonsOf(1, 1)
+        .slice(0, length - 2)
+        .map((l) => l.id),
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'I finished this lesson' }))
+    expect(stored()).toEqual(
+      lessonsOf(1, 1)
+        .slice(0, length - 1)
+        .map((l) => l.id),
+    )
+    expect(screen.queryByRole('button', { name: 'I finished this lesson' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'I finished this chapter' }))
+    expect(stored()).toEqual([idsOf(1)[0]])
+  })
+
+  it('a project of your own has none', () => {
+    draw(steps.slice(0, 10).flatMap((s) => s.items.map((i) => i.id)))
+    expect(part('Next up')).toHaveTextContent('Personal Project 1')
+    expect(part('Next up')).not.toHaveTextContent('Lesson')
+    expect(screen.queryByRole('button', { name: 'I finished this lesson' })).toBeNull()
+    expect(within(card(11)).queryByRole('button')).toBeNull()
   })
 })

@@ -1,0 +1,608 @@
+{
+  "checked": "2026-12-24",
+  "source": "https://www.boot.dev/courses",
+  "paths": [
+    { "id": "go", "url": "https://www.boot.dev/paths/backend?tech=python-golang", "steps": ["learn-python-beginners", "learn-linux", "build-bookbot-python", "learn-git", "learn-object-oriented-programming-python", "build-asteroids-python", "learn-functional-programming-python", "build-ai-agent-python", "learn-data-structures-and-algorithms-python", "build-static-site-generator-python", "build-personal-project-1", "learn-golang", "learn-http-clients-golang", "build-pokedex-cli-golang", "learn-sql", "build-blog-aggregator-golang", "learn-http-servers-golang", "learn-file-servers-s3-cloudfront-golang", "learn-docker", "learn-web-security-golang", "learn-pub-sub-rabbitmq-golang", "learn-ai-coding", "build-capstone-project", "learn-job-search"] },
+    { "id": "typescript", "url": "https://www.boot.dev/paths/backend?tech=python-typescript", "steps": ["learn-python-beginners", "learn-linux", "build-bookbot-python", "learn-git", "learn-object-oriented-programming-python", "build-asteroids-python", "learn-functional-programming-python", "build-ai-agent-python", "learn-data-structures-and-algorithms-python", "build-static-site-generator-python", "build-personal-project-1", "learn-javascript", "learn-typescript", "learn-http-clients-typescript", "build-pokedex-cli-typescript", "learn-sql", "build-blog-aggregator-typescript", "learn-http-servers-typescript", "learn-file-servers-s3-cloudfront-typescript", "learn-docker", "learn-web-security-typescript", "learn-pub-sub-rabbitmq-typescript", "learn-ai-coding", "build-capstone-project", "learn-job-search"] },
+    { "id": "devops", "url": "https://www.boot.dev/paths/devops?tech=python-golang", "steps": ["learn-python-beginners", "learn-linux", "build-bookbot-python", "learn-git", "learn-object-oriented-programming-python", "build-asteroids-python", "build-personal-project-1", "learn-golang", "learn-http-clients-golang", "learn-sql", "learn-http-servers-golang", "learn-docker", "learn-logging-observability-golang", "learn-aws", "learn-ci-cd-github-docker-golang", "learn-kubernetes", "learn-web-security-golang", "learn-ai-coding", "build-capstone-project", "learn-job-search"] },
+    { "id": "data", "url": "https://www.boot.dev/paths/data-analyst?tech=python", "steps": ["learn-python-beginners", "learn-linux", "build-bookbot-python", "learn-git", "learn-sql", "learn-object-oriented-programming-python", "build-asteroids-python", "learn-functional-programming-python", "build-ai-agent-python", "learn-http-clients-python", "build-web-scraper-python", "learn-pandas", "learn-power-bi", "learn-retrieval-augmented-generation", "learn-ai-coding", "build-capstone-project", "learn-job-search"] }
+  ],
+  "topics": [
+    {
+      "id": "c",
+      "name": "C",
+      "courses": [
+        {"slug": "learn-c", "kind": "Course", "name": "Learn C", "chapters": [
+          ["Variables and Types", ["Learn C", "C Program Structure", "Comments", "The Compilation Process", "Compiler Errors", "Basic Types", "Number Types", "Implicit Conversions", "Literals", "Hex and Binary Literals", "Printing Variables", "Precision", "Type Sizes", "Fixed-Width Integers", "Floating Point Numbers", "Chars", "Strings", "Booleans", "Uninitialized Variables", "Constants", "Undefined Behavior"]],
+          ["Arithmetic", ["Math Operators", "Integer Division", "Modulo", "Mixed-Type Arithmetic", "Casting", "Integer Overflow", "The Math Library"]],
+          ["Conditionals", ["Comparison Operators", "If Statements", "Logical Operators", "Switch Case", "Ternary", "Limits"]],
+          ["Functions", ["Functions", "Void", "Organizing C Programs", "Unit Tests", "Early Returns", "Macros", "Pragma Once and Header Guards", "Scope", "Extern", "Static", "Static Local Variables"]],
+          ["Loops", ["For Loop", "While Loop", "Do While Loop", "Break", "Continue", "Variadic Functions"]],
+          ["Structs", ["Structs", "Initializers", "Accessing Fields", "Typedef", "Nested Structs", "Sizeof Structs", "Struct Padding"]],
+          ["Pointers", ["Memory", "Virtual Memory", "Pointers", "Dereferencing Pointers", "Pointer Parameters", "Pointers to Structs", "Null Pointers", "Pointer Size", "Pointers to Const", "Const Pointers", "Pointer-Pointers", "Void Pointers", "Copying Memory", "Function Pointers", "Callbacks", "Forward Declarations"]],
+          ["Arrays", ["C Arrays", "Array Length", "Out of Bounds", "Iterating Over Arrays", "Arrays Decay to Pointers", "Pointer Arithmetic"]],
+          ["Strings", ["Strings", "The Null Terminator", "String Length", "Copying Strings", "Concatenating Strings", "Comparing Strings", "Sprintf", "Snprintf", "Character Functions", "Length-Prefixed Strings"]],
+          ["Enums and Bitwise Operators", ["Enums", "Non-Default Values", "Switch Case", "Bitwise Operators", "Bit Shifting", "Bit Flags"]],
+          ["Unions", ["Union", "Memory Layout", "Union Size", "Big Endian and Little Endian", "Tagged Unions", "Helper Fields"]],
+          ["The Stack", ["The Stack", "Why a Stack?", "Stack Overflow", "Pointers to Local Variables"]],
+          ["The Heap", ["The Heap", "Malloc", "Free", "Array of Pointers", "Use After Free", "Double Free", "Ownership Conventions", "Realloc", "Heap Structs"]],
+          ["Local Development", ["Boot.dev CLI", "Installing C", "Compiling Locally", "Compiler Flags", "Multiple Files", "Makefiles", "Sanitizers", "Standard Input", "Exit Codes", "Command-Line Arguments", "Reading Files", "Writing Files", "Errno"]]
+        ] },
+        {"slug": "learn-memory-management-c", "kind": "Course", "name": "Learn Memory Management in C", "chapters": [
+          ["Ownership", ["Welcome to Memory Management", "Memory Leaks", "Memory Ownership", "Returning Owned Memory", "Freeing Owned Memory", "Handling Allocation Failure", "Deep Copies"]],
+          ["Objects", ["Creating Objects", "Owned String Storage", "Destroying an Object", "Vector References", "Object Arrays", "Growing an Object Array", "Destroying Collection Objects", "Concatenating Strings", "Concatenating Arrays", "Adding Vectors", "Rolling Back Results"]],
+          ["Arenas", ["Arena Allocation", "Creating an Arena", "Destroying an Arena", "Bump Allocation", "Aligned Allocations", "Resetting an Arena", "Temporary Regions", "Arena-Backed Objects", "When to Use Arenas"]],
+          ["Reference Counting", ["Automatic Reclamation", "The First Reference", "Retaining a Reference", "Releasing a Reference", "Owning Vector Edges", "Releasing Array Children", "Replacing a Reference", "Reference Cycles"]],
+          ["Mark and Sweep", ["Reachability", "The Runtime Registry", "Stack Frames", "Tracking Objects", "Destroying the Runtime", "Frame References", "Marking States", "Mark", "Tracing Objects", "Blackening Objects", "Trace", "Sweep"]]
+        ] }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "courses": [
+        {"slug": "learn-python-beginners", "kind": "Course", "name": "Learn Python for Beginners", "chapters": [
+          ["Introduction", ["Welcome to Learn Python for Beginners", "Fix Your First Bug", "The Console", "What Is Code?", "Multiple Instructions", "Syntax Errors", "Syntax Errors Quiz", "Lesson Failure", "What Is Python?", "Game Statistics", "Shop Response"]],
+          ["Variables", ["Variables", "Variables Vary", "Math", "Negative Numbers", "Comments", "Variable Names", "Basic Variable Types", "F-Strings in Python", "NoneType Variables", "NoneType Quiz", "Dynamic Typing", "Math With Strings", "Multi-Variable Declaration", "Boots", "Spellbook", "Character Report"]],
+          ["Functions", ["Functions", "Function Review", "Multiple Parameters", "Printing vs. Returning", "Where to Declare Functions", "Order of Functions", "Community", "Boots Interview", "Solutions", "None Return", "Multiple Return Values", "Parameters vs. Arguments", "Default Values", "Curse", "The Training Grounds", "Enchant and Attack", "Archmage"]],
+          ["Scope", ["Scope", "Global Scope", "Scope Quiz"]],
+          ["Testing and Debugging", ["Unit Tests", "Two Lesson Types", "Debugging", "Learning Effectively", "Debugging Practice", "Stack Trace"]],
+          ["Computing", ["Python Numbers", "Numbers Review", "Floor Division", "Exponents", "Changing in Place", "Plus Equals", "Scientific Notation", "Logical Operators", "Not", "Binary Numbers", "Bitwise '&' Operator", "Bitwise '|' Operator", "Damage Meter", "Converting Binary"]],
+          ["Comparisons", ["Comparison Operators", "Comparison Operator Evaluations", "Comparison Practice", "If Statements", "If Practice", "If-Else", "If-Else Practice", "If-Else Practice", "Boolean Logic", "Boolean Quiz", "Early Returns", "Mount Rental", "Combat Advantage"]],
+          ["Loops", ["Loops", "Loops Practice", "Loops Practice", "Loop Review", "Loop Review", "Whitespace in Python", "Range Continued", "Sum Game", "Sum Game 2", "While", "Continue Statement", "Break Statement", "Match Countdown", "Meditate"]],
+          ["Lists", ["Lists", "Lists Continued", "Counting in Programming", "Indexing Into Lists", "List Length", "List Updates", "Appending in Python", "Pop Values", "Counting the Items in a List", "No-Index Syntax", "Find an Item in a List", "Find the Increase", "Find Max", "Modulo Operator in Python", "Slicing Lists", "List Operations – Concatenate", "List Operations – Contains", "List Deletion", "Tuples", "First Element", "Reverse List", "Filter Messages", "Even Teams", "Alchemy Ingredients"]],
+          ["Dictionaries", ["Dictionaries", "Duplicate Keys", "Accessing Dictionary Values", "Setting Dictionary Values", "Updating Dictionary Values", "Deleting Dictionary Values", "Counting Practice", "Iterating Over a Dictionary in Python", "Ordered or Unordered?", "Quest Status", "Merge Dictionaries"]],
+          ["Sets", ["Sets", "Sets Quiz", "Vowels", "Set Subtraction"]],
+          ["Errors", ["Errors and Exceptions in Python", "Try/Except Review", "Raising Your Own Exceptions", "Raising Exceptions Review", "Different Types of Exceptions", "Raising Exceptions Review", "Raising Exceptions Review", "Raising Exceptions Review", "Purchase Bug"]],
+          ["Type Hints", ["Type Hints", "Basic Types", "Function Parameters", "Return Types", "Fixing Type Hints", "List and Set Hints", "Dictionary Hints", "Tuple Hints", "Specific Container Types", "Nested Types", "Optional Values", "Fix Code With Type Hints"]],
+          ["Practice", ["Number Sum", "Find Min", "Remove Non-Integers", "Factorial", "Area Sum", "List Division", "Join Strings", "Unit Tests", "Fix a Failing Test"]],
+          ["Quiz", ["The Zen of Python", "Why Python?", "Python 2 vs. Python 3", "Should You Use Python 2 or 3?"]]
+        ] },
+        {"slug": "build-bookbot-python", "kind": "Guided Project", "name": "Build a BookBot in Python", "onPath": "Build a BookBot", "chapters": [
+          ["Setup", ["Welcome to BookBot", "Workspace", "Readme", "Installing Python"]],
+          ["Data Analysis", ["Running Python", "Book Data", "Read File", "Count Words", "Refactor", "Count Characters"]],
+          ["Report", ["Organize Data", "Print a Report", "Arguments"]]
+        ] },
+        {"slug": "learn-object-oriented-programming-python", "kind": "Course", "name": "Learn Object Oriented Programming in Python", "onPath": "Learn Object Oriented Programming", "chapters": [
+          ["Clean Code", ["Welcome to Object-Oriented Programming", "Clean Code", "DRY Code", "DRY Review"]],
+          ["Classes", ["Classes", "Methods", "Methods Can Return", "Methods vs. Functions", "Constructors", "Constructor Quiz", "Multiple Objects", "Objects Quiz", "Archer Practice", "Class Variables vs. Instance Variables", "Classes Practice"]],
+          ["Encapsulation", ["Encapsulation", "Not Security", "Wizard Duel", "Encapsulation in Python", "Wizard Duel", "Encapsulation Practice"]],
+          ["Abstraction", ["Abstraction", "Abstraction vs. Encapsulation Quiz", "Sprint", "How OOP Developers Think", "Abstraction Practice"]],
+          ["Inheritance", ["Inheritance", "When to Inherit", "Inheritance Hierarchy", "Inheritance Quiz", "Multiple Children", "Adding a Wizard", "Wide Not Deep", "Dragons", "Dragons Fight", "Inheritance Practice", "Inheritance Practice"]],
+          ["Polymorphism", ["Polymorphism", "Get Edges", "Overlap", "Dragon Area", "Polymorphism Review", "Operator Overloading", "Operator Overload Review", "Overriding Built-in Methods", "Polymorphism Practice", "Polymorphism Practice"]]
+        ] },
+        {"slug": "build-asteroids-python", "kind": "Guided Project", "name": "Build Asteroids using Python and Pygame", "onPath": "Build Asteroids", "chapters": [
+          ["Pygame", ["Build an Asteroids Game", "Installation", "Pygame", "Reading the Docs"]],
+          ["Gameloop", ["Modules", "Logging Game State", "Game Loop", "FPS"]],
+          ["Player", ["Sprites", "Create the Player", "Draw the Player", "Moving Around", "Moving", "Groups"]],
+          ["Asteroids", ["Asteroids", "Collisions", "Shooting", "Rate Limit", "Destruction", "Splitting", "Submit Your Repo"]]
+        ] },
+        {"slug": "learn-functional-programming-python", "kind": "Course", "name": "Learn Functional Programming in Python", "onPath": "Learn Functional Programming", "chapters": [
+          ["Functional Programming", ["Welcome to Functional Programming", "Why Python?", "Immutability", "Declarative Programming", "It's Math", "Classes vs. Functions", "Debugging FP", "Functional vs. OOP", "Statements vs. Expressions", "Ternary Expressions", "Functions Practice"]],
+          ["First-Class Functions", ["Functions As Values", "Anonymous Functions", "First-Class and Higher-Order Functions", "Map", "Filter", "Reduce", "Map, Filter, and Reduce Review", "Zip", "Higher-Order Functions Practice"]],
+          ["Pure Functions", ["Pure Functions", "Pure Function Review", "Reference vs. Value", "Pass by Reference Impurity", "Input and Output", "Should I I/O?", "No-Op", "Memoization", "Referential Transparency", "Pure Functions Practice", "Pure Functions Practice"]],
+          ["Recursion", ["Recursion", "Recursion Review", "Zipmap", "Recursion Quiz", "Nested Sum", "Recursion Review", "Recursion on a Tree", "Dangers of Recursion", "Recursion Practice", "Recursion Practice"]],
+          ["Function Transformations", ["Function Transformations", "Transformations Review", "More Transformations", "Why Transform?", "Function Transformations Practice"]],
+          ["Closures", ["Closures", "Closure Review", "Closure Practice", "Closure Practice"]],
+          ["Currying", ["Currying", "Why Curry?", "Currying Practice", "Currying Practice", "Currying Practice"]],
+          ["Decorators", ["Decorators", "Args and Kwargs", "Args and Kwargs Practice", "Decorators", "Decorators Review", "LRU Cache", "Decorators Practice"]],
+          ["Sum Types", ["Sum Types", "Union Types", "Enums", "Sum Types", "Match", "Sum Types Practice"]]
+        ] },
+        {"slug": "build-static-site-generator-python", "kind": "Guided Project", "name": "Build a Static Site Generator in Python", "onPath": "Build a Static Site Generator", "chapters": [
+          ["Static Sites", ["Build a Static Site Generator", "HTML", "CSS", "Markdown", "Cheat Sheet", "Architecture"]],
+          ["Nodes", ["TextNode", "TextNode Tests", "HTMLNode", "LeafNode", "ParentNode", "TextNode to HTMLNode"]],
+          ["Inline", ["Split Delimiter", "Regex", "Extract Links", "Split Images and Links", "Text to TextNodes"]],
+          ["Blocks", ["Split Blocks", "Block Types", "Block to HTML"]],
+          ["Website", ["Copy Static", "Generate Page", "More Pages", "Generate Pages Recursively", "Deploy to the Internet", "Submit Your Repository!"]]
+        ] },
+        {"slug": "learn-http-clients-python", "kind": "Course", "name": "Learn HTTP Clients in Python", "onPath": "Learn HTTP Clients", "chapters": [
+          ["Why HTTP?", ["Communicating on the Web", "HTTP Requests and Responses", "HTTP Powers Websites", "HTTP URLs", "Using URLs in HTTP", "Requests and Responses Quiz", "Pyfetch", "Web Clients", "Web Servers"]],
+          ["DNS", ["Web Addresses", "Web Addresses Quiz", "DNS", "What Is the Domain Name System?", "Subdomains"]],
+          ["URIs", ["Uniform Resource Identifiers", "Sections of a URL", "Further Dissecting a URL", "The Protocol", "URL Ports", "URL Paths", "Query Parameters"]],
+          ["Async", ["Synchronous vs. Asynchronous", "Why Do We Want Async Code?", "Coroutines & the Event Loop", "Why Are Coroutines Useful?", "Using Coroutines", "Creating Coroutines"]],
+          ["Headers", ["What Are HTTP Headers?", "Using the Browser's Developer Tools", "Why Are Headers Useful?", "Network Tab Practice"]],
+          ["JSON", ["JSON Syntax", "JSON Review", "Sending JSON", "Parsing JSON", "XML", "Why Use XML?"]],
+          ["Methods", ["HTTP Methods - GET", "Why Use HTTP Methods?", "POST Requests", "Status Codes", "Status Code Property", "PUT", "PATCH vs. PUT", "Delete"]],
+          ["Paths", ["URL Paths", "RESTful APIs", "URL Query Parameters", "The Documentation of an HTTP Server", "Multiple Query Parameters"]],
+          ["HTTPS", ["HTTPS", "Security and Encryption"]]
+        ] },
+        {"slug": "build-web-scraper-python", "kind": "Guided Project", "name": "Build a Web Scraper in Python", "onPath": "Build a Web Scraper", "chapters": [
+          ["Setup", ["Welcome", "Python Setup", "Normalize URLs", "Extract Page Content", "Extract Links and Images", "Structure Page Data"]],
+          ["Crawling", ["Main", "Get HTML", "Adding Recursion"]],
+          ["Concurrency", ["Coroutines and Context Managers", "Concurrency", "Max Pages"]],
+          ["Reporting", ["JSON Report", "Submit the Link to Your Repository!"]]
+        ] },
+        {"slug": "build-maze-solver-python", "kind": "Guided Project", "name": "Build a Maze Solver in Python", "chapters": [
+          ["Tkinter", ["Setup", "Tkinter", "Window"]],
+          ["Cells", ["Draw Lines", "Cell", "Draw Move"]],
+          ["Maze", ["Maze Class", "Maze Tests", "Break Entrance and Exit", "Break Walls"]],
+          ["Solve", ["Reset Visited", "Solve the Maze", "Submit Project"]]
+        ] }
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "courses": [
+        {"slug": "learn-golang", "kind": "Course", "name": "Learn Go", "chapters": [
+          ["Variables", ["Learn Go", "Declaring a Variable", "Basic Variables", "Short Variable Declaration", "Why Go?", "Comments", "The Compilation Process", "Fast and Compiled", "Type Sizes", "Which Type Should I Use?", "Go Is Statically Typed", "Compiled vs. Interpreted", "Same Line Declarations", "Small Memory Footprint"]],
+          ["Constants and Formatting", ["Constants", "Computed Constants", "Comparing Go's Speed", "Formatting Strings in Go", "Runes and String Encoding", "Fix Bugs", "Fix Types", "Type Inference", "Format Practice"]],
+          ["Conditionals", ["Conditionals", "The Initial Statement of an If Block", "Switch", "Calculate Balance"]],
+          ["Functions", ["Functions", "Multiple Parameters", "Unit Test Lessons", "Declaration Syntax", "Passing Variables by Value", "Ignoring Return Values", "Named Return Values", "The Benefits of Named Returns", "Explicit Returns", "Early Returns", "Functions As Values", "Anonymous Functions", "Defer", "Block Scope", "Processing Orders", "Closures", "Currying"]],
+          ["Structs", ["Structs in Go", "Nested Structs in Go", "Anonymous Structs in Go", "Embedded Structs", "Struct Methods in Go", "Memory Layout", "Empty Struct", "Empty Struct Memory", "Update Users", "Send Message"]],
+          ["Interfaces", ["Interfaces in Go", "Interface Implementation", "Interfaces Are Implemented Implicitly", "Interfaces Quiz", "Multiple Interfaces", "Name Your Interface Parameters", "Type Assertions in Go", "Type Switches", "Clean Interfaces", "Message Formatter", "Process Notifications"]],
+          ["Errors", ["The Error Interface", "Formatting Strings Review", "The Error Interface", "Errors Quiz", "The Errors Package", "Panic", "User Input"]],
+          ["Loops", ["Loops in Go", "Omitting Conditions from a for Loop in Go", "There Is No While Loop in Go", "Fizzbuzz", "Continue & Break", "Connections"]],
+          ["Slices", ["Arrays in Go", "Slices in Go", "Slices Review", "Make", "Len and Cap Review", "Variadic", "Append", "Range", "Slice of Slices", "Tricky Slices", "Message Filter", "Password Strength", "Message Tagger"]],
+          ["Maps", ["Maps", "Mutations", "Key Types", "Count Instances", "Effective Go", "Nested", "Distinct Words"]],
+          ["Pointers", ["Introduction to Pointers", "References", "Pass by Reference", "Pointers Quiz", "Nil Pointers", "Pointer Receivers", "Pointer Receiver Code", "Pointer Performance", "Update Balance"]],
+          ["Packages and Modules", ["Packages", "Package Naming", "Install", "Modules", "Go Environment", "First Local Program", "Go Run", "Go Build", "Go Install", "Custom Package", "Custom Package Continued", "Remote Packages", "Clean Packages"]],
+          ["Channels", ["Concurrency", "Channels", "Channels", "Buffered Channels", "Closing Channels in Go", "Range", "Select", "Select Default Case", "Channels Review", "Ping Pong"]],
+          ["Mutexes", ["Mutexes in Go", "Why Is It Called a 'mutex'?", "Mutex Review", "RW Mutex", "Read/Write Mutex Review"]],
+          ["Generics", ["Generics in Go", "Why Generics?", "Constraints", "Interface Type Lists", "Parametric Constraints", "Naming Generic Types", "Generic Structs", "Generic Methods", "Generic Methods and Interfaces"]],
+          ["Enums", ["Lack of Enums", "Type Definitions", "Iota"]],
+          ["Quiz", ["Go Proverbs"]]
+        ] },
+        {"slug": "learn-http-clients-golang", "kind": "Course", "name": "Learn HTTP Clients in Go", "onPath": "Learn HTTP Clients", "chapters": [
+          ["Why HTTP?", ["Communicating on the Web", "HTTP Requests and Responses", "HTTP Powers Websites", "HTTP URLs", "Using URLs in HTTP", "Requests and Responses Quiz", "net/http", "Web Clients", "Web Servers"]],
+          ["JSON", ["JSON Syntax", "Decoding JSON", "JSON Review", "Unmarshal JSON", "Marshal JSON", "XML", "Why Use XML?", "map[string]interface{}"]],
+          ["DNS", ["Web Addresses", "Web Addresses Quiz", "DNS", "What Is the Domain Name System?", "Subdomains"]],
+          ["URIs", ["Uniform Resource Identifiers", "Sections of a URL", "Further Dissecting a URL", "The Protocol", "URL Ports", "URL Paths", "Query Parameters"]],
+          ["Headers", ["What Are HTTP Headers?", "Using the Browser's Developer Tools", "Why Are Headers Useful?", "Network Tab Practice"]],
+          ["Methods", ["HTTP Methods - GET", "Why Use HTTP Methods?", "POST Requests", "Status Codes", "Status Code Property", "HTTP PUT", "Patch vs. PUT", "Delete"]],
+          ["Paths", ["URL Paths", "RESTful APIs", "URL Query Parameters", "The Documentation of an HTTP Server", "Multiple Query Parameters"]],
+          ["HTTPS", ["HTTPS", "Security and Encryption"]],
+          ["Errors", ["Handling Errors", "Bugs vs. Errors"]],
+          ["cURL", ["Install cURL", "cURL Basics", "cURL POST Request", "Install jq", "jq Basics"]]
+        ] },
+        {"slug": "build-pokedex-cli-golang", "kind": "Guided Project", "name": "Build a Pokedex in Go", "onPath": "Build a Pokedex", "chapters": [
+          ["REPL", ["Welcome to Build a Pokedex", "Build", "Tests", "REPL", "Help and Exit"]],
+          ["Cache", ["State", "PokeAPI", "Cache Add/Get", "Cache Reaping", "Cache Integration", "Explore", "Catch", "Inspect"]],
+          ["Pokedex", ["Pokedex", "Submit Your Repo"]]
+        ] },
+        {"slug": "build-blog-aggregator-golang", "kind": "Guided Project", "name": "Build a Blog Aggregator in Go", "onPath": "Build a Blog Aggregator", "chapters": [
+          ["Config", ["Welcome to the Blog Aggregator", "Config", "Commands"]],
+          ["Database", ["Postgres", "Goose Migrations", "SQLC", "Database Integration", "Reset", "List Users"]],
+          ["RSS", ["RSS", "Feeds", "List Feeds"]],
+          ["Following", ["Follow", "Middleware", "Unfollow"]],
+          ["Aggregate", ["Aggregate", "Posts", "Docs", "Submit Your Repo!"]]
+        ] },
+        {"slug": "learn-http-servers-golang", "kind": "Course", "name": "Learn HTTP Servers in Go", "onPath": "Learn HTTP Servers", "chapters": [
+          ["Servers", ["Welcome to Learn HTTP Servers", "Goroutines in Servers", "Project Setup", "Server", "Fileservers", "Fileserver Quiz", "Serving Images", "Workflow Tips", "Custom Handlers", "Handler Review"]],
+          ["Routing", ["Middleware", "Stateful Handlers", "Routing", "Patterns"]],
+          ["Architecture", ["Monoliths and Decoupling", "Which Is Better?", "Admin Namespace", "Deployment Options"]],
+          ["JSON", ["HTTP Clients", "JSON", "JSON Review", "The Profane"]],
+          ["Storage", ["Storage", "Goose Migrations", "SQLC", "Database Review", "Context", "Create User", "Create Chirp", "Collections and Singletons", "Get All Chirps", "Get Chirp"]],
+          ["Authentication", ["Authentication With Passwords", "Password Review", "Types of Authentication", "JWTs", "Authentication With JWTs", "JWT Review", "Revoking JWTs", "Refresh Tokens", "Refresh and Revoke", "Cookies"]],
+          ["Authorization", ["Authorization", "Authentication vs. Authorization", "Delete Chirp"]],
+          ["Webhooks", ["Webhooks", "Webhooks Review", "API Keys"]],
+          ["Documentation", ["Documentation", "Documentation", "Sorting Chirps", "Adding a README"]]
+        ] },
+        {"slug": "learn-http-protocol-golang", "kind": "Course", "name": "Learn the HTTP Protocol in Go", "chapters": [
+          ["HTTP Streams", ["Welcome to 'Learn the HTTP Protocol'", "TheStartup™", "8 Bytes", "Newlines", "Channel Refactor"]],
+          ["TCP", ["TCP", "TCP vs. UDP", "UDP Sender", "Files vs. Network"]],
+          ["Requests", ["TCP to HTTP", "The RFCs", "HTTP Post", "cURL"]],
+          ["Request Lines", ["Testing With Testify", "Parsing the Request Line", "Parsing a Stream", "Request Line Review", "State Machine", "Connect the Parsing"]],
+          ["HTTP Headers", ["Headers", "Constraints", "Multiple Values", "Add to Parse", "Live Headers"]],
+          ["HTTP Body", ["Parsing the Body", "Live Body", "Body Review"]],
+          ["HTTP Responses", ["Server", "Content Length", "Response", "Other Common Headers", "Handler", "Code Review", "Refactor"]],
+          ["Chunked Encoding", ["Chunked Encoding", "Chunked Quiz 1", "Chunked Quiz 2", "Chunked Quiz 3", "Trailers"]],
+          ["Binary Data", ["Binary Data", "HTTP 2 and 3"]]
+        ] },
+        {"slug": "build-web-scraper-golang", "kind": "Guided Project", "name": "Build a Web Scraper in Go", "chapters": [
+          ["Setup", ["Welcome", "Golang Setup", "Normalize URLs", "Extract Page Content", "Extract Links and Images", "Structure Page Data"]],
+          ["Crawling", ["Main", "Get HTML", "Adding Recursion"]],
+          ["Concurrency", ["Concurrency", "Max Pages"]],
+          ["Reporting", ["JSON Report", "Submit the Link to Your Repository!"]]
+        ] }
+      ]
+    },
+    {
+      "id": "script",
+      "name": "JavaScript and TypeScript",
+      "courses": [
+        {"slug": "learn-javascript", "kind": "Course", "name": "Learn JavaScript", "chapters": [
+          ["Variables", ["Learn JavaScript", "Basic Variables", "let and const", "Why JavaScript?", "Comments", "Numbers in JS", "Numbers Review", "Increment and Decrement", "Undefined vs. Undeclared", "Null vs. Undefined", "Dynamic and Weak", "Same Line Declarations", "JavaScript's Speed", "Strings", "Template Literals", "Java vs. JavaScript", "Semi-Colons in JS", "String Encoding", "Camel Case in JS"]],
+          ["Comparisons", ["Conditionals", "Comparison Operators", "Logical Operators", "Switch", "Ternary Operator", "When to Ternary", "Truthy and Falsy", "Nullish Coalescing"]],
+          ["Functions", ["Functions", "Function Hoisting", "Unit Test Lessons", "Multiple Return Values", "Functions As Values", "Scope", "Anonymous Functions", "Default Parameters", "Passing by Value", "Immediate Invocation"]],
+          ["Objects", ["Objects", "No Colon", "Updating Properties", "Nesting Properties", "Nesting Properties Quiz", "Optional Chaining", "When to Chain", "Object Methods", "Methods Mutate", "Initializing Props", "Strings As Keys", "This", "Arrow Functions", "Fat Arrows and This", "Spread Syntax", "Return Objects", "Destructuring", "Not Bound"]],
+          ["Classes", ["Classes", "Private Properties", "Static Methods", "Getters and Setters", "Inheritance", "Super"]],
+          ["Prototypes", ["Prototypal Inheritance", "Prototype Chains"]],
+          ["Loops", ["Loops", "Break", "Continue", "While", "For...in"]],
+          ["Arrays", ["Arrays", "Array Length", "Array Spread", "Includes", "For...of Loops", "Slicing Arrays", "const Arrays", "Destructure"]],
+          ["Errors", ["Error Object", "Handling Errors", "Finally", "Throwing Errors", "When to try/catch"]],
+          ["Sets", ["Sets", "Set Composition"]],
+          ["Maps", ["Maps", "Map Keys", "Map vs. Object"]],
+          ["Promises", ["Synchronous vs. Asynchronous", "Why Async?", "Promises", "Why Promises?", "Await", "Async Keyword", "then vs. await"]],
+          ["The Event Loop", ["Single Threaded", "Non Blocking", "The Call Stack", "Task Queue", "Microtask Queue", "Concurrency"]],
+          ["Runtimes", ["JavaScript Runtimes", "Node.js", "NPM", "DOM", "ECMAScript", "Polyfills and Transpilers"]],
+          ["Modules", ["Modules", "CommonJS", "Strict Mode", "ES6 Modules", "Node.js Modules", "Browser Modules", "Default Exports", "Bundlers"]]
+        ] },
+        {"slug": "learn-typescript", "kind": "Course", "name": "Learn TypeScript", "chapters": [
+          ["Types", ["Learn TypeScript", "Basic Types", "Type Inference", "Why TypeScript", "What Is TypeScript", "Any"]],
+          ["Functions", ["Function Type Syntax", "Inferred Return Types", "Void", "Function Types", "Type Alias", "Importing Types"]],
+          ["Unions", ["Unions", "Optional Parameters", "Default Parameters", "Literal Types", "Value Unions", "Template Literal Types", "Giant Unions"]],
+          ["Arrays", ["Arrays", "Type Parameters", "Heterogeneous Arrays", "Rest Parameters", "Evolving Any"]],
+          ["Objects", ["Object Literal Types", "Extra Properties", "Optional Object Properties", "Empty Object Type", "Discriminated Unions", "Sets", "Maps", "Dynamic Keys", "Dynamic Default Properties", "PropertyKey", "Readonly Modifier", "'As Const' and Object.freeze", "Satisfies", "Function Overloads"]],
+          ["Tuples", ["Tuples", "Readonly", "Tuples vs. Objects", "Destructuring Tuples", "Named Tuples", "Optional Elements in Tuples", "Tuple Rest Elements"]],
+          ["Intersections", ["Intersections of Types", "The Never Type", "Intersecting Incompatible Types", "Intersections vs. Unions", "Super Set Unions"]],
+          ["Interfaces", ["Interfaces", "Extending Interfaces", "Extending Multiple Interfaces", "Overriding Interface Properties", "Declaration Merging"]],
+          ["Enums", ["Enums", "String Enums", "Enum Compilation", "Const Enums", "Enums vs. Union Types"]],
+          ["Type Narrowing", ["Narrowing Types", "Unknown Type", "Type Hierarchy", "Narrowing Using In", "Type Predicates", "Exhaustive Checks", "Guard Clauses", "Type Assertion", "Double Assertion", "Non-Null Assertion"]],
+          ["Classes", ["Classes", "Private Class Members", "TypeScript Public and Private", "Protected Data Members", "Abstract Classes and Methods", "Classes Implement Interfaces", "Classes vs. Interfaces and Types", "The 'this' Type", "Parameter Properties"]],
+          ["Utility Types", ["Single Source of Truth", "Partial Utility Type", "Required Utility Type", "Readonly Utility Type", "Record Utility Type", "Pick Utility Type", "Omit Utility Type"]],
+          ["Generics", ["Generics", "Multiple Type Parameters", "Generic Constraints", "Type Parameters for Types", "Generic Type Inference", "Generic Classes"]],
+          ["Conditional Types", ["Conditional Types", "Infer", "Mapped Types", "Mapped Types With Conditionals", "Extracting Keys from Types"]],
+          ["Local Development", ["Install TypeScript", "tsconfig.json", "More tsconfig.json", "Declaration Files", "Using JS Libraries", "TypeScript Language Server", "TypeScript Ignore", "Vanilla Vite"]]
+        ] },
+        {"slug": "learn-http-clients-typescript", "kind": "Course", "name": "Learn HTTP Clients in TypeScript", "onPath": "Learn HTTP Clients", "chapters": [
+          ["Why HTTP?", ["Communicating on the Web", "HTTP Requests and Responses", "HTTP Powers Websites", "HTTP URLs", "Using URLs in HTTP", "Requests and Responses Quiz", "JavaScript's Fetch API", "Web Clients", "Web Servers"]],
+          ["DNS", ["Web Addresses", "Web Addresses Quiz", "DNS", "What Is the Domain Name System?", "Subdomains"]],
+          ["URIs", ["Uniform Resource Identifiers", "Sections of a URL", "Further Dissecting a URL", "The Protocol", "URL Ports", "URL Paths", "Query Parameters"]],
+          ["Errors", ["Error Handling in TypeScript", "Bugs vs. Errors", "Async/Await Makes Error Handling Easier"]],
+          ["Headers", ["What Are HTTP Headers?", "Using the Browser's Developer Tools", "Why Are Headers Useful?", "Network Tab Practice"]],
+          ["JSON", ["JSON Syntax", "JSON Review", "Sending JSON", "Parsing JSON", "XML", "Why Use XML?"]],
+          ["Methods", ["HTTP Methods - GET", "Why Use HTTP Methods?", "POST Requests", "Status Codes", "Status Code Property", "PUT", "PATCH vs. PUT", "Delete"]],
+          ["Paths", ["URL Paths", "RESTful APIs", "URL Query Parameters", "The Documentation of an HTTP Server", "Multiple Query Parameters"]],
+          ["HTTPS", ["HTTPS", "Security and Encryption"]],
+          ["Runtime Validation", ["The Runtime Problem", "Validation Libraries", "Schemas and Type Inference", "Why Validate?"]]
+        ] },
+        {"slug": "build-pokedex-cli-typescript", "kind": "Guided Project", "name": "Build a Pokedex in TypeScript", "onPath": "Build a Pokedex", "chapters": [
+          ["REPL", ["Welcome to Build a Pokedex", "Build", "Tests", "REPL", "Help and Exit"]],
+          ["Cache", ["State", "PokeAPI", "Cache Add/Get", "Cache Reaping", "Cache Integration", "Explore", "Catch", "Inspect"]],
+          ["Pokedex", ["Pokedex", "Submit Your Repo"]]
+        ] },
+        {"slug": "build-blog-aggregator-typescript", "kind": "Guided Project", "name": "Build a Blog Aggregator in TypeScript", "onPath": "Build a Blog Aggregator", "chapters": [
+          ["Config", ["Welcome to the Blog Aggregator", "Build", "Config", "Commands"]],
+          ["Database", ["Postgres", "Drizzle ORM", "Drizzle Queries", "Database Integration", "Reset", "List Users"]],
+          ["RSS", ["RSS", "Feeds", "List Feeds"]],
+          ["Following", ["Follow", "Middleware", "Unfollow"]],
+          ["Aggregate", ["Aggregate", "Posts", "Docs", "Submit Your Repo!"]]
+        ] },
+        {"slug": "learn-http-servers-typescript", "kind": "Course", "name": "Learn HTTP Servers in TypeScript", "onPath": "Learn HTTP Servers", "chapters": [
+          ["Servers", ["Welcome to Web Servers", "Async TypeScript", "Setup", "Build", "Server", "Fileservers", "Fileserver Quiz", "Serving Images", "Workflow Tips", "Custom Handlers", "Request, Response"]],
+          ["Routing", ["Middleware", "API Config"]],
+          ["Architecture", ["Monoliths and Decoupling", "Which Is Better?", "Admin Namespace", "Deployment Options"]],
+          ["JSON", ["HTTP Clients", "JSON", "JSON Middleware", "The Profane"]],
+          ["Error Handling", ["Error-Handling Middleware", "Custom Errors"]],
+          ["Storage", ["Storage", "Drizzle ORM", "Drizzle Queries", "Automatic Migrations", "Database Review", "Create User", "Create Chirp", "Collections and Singletons", "Get All Chirps", "Get Chirp"]],
+          ["Authentication", ["Authentication With Passwords", "Password Review", "Types of Authentication", "JWTs", "Bearer Tokens", "Authentication With JWTs", "JWT Review", "Revoking JWTs", "Refresh Tokens", "Refresh and Revoke", "Cookies"]],
+          ["Authorization", ["Authorization", "Authentication vs. Authorization", "Delete Chirp"]],
+          ["Webhooks", ["Webhooks", "Webhooks Review", "API Keys"]],
+          ["Documentation", ["Documentation", "How to Document", "Sorting Chirps", "Adding a README"]]
+        ] },
+        {"slug": "learn-file-servers-s3-cloudfront-typescript", "kind": "Course", "name": "Learn File Servers and CDNs with S3 and CloudFront in TypeScript", "onPath": "Learn File Servers and CDNs", "chapters": [
+          ["File Storage", ["Welcome", "Large Files", "Database", "Videos", "Multipart Uploads", "Encoding", "Using the Filesystem", "Mime Types", "Live Edits"]],
+          ["Caching", ["Caching", "Cache Busting", "Cache Headers", "New Files"]],
+          ["AWS S3", ["Single Machine", "AWS", "Serverless", "Upload Object", "Architecture", "SDKs and S3"]],
+          ["Object Storage", ["Object Storage", "File System Illusion", "Dynamic Path"]],
+          ["Video Streaming", ["Streaming", "MP4", "More Requests", "Other Approaches"]],
+          ["Security", ["Security", "Application vs. Developer", "Scoping Permission", "Roles", "Private Bucket", "Signed URLs", "Encryption"]],
+          ["CDNs", ["Regions", "CDNs", "Use CloudFront", "Invalidations", "Why CDNs?"]],
+          ["Resiliency", ["Availability", "Reliability", "Durability", "Bucket Versioning", "Delete"]]
+        ] },
+        {"slug": "learn-web-security-typescript", "kind": "Course", "name": "Learn Web Security in TypeScript", "onPath": "Learn Web Security", "chapters": [
+          ["OWASP", ["Web Security in TypeScript", "Why Web Security", "Security Consequences", "OWASP Top 10", "How Attackers Think", "OWASP Quiz"]],
+          ["Authentication", ["Authentication", "Stateless vs. Stateful Authentication", "What Are Sessions?", "What Are Cookies?", "Cookie Security", "Session Lifetime", "Password Resets", "Broken Password Reset Flow", "OAuth 2.0", "SAML and OIDC", "API Keys", "Reauthentication", "Authentication Misconceptions"]],
+          ["Multi-Factor Authentication", ["Multi-Factor Authentication", "TOTP", "Hardware Tokens", "Passkeys", "Choosing an MFA Method", "Account Recovery"]],
+          ["Authorization", ["Principle of Least Privilege", "Preventing Broken Access Control", "Don't Trust the Client", "Access Control Models", "Attribute-Based Access Control", "RBAC vs. ABAC", "Insecure Direct Object References", "Securing File Downloads", "Signed URLs"]],
+          ["Injection", ["Injection", "Fixing SQL Injection", "Injection Beyond SQL", "Safe Validation and Sanitization", "When to Sanitize", "Unsafe Archive Extraction", "Safe Archive Extraction", "LLM Prompt Injection", "Limiting Tool Calls", "Narrow Tool Interfaces", "File Upload Security"]],
+          ["Client-Side Security", ["Cross-Site Scripting (XSS)", "Fix Cross-Site Scripting", "Cross-Site Request Forgery (CSRF)", "CSRF Tokens", "Content Security Policy", "Legitimate Inline Scripts", "Sandboxing 'iframe' Elements", "Clickjacking", "Same-Origin and Referrer Policies", "Cross-Origin Resource Sharing", "CORS in Express", "Helmet"]],
+          ["Data Leaks", ["Data Leaks", "Sanitizing Error Messages", "Global Error Handling", "Sanitizing Logs"]],
+          ["Infrastructure Security", ["Managing Secrets", "Injecting Secrets at Runtime", "Protecting Secrets", "Build Artifacts and Deployment Hygiene", "Limiting Build Context", "Source Code and Config Leaks", "Public File Leaks", "Server-Side Request Forgery", "Defending Against SSRF", "Open Redirects", "Risks of Dependencies", "Auditing Dependencies", "Dependency Maintenance"]],
+          ["Secure Transport", ["TLS", "HTTPS", "Certificates and Trust"]],
+          ["Secure Storage", ["Encrypting Data at Rest", "Key Management and Rotation", "Password KDFs", "Salts", "Argon2 Parameters", "Encrypted Files", "Secure Database Practices", "Personally Identifiable Information", "Financial Data"]],
+          ["DDoS", ["DoS", "Rate Limiting", "Protecting Auth from Abuse", "Throttling Requests", "Queuing Work", "Resource Limits", "Timeouts", "Usage Quotas", "DDoS", "Mitigating DDoS", "Bot Detection", "CAPTCHA"]],
+          ["Incident Response", ["Observability", "Alerts", "Responsible Disclosure", "Incident Severity and Triage", "Damage Control", "Postmortems", "Incident Reporting"]]
+        ] },
+        {"slug": "learn-pub-sub-rabbitmq-typescript", "kind": "Course", "name": "Learn Pub/Sub in RabbitMQ and TypeScript", "onPath": "Learn Pub/Sub Architecture", "chapters": [
+          ["Pub/Sub Architecture", ["Learn Pub/Sub Architecture", "Publisher", "Subscriber", "Event-Driven Design"]],
+          ["Message Brokers", ["RabbitMQ", "Alternative Brokers", "Connect", "AMQP Protocol", "MQTT and STOMP"]],
+          ["Publishers & Queues", ["Exchanges and Queues", "Types of Exchanges", "Create a Queue", "Transient Queues", "Decoupling", "Client REPL", "Sync vs. Async", "Topic Exchange", "Durable"]],
+          ["Subscribers & Routing", ["Consumers", "Multi Consumers", "Routing Patterns", "Naming"]],
+          ["Delivery", ["Dead Letter", "Ack and Nack", "Dead Letter Queue", "Exact Delivery", "Nack Requeue", "Nack Requeue Fix"]],
+          ["Serialization", ["Data Serialization", "Game Logs", "Consume Logs", "Schema"]],
+          ["Scalability", ["Nodes and Clusters", "Backpressure", "Healthy Queues Are Empty", "Prefetch", "Quorum Queues"]]
+        ] },
+        {"slug": "learn-ci-cd-github-docker-typescript", "kind": "Course", "name": "Learn CI/CD with GitHub Actions, Docker and TypeScript", "chapters": [
+          ["Continuous Integration", ["Welcome to 'Learn CI/CD'", "Run Notely", "Branches", "Pull Requests", "Continuous Integration", "Breakdown of GitHub Actions", "GitHub Actions"]],
+          ["Tests", ["Running Tests", "Tests on CI", "Code Coverage", "README Badge for Tests"]],
+          ["Formatting", ["Formatting", "Formatting CI"]],
+          ["Linting", ["Linting", "CI Linting", "Linting Review"]],
+          ["Security", ["Security Checks", "CI Security", "Fix Security Issues", "Security Review"]],
+          ["Build", ["Docker", "Continuous Deployment", "Google Cloud Platform", "Google Cloud SDK", "Google Artifact Registry", "Workload Identity Federation", "Automate Builds"]],
+          ["Deploy", ["Google Cloud Run", "Cloud Run Review", "Delete the Test", "Cloud Run Custom", "Cloud Run Updates"]],
+          ["Database", ["Turso", "Migrations", "Migrate Automatically", "Using the DB", "CI/CD Review"]]
+        ] },
+        {"slug": "build-web-scraper-typescript", "kind": "Guided Project", "name": "Build a Web Scraper in TypeScript", "chapters": [
+          ["Setup", ["Welcome", "TypeScript Setup", "Normalize URLs", "Extract Page Content", "Extract Links and Images", "Structure Page Data"]],
+          ["Crawling", ["Main", "Get HTML", "Adding Recursion"]],
+          ["Concurrency", ["Concurrency", "Max Pages"]],
+          ["Reporting", ["Collecting Page Data", "JSON Report", "Submit the Link to Your Repository!"]]
+        ] }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Servers and cloud",
+      "courses": [
+        {"slug": "learn-docker", "kind": "Course", "name": "Learn Docker", "chapters": [
+          ["Install", ["Docker", "Install Docker", "What Is Docker?", "Docker Hub"]],
+          ["Containers", ["Containers", "Images", "Run a Container", "Stop a Container", "Multiple Containers"]],
+          ["Storage", ["Volumes", "Run Ghost", "Creating a Website", "Persist", "Persist Quiz", "Delete a Volume", "Clean Up"]],
+          ["Execute", ["Help", "Exec", "Exec Netstat", "Live Shell"]],
+          ["Networks", ["Offline", "Break the Network", "Load Balancers", "Application Servers", "Custom Network", "Configuring the Load Balancer"]],
+          ["Dockerfiles", ["Dockerfiles", "Building a Server", "Dockerizing the Server", "Creating an Environment", "Python Script", "Dockerizing Python Error", "Dockerizing Python", "Multi-Stage Builds", "'FROM scratch'"]],
+          ["Debug", ["Docker Logs", "Stats", "Top", "Resource Limits"]],
+          ["Compose", ["Docker Compose", "Services", "Detached Mode", "Default Network", "Compose Projects", "Logs", "Stop vs. Down", "Project Lifecycle", "Building Images", "Environment Variables", "Rebuilding Services", "Named Volumes", "Cleanup"]],
+          ["Publish", ["Publishing to Docker Hub", "Publishing to Docker Hub", "Delete and Pull", "Tags", "Latest", "The Bigger Picture"]]
+        ] },
+        {"slug": "learn-file-servers-s3-cloudfront-golang", "kind": "Course", "name": "Learn File Servers and CDNs with S3 and CloudFront in Go", "onPath": "Learn File Servers and CDNs", "chapters": [
+          ["File Storage", ["Welcome", "Large Files", "Database", "Videos", "Multipart Uploads", "Encoding", "Using the Filesystem", "Mime Types", "Live Edits"]],
+          ["Caching", ["Caching", "Cache Busting", "Cache Headers", "New Files"]],
+          ["AWS S3", ["Single Machine", "AWS", "Serverless", "Upload Object", "Architecture", "SDKs and S3"]],
+          ["Object Storage", ["Object Storage", "File System Illusion", "Dynamic Path"]],
+          ["Video Streaming", ["Streaming", "MP4", "More Requests", "Other Approaches"]],
+          ["Security", ["Security", "Application vs. Developer", "Scoping Permission", "Roles", "Private Bucket", "Signed URLs", "Encryption"]],
+          ["CDNs", ["Regions", "CDNs", "Use CloudFront", "Invalidations", "Why CDNs?"]],
+          ["Resiliency", ["Availability", "Reliability", "Durability", "Bucket Versioning", "Delete"]]
+        ] },
+        {"slug": "learn-pub-sub-rabbitmq-golang", "kind": "Course", "name": "Learn Pub/Sub in RabbitMQ and Go", "onPath": "Learn Pub/Sub Architecture", "chapters": [
+          ["Pub/Sub Architecture", ["Learn Pub/Sub Architecture", "Publisher", "Subscriber", "Event-Driven Design"]],
+          ["Message Brokers", ["RabbitMQ", "Alternative Brokers", "Connect", "AMQP Protocol", "MQTT and STOMP"]],
+          ["Publishers & Queues", ["Exchanges and Queues", "Types of Exchanges", "Create a Queue", "Transient Queues", "Decoupling", "Client REPL", "Sync vs. Async", "Topic Exchange", "Durable"]],
+          ["Subscribers & Routing", ["Consumers", "Multi Consumers", "Routing Patterns", "Naming"]],
+          ["Delivery", ["Dead Letter", "Ack and Nack", "Dead Letter Queue", "Exact Delivery", "Nack Requeue", "Nack Requeue Fix"]],
+          ["Serialization", ["Data Serialization", "Game Logs", "Consume Logs", "Schema"]],
+          ["Scalability", ["Nodes and Clusters", "Backpressure", "Healthy Queues Are Empty", "Prefetch", "Quorum Queues"]]
+        ] },
+        {"slug": "learn-logging-observability-golang", "kind": "Course", "name": "Learn Logging and Observability in Go", "onPath": "Learn Logging and Observability", "chapters": [
+          ["Observability", ["Welcome to Logging and Telemetry", "Linko Overview", "What Is Observability?"]],
+          ["Logging", ["Logging in Go", "Use the Logger", "Logging Requests", "Global Logger vs. Dependency Injection", "Logger Configuration", "Logger Failure", "Buffered Logging", "Logger Cleanup"]],
+          ["Structured Logging", ["Structured Logging", "Slog Package", "Log Levels", "More Log Levels", "Key-Value Pairs", "Output Formats"]],
+          ["Log Strategies", ["Best Practices", "Timestamps", "Minimal Logging", "Redundant Logs", "One Log Per Event"]],
+          ["Logging Errors", ["Logging Errors", "Stack Traces", "Slog Groups", "Handle Errors Once", "Adding Attributes", "Multiple Errors"]],
+          ["Logging Context", ["Logging Context", "Build Information", "Instance Context", "Request Context", "User Context", "HTTP Error Responses", "Inter-Process Context"]],
+          ["Log Storage", ["Log Storage", "Logging to the Console", "Filesystem Logging", "Log Rotation", "Syslog"]],
+          ["Log Security", ["Can You Keep a Secret?", "Error Responses", "Minimal Logging", "Obfuscation", "Filtering Logs", "Encrypted Logs"]],
+          ["Metrics", ["Metrics", "Prometheus", "System Metrics", "Metrics Exporters", "What to Measure", "Visualizing Metrics", "Service Metrics", "Custom Metrics", "Custom Visualizations", "Status Code Bars"]],
+          ["Alerting", ["Alerting", "Actionable Alerts", "Alert Thresholds"]],
+          ["Profiling", ["Profiling", "Integrating pprof", "CPU Profiling", "CPU Profiling Quiz", "Memory Profiling", "Memory Profiling Quiz", "Goroutine Profiling"]],
+          ["Tracing", ["Tracing", "Installing Jaeger", "Request Tracing", "Instrumenting Traces", "Adding Spans", "Reading Traces", "Distributed Tracing"]]
+        ] },
+        {"slug": "learn-ci-cd-github-docker-golang", "kind": "Course", "name": "Learn CI/CD with GitHub Actions, Docker and Go", "onPath": "Learn CI/CD", "chapters": [
+          ["Continuous Integration", ["Welcome to 'Learn CI/CD'", "Run Notely", "Branches", "Pull Requests", "Continuous Integration", "Breakdown of GitHub Actions", "GitHub Actions"]],
+          ["Tests", ["Running Tests", "Tests on CI", "Code Coverage", "README Badge for Tests"]],
+          ["Formatting", ["Formatting", "Check Formatting", "Formatting CI"]],
+          ["Linting", ["Linting", "CI Linting", "Linting Review"]],
+          ["Security", ["Security Checks", "CI Security", "Fix Security Issues", "Security Review"]],
+          ["Build", ["Docker", "Continuous Deployment", "Google Cloud Platform", "Google Cloud SDK", "Google Artifact Registry", "Workload Identity Federation", "Automate Builds"]],
+          ["Deploy", ["Google Cloud Run", "Cloud Run Review", "Delete the Test", "Cloud Run Custom", "Cloud Run Updates"]],
+          ["Database", ["Turso", "Migrations", "Migrate Automatically", "Using the DB", "CI/CD Review"]]
+        ] },
+        {"slug": "learn-aws", "kind": "Course", "name": "Learn AWS", "chapters": [
+          ["Cloud Computing", ["Learn Cloud Infrastructure With AWS", "What Is 'the Cloud'?", "Amazon Web Services (AWS): CLI", "AWS Account Creation", "Why Should I Use the Cloud?", "Regions and Availability Zones", "Costs for This Course"]],
+          ["Networking - VPCs", ["Virtual Private Cloud (VPC)", "CIDR Blocks", "Subnetting", "Internet Gateways (IGW)", "Route Tables", "Private Subnets"]],
+          ["EC2 - Elastic Compute Cloud", ["EC2 Instance Configuration: Keys", "EC2 Instances", "AMIs and Instance Types", "Public IPs", "Elastic IPs", "Security Groups", "SSH to Our Server", "Deploy the PatientPing Site", "Open Web Traffic", "Creating and Using Your Own AMI", "Reserved Instances and Savings Plans", "Auto Scaling Groups", "Launch Template", "Launch from Template", "Spot Instances", "Stateful and Stateless Applications", "Optional Cleanup"]],
+          ["RDS - Relational Database Service", ["RDS: Relational Database Service", "Create a PostgreSQL Database", "Connect to Your Database", "Connect App to Database", "RDS Storage and IOPS", "RDS Backups", "Read Replicas", "Cleanup"]],
+          ["IAM - Identity and Access Management", ["Identity and Access Management (IAM)", "IAM Users", "Inline Policies", "IAM Groups", "IAM Roles", "Deny Policies", "SSM Parameters", "SSM Parameters Are Strings", "Accessing SSM Parameters from EC2", "Use SSM from EC2", "Cleanup"]],
+          ["Monitoring - CloudWatch", ["Monitoring", "Monitoring Targets", "External Monitoring", "Internal Monitoring", "CloudWatch Alarms", "CloudTrail", "Cleanup"]],
+          ["DNS – Route 53", ["Route 53 Hosted Zones", "A Records", "DNS TTL and Caching", "Verifying DNS", "CNAME Records", "Cleanup"]],
+          ["S3 - Simple Storage Service", ["AWS S3", "S3 Buckets", "S3 Objects"]],
+          ["CDN – CloudFront", ["CloudFront CDN", "CloudFront Distributions", "CloudFront Invalidation", "Presigned URLs", "Why Use Presigned URLs?", "CloudFront With DNS", "Cleanup"]],
+          ["ECS - Elastic Container Service", ["VPC and Networking Setup", "Why ECS?", "Elastic Container Registry", "ECR Repo", "ECS Clusters", "ECS Permissions", "ECS Task Definitions", "ECS Security Groups", "Application Load Balancer", "Target Groups", "CloudWatch Log Groups", "ECS Services", "Cleanup"]],
+          ["Serverless Functions – Lambda", ["AWS Lambda", "Deploy Lambda", "Testing Lambda Functions", "API Gateway", "CloudWatch Log Groups and Viewing Lambda Logs", "Other Lambda Use Cases", "Final Cleanup"]]
+        ] },
+        {"slug": "learn-kubernetes", "kind": "Course", "name": "Learn Kubernetes", "chapters": [
+          ["Pods", ["Welcome to 'Learn Kubernetes'", "Deployments", "Pods", "Deployment and Pod Review", "What Is Kubernetes?", "Ephemeral", "Desired State", "Unique IP Addresses", "Describe", "Replica Sets", "YAML Config"]],
+          ["Pod Management", ["The Control Plane", "Labels", "Dry Run", "Kubectl Explain", "Rollouts", "Rollbacks", "API Deployment", "Thrashing Pods"]],
+          ["ConfigMaps", ["Config Maps", "Applying the Config Map", "Config Maps Are Insecure", "Secrets", "Config Errors", "Crawler", "YAML Types"]],
+          ["Services", ["Services", "Service Types", "API Service", "Crawler Service"]],
+          ["Namespaces", ["Namespaces", "Moving Namespaces", "Contexts"]],
+          ["Resources", ["Top", "Resource Limits", "Limits - RAM", "Breaking the Limits", "Resource Requests", "Requests"]],
+          ["Scaling", ["Vertical and Horizontal Scaling", "Horizontal Pod Autoscaling (HPA)", "Scaling Down", "Nodes"]],
+          ["Health Checks", ["Liveness Probes", "Readiness Probes", "Startup Probes", "Broken Cluster"]],
+          ["Local Cluster", ["Leaving the Browser", "Docker", "Kubectl", "Minikube", "Metrics", "Apply Everything", "Port Forwarding", "Minikube vs. Prod"]],
+          ["Gateway", ["Gateway", "Ingress", "Tunnel", "DNS", "Gateway Types", "Chat", "Intra-Cluster DNS", "Namespace and Routing Review"]],
+          ["Jobs", ["Jobs", "CronJobs"]],
+          ["Storage", ["Storage in Kubernetes", "Ephemeral Volumes", "Containers in Pods", "Persistence", "Attach Persistence", "Databases", "Cleaning Up"]]
+        ] }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Data and AI",
+      "courses": [
+        {"slug": "learn-sql", "kind": "Course", "name": "Learn SQL", "chapters": [
+          ["Introduction", ["Welcome to Learn SQL", "Select Single Column", "Select Multiple Columns", "What Is SQL?", "Which Databases Use SQL?", "Comparing SQL Databases", "NoSQL vs. SQL"]],
+          ["Tables", ["Creating a Table", "Create Table Practice", "Altering Tables", "Intro to Migrations", "Up Migration", "Down Migration", "Migration Review", "SQL Data Types", "Practice – Posts Table", "Practice – Posts Table Migration"]],
+          ["Constraints", ["Null Values", "Constraints", "Primary Keys", "Foreign Keys", "Schema", "Relational Databases", "Relational vs. Non-Relational DBs"]],
+          ["CRUD", ["CRUD", "Insert Statement", "Auto Increment", "Manual Entry", "Count", "WHERE Clause", "Finding NULL Values", "DELETE", "Danger of Deleting Data", "Update Query in SQL", "Object-Relational Mapping (ORMs)", "Query Practice – User Count", "Query Practice – Country Codes"]],
+          ["Basic Queries", ["AS Clause in SQL", "SQL Functions", "Between", "Distinct", "Logical Operators – AND", "OR", "In", "Like", "Underscore Operator", "Wildcards Quiz", "Query Practice – Discount Program"]],
+          ["Structuring", ["LIMIT", "Limit Quiz", "ORDER BY", "ORDER BY Quiz", "ORDER BY and LIMIT", "Query Practice – Security Breach"]],
+          ["Aggregations", ["What Are Aggregations?", "SUM", "MAX", "MIN", "GROUP BY", "Average", "HAVING", "HAVING vs. WHERE in SQL", "ROUND", "Query Practice – Average Ages"]],
+          ["Subqueries", ["Subqueries", "Subqueries", "Query Practice – Invoice Subquery", "No Tables", "Quiz"]],
+          ["Normalization", ["Table Relationships", "One to Many", "Many to Many", "Database Normalization", "Normal Forms", "Primary Keys", "Functional Dependencies", "First Normal Form (1NF)", "Second Normal Form (2NF)", "Third Normal Form (3NF)", "Boyce-Codd Normal Form (BCNF)", "Normalization Review", "Query Practice – Users & Banks"]],
+          ["Joins", ["Joins", "Namespacing on Tables", "Left Join", "Right Join", "Full Join", "Joins Quiz", "Joins Quiz", "Joins Quiz", "Join Practice", "Query Practice – Support Tickets"]],
+          ["Performance", ["SQL Indexes", "Index Review", "Multi-Column Indexes", "Denormalizing for Speed", "SQL Injection"]]
+        ] },
+        {"slug": "learn-pandas", "kind": "Course", "name": "Learn Pandas", "chapters": [
+          ["Data Manipulation", ["Welcome to Pandas", "Data Types", "Extracting Data", "Dates and Times", "Datetime Math", "Comparing Dates", "List Comprehensions", "Dictionary Comprehensions"]],
+          ["Data Formats", ["Data Formats", "Parsing JSON", "Variable-Depth JSON", "Fetching JSON", "CSV Files", "CSV Type Conversion", "Filtering CSV Rows", "Writing CSV Files", "Appending to CSV Files"]],
+          ["Pandas", ["What Is Pandas?", "Series", "DataFrames", "Derived Columns", "Series vs. DataFrame", "Filtering Data", "The Index in Pandas", "Custom Indexes", "Loading Data", "Inspect Head", "Info & Describe", "Inspecting Workflow", "Data Properties", "Inspecting Columns"]],
+          ["Filtering and Sorting", ["Multiple Conditions", "The Not Operator", "Filter Methods", "Binning", "String Operations", "Filtering With String Methods", "Sorting Data", "More Sorting", "Conditional Updates"]],
+          ["Data Cleaning", ["Data Cleaning", "Handling Missing Values", "Handling Duplicates", "Type Normalization", "Converting Types", "Cleaning Dates", "Working With Date Values", "Data Validation", "String Length", "Validation Summary"]],
+          ["Merging", ["Data Merging", "Inner and Left Joins", "Outer Joins", "Merging on Different Keys", "Merging on Composite Keys", "Handling Column Name Conflicts", "Understanding Cardinality", "Merge Validation", "Finding Unmatched Records", "Multi-Table Joins", "Concatenating DataFrames", "Standardizing Schemas", "Building an Integration Pipeline"]],
+          ["Aggregation and Modeling", ["Aggregation", "Grouping With Dictionaries", "Grouping in Pandas", "Category Type", "Grouping by Multiple Columns", "Multiple Aggregations", "Named Aggregations", "Custom Aggregations", "Pivot Tables", "Pivot Table Aggregations", "Star Schema", "Grain Validation", "Fixing Grain Violations", "Building a Data Model"]],
+          ["Events and Cohorts", ["Event Data", "Event Structure", "Event Counting", "Resample", "Resample Aggregations", "Active Users", "Time Patterns", "Funnel Metrics", "Conversion Rates", "Funnel Drop-Offs", "Ordered Funnels", "Cohorts", "Cohort Retention", "Rolling Metrics", "Growth Rates"]],
+          ["Polars", ["Polars", "Basic Operations", "Polars vs. Pandas", "Expression-Based Operations", "Lazy vs. Eager Execution", "No Index", "Filtering With No Index", "Index Alternatives", "Sorting", "Sorting Footguns", "Time-Based Operations", "Parquet", "Parquet With Polars"]]
+        ] },
+        {"slug": "learn-power-bi", "kind": "Course", "name": "Learn Power BI", "chapters": [
+          ["Data Sources", ["Data Visualization With Power BI", "What Is Data Visualization?", "What Is Power BI?", "UI Walkthrough", "Creating a Report", "Importing Data", "First Visualization", "Updating the Title", "Saving Reports"]],
+          ["Basic Charts", ["Data Types", "Changing Data Types", "Changing Back", "Bar and Column Charts", "Line Charts", "Multi Line Charts", "Best Practices"]],
+          ["Color", ["Colors", "Conditional Colors", "Color Tips"]],
+          ["Data Preparation", ["Power Query", "Python Scripts in Power Query", "Removing Duplicates", "Split a Column", "Merging Columns", "Missing Values", "Performance Considerations", "Data Refresh", "Data Refresh", "Formatting", "Filters"]],
+          ["Data Modeling", ["Star Schema", "Calculated Columns", "Handle Discounts", "Cards", "Measures", "Multi-Value Cards", "Managing Relationships", "Cardinality and Cross Filters"]],
+          ["DAX", ["DAX", "Logical Functions – IF", "SWITCH Function", "Time Intelligence Functions", "More Time Functions", "Add Columns", "Aggregations", "Aggregations As Measures", "Iterators", "Calculated Columns vs. Measures", "Context in DAX"]],
+          ["More Charts", ["Radial Gauges", "Pie Charts", "Donut Charts", "Area Charts", "Scatterplots", "Waterfall Charts", "Ribbon Charts", "Combo Charts", "My Top 3 Most Useful Charts", "Hierarchies and Drill Downs"]],
+          ["Dashboards", ["Dashboard Design Principles", "Choosing the Right Chart", "Organizing Charts", "Telling Stories With Data", "Formatting Dashboards", "Legibility", "Interactivity", "Filtering"]],
+          ["Collaboration", ["Sharing and Publishing Dashboards", "Scheduled Refreshes", "Collaborating With Stakeholders"]]
+        ] },
+        {"slug": "build-ai-agent-python", "kind": "Guided Project", "name": "Build an AI Agent in Python", "onPath": "Build an AI Agent", "chapters": [
+          ["LLMs", ["Build an AI Agent", "Python Setup", "OpenRouter API", "Token Metadata", "User Input", "Multiple Messages", "Verbose Output"]],
+          ["Functions", ["Calculator App", "Validate Paths", "List Files", "Get File Content", "Write Files", "Run Python"]],
+          ["Function Calling", ["System Prompt", "Function Declaration", "More Declarations", "Calling Functions"]],
+          ["Agents", ["Agent Loop", "Update Code", "Submit Your Repo"]]
+        ] },
+        {"slug": "learn-retrieval-augmented-generation", "kind": "Course", "name": "Learn Retrieval Augmented Generation", "chapters": [
+          ["Preprocessing", ["Retrieval Augmented Generation", "What Is Search?", "Project Overview", "Keyword Search", "Text Processing", "Punctuation", "Tokenization", "Stop Words", "Stemming"]],
+          ["TF-IDF", ["Inverted Index", "Use the Index", "Boolean Search", "Term Frequency", "Inverse Document Frequency (IDF)", "TF-IDF"]],
+          ["Keyword Search", ["BM25", "Term Frequency Saturation", "Document Length Normalization", "BM25 Search"]],
+          ["Semantic Search", ["Semantic Search", "Embeddings", "Embedding Models", "Model Selection", "Vector Operations", "Dimensions", "Dot Product Similarity", "Cosine Similarity", "Why Cosine Similarity?", "Generating Text Embeddings", "Document Embeddings", "Query Embeddings", "Same Model", "Implementing Semantic Search", "Locality-Sensitive Hashing", "Vector Databases"]],
+          ["Chunking", ["Chunking", "Chunk Overlap", "Semantic Chunking", "Chunked Semantic Embeddings", "Chunked Semantic Search", "Chunked Edge Cases", "ColBERT", "Late Chunking"]],
+          ["Hybrid Search", ["Keyword vs. Semantic Search", "Hybrid Search", "Score Normalization", "Weighted Combination", "Reciprocal Rank Fusion"]],
+          ["LLMs", ["Large Language Models", "OpenRouter API Setup", "Spell Correction", "Query Rewriting", "Query Expansion"]],
+          ["Reranking", ["Re-ranking", "LLMs for Re-Ranking", "LLM Batch Re-Ranking", "Cross-Encoder Re-Ranking"]],
+          ["Evaluation", ["Manual Evaluation", "Golden Dataset", "Precision Metrics", "Recall Metrics", "F1 Score", "Error Analysis", "LLM Evaluation"]],
+          ["Augmented Generation", ["Augmented Generation", "LLM Summarization", "Conflict Resolution in Summaries", "Adding Citations", "Question Answering"]],
+          ["Agentic", ["Recursive RAG", "Agentic Search"]],
+          ["Multimodal", ["Multimodal Search", "Multimodal Embeddings", "Image Embeddings", "Multimodal Search Implementation"]]
+        ] },
+        {"slug": "learn-ai-coding", "kind": "Course", "name": "Learn AI Coding", "chapters": [
+          ["Agent Harness", ["Learn AI Coding", "Chat, Autocomplete, and Agents", "Installing OpenCode", "OpenCode Console", "The Unix Philosophy", "OpenCode Config", "CLI Config", "OpenCode Run", "GUI Clients", "Mobile Usage", "Remote Server"]],
+          ["Models and Providers", ["Providers and Models", "Model Costs", "Open-Weight Models", "Self-Hosting Models", "Reasoning Models", "Payment Strategies", "Cost Effectiveness"]],
+          ["Tools", ["Tools", "Built-in Tools", "Specialized Tools", "Custom Tools", "Create a Custom Tool", "Tool Permissions", "Sandboxing"]],
+          ["Prompting", ["Prompting", "Plan Agent", "Canceling", "Steering", "The Prompt Box", "Queueing", "Prompt Examples", "Speech to Text"]],
+          ["Agents", ["Agents", "Temperature", "Custom Agents", "Max Steps", "Subagents", "Task Permissions"]],
+          ["Context", ["What Is Context?", "Context As RAM", "New Sessions", "Token Economics", "Ignoring Files", "File Watcher", "Lost in the Middle", "Compaction", "Configure Compaction", "Undo and Redo", "Forking", "Secrets in Context"]],
+          ["Rules", ["AGENTS.md", "Rule Precedence", "Writing an AGENTS.md", "AGENTS vs. README", "Updating Rules"]],
+          ["Feedback Loops", ["Feedback Loops", "Static Typing", "Automatic Formatting", "Tests", "AI and Test Economics"]],
+          ["Skills", ["Skills", "Writing Skills", "Skills Are Tools", "Skill Permissions", "Composable Skills", "Skill, Tool, or Agent?", "Custom Commands", "Dynamic Prompts"]],
+          ["MCP", ["MCP", "Configure MCP", "OAuth", "Code Mode", "Context Bloat"]],
+          ["Computer Use", ["Computer Use", "Browser Automation", "Accessibility Trees", "Vision Models", "Playwright MCP", "Chrome DevTools MCP"]],
+          ["Plugins", ["Plugins", "Loading Plugins", "Install Plugins", "Plugin Transforms", "Plugin Hooks", "Plugin Tools", "Publishing Plugins"]],
+          ["Best Practices", ["Accountability", "Evidence Debugging", "Refactoring", "Good Code", "Incremental Changes", "Workflow", "Multiple Agents", "Keep Learning"]]
+        ] }
+      ]
+    },
+    {
+      "id": "science",
+      "name": "Tools, computer science and security",
+      "courses": [
+        {"slug": "learn-linux", "kind": "Course", "name": "Learn Linux", "chapters": [
+          ["The Command Line", ["Welcome to Learn Linux", "What Is a Shell?", "Command Line vs. GUI", "What Is a Terminal?", "Variables", "History", "Navigate History"]],
+          ["Filesystems", ["What Is a Filesystem?", "Filepaths", "Parent Directories", "Absolute vs. Relative Paths", "Files", "Tab Completion", "head and tail", "More and Less", "Touch", "Directories", "Move", "Remove", "Copy", "Home", "Grep", "grep Multiple Files", "Find"]],
+          ["Programs", ["Compiled vs. Interpreted", "Executables", "Shebang", "Bourne Shell", "Environment Variables", "PATH", "Change Your PATH"]],
+          ["Input/Output", ["Help", "Flags", "Positional Arguments", "Exit Codes", "Standard Output", "Standard Error", "Standard In", "Piping", "Unix Philosophy"]],
+          ["Local CLI", ["Open a Terminal", "Installing Windows Subsystem for Linux", "Terminal Alternatives", "Download Worldbanc", "Shell Configuration", "PATH Config", "Shell Aliases", "Man", "Symbolic Links", "Top", "Interrupt", "Kill"]],
+          ["Permissions", ["Users", "Whoami and sudo", "Permissions", "Changing Permissions", "Making a Script Executable", "Root User", "Chown", "Using sudo"]],
+          ["Editors and Packages", ["Package Managers", "Using Neovim", "Package Manager Review", "Webi", "Code Editors", "Code Editors on WSL"]]
+        ] },
+        {"slug": "learn-git", "kind": "Course", "name": "Learn Git", "chapters": [
+          ["Setup", ["Git", "Install Git", "Command Syntax", "RTFM", "Porcelain and Plumbing", "Quick Config"]],
+          ["Repositories", ["Repository", "Status", "Staging", "Commit", "Half of Git", "Git Log"]],
+          ["Internals", ["Different Hashes", "The Plumbing", "The Object File", "Cat File", "Trees and Blobs", "Second Commit", "Storing Data"]],
+          ["Config", ["Git Config", "Get", "Unset", "Duplicates", "Remove a Section", "Locations"]],
+          ["Branching", ["What Is a Branch?", "Default Branch", "Visualizing Branches", "New Branch", "Switching Branches", "Upleveling Our Abilities", "Log Flags", "Git Files"]],
+          ["Merge", ["Merge", "Merge Commits", "Merge Log", "Fast Forward Merge", "Fast Forward Commit"]],
+          ["Rebase", ["Rebase", "New Branch", "Run Rebase", "When to Rebase"]],
+          ["Reset", ["Undoing Changes", "Git Reset Soft", "Git Reset Hard", "Danger"]],
+          ["Remote", ["Git Remote", "Adding a Remote", "Fetch", "Making Fetch Happen", "Not Fetched", "Log Remote", "Merge"]],
+          ["GitHub", ["GitHub Repository", "GitHub Repo", "Git Push", "Pull", "Pull Requests", "My Workflow", "Merge Pull Request"]],
+          ["Gitignore", ["Gitignore", "Nested Gitignore", "Patterns", "What to Ignore"]]
+        ] },
+        {"slug": "learn-git-2", "kind": "Course", "name": "Learn Git 2", "chapters": [
+          ["Fork", ["Welcome to Learn Git 2", "Creating a Fork", "What Is a Fork?", "Clone Megacorp", "Disable RERERE", "PRs from a Fork"]],
+          ["Reflog", ["Head", "Reflog", "Delete Branch", "Recovery", "Merge"]],
+          ["Merge Conflicts", ["Conflicting Changes", "Merge Conflicts", "Merge", "Edit the File", "Resolution", "Conflict Quiz", "Back to Main", "Back to Main", "Ours and Theirs", "Multi-conflict", "Checkout Conflict", "No Merge Commits"]],
+          ["Rebase Conflicts", ["Rebase Conflicts", "Make the Conflict", "Resolve the Conflict", "Deleted Commit", "Cleanup", "Repeat Resolution Setup", "RERERE", "Merge Back In", "Accidental Commit"]],
+          ["Squash", ["Squashing", "How to Squash", "Overwrite", "Force Push", "Squashing Is Scary", "Squashing PRs", "Squash Series", "Pull Request", "Merge the Pull Request"]],
+          ["Stash", ["Stash", "Pop", "What Is the Stash", "Multiple Stashes", "Unrelated Commit", "Pop Again"]],
+          ["Revert", ["Revert", "Diff", "Revert vs. Reset"]],
+          ["Cherry Pick", ["Cherry Pick", "How to Cherry Pick"]],
+          ["Bisect", ["Bisect", "How to Bisect", "That Was Annoying"]],
+          ["Worktrees", ["Worktrees", "Linked Worktrees", "No Duplicate Branches", "Tracking", "Upstream", "Delete Worktrees"]],
+          ["Tags", ["Tags", "Semver", "Conventional Tags"]]
+        ] },
+        {"slug": "learn-data-structures-and-algorithms-python", "kind": "Course", "name": "Learn Data Structures and Algorithms in Python", "onPath": "Learn Data Structures and Algorithms", "chapters": [
+          ["Algorithms Intro", ["Welcome to Data Structures and Algorithms", "Find Minimum", "Simple Algorithms", "What Is an Algorithm?"]],
+          ["Math", ["Exponents", "Exponent Quiz", "Exponents Grow", "Non-Linear Growth", "Logarithms", "Logarithm Quiz", "Factorials", "Factorial Quiz", "Exponential Decay", "Logarithmic Scale", "Mean and Median"]],
+          ["Big-O Analysis", ["Big O Notation", "O(n) - Order 'n'", "O(n^2) - Order 'N Squared'", "N^2 Quiz", "O(nm)", "Constants Don't Matter", "Constants Quiz", "Order 1", "Order Log N", "Name Count"]],
+          ["Sorting Algorithms", ["Sorting Algorithms", "Bubble Sort", "Bubble Sort Big O", "Why Bubble Sort?", "Merge Sort", "Merge Sort Big O", "Why Merge Sort?", "Insertion Sort", "Insertion Sort Big O", "Why Use Insertion Sort?", "Quicksort", "Quicksort Big O", "Fixing Quicksort", "Why Use Quicksort?", "Selection Sort"]],
+          ["Exponential Time", ["Polynomial vs. Exponential", "Polynomial Time = P", "Reduction to P", "Order K^N – Exponential", "Big O Categories Review", "Complexity Quiz - Example 1", "Complexity Quiz - Example 2", "Complexity Quiz - Example 3", "Exponential Growth Sequences"]],
+          ["Data Structures Intro", ["Introduction to Data Structures", "What Are Data Structures?", "Lists", "Lists Quiz"]],
+          ["Stacks", ["Stacks", "Stack Speed", "Pop and Peek", "Stack Review", "Using a Stack"]],
+          ["Queues", ["What Is a Queue?", "Queue Class", "Queue Speed", "Matchmaking Queue"]],
+          ["Linked Lists", ["Linked Lists", "Linked List vs. List", "Generators", "Iterating", "Add to Tail", "Add to Head", "Linked List Queue", "Remove from Head", "Linked List Queue Quiz"]],
+          ["Binary Trees", ["Trees", "Binary Trees", "Insert Nodes", "Insert Review", "Min and Max", "Delete", "Deletion Review", "Preorder Traversal", "Postorder Traversal", "Inorder Traversal", "Node Exists", "Height"]],
+          ["Red Black Trees", ["Unbalanced Trees", "Red-Black Tree", "Rules", "Rotation", "Fix Insert", "Quiz"]],
+          ["Hashmaps", ["Hashmaps", "Hash Function", "Insert", "Get", "Hash Map Review", "Resizing", "Linear Probing"]],
+          ["Tries", ["Tries", "Exists", "Prefix Matching", "Words With Prefix", "Find Matches", "Find Matches Review", "Longest Common Prefix", "Advanced Find Matches"]],
+          ["Graphs", ["Graphs", "Graph Review", "Adjacency List", "Representing Graphs", "Adjacent Nodes", "Unconnected Vertices"]],
+          ["BFS and DFS", ["Breadth First Search (BFS)", "Complete Graph", "Depth First Search (DFS)", "DFS vs. BFS"]],
+          ["P vs NP", ["NP", "Traveling Salesman Problem", "Verify TSP", "TSP Review", "NP-Complete", "Verifying Solutions", "Does P Equal NP?", "The Negative Case", "NP-Hard", "Prime Factorization", "Prime Factoring Review", "Prime Factoring Review", "Subset Sum Problem"]]
+        ] },
+        {"slug": "learn-data-structures-and-algorithms-python-2", "kind": "Course", "name": "Learn Data Structures and Algorithms 2 in Python", "chapters": [
+          ["Dijkstra's", ["Welcome to DS&A 2", "Dijkstra's Algorithm", "Dijkstra's: Get Path", "Weighted Graphs", "Next Nearest Node", "Dijkstra's Algorithm", "Dijkstra's Algorithm Review", "Dijkstra's Time Complexity", "Greedy Algorithms", "Dijkstra's vs. DFS"]],
+          ["Bellman-Ford", ["Directed and Undirected Graphs", "Cycles in Graphs", "Bellman-Ford Algorithm", "Edge Relaxation", "Bellman-Ford Code", "Bellman-Ford Review"]],
+          ["Heaps", ["Priority Queues", "Priority Queue Code", "Heaps", "Why Use Heaps?", "Pop", "Priority Queue With a Heap"]],
+          ["A* Search", ["Traffic Tiles", "Traffic Grid", "A* Search Algorithm", "A* Code", "A* Search Review"]],
+          ["N Queens", ["N Queens", "Validate Boards", "First Solution", "All Solutions", "Safe Positions", "Backtracking", "Pruning", "Complexity"]],
+          ["Dynamic Programming", ["Intro to Dynamic Programming", "Fast Fibonacci – Memoization", "Memoization", "Fast Fibonacci – Tabulation", "Fast Fibonacci – Review"]],
+          ["Edit Distance", ["Edit Distance", "Slow Edit Distance", "Edit Distance", "Dynamic Programming Edit Distance", "Fast Edit Distance – Review", "Memoization vs. Tabulation – Review"]],
+          ["Linear Programming", ["Linear Programming", "Profit Function", "Contour Lines", "Simplex Algorithm", "Simplex Algorithm for Solving LP Problems", "Tableau Review", "Simplex Tableau – Slack Variables", "Simplex Tableau – Slack Variables", "Simplex Tableau – Basic Variables and the Solution", "Tableau Solution", "Pivoting the Tableau – When to Stop", "Finding the Pivot Column", "Finding the Pivot Row", "Pivot Row Review", "The Pivot Operation", "Pivot Review", "Solving the Whole Simplex"]]
+        ] },
+        {"slug": "learn-web-security-golang", "kind": "Course", "name": "Learn Web Security in Go", "onPath": "Learn Web Security", "chapters": [
+          ["OWASP", ["Web Security in Go", "Why Web Security", "Security Consequences", "OWASP Top 10", "How Attackers Think", "OWASP Quiz"]],
+          ["Authentication", ["Authentication", "Stateless vs. Stateful Authentication", "What Are Sessions?", "What Are Cookies?", "Cookie Security", "Session Lifetime", "Password Resets", "Broken Password Reset Flow", "OAuth 2.0", "SAML and OIDC", "API Keys", "Reauthentication", "Authentication Misconceptions"]],
+          ["Multi-Factor Authentication", ["Multi-Factor Authentication", "TOTP", "Hardware Tokens", "Passkeys", "Choosing an MFA Method", "Account Recovery"]],
+          ["Authorization", ["Principle of Least Privilege", "Preventing Broken Access Control", "Don't Trust the Client", "Access Control Models", "Attribute-Based Access Control", "RBAC vs. ABAC", "Insecure Direct Object References", "Securing File Downloads", "Signed URLs"]],
+          ["Injection", ["Injection", "Fixing SQL Injection", "Injection Beyond SQL", "Safe Validation and Sanitization", "When to Sanitize", "Unsafe Archive Extraction", "Safe Archive Extraction", "LLM Prompt Injection", "Limiting Tool Calls", "Narrow Tool Interfaces", "File Upload Security"]],
+          ["Client-Side Security", ["Cross-Site Scripting (XSS)", "Fix Cross-Site Scripting", "Cross-Site Request Forgery (CSRF)", "CSRF Tokens", "Content Security Policy", "Legitimate Inline Scripts", "Sandboxing 'iframe' Elements", "Clickjacking", "Same-Origin and Referrer Policies", "Cross-Origin Resource Sharing", "Route-Scoped CORS", "Security Header Middleware"]],
+          ["Data Leaks", ["Data Leaks", "Sanitizing Error Messages", "Global Error Handling", "Sanitizing Logs"]],
+          ["Infrastructure Security", ["Managing Secrets", "Injecting Secrets at Runtime", "Protecting Secrets", "Build Artifacts and Deployment Hygiene", "Limiting Build Context", "Source Code and Config Leaks", "Public File Leaks", "Server-Side Request Forgery", "Defending Against SSRF", "Open Redirects", "Risks of Dependencies", "Auditing Dependencies", "Dependency Maintenance"]],
+          ["Secure Transport", ["TLS", "HTTPS", "Certificates and Trust"]],
+          ["Secure Storage", ["Encrypting Data at Rest", "Key Management and Rotation", "Password KDFs", "Salts", "Argon2 Parameters", "Encrypted Files", "Secure Database Practices", "Personally Identifiable Information", "Financial Data"]],
+          ["DDoS", ["DoS", "Rate Limiting", "Protecting Auth from Abuse", "Throttling Requests", "Queuing Work", "Resource Limits", "Timeouts", "Usage Quotas", "DDoS", "Mitigating DDoS", "Bot Detection", "CAPTCHA"]],
+          ["Incident Response", ["Observability", "Alerts", "Responsible Disclosure", "Incident Severity and Triage", "Damage Control", "Postmortems", "Incident Reporting"]]
+        ] },
+        {"slug": "learn-cryptography-golang", "kind": "Course", "name": "Learn Cryptography in Go", "chapters": [
+          ["Symmetric Encryption", ["Cryptography Is About Encryption", "What Is Cryptography?", "Symmetric vs. Asymmetric", "Symmetric vs. Asymmetric", "Better Keys", "Cryptology, Cryptography and Cryptanalysis", "Single-Use Keys", "Single-Use Keys Review"]],
+          ["Encoding", ["Encoding Bytes", "Encoding != Encryption", "Formatting", "Decoding"]],
+          ["Brute Force", ["Alphabet Formula", "Brute Force Attacks", "Crack an Insecure Key", "Entropy"]],
+          ["Caesar Cipher", ["What Is a Cipher?", "Caesar Cipher", "Caesar Cipher Security"]],
+          ["XOR", ["Exclusive or (XOR)", "XOR Quiz", "One Time Pad", "Perfect Security"]],
+          ["Stream Ciphers", ["Stream Ciphers", "Stream Ciphers", "State Ciphers", "State Ciphers"]],
+          ["Block Ciphers", ["Block Ciphers", "Block vs. Stream", "Block Sizes", "Chunks Review", "Key Schedules", "Key Schedule Review"]],
+          ["DES", ["Feistel Network", "Feistel Network", "Data Encryption Standard", "DES Review", "Initialization Vectors", "DES Feistel Network", "Substitution Box", "Substitution Box"]],
+          ["AES", ["Advanced Encryption Standard", "Advanced Encryption Standard", "Nonces", "Nonce Review"]],
+          ["Asymmetric Encryption", ["Asymmetric Encryption", "Public/Private Keys"]],
+          ["RSA", ["RSA", "RSA vs. ECC", "RSA Key Generation", "Totient and E", "Modular Arithmetic", "Modular Arithmetic", "Encryption", "Multiplicative Inverse", "Private Key", "Decryption", "Encryption and Decryption Explained"]],
+          ["Hash Functions", ["Hash Functions", "Hash Collisions", "Hashmaps", "Deterministic", "One Way", "Toy Hash Function", "Toy Hash Review"]],
+          ["Digital Signatures", ["What Is a Message Integrity?", "Message Authentication Code (MAC)", "Message Authentication Code (MAC)", "Hash-Based Message Authentication Code", "Toy HMAC", "MACs and JWTs", "Asymmetric JWTs", "Asymmetric JWT Review"]],
+          ["KDFs", ["Key Derivation Functions", "Argon2 – Storing Passwords", "Argon2 Phc Review", "Salts", "Why Are KDFs Slow?"]]
+        ] }
+      ]
+    },
+    {
+      "id": "own",
+      "name": "Your own projects, and the job",
+      "courses": [
+        {"slug": "build-personal-project-1", "kind": "Portfolio Project", "name": "First Personal Project", "onPath": "Personal Project 1", "chapters": [] },
+        {"slug": "build-personal-project-2", "kind": "Portfolio Project", "name": "Second Personal Project", "chapters": [] },
+        {"slug": "build-capstone-project", "kind": "Portfolio Project", "name": "Capstone Project", "chapters": [] },
+        {"slug": "learn-job-search", "kind": "Course", "name": "Learn How to Find a Programming Job", "chapters": [
+          ["Strategy", ["Welcome to the Job Search Course!", "Learn, Build, and Apply", "Provide Signal", "Pity"]],
+          ["Projects", ["Portfolio Projects", "How Many Projects?", "README Section", "Description Section", "Motivation Section", "Quick Start Section", "Usage Section", "Contributing Section"]],
+          ["GitHub Profile", ["GitHub Profile", "Profile README", "Pinning Repos", "GitHub Heatmap", "Stars"]],
+          ["Resume", ["Resume", "Template", "Structure", "Contact Information", "About Section", "Skills", "Projects", "Education", "Work Experience", "Review"]],
+          ["LinkedIn Profile", ["LinkedIn Profile", "Education Section", "Experience Section"]],
+          ["Applying", ["Start Applying", "Where to Apply", "Side Doors", "Recruiters"]],
+          ["Networking", ["Networking", "In-Person Meetups", "Virtual Meetups", "Online Communities", "Social Media"]],
+          ["Interviewing", ["Interviews", "Relax", "Confidence", "Humility", "Structure", "Be on the Team", "Ask Questions", "Prepare", "Practice"]],
+          ["Relocation", ["Relocation", "When to Relocate", "Is It the Location?", "It's Your Life"]]
+        ] }
+      ]
+    }
+  ]
+}

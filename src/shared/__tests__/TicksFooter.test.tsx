@@ -17,7 +17,7 @@ const lists = [
     Page: BootdevLog,
     key: bootdev.STORAGE_KEY,
     word: 'tick',
-    mine: { watched: ['learn-git/setup'] },
+    mine: { watched: ['learn-git/setup'], path: 'go' },
     file: bootdev.ticksFileOf(bootdev.parseState({ watched: ['learn-git/setup'] })).text,
     count: 1,
   },

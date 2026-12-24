@@ -464,6 +464,18 @@ const EMBLEMS: Record<string, ReactNode> = {
 
 export const Emblem = ({ id }: { id: string }) => (
   <svg className="emblem" viewBox="0 0 48 48" aria-hidden="true">
-    {EMBLEMS[id]}
+    {EMBLEMS[id] ?? (
+      // a TypeScript course is the Go one again in other words: the same emblem, with braces in the corner
+      <>
+        {EMBLEMS[id.replace(/-typescript$/, '-golang')]}
+        <circle cx="38" cy="38" r="10" fill="#1c1e29" />
+        <path
+          d="M36 32c-3 0-1 5-4 6 3 1 1 6 4 6M40 32c3 0 1 5 4 6-3 1-1 6-4 6"
+          {...pen}
+          strokeWidth="2.5"
+          stroke="#9cc0f2"
+        />
+      </>
+    )}
   </svg>
 )

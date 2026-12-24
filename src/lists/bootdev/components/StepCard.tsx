@@ -1,22 +1,21 @@
-import type { ChangeEvent } from 'react'
-import { countText, doneIn, shortKind, type Step } from '../model'
+import { countText, doneIn, shortKind, type Marks, type Step } from '../model'
+import { Chapter, type TickHandlers } from './Chapter'
 import { Emblem } from './Emblem'
 import { Icon } from './Icon'
 
-interface Props {
+interface Props extends TickHandlers {
   step: Step
-  watched: ReadonlySet<string>
-  /** You are here */
-  now: boolean
+  marks: Marks
+  /** You are here: the chapter you're in, or nothing in the other cards */
+  now?: string
   /** On a phone the cards fold; on a computer the ones on the path are always open. */
   folds: boolean
   open: boolean
   onToggle: (step: Step) => void
-  onTick: (e: ChangeEvent<HTMLInputElement>, id: string) => void
 }
 
-export function StepCard({ step, watched, now, folds, open, onToggle, onTick }: Props) {
-  const done = doneIn(step, watched)
+export function StepCard({ step, marks, now, folds, open, onToggle, onTick, onLesson }: Props) {
+  const done = doneIn(step, marks.watched)
   const count = countText(step, done)
   const title = step.number ? `${step.number}. ${step.name}` : step.name
   /** The other courses are in groups, each with a heading of its own */
@@ -24,17 +23,15 @@ export function StepCard({ step, watched, now, folds, open, onToggle, onTick }: 
   const chapters = (
     <ul className="chs">
       {step.items.map((item, i) => (
-        <li key={item.id}>
-          <label>
-            <input
-              type="checkbox"
-              id={`tick-${item.id}`}
-              checked={watched.has(item.id)}
-              onChange={(e) => onTick(e, item.id)}
-            />
-            {step.own ? item.name : `Ch ${i + 1}. ${item.name}`}
-          </label>
-        </li>
+        <Chapter
+          key={item.id}
+          item={item}
+          label={step.own ? item.name : `Ch ${i + 1}. ${item.name}`}
+          marks={marks}
+          now={item.id === now}
+          onTick={onTick}
+          onLesson={onLesson}
+        />
       ))}
     </ul>
   )

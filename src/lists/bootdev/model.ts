@@ -1,27 +1,21 @@
-// Boot.dev's Backend path (Python and Go): 24 stops in order, each with its chapters, and 20 more courses
-// that aren't on the path. No React in here.
+// Everything on Boot.dev: 53 courses and projects with their chapters and lessons, and the four learning paths
+// that put some of them in order. You follow one path, and the other courses stand under it. No React in here.
 
 export type StepKind = 'Course' | 'Guided Project' | 'Portfolio Project'
 
-interface RawStep {
-  slug: string
-  kind: string
-  name: string
-  chapters: string[]
-}
-export interface RawPath {
-  checked: string
-  steps: RawStep[]
-}
-export interface RawMore {
-  groups: { id: string; name: string; courses: RawStep[] }[]
-}
-
-/** One thing to tick: a chapter, or "My project is finished" for a project of your own. */
-export interface Item {
-  /** "learn-git/setup": in words, so a new chapter on Boot.dev never moves the ticks you have */
+export interface Lesson {
+  /** "learn-git/branching/default-branch" */
   id: string
   name: string
+}
+
+/** One thing to tick: a chapter, or a whole project of your own. */
+export interface Item {
+  /** "learn-git/branching" */
+  id: string
+  name: string
+  /** None in a project of your own */
+  lessons: Lesson[]
 }
 
 export interface Step {
@@ -31,17 +25,95 @@ export interface Step {
   kind: StepKind
   name: string
   url: string
-  /** A project of your own: it has no chapters */
+  /** A project you make up yourself: no chapters, only "finished". */
   own: boolean
   items: Item[]
 }
 
-export interface BootdevPath {
+interface RawCourse {
+  slug: string
+  kind: string
+  name: string
+  /** The shorter name Boot.dev uses on its paths */
+  onPath?: string
+  /** Each chapter: its name, and the names of its lessons */
+  chapters: (string | string[])[][]
+}
+export interface RawCatalog {
   checked: string
+  paths: { id: string; url: string; steps: string[] }[]
+  topics: { id: string; name: string; courses: RawCourse[] }[]
+}
+
+/** The parts of each path, up to which stop. They are mine: Boot.dev has one long list. Each has a wall and an icon. */
+const PATHS = {
+  go: {
+    name: 'Backend with Go',
+    title: 'the Backend path with Python and Go',
+    icon: 'go',
+    parts: [
+      ['python', 'Python and the basics', 11],
+      ['go', 'Go, data and servers', 18],
+      ['job', 'Ready for the job', 24],
+    ],
+  },
+  typescript: {
+    name: 'Backend with TypeScript',
+    title: 'the Backend path with Python and TypeScript',
+    icon: 'script',
+    parts: [
+      ['python', 'Python and the basics', 11],
+      ['script', 'TypeScript, data and servers', 19],
+      ['job', 'Ready for the job', 25],
+    ],
+  },
+  devops: {
+    name: 'DevOps',
+    title: 'the DevOps path with Python and Go',
+    icon: 'cloud',
+    parts: [
+      ['python', 'Python and the basics', 7],
+      ['go', 'Go, data and servers', 11],
+      ['cloud', 'The cloud, and the job', 20],
+    ],
+  },
+  data: {
+    name: 'Data Analyst',
+    title: 'the Data Analyst path with Python',
+    icon: 'bars',
+    parts: [
+      ['python', 'Python and the basics', 8],
+      ['bars', 'Working with data', 14],
+      ['job', 'Ready for the job', 17],
+    ],
+  },
+} as const
+export type PathId = keyof typeof PATHS
+export const isPathId = (id: unknown): id is PathId => typeof id === 'string' && Object.hasOwn(PATHS, id)
+
+const WALLS = ['python', 'go', 'job'] as const
+export interface Stage {
+  /** Which wall it hangs on */
+  id: (typeof WALLS)[number]
+  icon: 'python' | 'go' | 'script' | 'cloud' | 'bars' | 'job'
+  name: string
+  from: number
+  to: number
+}
+
+export interface BootdevPath {
+  id: PathId
+  /** "Backend with Go" */
+  name: string
+  /** "the Backend path with Python and Go" */
+  title: string
+  icon: Stage['icon']
+  url: string
   steps: Step[]
-  /** Courses next to the path, for when you like: Next up and the count of the path leave them out. */
+  stages: Stage[]
+  /** Every other course, by topic: Next up and the count of the path leave them out. */
   more: { id: string; name: string; steps: Step[] }[]
-  /** Everything you can tick, on the path or not */
+  /** Every chapter and project, on the path or not */
   byId: Record<string, { step: Step; index: number }>
   /** Ticks on the path */
   total: number
@@ -53,27 +125,68 @@ const slug = (text: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 
-function buildStep(s: RawStep, number: number): Step {
-  const own = s.chapters.length === 0
-  return {
-    id: s.slug,
-    number,
-    kind: s.kind as StepKind,
-    name: s.name,
-    url: `https://www.boot.dev/courses/${s.slug}`,
-    own,
-    items: own
-      ? [{ id: `${s.slug}/done`, name: 'My project is finished' }]
-      : s.chapters.map((name) => ({ id: `${s.slug}/${slug(name)}`, name })),
-  }
+function buildLessons(chapter: string, names: string[]): Lesson[] {
+  const used = new Map<string, number>()
+  return names.map((name) => {
+    // some lessons in a chapter have the same name: the second one gets a 2
+    const n = (used.get(slug(name)) ?? 0) + 1
+    used.set(slug(name), n)
+    return { id: `${chapter}/${slug(name)}${n > 1 ? `-${n}` : ''}`, name }
+  })
 }
 
-export function buildPath(raw: RawPath, extra: RawMore = { groups: [] }): BootdevPath {
-  const steps = raw.steps.map((s, i) => buildStep(s, i + 1))
-  const more = extra.groups.map(({ id, name, courses }) => ({ id, name, steps: courses.map((s) => buildStep(s, 0)) }))
-  const all = [...steps, ...more.flatMap((g) => g.steps)]
-  const byId = Object.fromEntries(all.flatMap((step) => step.items.map((item, index) => [item.id, { step, index }])))
-  return { checked: raw.checked, steps, more, byId, total: steps.reduce((sum, s) => sum + s.items.length, 0) }
+const buildItems = ({ slug: course, chapters }: RawCourse): Item[] =>
+  chapters.length
+    ? (chapters as [string, string[]][]).map(([name, lessons]) => {
+        const id = `${course}/${slug(name)}`
+        return { id, name, lessons: buildLessons(id, lessons) }
+      })
+    : [{ id: `${course}/done`, name: 'My project is finished', lessons: [] }]
+
+export function buildPaths(raw: RawCatalog): BootdevPath[] {
+  const built = new Map(raw.topics.flatMap((t) => t.courses.map((c) => [c.slug, { raw: c, items: buildItems(c) }])))
+  const stepOf = (id: string, number: number): Step => {
+    const { raw: c, items } = built.get(id)!
+    return {
+      id,
+      number,
+      kind: c.kind as StepKind,
+      name: (number && c.onPath) || c.name,
+      url: `https://www.boot.dev/courses/${id}`,
+      own: c.chapters.length === 0,
+      items,
+    }
+  }
+  return raw.paths.map(({ id, url, steps: ids }) => {
+    const { name, title, icon, parts } = PATHS[id as PathId]
+    const steps = ids.map((s, i) => stepOf(s, i + 1))
+    const more = raw.topics
+      .map((t) => ({
+        id: t.id,
+        name: t.name,
+        steps: t.courses.filter((c) => !ids.includes(c.slug)).map((c) => stepOf(c.slug, 0)),
+      }))
+      .filter((t) => t.steps.length > 0)
+    const all = [...steps, ...more.flatMap((t) => t.steps)]
+    return {
+      id: id as PathId,
+      name,
+      title,
+      icon,
+      url,
+      steps,
+      stages: parts.map(([picture, part, to], i) => ({
+        id: WALLS[i],
+        icon: picture,
+        name: part,
+        from: i ? parts[i - 1][2] + 1 : 1,
+        to,
+      })),
+      more,
+      byId: Object.fromEntries(all.flatMap((step) => step.items.map((item, index) => [item.id, { step, index }]))),
+      total: steps.reduce((sum, s) => sum + s.items.length, 0),
+    }
+  })
 }
 
 type Ticks = ReadonlySet<string>
@@ -107,6 +220,31 @@ export function setTick(watched: Ticks, id: string, on: boolean): Set<string> {
   return next
 }
 
+/** Your ticks. A chapter with all its lessons done has one tick of its own, and its lessons are not kept apart. */
+export interface Marks {
+  watched: Ticks
+  /** Lessons done in chapters that aren't finished yet */
+  lessons: Ticks
+}
+
+/** Ticks or unticks a whole chapter, and all the lessons in it. */
+export function markChapter({ watched, lessons }: Marks, item: Item, on: boolean): Marks {
+  const inside = new Set(item.lessons.map((l) => l.id))
+  return { watched: setTick(watched, item.id, on), lessons: new Set([...lessons].filter((id) => !inside.has(id))) }
+}
+
+/** Ticks or unticks one lesson. The last one finishes the chapter; an untick in a finished chapter opens it again. */
+export function markLesson(marks: Marks, item: Item, id: string, on: boolean): Marks {
+  const before = marks.watched.has(item.id) ? item.lessons.map((l) => l.id) : [...marks.lessons]
+  const some = setTick(new Set(before), id, on)
+  if (item.lessons.every((l) => some.has(l.id))) return markChapter(marks, item, true)
+  const open = markChapter(marks, item, false)
+  return {
+    watched: open.watched,
+    lessons: new Set([...open.lessons, ...item.lessons.map((l) => l.id).filter((l) => some.has(l))]),
+  }
+}
+
 /** "Course" or "Project": what the button enters */
 export const shortKind = (step: Step) => (step.kind === 'Course' ? 'Course' : 'Project')
 
@@ -122,15 +260,23 @@ export const nextLine = ({ step, item, number }: NextItem) =>
 
 export const isFinished = (step: Step, watched: Ticks) => doneIn(step, watched) === step.items.length
 
-/** The path in three parts, each with its own wall. They are mine: Boot.dev has one long list. */
-export const STAGES = [
-  { id: 'python', name: 'Python and the basics', from: 1, to: 11 },
-  { id: 'go', name: 'Go, data and servers', from: 12, to: 18 },
-  { id: 'job', name: 'Ready for the job', from: 19, to: 24 },
-] as const
-export type StageId = (typeof STAGES)[number]['id']
+/** "16 courses and 8 projects" */
+export function sizeOf({ steps }: BootdevPath) {
+  const courses = steps.filter((s) => s.kind === 'Course').length
+  return `${courses} courses and ${steps.length - courses} projects`
+}
 
 export const stepsOf = (path: BootdevPath, { from, to }: { from: number; to: number }) => path.steps.slice(from - 1, to)
+
+/** How many lessons of a chapter are done: all of them once the chapter has its tick. */
+export const lessonsDone = (item: Item, { watched, lessons }: Marks) =>
+  watched.has(item.id) ? item.lessons.length : item.lessons.filter((l) => lessons.has(l.id)).length
+
+/** The first lesson of a chapter you haven't ticked */
+export function nextLesson(item: Item, lessons: Ticks) {
+  const index = item.lessons.findIndex((l) => !lessons.has(l.id))
+  return index < 0 ? null : { lesson: item.lessons[index], number: index + 1 }
+}
 
 /** What you ask the mentor, what he does, and what he says. It follows your ticks. */
 export function talk(path: BootdevPath, watched: Ticks): { you: string; does: string; says: string } {

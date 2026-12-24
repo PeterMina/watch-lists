@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState, type ChangeEvent } from 'react'
+import { Fragment, useState, type ChangeEvent, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { longDay } from '../../shared/format'
 import { ListsNav } from '../../shared/ListsNav'
@@ -12,13 +12,31 @@ import { Emblem } from './components/Emblem'
 import { Gate } from './components/Gate'
 import { Icon } from './components/Icon'
 import { Mentor } from './components/Mentor'
+import { PathPicker } from './components/PathPicker'
 import { StepCard } from './components/StepCard'
-import { isFinished, nextItem, nextLine, pathDone, setTick, shortKind, STAGES, stepsOf, talk, type Step } from './model'
+import {
+  isFinished,
+  markChapter,
+  markLesson,
+  nextItem,
+  nextLesson,
+  nextLine,
+  pathDone,
+  shortKind,
+  sizeOf,
+  stepsOf,
+  talk,
+  type Item,
+  type Marks,
+  type PathId,
+  type Step,
+} from './model'
 import {
   bootdevPath,
+  checked,
   emptyState,
-  moreChecked,
   parseState,
+  pathOf,
   readFile,
   serializeState,
   STORAGE_KEY,
@@ -27,9 +45,10 @@ import {
 } from './state'
 import './bootdev.css'
 
-const { steps, more, total, checked } = bootdevPath
-const others = more.flatMap((g) => g.steps)
-const courses = steps.filter((s) => s.kind === 'Course').length
+const itemOf = (id: string) => {
+  const { step, index } = bootdevPath.byId[id]
+  return step.items[index]
+}
 /** Ticks on chapters: a project of your own has none */
 const chaptersDone = (watched: ReadonlySet<string>) =>
   [...watched].filter((id) => !bootdevPath.byId[id].step.own).length
@@ -40,20 +59,23 @@ const listOf = (part: Step[]) =>
     .map((s) => s.name.replace(/^Learn (How to )?/, ''))
     .join(', ')
 
-/** Boot.dev Log: the Backend path with Python and Go, made the way Boot.dev makes its own pages: a new wall for each part. */
+/** Boot.dev Log: its learning paths and all its courses, made the way Boot.dev makes its own pages: a wall for each part. */
 export default function BootdevLog() {
-  usePageSetup('Boot.dev Log: the Backend path with Python and Go', '#202330')
   const [state, setState] = useStoredState<BootdevState>(STORAGE_KEY, parseState, serializeState)
+  const { watched, lessons } = state
+  const path = pathOf(state.path)
+  const { steps, stages, more, total } = path
+  usePageSetup(`Boot.dev Log: ${path.title}`, '#202330')
   const folds = useMedia('(max-width: 760px)')
   /** On a phone only the card you're at is open. These are the ones you opened or closed yourself. */
   const [flipped, setFlipped] = useState<ReadonlySet<string>>(new Set())
-  /** The other courses fold on every screen: there are twenty of them. */
+  /** The other courses fold on every screen: there are many of them. */
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set())
   const hold = useHold()
 
-  const { watched } = state
-  const next = useMemo(() => nextItem(bootdevPath, watched), [watched])
+  const next = nextItem(path, watched)
   const here = next?.step.id
+  const lesson = next && nextLesson(next.item, lessons)
   const isOpen = ({ id, number }: Step) => (number ? flipped.has(id) !== (id === here) : opened.has(id))
 
   const toggle = ({ id, number }: Step) =>
@@ -63,28 +85,43 @@ export default function BootdevLog() {
       return n
     })
 
-  const tick = (e: ChangeEvent<HTMLInputElement>, id: string) => {
-    hold(e.target)
-    const after = setTick(watched, id, e.target.checked)
-    const { step } = bootdevPath.byId[id]
-    const now = nextItem(bootdevPath, after)?.step.id
+  /** You ticked something in a card: the page stays under your finger. */
+  const change = (target: HTMLElement, id: string, mark: (m: Marks) => Marks) => {
+    hold(target)
+    const { step } = path.byId[id]
+    const now = nextItem(path, mark(state).watched)?.step.id
     // you moved on to another stop: its card opens too, and the one you're ticking in stays open
-    if (now !== here) setFlipped(new Set(step.id === now ? [] : [step.id]))
-    setState((s) => ({ watched: setTick(s.watched, id, e.target.checked) }))
+    if (now !== here) setFlipped(new Set(step.id === now || !step.number ? [] : [step.id]))
+    setState((s) => ({ ...s, ...mark(s) }))
+  }
+  const tick = (e: ChangeEvent<HTMLInputElement>, id: string) => {
+    const on = e.target.checked
+    change(e.target, id, (m) => markChapter(m, itemOf(id), on))
+  }
+  const tickLesson = (e: ChangeEvent<HTMLInputElement>, item: Item, id: string) => {
+    const on = e.target.checked
+    change(e.target, item.id, (m) => markLesson(m, item, id, on))
   }
 
-  const finishNext = () => {
-    const { id } = next!.item
+  const finish = (mark: (m: Marks) => Marks) => {
     setFlipped(new Set())
-    setState((s) => ({ watched: setTick(s.watched, id, true) }))
+    setState((s) => ({ ...s, ...mark(s) }))
   }
 
+  const choose = (e: MouseEvent<HTMLButtonElement>, id: PathId) => {
+    hold(e.currentTarget)
+    setFlipped(new Set())
+    setState((s) => ({ ...s, path: id }))
+  }
+
+  const others = more.flatMap((t) => t.steps)
+  const courses = steps.filter((s) => s.kind === 'Course').length
   const chapters = chaptersDone(watched)
-  const onPath = pathDone(bootdevPath, watched)
+  const onPath = pathDone(path, watched)
   const finished = steps.filter((s) => isFinished(s, watched))
   const coursesDone = finished.filter((s) => s.kind === 'Course').length
   const othersDone = others.filter((s) => isFinished(s, watched))
-  const words = talk(bootdevPath, watched)
+  const words = talk(path, watched)
 
   /** Goes to a card, and opens it. */
   const goTo = (step: Step) => {
@@ -108,7 +145,9 @@ export default function BootdevLog() {
           <h1>
             <span className="swash">Boot.dev Log</span>
           </h1>
-          <p className="lead">The Backend path with Python and Go, from the first line of Python to finding a job.</p>
+          <p className="lead">
+            {path.title[0].toUpperCase() + path.title.slice(1)}, from the first line of Python to finding a job.
+          </p>
           {next && (
             <>
               <a className="gold" href={next.step.url} target="_blank" rel="noreferrer">
@@ -145,6 +184,11 @@ export default function BootdevLog() {
                 {nextLine(next)}
               </p>
             )}
+            {lesson && (
+              <p className="aside">
+                Lesson {lesson.number} of {next!.item.lessons.length}: {lesson.lesson.name}
+              </p>
+            )}
             <div className="line">
               <span className="face me" aria-hidden="true">
                 P
@@ -159,9 +203,20 @@ export default function BootdevLog() {
               </p>
             </div>
             {next && (
-              <button type="button" className="pill" onClick={finishNext}>
-                I finished this {next.step.own ? 'project' : 'chapter'}
-              </button>
+              <div className="finish">
+                {lesson && lesson.number < next.item.lessons.length && (
+                  <button
+                    type="button"
+                    className="pill"
+                    onClick={() => finish((m) => markLesson(m, next.item, lesson.lesson.id, true))}
+                  >
+                    I finished this lesson
+                  </button>
+                )}
+                <button type="button" className="pill" onClick={() => finish((m) => markChapter(m, next.item, true))}>
+                  I finished this {next.step.own ? 'project' : 'chapter'}
+                </button>
+              </div>
             )}
           </div>
         </section>
@@ -206,7 +261,7 @@ export default function BootdevLog() {
           </div>
         </section>
 
-        {STAGES.map((stage, i) => (
+        {stages.map((stage, i) => (
           <Fragment key={stage.id}>
             <Beam />
             <section
@@ -217,20 +272,22 @@ export default function BootdevLog() {
               {i === 0 && (
                 <div className="wrap map">
                   <h2>
-                    <span className="swash">Backend path</span>
+                    <span className="swash">Learning paths</span>
                   </h2>
-                  <p className="lead">
-                    {courses} courses and {steps.length - courses} projects, in three parts
-                  </p>
-                  <ul>
-                    {STAGES.map((st) => {
-                      const mine = stepsOf(bootdevPath, st)
+                  <p className="lead">Follow one of the four. A course that is on two of them needs only one tick.</p>
+                  <PathPicker watched={watched} chosen={path.id} onChoose={choose} />
+                  <h3 id="parts">
+                    {path.name}: {sizeOf(path)}, in three parts
+                  </h3>
+                  <ul className="parts">
+                    {stages.map((st) => {
+                      const mine = stepsOf(path, st)
                       const done = mine.filter((s) => isFinished(s, watched)).length
                       return (
                         <li key={st.id}>
                           <button type="button" onClick={() => goTo(mine.find((s) => s.id === here) ?? mine[0])}>
                             <b>
-                              <Icon name={st.id} />
+                              <Icon name={st.icon} />
                               {st.name}
                             </b>
                             <span>
@@ -245,7 +302,8 @@ export default function BootdevLog() {
                     })}
                   </ul>
                   <p className="beside">
-                    Looking for C, AWS or AI? <a href="#more">{others.length} more courses</a> are under the path.
+                    Looking for another course, like C? <a href="#more">{others.length} more courses</a> are under the
+                    path.
                   </p>
                 </div>
               )}
@@ -254,16 +312,17 @@ export default function BootdevLog() {
                   <span className="swash">{stage.name}</span>
                 </h2>
                 <ol className="cards" start={stage.from}>
-                  {stepsOf(bootdevPath, stage).map((s) => (
+                  {stepsOf(path, stage).map((s) => (
                     <StepCard
                       key={s.id}
                       step={s}
-                      watched={watched}
-                      now={s.id === here}
+                      marks={state}
+                      now={s.id === here ? next!.item.id : undefined}
                       folds={folds}
                       open={isOpen(s)}
                       onToggle={toggle}
                       onTick={tick}
+                      onLesson={tickLesson}
                     />
                   ))}
                 </ol>
@@ -278,7 +337,7 @@ export default function BootdevLog() {
               <span className="swash">More courses</span>
             </h2>
             <p className="lead">
-              {others.length} more from Boot.dev. They aren't on the path, so take one whenever you like.
+              Every other course on Boot.dev: {others.length} that aren't on your path. Take one whenever you like.
             </p>
             {more.map((g) => (
               <Fragment key={g.id}>
@@ -288,12 +347,12 @@ export default function BootdevLog() {
                     <StepCard
                       key={s.id}
                       step={s}
-                      watched={watched}
-                      now={false}
+                      marks={state}
                       folds
                       open={isOpen(s)}
                       onToggle={toggle}
                       onTick={tick}
+                      onLesson={tickLesson}
                     />
                   ))}
                 </ul>
@@ -308,20 +367,18 @@ export default function BootdevLog() {
         <div className="wrap">
           <TicksFooter
             listKey={STORAGE_KEY}
-            count={watched.size}
+            count={watched.size + lessons.size}
             makeFile={() => ticksFileOf(state)}
             readFile={readFile}
             onLoad={setState}
             onClear={() => {
-              setState(emptyState)
+              setState((s) => ({ ...emptyState, path: s.path }))
               setFlipped(new Set())
               setOpened(new Set())
             }}
           >
             <p className="made">
-              The courses and chapters are the ones on Boot.dev's Backend path with Python and Go, as of{' '}
-              {longDay(checked)}. The {others.length} under them are its other courses, as of {longDay(moreChecked)},
-              without the TypeScript versions of the same ones.
+              The paths, courses, chapters and lesson names are the ones on Boot.dev, as of {longDay(checked)}.
             </p>
             <p className="made">
               Made by Peter Mina in December 2026, in the style of Boot.dev. Boot.dev did not make this page, and the
