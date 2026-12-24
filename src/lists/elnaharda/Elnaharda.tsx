@@ -97,7 +97,7 @@ export default function Elnaharda() {
             count={watched.size}
             makeFile={() => ticksFileOf(state)}
             readFile={readFile}
-            onLoad={setState}
+            onLoad={(s) => setState(s, { fromFile: true })}
             onClear={() => setState(emptyState)}
           >
             <p className="made">

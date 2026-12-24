@@ -132,7 +132,7 @@ export default function MyCourses() {
               loadLabel="Load lessons or ticks from a file"
               makeFile={() => fileOf(state)}
               readFile={(name, text) => readFile(readCoursesState(), name, text)}
-              onLoad={setState}
+              onLoad={(s) => setState(s, { fromFile: true })}
               clearQuestion="Clear your ticks and your count of videos? Your lessons stay."
               onClear={() => setState(clearTicks)}
             >

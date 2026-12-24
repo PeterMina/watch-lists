@@ -7,7 +7,7 @@ import { emptyState, englishList, readFileSettings, STORAGE_KEY, ticksFileOf } f
 
 interface Props {
   state: EnglishState
-  setState: (next: EnglishState) => void
+  setState: (next: EnglishState, options?: { fromFile: boolean }) => void
 }
 
 /** Save your ticks to a file, load them back (here or in another browser), or clear them. */
@@ -30,7 +30,7 @@ export function TicksFooter({ state, setState }: Props) {
     if (state.watched.size && !window.confirm(replaceQuestion(state.watched.size, r.ids.length))) {
       return setMessage('Nothing changed.')
     }
-    setState({ watched: new Set(r.ids), last: r.switches.last })
+    setState({ watched: new Set(r.ids), last: r.switches.last }, { fromFile: true })
     setMessage(r.message)
   }
 

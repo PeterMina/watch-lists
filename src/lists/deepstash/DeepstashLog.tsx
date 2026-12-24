@@ -205,7 +205,7 @@ export default function DeepstashLog() {
             count={bookCount(state)}
             makeFile={() => booksFileOf(state)}
             readFile={readFile}
-            onLoad={setState}
+            onLoad={(s) => setState(s, { fromFile: true })}
             clearLabel="Clear my shelf"
             clearQuestion="Clear your shelf? Every book goes back to To read, and the books you added are removed."
             onClear={() => setState(emptyState)}

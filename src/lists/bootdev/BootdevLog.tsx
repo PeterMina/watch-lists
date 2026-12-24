@@ -376,7 +376,7 @@ export default function BootdevLog() {
             count={watched.size + lessons.size}
             makeFile={() => ticksFileOf(state)}
             readFile={(name, text) => readFile(name, text, path.id)}
-            onLoad={setState}
+            onLoad={(s) => setState(s, { fromFile: true })}
             onClear={() => {
               setState((s) => ({ ...emptyState, path: s.path }))
               setFlipped(new Set())

@@ -202,7 +202,7 @@ export default function EnglishLog() {
           </div>
         </KeepPlace>
 
-        <TicksFooter state={state} setState={(next) => setState(next)} />
+        <TicksFooter state={state} setState={setState} />
       </div>
     </div>
   )

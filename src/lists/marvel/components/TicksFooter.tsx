@@ -8,7 +8,7 @@ import { useSync } from '../../../sync/context'
 interface Props {
   list: MarvelList
   state: MarvelState
-  setState: (update: (s: MarvelState) => MarvelState) => void
+  setState: (update: (s: MarvelState) => MarvelState, options?: { fromFile: boolean }) => void
 }
 
 /** Save your ticks to a file, load them back (here or in another browser), or clear them. */
@@ -30,7 +30,7 @@ export function TicksFooter({ list, state, setState }: Props) {
     if (state.watched.size && !window.confirm(replaceQuestion(state.watched.size, r.ids.length))) {
       return setMessage('Nothing changed.')
     }
-    setState((s) => ({ ...s, ...r.switches, watched: new Set(r.ids) }))
+    setState((s) => ({ ...s, ...r.switches, watched: new Set(r.ids) }), { fromFile: true })
     setMessage(r.message)
   }
 

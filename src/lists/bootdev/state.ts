@@ -93,6 +93,9 @@ const inLessons = ({ watched, path }: BootdevStored): BootdevStored => ({
   }),
 })
 
+/** Everything done, lesson by lesson: opening up a finished chapter to untick one lesson adds nothing new. */
+export const doneIds = (stored: unknown) => inLessons(cleanStored(stored)).watched
+
 const first = new Set(bootdevPath.steps.flatMap((s) => s.items.map((i) => i.id)))
 /**
  * Two copies made into one. A tab that was left open on the older page knows only the chapters of the first path,

@@ -10,6 +10,7 @@ import Elnaharda from './lists/elnaharda/Elnaharda'
 import EnglishLog from './lists/english/EnglishLog'
 import MarvelPace from './lists/marvel/MarvelPace'
 import OnePaceLog from './lists/one-pace/OnePaceLog'
+import { recordDays } from './streak/record'
 import { SyncProvider } from './sync/SyncProvider'
 
 /** A new page starts at the top, unless the link points somewhere in it (#part-id). */
@@ -33,6 +34,7 @@ function NotFound() {
 }
 
 export default function App() {
+  useEffect(recordDays, [])
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollToTop />

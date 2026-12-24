@@ -8,7 +8,7 @@ import { useSync } from '../../../sync/context'
 interface Props {
   list: OnePaceList
   state: OnePaceState
-  setState: (next: OnePaceState | ((prev: OnePaceState) => OnePaceState)) => void
+  setState: (next: OnePaceState | ((prev: OnePaceState) => OnePaceState), options?: { fromFile: boolean }) => void
   /** where "I've watched up to" starts: the item in the link, or the next one */
   startItem: Item | null
 }
@@ -63,7 +63,7 @@ export function Controls({ list, state, setState, startItem }: Props) {
     if (state.watched.size && !window.confirm(replaceQuestion(state.watched.size, r.ids.length))) {
       return setMessage('Nothing changed.')
     }
-    setState((s) => ({ ...s, ...r.switches, watched: new Set(r.ids) }))
+    setState((s) => ({ ...s, ...r.switches, watched: new Set(r.ids) }), { fromFile: true })
     setMessage(r.message)
   }
 

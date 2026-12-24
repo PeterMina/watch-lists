@@ -271,7 +271,7 @@ export default function BrilliantLog() {
             makeFile={() => ticksFileOf(state)}
             readFile={readFile}
             onLoad={(s) => {
-              setState(s)
+              setState(s, { fromFile: true })
               setPicked('')
             }}
             onClear={() => {
