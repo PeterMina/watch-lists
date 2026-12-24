@@ -1,7 +1,7 @@
 import { useRef, type ReactNode } from 'react'
 import { daysBetween, isoOf, shift, type CopticDay } from '../calendar'
-import { alsoOn, episodeOn, MONTHS, videoLink, type Episode } from '../model'
-import { ar, dateText, minutesText, nearText, NO_NAMES } from '../text'
+import { alsoOn, episodeOn, MONTHS, videoLink, videosOf, type Episode } from '../model'
+import { ar, dateText, minutesText, nearText, NO_NAMES, WHICH } from '../text'
 import { Cross } from './Cross'
 import { Tick } from './Inlay'
 
@@ -76,12 +76,23 @@ export function Door({ today, day, onStay, onToday, watched, onTick }: Props) {
             ) : (
               <p className="none">{NO_NAMES}</p>
             )}
-            <a className="go" href={videoLink(episode)} target="_blank" rel="noreferrer" onClick={() => onStay(day)}>
-              <svg viewBox="0 0 12 14" aria-hidden="true">
-                <path d="M0 0 12 7 0 14Z" />
-              </svg>
-              شوف الحلقة <small>{minutesText(episode.seconds)}</small>
-            </a>
+            <div className="watch">
+              {videosOf(episode).map((v, i, { length }) => (
+                <a
+                  key={v.video}
+                  className="go"
+                  href={videoLink(v)}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => onStay(day)}
+                >
+                  <svg viewBox="0 0 12 14" aria-hidden="true">
+                    <path d="M0 0 12 7 0 14Z" />
+                  </svg>
+                  {length > 1 ? `الحلقة ${WHICH[i]}` : 'شوف الحلقة'} <small>{minutesText(v.seconds)}</small>
+                </a>
+              ))}
+            </div>
             {tick(episode, name, 'شفتها')}
           </>
         ) : (

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ar, dateText, minutesText, nearText } from '../text'
+import { ar, dateText, lengthsText, minutesText, nearText } from '../text'
 
 describe('the words on the page', () => {
   it('writes numbers the Arabic way', () => {
@@ -12,6 +12,13 @@ describe('the words on the page', () => {
     expect(minutesText(600)).toBe('١٠ دقايق')
     expect(minutesText(629)).toBe('١٠ دقايق')
     expect(minutesText(631)).toBe('١١ دقيقة')
+  })
+
+  it('gives the length of one video, or of both', () => {
+    const lengths = (...seconds: number[]) => lengthsText(seconds.map((s) => ({ seconds: s })))
+    expect(lengths(738)).toBe('١٢\u00a0دقيقة')
+    expect(lengths(738, 1135)).toBe('١٢\u00a0و١٩\u00a0دقيقة')
+    expect(lengths(1540, 579)).toBe('٢٦\u00a0و١٠\u00a0دقايق')
   })
 
   it('writes an everyday date, whatever the time zone', () => {

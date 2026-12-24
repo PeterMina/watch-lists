@@ -186,11 +186,18 @@
     margin: 0 0 22px;
     font-size: 19px;
   }
-  .go {
-    display: inline-flex;
-    align-items: center;
+  /* one button, or two of the same width */
+  .watch {
+    display: grid;
     gap: 10px;
-    padding: 13px 26px;
+  }
+  .go {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px clamp(12px, 6vw, 26px);
+    white-space: nowrap;
     border-radius: 4px;
     background: var(--ivory);
     color: var(--ink);
@@ -379,6 +386,11 @@
     font-size: 14px;
     color: #6b4b33;
     white-space: nowrap;
+  }
+  .links {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
   }
   .days a {
     padding: 7px 16px;

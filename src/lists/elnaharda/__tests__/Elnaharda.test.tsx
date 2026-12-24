@@ -38,9 +38,29 @@ describe('the door', () => {
         .getAllByRole('listitem')
         .map((li) => li.textContent),
     ).toEqual(['نياحة القديس غريغوريوس الأرمني', 'نياحة القديس لوكاس العمودي', 'نياحة القديس حزقيال من أرمنت'])
-    const watch = door().getByRole('link', { name: 'شوف الحلقة ١٢ دقيقة' })
-    expect(watch).toHaveAttribute('href', 'https://www.youtube.com/watch?v=UBahuka7Q7o')
-    expect(watch).toHaveAttribute('target', '_blank')
+  })
+
+  it('has one button to watch, or two on a day with two videos, under one tick', () => {
+    draw()
+    const links = () =>
+      door()
+        .getAllByRole('link')
+        .map((a) => [a.textContent, a.getAttribute('href'), a.getAttribute('target')])
+    expect(links()).toEqual([
+      ['الحلقة الأولى ١٢ دقيقة', 'https://www.youtube.com/watch?v=UBahuka7Q7o', '_blank'],
+      ['الحلقة التانية ١٩ دقيقة', 'https://www.youtube.com/watch?v=MFFARApxBMM', '_blank'],
+    ])
+    expect(door().getAllByRole('checkbox')).toHaveLength(1)
+    press('بكرة، ١٦ كيهك')
+    expect(links()).toEqual([['شوف الحلقة ١٤ دقيقة', 'https://www.youtube.com/watch?v=hfnW-fzStRI', '_blank']])
+  })
+
+  it('stays past midnight on the second video too', () => {
+    at('2026-12-24T23:50:00')
+    draw()
+    fireEvent.click(door().getByRole('link', { name: /الحلقة التانية/ }))
+    act(() => void vi.advanceTimersByTime(20 * 60_000))
+    expect(door().getByRole('heading', { level: 2 })).toHaveTextContent('١٥ كيهك')
   })
 
   it('goes to yesterday and tomorrow, further, and back to today', () => {
@@ -88,7 +108,7 @@ describe('the door', () => {
   it('stays past midnight on the episode you opened, then goes to today', () => {
     at('2026-12-24T23:50:00')
     draw()
-    fireEvent.click(door().getByRole('link', { name: /شوف الحلقة/ }))
+    fireEvent.click(door().getByRole('link', { name: /الحلقة الأولى/ }))
     act(() => void vi.advanceTimersByTime(20 * 60_000))
     expect(door().getByText('امبارح، الخميس، ٢٤ ديسمبر، سنة ١٧٤٣ للشهداء')).toBeInTheDocument()
     fireEvent.click(door().getByRole('checkbox'))
@@ -188,6 +208,19 @@ describe('ticking', () => {
     expect(document.querySelectorAll('.m2 .day.in')).toHaveLength(1)
   })
 
+  it('has both videos in the book, with both lengths and one tick', () => {
+    draw()
+    const row = within(book().getByText('نياحة القديس لوكاس العمودي').closest('li')!)
+    expect(row.getByText('النهاردة، ١٢ و١٩ دقيقة')).toBeInTheDocument()
+    expect(row.getByRole('link', { name: 'شوف الحلقة الأولى، ١٥ كيهك' })).toHaveTextContent('الأولى')
+    expect(row.getByRole('link', { name: 'شوف الحلقة التانية، ١٥ كيهك' })).toHaveAttribute(
+      'href',
+      'https://www.youtube.com/watch?v=MFFARApxBMM',
+    )
+    expect(row.getAllByRole('checkbox')).toHaveLength(1)
+    expect(book().getAllByRole('link', { name: 'شوف حلقة ١٦ كيهك' })).toHaveLength(1)
+  })
+
   it('shows ticks that come from the account', () => {
     draw()
     act(() => writeStored(STORAGE_KEY, { watched: ['4-15'] }, 'cloud'))
@@ -244,7 +277,7 @@ describe('the months', () => {
     draw()
     const now = document.querySelectorAll('.days [aria-current="date"]')
     expect(now).toHaveLength(1)
-    expect(now[0]).toHaveTextContent('النهاردة، ١٢ دقيقة')
+    expect(now[0]).toHaveTextContent('النهاردة، ١٢ و١٩ دقيقة')
     expect(document.querySelector('.days .feast')).toHaveTextContent('عيد الميلاد المجيد')
     press(/^بابه/) // it has a 15th too
     expect(document.querySelectorAll('.days [aria-current="date"]')).toHaveLength(0)
@@ -254,9 +287,10 @@ describe('the months', () => {
     draw()
     const list = within(book().getByRole('region', { name: 'أيام بتتحرك في السنة القبطية' }))
     const rows = list.getAllByRole('listitem').map((li) => li.textContent)
-    expect(rows).toHaveLength(14)
+    expect(rows).toHaveLength(18)
     expect(rows[0]).toContain('بدء السنة الميلاديةالجمعة، ١ يناير')
-    expect(rows[7]).toContain('عيد القيامةالأحد، ٢ مايو')
+    expect(rows[9]).toContain('الجمعة العظيمةالجمعة، ٣٠ أبريل')
+    expect(rows[11]).toContain('عيد القيامةالأحد، ٢ مايو')
   })
 })
 

@@ -1,7 +1,7 @@
 import type { Ref } from 'react'
 import type { CopticDay } from '../calendar'
-import { countIn, datesOf, DAYS, movingDates, videoLink, type Episode, type Month } from '../model'
-import { ar, dateText, minutesText, NO_NAMES } from '../text'
+import { countIn, datesOf, DAYS, movingDates, videoLink, videosOf, type Episode, type Month } from '../model'
+import { ar, dateText, lengthsText, minutesText, NO_NAMES, WHICH } from '../text'
 import { Tick } from './Inlay'
 
 interface Props {
@@ -17,9 +17,19 @@ export function MonthPage({ month, today, watched, onTick, headingRef }: Props) 
   const dates = datesOf(today.year, month.number)
   const row = (e: Episode, name: string) => (
     <>
-      <a href={videoLink(e)} target="_blank" rel="noreferrer" aria-label={`شوف حلقة ${name}`}>
-        شوف
-      </a>
+      <span className="links">
+        {videosOf(e).map((v, i, { length }) => (
+          <a
+            key={v.video}
+            href={videoLink(v)}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={length > 1 ? `شوف الحلقة ${WHICH[i]}، ${name}` : `شوف حلقة ${name}`}
+          >
+            {length > 1 ? WHICH[i] : 'شوف'}
+          </a>
+        ))}
+      </span>
       <Tick watched={watched.has(e.id)} onTick={() => onTick(e.id)} label={`شفت حلقة ${name}`} />
     </>
   )
@@ -54,7 +64,7 @@ export function MonthPage({ month, today, watched, onTick, headingRef }: Props) 
                   {!d.names.length && <small>{NO_NAMES}</small>}
                 </span>
                 <span className="when">
-                  {now ? 'النهاردة' : dateText(dates[d.day - 1])}، {minutesText(d.seconds)}
+                  {now ? 'النهاردة' : dateText(dates[d.day - 1])}، {lengthsText(videosOf(d))}
                 </span>
                 {row(d, `${ar(d.day)} ${month.name}`)}
               </li>

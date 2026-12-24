@@ -20,6 +20,16 @@ export function minutesText(seconds: number) {
   return `${ar(n)} ${n >= 3 && n <= 10 ? 'دقايق' : 'دقيقة'}`
 }
 
+/** "١٢ دقيقة", or "١٢ و١٩ دقيقة" for a day with two videos. It stays on one line, away from the date before it. */
+export const lengthsText = (videos: readonly { seconds: number }[]) =>
+  videos
+    .map((v, i) => (i < videos.length - 1 ? ar(minutesOf(v.seconds)) : minutesText(v.seconds)))
+    .join(' و')
+    .replace(/ /g, '\u00a0')
+
+/** What to call the videos of a day that has two */
+export const WHICH = ['الأولى', 'التانية']
+
 const NEAR: Record<string, string> = { '-1': 'امبارح', '0': 'النهاردة', '1': 'بكرة' }
 /** Yesterday, today or tomorrow, counted in days from today. */
 export const nearText = (days: number): string | null => NEAR[days] ?? null

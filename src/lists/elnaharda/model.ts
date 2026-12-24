@@ -2,14 +2,19 @@
 
 import { daysIn, easterOf, isoOf, plusDays, type CopticDay } from './calendar'
 import { ar } from './text'
-import raw from './data/elnaharda-2026-12-24.json'
+import raw from './data/elnaharda-2026-12-25.json'
 
-export interface Episode {
-  /** The tick's id: "4-15" for 15 كيهك, or a name, like "easter" */
-  id: string
+export interface Video {
   /** YouTube's id */
   video: string
   seconds: number
+}
+
+export interface Episode extends Video {
+  /** The tick's id: "4-15" for 15 كيهك, or a name, like "easter" */
+  id: string
+  /** Another episode for the same day, from another year of the programme. The day still has one tick. */
+  second?: Video
 }
 
 export interface DayEpisode extends Episode {
@@ -35,9 +40,8 @@ export interface MovingEpisode extends Episode {
   easter?: number
 }
 
-interface RawDay {
-  video: string
-  seconds: number
+interface RawDay extends Video {
+  second?: Video
   names: string[]
   feast?: boolean
 }
@@ -62,7 +66,8 @@ export const DAYS = MONTHS.flatMap((m) => m.days)
 const ids: ReadonlySet<string> = new Set([...DAYS, ...MOVING].map((e) => e.id))
 export const isKnown = (id: unknown): id is string => typeof id === 'string' && ids.has(id)
 
-export const videoLink = (e: Episode) => `https://www.youtube.com/watch?v=${e.video}`
+export const videosOf = (e: Episode): Video[] => (e.second ? [e, e.second] : [e])
+export const videoLink = ({ video }: Video) => `https://www.youtube.com/watch?v=${video}`
 
 /** The episode of a day. 6 النسيء comes once in four years, and has none. */
 export const episodeOn = ({ month, day }: CopticDay): DayEpisode | undefined => MONTHS[month - 1].days[day - 1]

@@ -2,30 +2,61 @@
 
 import { describe, expect, it } from 'vitest'
 import { shift } from '../calendar'
-import { alsoOn, countIn, datesOf, DAYS, episodeOn, isKnown, MONTHS, MOVING, movingDates, videoLink } from '../model'
+import {
+  alsoOn,
+  countIn,
+  datesOf,
+  DAYS,
+  episodeOn,
+  isKnown,
+  MONTHS,
+  MOVING,
+  movingDates,
+  videoLink,
+  videosOf,
+} from '../model'
 
 const names = (month: number, day: number) => episodeOn({ year: 1743, month, day })?.names
 
 describe('the list', () => {
-  it('has an episode for each of the 365 days, and 14 for days that move', () => {
+  it('has an episode for each of the 365 days, and 18 for days that move', () => {
     expect(MONTHS.map((m) => m.days.length)).toEqual([...Array(12).fill(30), 5])
     expect(DAYS).toHaveLength(365)
-    expect(MOVING).toHaveLength(14)
+    expect(MOVING).toHaveLength(18)
   })
 
   it('never uses a video or a tick id twice', () => {
     const all = [...DAYS, ...MOVING]
-    expect(new Set(all.map((e) => e.video)).size).toBe(all.length)
+    const videos = all.flatMap(videosOf).map((v) => v.video)
+    expect(new Set(videos).size).toBe(videos.length)
     expect(new Set(all.map((e) => e.id)).size).toBe(all.length)
   })
 
   it('has a good link and length for every video', () => {
     for (const e of [...DAYS, ...MOVING]) {
-      expect(e.video, e.id).toMatch(/^[\w-]{11}$/)
-      expect(e.seconds, e.id).toBeGreaterThan(400)
-      expect(e.seconds, e.id).toBeLessThan(3600)
+      for (const v of videosOf(e)) {
+        expect(v.video, e.id).toMatch(/^[\w-]{11}$/)
+        expect(v.seconds, e.id).toBeGreaterThan(400)
+        expect(v.seconds, e.id).toBeLessThan(3600)
+      }
     }
     expect(videoLink(DAYS[0])).toBe('https://www.youtube.com/watch?v=EaYuQzYpeho')
+  })
+
+  it('has both videos of a day that has two', () => {
+    const on = (month: number, day: number) => videosOf(episodeOn({ year: 1743, month, day })!).map((v) => v.video)
+    expect(on(4, 15)).toEqual(['UBahuka7Q7o', 'MFFARApxBMM'])
+    expect(on(4, 16)).toEqual(['hfnW-fzStRI'])
+    expect(on(3, 25)).toEqual([expect.any(String), 'BG7LtI79XSw']) // أبو سيفين, from the first run in 2011
+    expect(DAYS.filter((d) => videosOf(d).length === 2)).toHaveLength(23)
+    expect(MOVING.filter((e) => videosOf(e).length > 1)).toEqual([])
+  })
+
+  it('never offers the same recording twice: copies differ by up to two minutes, for the opening and the ending', () => {
+    for (const d of DAYS) {
+      const [first, second] = videosOf(d)
+      if (second) expect(Math.abs(first.seconds - second.seconds), d.id).toBeGreaterThan(120)
+    }
   })
 
   it('says who each day remembers, except the one video with nothing written under it', () => {
@@ -78,7 +109,11 @@ describe('the days that move', () => {
       ['great-lent', '2027-03-08'],
       ['lazarus', '2027-04-24'],
       ['palm-sunday', '2027-04-25'],
+      ['holy-monday', '2027-04-26'],
+      ['holy-tuesday', '2027-04-27'],
       ['holy-wednesday', '2027-04-28'],
+      ['covenant-thursday', '2027-04-29'],
+      ['good-friday', '2027-04-30'],
       ['bright-saturday', '2027-05-01'],
       ['easter', '2027-05-02'],
       ['sham-el-nessim', '2027-05-03'],
