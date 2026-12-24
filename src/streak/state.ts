@@ -1,5 +1,6 @@
 // The days I ticked something, as kept in this browser and in my account: one mark for each tick,
-// "2026-12-24 boot 3k9fz" (the day, the list, and a short code). It never says what was ticked.
+// "2026-12-24 boot 3k9fz" (the day, the list, and a short code for what was ticked, not its name). The code
+// is dropped after a week.
 //
 // Every tick has a mark of its own, so taking a tick back only ever takes its own mark away: never the day
 // that another tick earned, also not one made on my phone that this browser hasn't heard of yet.
