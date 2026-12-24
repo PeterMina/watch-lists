@@ -11,6 +11,7 @@ export const LISTS = {
   bri: { name: 'Brilliant Log', color: '#8a5cf6' },
   deep: { name: 'Deepstash Log', color: '#f2a3b6' },
   my: { name: 'My Courses', color: '#b99a45' },
+  khol: { name: 'Kholysthenics', color: '#1f5fb3' },
   nah: { name: 'النهاردة', color: '#a3161f' },
 } as const
 export type StreakList = keyof typeof LISTS

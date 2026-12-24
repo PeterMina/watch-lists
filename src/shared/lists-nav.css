@@ -1,9 +1,8 @@
 /* The bar at the top of every list. Each page sets --accent and --line. */
 .lists-nav {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px 20px;
+  gap: 8px 28px;
   padding: 14px 0 12px;
   border-bottom: 2px solid var(--line);
   font-size: 15px;
@@ -13,6 +12,10 @@
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-underline-offset: 3px;
+}
+/* the names that don't fit go on under the first ones, beside "All my lists" */
+.lists-nav > a {
+  flex: none;
 }
 .lists-nav span {
   display: flex;
@@ -26,13 +29,11 @@
 /* On a phone it's one line that you swipe, and it fades where there is more. */
 @media (max-width: 760px) {
   .lists-nav {
-    flex-wrap: nowrap;
     align-items: center;
     gap: 0;
     padding: 0;
   }
   .lists-nav > a {
-    flex: none;
     padding: 13px 14px 12px 0;
   }
   .lists-nav span {

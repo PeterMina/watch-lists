@@ -4,7 +4,7 @@ What I'm watching and learning, in one place. Each list keeps my place: tick wha
 
 **Live site: https://petermina.github.io/watch-lists/**
 
-![The home page: nine tall slices, one for each list, and the open one says what's next; under them a card for each list](docs/screenshots/home.jpg)
+![The home page: ten tall slices, one for each list, and the open one says what's next; under them a card for each list](docs/screenshots/home.jpg)
 
 ## The lists
 
@@ -21,6 +21,10 @@ Learning:
 - **Brilliant Log**: Brilliant's 13 learning paths, 68 courses. It's built like Brilliant's own pages: a row of tilted cards, a small cube that says what's next in a chat, and the path I'm on as a winding way of round pads, where the cube stands on the next course. A city shows it all at once: a tower for each path, a block for each course, solid when it's done. Every path has its own picture and its subject's colour. At night the course parts go dark, as they do on Brilliant.
 - **Deepstash Log**: a bookshelf. 31 books that Deepstash has ideas from stand on it, and I can add my own. A book I start lies open on the desk, and a finished one goes to its own shelf, and on the pile where a cat sleeps.
 - **My Courses**: two paid courses I want to finish, STAGE Academy by Vinh Giang and Ahmed Abo Zaid's content creation masterclass (in Arabic). They're two rooms, side by side. One is a stage: a circle of people, a microphone in the light, a lamp that turns on for each part I finish, and a light held up in the crowd for each lesson. The other is a studio: a camera, a red chair, a wall of screens that come on one lesson at a time, and a piece of the bar for each chapter. I tick a lesson when it's done and say when I tried it, and my first 100 videos go on a strip of film, ten at a time, each with its day. The lessons are private: visitors see only the two courses.
+
+Training:
+
+- **Kholysthenics**: my weighted calisthenics log. I log every set in [the phone app I built](https://github.com/PeterMina/kholysthenics-app), and this page shows where I am. The next session's weight hangs on a chain, in the plates it takes and in the colours plates have in a gym. Every session is a chalk mark on the wall, five to a bundle, month by month. Under it are the days of the block I'm in, my best lifts and the whole journal. My numbers are private: visitors see what the app does, and no workouts.
 
 Faith:
 
@@ -39,6 +43,8 @@ Faith:
 ![Deepstash Log: the book I'm reading open on the desk, a cat asleep on the finished ones, and a shelf of books to read](docs/screenshots/deepstash-log.jpg)
 
 ![My Courses with made-up lessons: a stage with lamps, a microphone and lights in the crowd, a studio with a camera, a red chair and a wall of screens, and a strip of film for my first 100 videos](docs/screenshots/my-courses.jpg)
+
+![Kholysthenics with made-up workouts: two plates on a chain, the next session, and chalk marks for every session, month by month](docs/screenshots/kholysthenics.jpg)
 
 ![النهاردة: oil lamps over a carved wooden screen, light shining through the days I watched, and today's saints on the red curtain in the door](docs/screenshots/elnaharda.jpg)
 
@@ -61,10 +67,11 @@ Faith:
 - **Search and filters** (English Log). Type a movie, a series or a word from a lesson, or pick Movies, Series, Marvel or Disney. When there's no lesson for what you typed, it says so and shows the close ones. Next up stays with the movie or series you ticked last until it's finished.
 - **What I start goes to the top** (Brilliant Log and Deepstash Log). A learning path opens in Learning now with its first tick, and is marked Done in the list with its last one. A book moves between To read, Reading now and Finished.
 - **Catch up fast** (One Pace Log). "I've watched up to" ticks everything up to the part you pick.
-- **One streak** (home page). The days in a row with something ticked on any list, and the last two weeks, each day in the colours of its lists. Ticks loaded from a file don't count, and a tick you take back the same day takes only its own mark back, never a day another tick earned.
+- **One streak** (home page). The days in a row with something ticked on any list, and the last two weeks, each day in the colours of its lists. Ticks loaded from a file don't count, and a tick you take back the same day takes only its own mark back, never a day another tick earned. A day I trained counts too, by the date of the workout.
 - **Your ticks stay yours.** They're saved in your own browser (localStorage), and the site works fully without an account. "Save my ticks to a file" and "Load ticks from a file" move them to another browser.
 - **My ticks on every device.** I can sign in with Google to keep my own ticks the same on my phone and my laptop (Firebase Authentication and Cloud Firestore). The security rules let only my account read or write them, and the Firebase code loads only when someone signs in.
 - **Private lessons** (My Courses). The lessons of a paid course aren't mine to publish, so they aren't in this code. I load them once from a file on my computer, and they're kept in my browser and my account. The page shows them only when I'm signed in.
+- **Taken from the app** (Kholysthenics). The app keeps my workouts in the browser, at the same address as this site, so when I'm signed in this page reads them there and keeps a copy in my account for my other devices. It never writes to the app. What I write about how a session felt isn't copied, and none of my workouts are in this code.
 - **The right day** (النهاردة). The Coptic date comes from the day on your own clock, leap years too, and Easter from the old church rule. On Easter, New Year's Day and the other days that move, the door offers that episode as well.
 - **Links to one part.** `/one-pace-log#skypiea-05` opens that arc and scrolls to the part, `/conan-pace#arc-5` opens an arc, and `/marvel-pace#phase-3` opens a phase.
 - Works on a phone. The menu is one line that you swipe, and it opens at the list you're on.
@@ -85,14 +92,14 @@ Faith:
 - **React 19 + TypeScript**, built with **Vite**, with **React Router** for the pages.
 - Each list's logic is plain TypeScript with no React (`model.ts` in each folder under `src/lists/`, with `text.ts` or `progress.ts` beside it where a list needs them). It builds the list and works out your progress and every text on the page, so it can be tested on its own.
 - `useStoredState` (`src/shared/storage.ts`) keeps state in localStorage and follows changes made in other tabs, or from my account.
-- **Sync** (`src/sync/`): localStorage stays what every page reads. A small engine copies each list to and from Cloud Firestore (`users/{uid}/lists/{list}`). Each list remembers the copy both sides last agreed on, so ticks added on either side are all kept, and an untick on either side stays unticked. That copy stays after signing out, so "Clear my ticks" says when it will reach the account too. Every send reads the account's copy from the server and writes in one go (a transaction), so a weak connection or another device writing at the same moment never loses a tick. If the account can't be reached, nothing changes on either side and it tries again later. The engine talks to a small `Cloud` interface, so it's tested with a pretend account in memory. The Firebase code is a separate chunk that loads only on sign-in.
-- **Security rules** (`firestore.rules`): only my account can read or write, only the nine lists and the streak (and the first English Log's old name), only the three fields, each write the next version (`rev`), at most 200,000 characters, the server's time, and no deleting.
+- **Sync** (`src/sync/`): localStorage stays what every page reads. A small engine copies each list to and from Cloud Firestore (`users/{uid}/lists/{list}`). Each list remembers the copy both sides last agreed on, so ticks added on either side are all kept, and an untick on either side stays unticked. That copy stays after signing out, so "Clear my ticks" says when it will reach the account too. Every send reads the account's copy from the server and writes in one go (a transaction), so a weak connection or another device writing at the same moment never loses a tick. The workouts are a copy of what the app holds, so there the newer copy wins whole. If the account can't be reached, nothing changes on either side and it tries again later. The engine talks to a small `Cloud` interface, so it's tested with a pretend account in memory. The Firebase code is a separate chunk that loads only on sign-in.
+- **Security rules** (`firestore.rules`): only my account can read or write, only the ten lists and the streak (and the first English Log's old name), only the three fields, each write the next version (`rev`), at most 200,000 characters, the server's time, and no deleting.
 - Styles are plain CSS, scoped to each page, so every list keeps its own look.
 - A **GitHub Actions** workflow runs lint, the format check, the tests, the build and the security rules tests on every push. When the checks pass on `main`, it publishes the site to **GitHub Pages**. `404.html` is a copy of `index.html`, so links straight to a page work there.
 
 ### Tests
 
-Vitest and Testing Library, 877 tests, plus 11 for the security rules:
+Vitest and Testing Library, 975 tests, plus 11 for the security rules:
 
 - One Pace Log and Conan Pace started as single HTML files. Each one's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.
@@ -100,10 +107,11 @@ Vitest and Testing Library, 877 tests, plus 11 for the security rules:
 - The three newer learning lists check their real data (four paths, 53 courses and 3,029 lessons; 13 paths and 68 courses; 31 books), Next up, and what is stored, also when it's broken. Their sync tests change one list on two devices and check that both end up the same. Boot.dev Log began with one path: a test keeps the ids of its first 195 ticks, and another plays a tab still open on that older page, which saves without the ticks it doesn't know: they come back from the last copy both sides agreed on. Two devices that changed lessons of one chapter are tried in all 4,096 ways.
 - My Courses is tested with made-up lessons. Its tests check that no lesson, link or number reaches the page unless it's me (signed out, still signing in, someone else's account, signed out in another tab), that two devices end up the same, and that new lessons never take ticks away.
 - النهاردة's tests check the Coptic date of every day for 30 years against the calendar built into the browser, Easter in six years, and the real list: 365 days and 18 days that move, 23 days with two videos, and no video twice.
+- Kholysthenics is tested with made-up workouts: the next session, the plates for a weight, the marks, best lifts, and data that's missing or broken. Its tests also check that nothing is taken from the app and no number reaches the page unless it's me, that private remarks are never copied, that nothing of the app's is ever changed, and that an old copy never replaces a newer one.
 - The streak's tests cover what counts on each list, midnight on a page left open, the end of a year, a tick by mistake, two devices ticking offline, and loading a file on all nine pages.
 - The drawings have tests of their own: a tick must light the right stone, stamp the right arc and move the ship, and no island ahead may show its name.
 - Page tests draw each whole list and click through it: ticking, searching, a movie changing shelves without the page moving under your finger, the switches and tags, story order, "I've watched up to", clearing, and saving and loading a ticks file (including one in the old page's format).
-- Sync's tests use a pretend account that works like the server: the first sign-in on an empty device, a new account, both sides different, a connection that fails (nothing may change), changes from another device, another device writing at the same moment, an old copy arriving late, a tab closing before the account answers, two tabs, going offline and back, a refused save, signing out, what a Clear does to the account (asked on every list's page), and only a new account that isn't mine ever being deleted. The merge has its own tests for every list's ticks and settings.
+- Sync's tests use a pretend account that works like the server: the first sign-in on an empty device, a new account, both sides different, a connection that fails (nothing may change), changes from another device, another device writing at the same moment, an old copy arriving late, a tab closing before the account answers, two tabs, going offline and back, a refused save, signing out, what a Clear does to the account (asked on every page with ticks), and only a new account that isn't mine ever being deleted. The merge has its own tests for every list's ticks and settings.
 - The security rules tests run in Firebase's emulator on GitHub (it needs Java): `npx firebase-tools emulators:exec --only firestore --project demo-watch-lists "npx vitest run --config vitest.rules.config.ts"`.
 
 ```bash
@@ -129,12 +137,13 @@ To switch on "Sign in with Google", put the Firebase web app's settings in `.env
 - Boot.dev Log's paths, courses, chapters and lesson names are the ones on [Boot.dev](https://www.boot.dev/courses) (24 December 2026), and Brilliant Log's paths and courses are the ones on [Brilliant's course page](https://brilliant.org/courses/) (23 December 2026). Only the names, their order and the links are kept: nothing from inside a lesson, no logos and no pictures.
 - Deepstash Log's 31 books are ones [Deepstash](https://deepstash.com) has a page for (23 December 2026). Only names, authors and links are kept: none of its ideas or summaries.
 - النهاردة's episodes are on [the YouTube channel named after the programme](https://www.youtube.com/@totitb2), and 13 are on [MeSat's](https://www.youtube.com/MesatLiveG) (25 December 2026). When both channels have the same recording, the list links to one of them. The names of each day are the ones written under its video, with the spelling tidied.
+- Kholysthenics' workouts come from my own app. None of them are in this repo, and the ones in the tests and the picture are made up.
 - My Courses names two courses and their teachers. Their lessons are not in this repo.
 
 ## Pictures
 
 - The three theme photos are free to use under the [Unsplash License](https://unsplash.com/license): [Tokyo Tower](https://unsplash.com/photos/eiffel-tower-paris-during-nighttime-qbAgdPVDD3Y) by Timo Volz, [the sailing ship](https://unsplash.com/photos/a-tall-ship-sails-on-the-ocean-at-sunset-NJCEGWjzA38) by Rafael Garcin and [New York](https://unsplash.com/photos/a-city-with-a-body-of-water-in-the-background-0FckORbGMhU) by Nadja Uzelac. Each page names its photographer.
 - English Log's covers are the lessons' own thumbnails. They load straight from YouTube (`i.ytimg.com`) while you look at the page, and no copy is kept here.
-- Boot.dev Log and Brilliant Log follow the look of the sites they're about. The stone walls, the gem, the owl, the cube, the pads, the emblems, the path pictures and the books are my own drawings, in SVG and CSS. The owl and the cube are not Boot.dev's or Brilliant's characters. The stage and the studio in My Courses are my own too, and so are the screen, the door and the crosses in النهاردة.
+- Boot.dev Log and Brilliant Log follow the look of the sites they're about. The stone walls, the gem, the owl, the cube, the pads, the emblems, the path pictures and the books are my own drawings, in SVG and CSS. The owl and the cube are not Boot.dev's or Brilliant's characters. The stage and the studio in My Courses are my own too, and so are the plates, the chain and the chalk in Kholysthenics, and the screen, the door and the crosses in النهاردة.
 
 This is a personal project. It isn't connected to One Pace, Toei Animation, Shueisha, TMS Entertainment, Shogakukan, Marvel Studios, Disney, RealLife English, Boot.dev, Brilliant, Deepstash, Vinh Giang, Ahmed Abo Zaid, برنامج النهاردة, MeSat, Netflix or any streaming service, and the only videos it links to are on YouTube: RealLife English's own, and النهاردة's episodes on the two channels named above.

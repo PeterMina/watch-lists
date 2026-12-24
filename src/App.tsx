@@ -8,6 +8,8 @@ import MyCourses from './lists/courses/MyCourses'
 import DeepstashLog from './lists/deepstash/DeepstashLog'
 import Elnaharda from './lists/elnaharda/Elnaharda'
 import EnglishLog from './lists/english/EnglishLog'
+import { FollowApp } from './lists/kholysthenics/FollowApp'
+import Kholysthenics from './lists/kholysthenics/Kholysthenics'
 import MarvelPace from './lists/marvel/MarvelPace'
 import OnePaceLog from './lists/one-pace/OnePaceLog'
 import { recordDays } from './streak/record'
@@ -49,9 +51,12 @@ export default function App() {
           <Route path="/brilliant-log" element={<BrilliantLog />} />
           <Route path="/deepstash-log" element={<DeepstashLog />} />
           <Route path="/my-courses" element={<MyCourses />} />
+          <Route path="/kholysthenics" element={<Kholysthenics />} />
           <Route path="/elnaharda" element={<Elnaharda />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        {/* after the page, so the page hears it */}
+        <FollowApp />
       </SyncProvider>
     </BrowserRouter>
   )

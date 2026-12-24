@@ -4,6 +4,8 @@ import { describe, expect, it, vi } from 'vitest'
 import { writeStored } from '../shared/storage'
 import { deepstashList } from '../lists/deepstash/state'
 import { englishList } from '../lists/english/state'
+import { appSessions, SYNCED_AT } from '../lists/kholysthenics/__tests__/sample'
+import { fromApp } from '../lists/kholysthenics/model'
 import HomePage from './HomePage'
 
 // Marvel Pace hides titles that aren't out yet, so fix today's date before the list is built.
@@ -16,7 +18,7 @@ const renderHome = () =>
     </MemoryRouter>,
   )
 
-/** The cards. The nine worlds above them say what's next too. */
+/** The cards. The worlds above them say what's next too. */
 const cards = () => within(screen.getByRole('main'))
 
 describe('the home page', () => {
@@ -79,17 +81,18 @@ describe('the home page', () => {
     expect(title.closest('article')).toHaveClass('english')
   })
 
-  it('has my watch lists, my learning lists and my faith, each card with its own link', () => {
+  it('has my watch lists, my learning lists, my training and my faith, each card with its own link', () => {
     renderHome()
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("What I'm watching and learning")
     const groups = screen.getAllByRole('heading', { level: 2 })
-    expect(groups.map((h) => h.textContent)).toEqual(['Watching', 'Learning', 'Faith'])
+    expect(groups.map((h) => h.textContent)).toEqual(['Watching', 'Learning', 'Training', 'Faith'])
     for (const [name, path] of [
       ['Boot.dev Log', '/bootdev-log'],
       ['النهاردة', '/elnaharda'],
       ['Brilliant Log', '/brilliant-log'],
       ['Deepstash Log', '/deepstash-log'],
       ['My Courses', '/my-courses'],
+      ['Kholysthenics', '/kholysthenics'],
     ])
       expect(screen.getByRole('link', { name: `Open ${name}` })).toHaveAttribute('href', path)
   })
@@ -171,5 +174,40 @@ describe('the home page', () => {
     expect(card.querySelectorAll('.beams polygon')).toHaveLength(2)
     expect(card).toHaveTextContent('Next upLesson b1 of 3 lessons done')
     expect(card).toHaveTextContent('All done1 of 1 lessons done')
+  })
+
+  describe('the Kholysthenics card', () => {
+    const card = () => screen.getByRole('heading', { name: 'Kholysthenics' }).closest('article')!
+    const keep = (app: unknown[]) =>
+      localStorage.setItem('kholysthenics-v1', JSON.stringify({ at: SYNCED_AT, sessions: fromApp(app) }))
+
+    it("shows what's next, and a mark for every session of the block", () => {
+      keep(appSessions())
+      renderHome()
+      expect(card()).toHaveTextContent('Next upDay 10, Pull: weighted pull ups at +17.5 kg')
+      expect(card()).toHaveTextContent('2 of 6 sessions done in this block, 8 since October')
+      expect([...card().querySelectorAll('.meter i')].map((i) => i.className)).toEqual([
+        'done',
+        'skipped',
+        'done',
+        'next',
+        'planned',
+        'planned',
+      ])
+    })
+
+    it('a finished block', () => {
+      keep(appSessions().map((s) => (s.block === '7-12' ? { ...s, status: 'done', loggedAt: '2026-12-23' } : s)))
+      renderHome()
+      expect(card()).toHaveTextContent('Block done')
+      expect(card()).toHaveTextContent('6 of 6 sessions done in this block, 12 since October')
+    })
+
+    it('no workouts here yet: only what it is', () => {
+      renderHome()
+      expect(card()).toHaveTextContent('My weighted calisthenics log.')
+      expect(card().querySelector('.meter')).toBeNull()
+      expect(card()).not.toHaveTextContent('Next up')
+    })
   })
 })

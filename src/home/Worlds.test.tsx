@@ -1,9 +1,11 @@
-// The nine tall worlds at the top of the home page.
+// The tall worlds at the top of the home page.
 
 import { act, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { LISTS } from '../lists/registry'
+import { appSessions } from '../lists/kholysthenics/__tests__/sample'
+import { fromApp } from '../lists/kholysthenics/model'
 import { writeStored } from '../shared/storage'
 import HomePage from './HomePage'
 
@@ -50,6 +52,12 @@ describe('the worlds', () => {
     ['/brilliant-log', 'brilliant-log-v1', {}, /0 of \d+ courses finished/],
     ['/deepstash-log', 'deepstash-log-v1', {}, /0 of \d+ books finished/],
     ['/my-courses', 'my-courses-v1', {}, /0 of 2 courses finished/],
+    [
+      '/kholysthenics',
+      'kholysthenics-v1',
+      { at: '', sessions: fromApp(appSessions()) },
+      /Day 10, Pull: weighted pull ups at \+17\.5 kg2 of 6 sessions done in this block/,
+    ],
     ['/elnaharda', 'elnaharda-v1', { watched: ['easter', '4-15'] }, /1 of 365 days watched/],
   ])('%s shows its own list', (path, key, stored, text) => {
     localStorage.setItem(key, JSON.stringify(stored))
@@ -90,6 +98,12 @@ describe('the worlds', () => {
     renderHome()
     expect(world('/my-courses')).toHaveTextContent('0 of 2 courses finished')
     expect(line('/my-courses')).toBe('0%')
+  })
+
+  it('Kholysthenics has no workouts yet: no numbers and no line', () => {
+    renderHome()
+    expect(world('/kholysthenics').querySelector('.peek')).toHaveTextContent(/^My weighted calisthenics log$/)
+    expect(world('/kholysthenics').querySelector('.line')).toBeNull()
   })
 
   it('draws the owl and the stage twice on this page, each with ids of its own', () => {

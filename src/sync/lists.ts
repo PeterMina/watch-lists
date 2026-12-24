@@ -7,6 +7,8 @@ import * as courses from '../lists/courses/state'
 import * as deepstash from '../lists/deepstash/state'
 import * as elnaharda from '../lists/elnaharda/state'
 import * as english from '../lists/english/state'
+import * as kholysthenics from '../lists/kholysthenics/state'
+import { parseLog, type Log } from '../lists/kholysthenics/model'
 import * as marvel from '../lists/marvel/state'
 import * as onePace from '../lists/one-pace/state'
 import * as streak from '../streak/state'
@@ -22,6 +24,8 @@ export const LIST_KEYS = [
   deepstash.STORAGE_KEY,
   courses.STORAGE_KEY,
   elnaharda.STORAGE_KEY,
+  // no ticks: a copy of what the app holds
+  kholysthenics.STORAGE_KEY,
   // not a list of its own: the days I ticked something on any of them
   streak.STORAGE_KEY,
 ] as const
@@ -112,6 +116,12 @@ export const SYNCED: Record<ListKey, SyncedList> = {
     normalize: (raw) => elnaharda.serializeState(elnaharda.parseState(raw)),
     merge: (b, h, t) => mergeFields(b as ElnahardaStored, h as ElnahardaStored, t as ElnahardaStored, ['watched']),
     hasTicks: hasWatched,
+  },
+  [kholysthenics.STORAGE_KEY]: {
+    normalize: parseLog,
+    merge: (b, h, t) => kholysthenics.mergeLogs(b as Log | undefined, h as Log, t as Log),
+    // the page only shows them
+    hasTicks: () => false,
   },
   [streak.STORAGE_KEY]: {
     normalize: streak.parseState,

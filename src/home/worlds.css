@@ -2,7 +2,7 @@
 .home-page {
   overflow-x: clip;
 }
-/* Nine tall slices, one for each list, cut like panels. The one you point at opens. */
+/* Tall slices, one for each list, cut like panels. The one you point at opens. */
 .home-page .worlds {
   --cut: -5deg;
   --h: 620px;
@@ -160,7 +160,7 @@
     }
   }
 
-  /* ---------- the nine ---------- (--wide: how long the name is, counted in its own font size) */
+  /* ---------- each one ---------- (--wide: how long the name is, counted in its own font size) */
   .photo {
     inset: 0;
     background-size: cover;
@@ -446,6 +446,22 @@
   .w-my-courses .name {
     font-family: Lato, sans-serif;
     font-weight: 900;
+  }
+  .w-kholysthenics {
+    --wide: 5.9;
+    --lit: #e8b923;
+
+    background: linear-gradient(#2a313a, #14181d);
+  }
+  .w-kholysthenics .hang {
+    left: calc(50% - 90px);
+    top: 0;
+    height: 308px;
+  }
+  .w-kholysthenics .name {
+    font-family: 'Big Shoulders Display', Impact, sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
   }
   .w-elnaharda {
     --wide: 2.4;

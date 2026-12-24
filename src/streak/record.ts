@@ -8,6 +8,7 @@ import * as courses from '../lists/courses/state'
 import * as deepstash from '../lists/deepstash/state'
 import * as elnaharda from '../lists/elnaharda/state'
 import * as english from '../lists/english/state'
+import * as kholysthenics from '../lists/kholysthenics/state'
 import * as marvel from '../lists/marvel/state'
 import * as onePace from '../lists/one-pace/state'
 import { isoDay } from '../shared/format'
@@ -16,8 +17,13 @@ import { isListKey, type ListKey } from '../sync/lists'
 import { daysBefore, type StreakList } from './model'
 import { markOf, parseState, shorten, STORAGE_KEY } from './state'
 
+/** The lists I tick. A workout has a date of its own, so the streak reads that instead (see Streak.tsx). */
+type TickedKey = Exclude<ListKey, typeof STORAGE_KEY | typeof kholysthenics.STORAGE_KEY>
+const isTicked = (key: string): key is TickedKey =>
+  isListKey(key) && key !== STORAGE_KEY && key !== kholysthenics.STORAGE_KEY
+
 /** For each list: its short name, and what I've done on it, one id for each tick. */
-const DONE: Record<Exclude<ListKey, typeof STORAGE_KEY>, [StreakList, (stored: unknown) => Iterable<string>]> = {
+const DONE: Record<TickedKey, [StreakList, (stored: unknown) => Iterable<string>]> = {
   [conan.STORAGE_KEY]: ['conan', (v) => conan.parseState(v).watched],
   [onePace.STORAGE_KEY]: ['one', (v) => onePace.parseState(v).watched],
   [marvel.STORAGE_KEY]: ['marvel', (v) => marvel.parseState(v).watched],
@@ -45,7 +51,7 @@ export function recordDays(): () => void {
 
   return onStored((key, from, { before, fromFile }) => {
     // what comes from the account was put down where it was ticked
-    if (from === 'cloud' || fromFile || !isListKey(key) || key === STORAGE_KEY) return
+    if (from === 'cloud' || fromFile || !isTicked(key)) return
     const [list, doneIn] = DONE[key]
     const was = new Set(doneIn(before))
     const now = new Set(doneIn(readStored(key)))

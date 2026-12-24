@@ -726,6 +726,69 @@
     font-size: 15px;
   }
 
+  /* Kholysthenics: a dark gym wall, plates on a chain, and a chalk mark for every session of the block */
+  .kholy {
+    grid-column: 1 / -1;
+    overflow: hidden;
+    padding-right: 300px;
+    background: radial-gradient(120% 120% at 85% 0, #2a313a, #1a1f25 50%, #14181d 85%);
+    color: #f4f4ee;
+  }
+  .kholy h3 {
+    font:
+      900 64px/0.9 'Big Shoulders Display',
+      'Arial Narrow',
+      sans-serif;
+    text-transform: uppercase;
+  }
+  .kholy .what,
+  .kholy .count {
+    color: #a9b1ba;
+  }
+  .kholy > .next {
+    margin-top: 14px;
+  }
+  .kholy .meter {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    margin: 4px 0 2px;
+  }
+  .kholy .meter i {
+    flex: 0 1 15px;
+    height: 34px;
+    border-radius: 3px;
+    background: #f4f4ee;
+  }
+  .kholy .meter .skipped {
+    border: 2px dashed #6b7480;
+    background: none;
+  }
+  .kholy .meter .next {
+    height: 44px;
+    margin: 0; /* it isn't the words */
+    background: #e8b923;
+  }
+  .kholy .meter .planned {
+    background: #3b444e;
+  }
+  .kholy .open {
+    margin-top: 8px;
+    border-radius: 8px;
+    background: #f4f4ee;
+    color: #14181d;
+  }
+  .kholy .hang {
+    position: absolute;
+    right: 24px;
+    bottom: 10px;
+    height: 437px; /* longer than the card, so the chain always comes from above it */
+  }
+  .hang .kg {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 900;
+  }
+
   footer {
     margin-top: 36px;
     font-size: 14px;
@@ -816,6 +879,24 @@
       height: 210px;
       padding-top: 30px;
     }
+    .kholy {
+      padding-right: 24px;
+    }
+    .kholy h3 {
+      position: relative;
+      z-index: 1;
+      font-size: 46px;
+    }
+    .kholy .what,
+    .kholy > .next {
+      padding-right: 104px;
+    }
+    .kholy .hang {
+      top: 0;
+      right: 12px;
+      bottom: auto;
+      height: 175px;
+    }
     .courses .open {
       grid-area: auto;
       justify-self: start;
@@ -838,6 +919,9 @@
     }
   }
   @media (max-width: 380px) {
+    .kholy h3 {
+      font-size: 40px;
+    }
     .bri h3 {
       font-size: 34px;
     }

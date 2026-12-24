@@ -2,7 +2,11 @@ import { act, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import HomePage from '../../home/HomePage'
+import { appSessions } from '../../lists/kholysthenics/__tests__/sample'
+import { fromApp } from '../../lists/kholysthenics/model'
 import { writeStored } from '../../shared/storage'
+import type { SyncEngine } from '../../sync/engine'
+import { SyncProvider } from '../../sync/SyncProvider'
 import { dayBefore } from '../model'
 import { Streak } from '../Streak'
 
@@ -113,6 +117,55 @@ describe('it keeps up', () => {
     expect(text()).toContain('0 days in a row')
   })
 })
+
+describe('the days I trained', () => {
+  // made up: trained on 20 and 23 December
+  const workouts = { at: '', sessions: fromApp(appSessions()) }
+  const train = () => localStorage.setItem('kholysthenics-v1', JSON.stringify(workouts))
+
+  it('count like a tick, on the day of the workout', () => {
+    keep({ days: ['2026-12-21 boot', '2026-12-22 boot', '2026-12-24 boot'] })
+    train()
+    render(<Streak />)
+    expect(text()).toContain('4 days in a row')
+    expect(screen.getByText('Wednesday 23 December: Kholysthenics')).toBeInTheDocument()
+  })
+
+  it('from the day the streak began: older workouts make no streak of their own', () => {
+    keep({ days: ['2026-12-21 boot'] })
+    train()
+    render(<Streak />)
+    expect(screen.getByText('Sunday 20 December: nothing').closest('g')).toHaveClass('early')
+  })
+
+  it('with nothing ticked yet, only today counts', () => {
+    train()
+    render(<Streak />)
+    expect(text()).toContain('0 days in a row')
+  })
+
+  it('follow the app while the page is open, and are never written into the streak', () => {
+    keep({ days: ['2026-12-22 boot'] })
+    render(<Streak />)
+    expect(text()).toContain('0 days in a row')
+    act(() => writeStored('kholysthenics-v1', workouts))
+    expect(text()).toContain('2 days in a row')
+    expect(localStorage.getItem('streak-v1')).toBe(JSON.stringify({ days: ['2026-12-22 boot'] }))
+  })
+
+  it('nobody else sees them', () => {
+    keep({ days: ['2026-12-22 boot'] })
+    train()
+    const visitor = { view: () => VISITOR, subscribe: () => () => {}, start: async () => {} } as unknown as SyncEngine
+    render(
+      <SyncProvider engine={visitor}>
+        <Streak />
+      </SyncProvider>,
+    )
+    expect(screen.getByText('Wednesday 23 December: nothing')).toBeInTheDocument()
+  })
+})
+const VISITOR = { status: 'off', user: null, message: '' }
 
 it('stands on the home page', () => {
   keep(run(TODAY, 7))

@@ -13,8 +13,11 @@ import { countIn, DAYS, episodeOn } from '../lists/elnaharda/model'
 import { readElnahardaState } from '../lists/elnaharda/state'
 import { useToday } from '../lists/elnaharda/useToday'
 import { englishSummary, readEnglishState } from '../lists/english/state'
+import { Hang } from '../lists/kholysthenics/components/Plates'
+import { summaryOf, useLog } from '../lists/kholysthenics/state'
 import { marvelSummary, readMarvelState } from '../lists/marvel/state'
 import { onePaceSummary, readOnePaceState, type ListSummary } from '../lists/one-pace/state'
+import { useDay } from '../shared/clock'
 import { onStored } from '../shared/storage'
 import { usePageSetup } from '../shared/usePageSetup'
 import { Streak } from '../streak/Streak'
@@ -23,6 +26,7 @@ import { useSync } from '../sync/context'
 import { SignInLink } from '../sync/SignInLink'
 import { CoursesCard } from './CoursesCard'
 import { ElnahardaCard } from './ElnahardaCard'
+import { KholysthenicsCard } from './KholysthenicsCard'
 import { Worlds } from './Worlds'
 import './home.css'
 import './worlds.css'
@@ -104,7 +108,7 @@ const BOOKS: [string, number, number][] = [
   ['#fff6e4', 26, 68],
 ]
 
-/** A card for every list, showing where you are in it: what I watch, what I learn, and my faith. */
+/** A card for every list, showing where you are in it: what I watch, what I learn, my training and my faith. */
 export default function HomePage() {
   usePageSetup("What I'm watching and learning", '#e3e7eb')
   const { conan, onePace, marvel, english, bootdev, brilliant, deepstash, courses, elnaharda } = useSummaries()
@@ -112,6 +116,9 @@ export default function HomePage() {
   const mine = isMe ? courses : []
   const lesson = mine.find((c) => c.next)
   const today = useToday()
+  const log = useLog()
+  const day = useDay()
+  const training = isMe ? summaryOf(log, day) : null
 
   return (
     <div className="home-page">
@@ -145,6 +152,15 @@ export default function HomePage() {
                 arabic: lesson?.id === 'film',
               }
             : { done: 0, total: 2, unit: 'courses finished' },
+          kholysthenics: training?.total
+            ? {
+                done: training.done,
+                total: training.total,
+                unit: 'sessions done in this block',
+                next: training.next,
+                art: <Hang kg={training.kg || 20} drop={190} />,
+              }
+            : { say: 'My weighted calisthenics log' },
           elnaharda: {
             // the days that move are extra: they aren't among the 365
             done: countIn(DAYS, elnaharda.watched),
@@ -257,6 +273,10 @@ export default function HomePage() {
             </article>
 
             <CoursesCard mine={mine} />
+          </div>
+          <h2 className="group">Training</h2>
+          <div className="shelf">
+            <KholysthenicsCard mine={training} />
           </div>
           <h2 className="group">Faith</h2>
           <div className="shelf">

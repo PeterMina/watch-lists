@@ -1,6 +1,9 @@
 import { useDay } from '../shared/clock'
 import { joinAnd } from '../shared/format'
+import { trainedOn } from '../lists/kholysthenics/model'
+import { useLog } from '../lists/kholysthenics/state'
 import { useStoredState } from '../shared/storage'
+import { useSync } from '../sync/context'
 import { LISTS, streakOf, type StripDay } from './model'
 import { parseState, STORAGE_KEY, type StreakState } from './state'
 import './streak.css'
@@ -54,7 +57,11 @@ function Slice({ at, d, isToday }: { at: number; d: StripDay; isToday: boolean }
 export function Streak() {
   const [{ days }] = useStoredState(STORAGE_KEY, parseState, asIs)
   const day = useDay()
-  const { now, longest, today, strip } = streakOf(days, day)
+  const { isMe } = useSync()
+  const log = useLog()
+  // a day I trained counts like a tick, from the day the streak began. It's read from the workouts, never saved here.
+  const trained = isMe ? trainedOn(log, days[0]?.slice(0, 10) ?? day).map((d) => `${d} khol`) : []
+  const { now, longest, today, strip } = streakOf([...days, ...trained], day)
 
   return (
     <section className="streak" aria-label="Streak">

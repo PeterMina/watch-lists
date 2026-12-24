@@ -15,7 +15,7 @@ service cloud.firestore {
       // streak-v1 is the days something was ticked, on any list.
       return list in ['conan-pace-v1', 'onepace-log-v1', 'marvel-pace-v1', 'english-lessons-v1', 'english-log-v1',
         'bootdev-log-v1', 'brilliant-log-v1', 'deepstash-log-v1', 'my-courses-v1',
-        'elnaharda-v1', 'streak-v1'];
+        'elnaharda-v1', 'kholysthenics-v1', 'streak-v1'];
     }
 
     function goodShape() {

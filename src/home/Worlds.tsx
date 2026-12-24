@@ -10,10 +10,11 @@ import { StageScene } from '../lists/courses/components/StageScene'
 import { Cat } from '../lists/deepstash/components/Pile'
 import { Cross } from '../lists/elnaharda/components/Cross'
 import { Lamp } from '../lists/elnaharda/components/Lamps'
+import { Hang } from '../lists/kholysthenics/components/Plates'
 import { Gem } from '../lists/marvel/components/Gems'
 import { LISTS, type ListId } from '../lists/registry'
 
-export interface Where {
+interface Numbers {
   done: number
   total: number
   /** What the numbers count */
@@ -21,7 +22,24 @@ export interface Where {
   next?: string | null
   /** `next` is in Arabic */
   arabic?: boolean
+  /** What stands in this world, when that depends on where I am */
+  art?: ReactNode
 }
+/** Where I am in a list. When that's only for me, or there's nothing yet: what the list is. */
+export type Where = Numbers | { say: string }
+
+const Peek = ({ done, total, unit, next, arabic }: Numbers) => (
+  <>
+    {next && (
+      <b dir="auto" lang={arabic ? 'ar' : undefined}>
+        {next}
+      </b>
+    )}
+    <small>
+      {done} of {total} {unit}
+    </small>
+  </>
+)
 
 const Tower = ({ subject, n, done, cube }: { subject: string; n: number; done: number; cube?: boolean }) => (
   <span className={`tower ${subject}`}>
@@ -80,6 +98,7 @@ const ART: Record<ListId, ReactNode> = {
       <Crowd done={Array.from({ length: 60 }, (_, i) => i % 3 === 0)} />
     </>
   ),
+  kholysthenics: <Hang kg={20} drop={190} />,
   elnaharda: (
     <>
       <i className="cloth" />
@@ -94,26 +113,18 @@ export function Worlds({ at }: { at: Record<ListId, Where> }) {
   return (
     <nav className="worlds" aria-label="Go to a list">
       {LISTS.map(({ id, name, lang, path }) => {
-        const { done, total, unit, next, arabic } = at[id]
+        const where = at[id]
+        const numbers = 'say' in where ? null : where
         return (
           <Link key={id} to={path!} className={`world w-${id}`}>
             <span className="art" aria-hidden="true">
-              {ART[id]}
+              {numbers?.art ?? ART[id]}
             </span>
             <span className="name" lang={lang}>
               {name}
             </span>
-            <span className="peek">
-              {next && (
-                <b dir="auto" lang={arabic ? 'ar' : undefined}>
-                  {next}
-                </b>
-              )}
-              <small>
-                {done} of {total} {unit}
-              </small>
-            </span>
-            <i className="line" style={{ width: `${(100 * done) / total}%` }} />
+            <span className="peek">{'say' in where ? <small>{where.say}</small> : <Peek {...where} />}</span>
+            {numbers && <i className="line" style={{ width: `${(100 * numbers.done) / numbers.total}%` }} />}
           </Link>
         )
       })}

@@ -83,6 +83,11 @@ describe('what counts on each list', () => {
 })
 
 describe('what does not count', () => {
+  it('workouts from the app: they have a date of their own, so they are not put down today', () => {
+    writeStored('kholysthenics-v1', { at: '', sessions: [] })
+    expect(marks()).toEqual([])
+  })
+
   it('switches, tags and the path you choose', () => {
     writeStored(BOOT, { watched: ['learn-git/setup'], path: 'go' }, 'cloud')
     writeStored(BOOT, { watched: ['learn-git/setup'], path: 'data' })
