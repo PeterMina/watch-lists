@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo } from 'react'
 import { ListsNav } from '../../shared/ListsNav'
 import { useStoredState } from '../../shared/storage'
 import { usePageSetup } from '../../shared/usePageSetup'
-import { DotStrip } from './components/DotStrip'
+import { Gems } from './components/Gems'
 import { Row } from './components/Row'
 import { Switches } from './components/Switches'
 import { TicksFooter } from './components/TicksFooter'
@@ -112,7 +112,7 @@ export default function MarvelPace() {
             </div>
           </div>
         </header>
-        <DotStrip p={p} state={state} />
+        <Gems p={p} state={state} />
       </div>
 
       <div className="wrap">
