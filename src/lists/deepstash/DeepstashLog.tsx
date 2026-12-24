@@ -5,6 +5,7 @@ import { useStoredState } from '../../shared/storage'
 import { TicksFooter } from '../../shared/TicksFooter'
 import { usePageSetup } from '../../shared/usePageSetup'
 import { bookStyle } from './components/bookStyle'
+import { Pile } from './components/Pile'
 import { Spine } from './components/Spine'
 import { addBook, moveBook, places, removeBook, type Book, type DeepstashState, type Place } from './model'
 import {
@@ -19,6 +20,7 @@ import {
 } from './state'
 import { addedText, shelfText } from './text'
 import './deepstash.css'
+import './desk.css'
 
 /** Deepstash Log: my own shelf of books, the one I'm reading, and the ones I finished. */
 export default function DeepstashLog() {
@@ -101,6 +103,7 @@ export default function DeepstashLog() {
             <div>
               <h1>Deepstash Log</h1>
               <p>{shelfText(finished.length, reading.length, shelf.length)}</p>
+              <Pile books={finished} />
             </div>
             <div>
               {front && (
