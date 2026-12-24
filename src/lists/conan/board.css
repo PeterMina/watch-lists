@@ -1,0 +1,267 @@
+/* The detective's board: cork in a dark frame, under a desk lamp. */
+.conan-page .board {
+  position: relative;
+  margin-inline: calc(50% - min(50vw - 24px, 610px));
+  padding: 34px 38px 30px;
+  border: 14px solid #2a1a10;
+  border-image: linear-gradient(160deg, #6d4528, #2a180d 30%, #4c2e1a 60%, #1d1009) 1;
+  background:
+    radial-gradient(90% 80% at 50% -8%, #ffe9b84d, #0000 62%),
+    linear-gradient(#0000 55%, #1a0c0466),
+    url('./cork.svg');
+  box-shadow:
+    0 30px 60px #0a123055,
+    inset 0 0 0 2px #0006,
+    inset 0 10px 34px #1a0c04a6;
+
+  .papers {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 44px;
+    align-items: start;
+  }
+  .paper {
+    position: relative;
+    background: #fffdf7;
+    padding: 26px 26px 20px;
+    box-shadow:
+      0 1px 0 #fff inset,
+      0 10px 22px #1a0c0470;
+  }
+  .paper.report {
+    transform: rotate(-0.9deg);
+  }
+  /* a brown case file, with a tab and a clip */
+  .paper.file {
+    margin-top: 16px;
+    background: linear-gradient(#ecd3a0, #dfc087);
+    transform: rotate(1.1deg);
+    border-radius: 0 4px 4px 4px;
+  }
+  .paper.file::before {
+    content: 'Next up';
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    padding: 4px 26px 2px 18px;
+    background: #ecd3a0;
+    border-radius: 6px 18px 0 0;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .paper.report::after {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff9b92, #c1272d 45%, #7c1216);
+    box-shadow: 2px 7px 5px #1a0c0480;
+  }
+  .paper .progress-text {
+    margin-top: 16px;
+  }
+  .file-case {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1.15;
+  }
+  .file-ep {
+    margin: 0 0 2px;
+    font-weight: 700;
+    color: #9c1d22;
+  }
+  .file-go {
+    margin: 12px 0 0;
+    font-size: 15px;
+  }
+
+  .pics {
+    position: relative;
+    list-style: none;
+    margin: 42px 0 0;
+    padding: 0;
+    height: calc(var(--rows) * 206px);
+  }
+  .pics > li:not(.string, .note) {
+    position: absolute;
+    width: min(13.2%, 146px);
+    transform: translateX(-50%) rotate(var(--tilt));
+    transform-origin: 50% 0;
+    transition: transform 0.25s;
+  }
+  .pics > li:hover,
+  .pics > li:focus-within {
+    transform: translateX(-50%) rotate(0deg) scale(1.08);
+    z-index: 2;
+  }
+  .pics a {
+    display: block;
+    padding: 8px 8px 9px;
+    background: #fffdf7;
+    box-shadow: 0 8px 14px #1a0c0480;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .pic {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.12;
+    background-size: 1050%;
+    background-color: #0b1230;
+    overflow: hidden;
+  }
+  .pic::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 18px #000a;
+  }
+  .cold .pic {
+    background-blend-mode: luminosity;
+    background-color: #141b33;
+    
+  }
+  .cold a {
+    background: #e6e0d2;
+  }
+  .cold .pic::after {
+    background: #0b123099;
+  }
+  .what {
+    position: relative;
+    z-index: 1;
+    font: 800 46px/1 var(--display);
+    color: #fff;
+  }
+  .stamp {
+    position: relative;
+    z-index: 1;
+    padding: 2px 9px;
+    border: 3px solid #e02b33;
+    border-radius: 4px;
+    background: #fffdf7e0;
+    color: #c3141c;
+    font: 800 17px/1.2 var(--display);
+    transform: rotate(-14deg);
+  }
+  .name {
+    display: block;
+    min-height: 2.5em;
+    margin-top: 7px;
+    font-size: 13px;
+    line-height: 1.25;
+    font-weight: 500;
+  }
+  .name b {
+    font-family: var(--display);
+    font-weight: 800;
+  }
+  /* the red marker around the case you're on */
+  .current a::after {
+    content: '';
+    position: absolute;
+    inset: -9px -12px -8px;
+    border: 4px solid #d81e27;
+    border-radius: 48% 52% 50% 50% / 46% 50% 50% 54%;
+    transform: rotate(-3deg);
+    pointer-events: none;
+  }
+
+  .pics > .note {
+    position: absolute;
+    left: 0.5%;
+    bottom: 20px;
+    width: min(13%, 132px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    background: linear-gradient(170deg, #ffe88a, #f7d35c);
+    box-shadow: 0 10px 14px #1a0c0470;
+    font: 800 17px/1.3 var(--display);
+    transform: rotate(-5deg);
+  }
+  .pics > .note.right {
+    left: auto;
+    right: 3%;
+  }
+
+  .string {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .pics > li:hover ~ .string {
+    z-index: 0;
+  }
+  .string svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(1px 5px 2px #1a0c0499);
+  }
+  .string path {
+    fill: none;
+    stroke: #f3e3c480;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .string path.on {
+    stroke: #d81e27;
+    stroke-width: 3;
+  }
+  .string i {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    margin: -5px 0 0 -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff9b92, #c1272d 45%, #7c1216);
+    box-shadow: 1px 4px 3px #1a0c0480;
+  }
+}
+@media (max-width: 760px) {
+  .conan-page .board {
+    margin-inline: -14px;
+    padding: 24px 12px 14px;
+    border-width: 9px;
+
+    .papers {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .paper {
+      padding: 22px 16px 16px;
+    }
+    .pics {
+      margin-top: 34px;
+      height: calc(var(--rows) * 162px);
+    }
+    .pics > li:not(.string, .note) {
+      width: 29%;
+    }
+    .pics a {
+      padding: 6px 6px 7px;
+    }
+    .pics > .note {
+      width: 34%;
+      font-size: 16px;
+    }
+    .name {
+      font-size: 12px;
+    }
+    .stamp {
+      font-size: 14px;
+      border-width: 2px;
+    }
+  }
+}

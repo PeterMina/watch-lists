@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, type CSSProperties } from 'react'
 import { ListsNav } from '../../shared/ListsNav'
 import { useStoredState } from '../../shared/storage'
 import { usePageSetup } from '../../shared/usePageSetup'
+import { Board } from './components/Board'
 import { MoreSections } from './components/MoreSections'
 import { CaseRow, EntryRow } from './components/Rows'
 import { TagControls } from './components/TagControls'
@@ -74,35 +75,36 @@ export default function ConanPace() {
               browser.
             </p>
           </div>
-          <div className="capsule-box" aria-live="polite">
-            <div
-              className="capsule"
-              role="progressbar"
-              aria-label="Watched so far"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={p.percent}
-            >
-              <div className="fill" id="fill" style={{ width: `${p.percent}%` }} />
-              <div className="print">APTX 4869</div>
+          <Board list={list} p={p}>
+            <div className="paper report" aria-live="polite">
+              <div
+                className="capsule"
+                role="progressbar"
+                aria-label="Watched so far"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={p.percent}
+              >
+                <div className="fill" id="fill" style={{ width: `${p.percent}%` }} />
+                <div className="print">APTX 4869</div>
+              </div>
+              <p className="progress-text" id="progress-text">
+                {progressText(p)}
+              </p>
+              <p className="progress-sub" id="progress-sub">
+                {progressSub(p)}
+              </p>
             </div>
-            <p className="progress-text" id="progress-text">
-              {progressText(p)}
-            </p>
-            <p className="progress-sub" id="progress-sub">
-              {progressSub(p)}
-            </p>
-            <div className="next-up" id="next-up" hidden={!p.next}>
-              {p.next && (
-                <>
-                  {'Next up: '}
-                  <b>{p.next.label}</b>
-                  {`, ${p.next.title}. `}
+            {p.next && (
+              <div className="paper file" id="next-up">
+                <p className="file-ep">{p.next.label}</p>
+                <p className="file-case">{p.next.title}</p>
+                <p className="file-go">
                   <a href={`#arc-${p.current + 1}`}>{`Go to arc ${p.current + 1}: ${list.arcs[p.current].title}`}</a>
-                </>
-              )}
-            </div>
-          </div>
+                </p>
+              </div>
+            )}
+          </Board>
         </header>
       </div>
 
