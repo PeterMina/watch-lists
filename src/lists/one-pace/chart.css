@@ -1,0 +1,246 @@
+/* The sea chart: old paper, folded twice, brown ink, a red route. */
+.op-page .chart {
+  --brown: #6b4220;
+
+  margin: 34px calc(50% - min(50vw - 24px, 640px)) 0;
+
+  .paper {
+    position: relative;
+    height: calc(var(--rows) * 172px);
+    background:
+      linear-gradient(90deg, #0000 33%, #7a4a1a2e 33.3%, #fff3d238 33.6%, #0000 36%, #0000 66%, #7a4a1a2e 66.3%, #fff3d238 66.6%, #0000 69%),
+      radial-gradient(60% 70% at 18% 88%, #b77f3a45, #0000 70%),
+      radial-gradient(40% 50% at 84% 12%, #b77f3a38, #0000 70%), radial-gradient(#f1dfb4 40%, #e0c188 100%);
+    box-shadow:
+      0 24px 44px #0e2f4440,
+      inset 0 0 0 10px #e9d3a0,
+      inset 0 0 0 12px var(--brown),
+      inset 0 0 0 16px #ecd9ab,
+      inset 0 0 0 17px var(--brown),
+      inset 0 0 90px #8a551f66;
+    overflow: hidden;
+  }
+  .rose {
+    position: absolute;
+    right: 5%;
+    bottom: -6%;
+    width: 300px;
+    opacity: 0.2;
+    overflow: visible;
+    fill: none;
+    stroke: var(--brown);
+    stroke-width: 1.2;
+  }
+  .rose .dark {
+    fill: var(--brown);
+  }
+  .rose .light {
+    fill: #f1dfb4;
+  }
+  .sea {
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    transform: translate(-50%, -50%) rotate(-7deg);
+    font: italic 400 clamp(60px, 13vw, 190px)/1 Georgia, serif;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    color: #6b422017;
+  }
+  .route {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .route path {
+    fill: none;
+    stroke: #6b422099;
+    stroke-width: 2;
+    stroke-dasharray: 1 8;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .route .sailed {
+    stroke: var(--route);
+    stroke-width: 4;
+    stroke-dasharray: 11 8;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    position: absolute;
+    width: 138px;
+    margin: -55px 0 0 -69px;
+  }
+  button {
+    position: relative;
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+  }
+  button svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    transition: transform 0.2s;
+  }
+  button:hover svg {
+    transform: scale(1.1);
+  }
+  .shoal {
+    fill: none;
+    stroke: #6b422040;
+    stroke-width: 1;
+  }
+  .land {
+    fill: #ecd9ab;
+    stroke: #6b4220a6;
+    stroke-width: 1.4;
+    stroke-dasharray: 3 3;
+  }
+  .hills {
+    fill: none;
+    stroke: #23493c;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+  .done .shoal,
+  .here .shoal,
+  .part .shoal {
+    stroke: #2f7f92a6;
+  }
+  .done .land {
+    fill: #86a75f;
+    stroke: #3d5a2c;
+    stroke-dasharray: none;
+    stroke-width: 1.8;
+  }
+  .here .land,
+  .part .land {
+    fill: var(--straw);
+    stroke: #8b4a10;
+    stroke-dasharray: none;
+    stroke-width: 1.8;
+  }
+  button b {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 55px;
+    transform: translateY(-50%);
+    font: 400 19px/1 var(--display);
+    color: #6b4220b3;
+  }
+  .done button b,
+  .here button b {
+    color: #10291f;
+    top: 62px;
+  }
+  button span {
+    display: block;
+    margin: -12px auto 0;
+    max-width: 126px;
+    font: italic 700 14px/1.15 Georgia, serif;
+    color: #4a2a10;
+    text-shadow: 0 0 3px #f1dfb4, 0 0 3px #f1dfb4, 0 0 6px #f1dfb4;
+  }
+  .here button span {
+    color: #9c1a12;
+  }
+  .ship {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% - 40px);
+    width: 92px;
+    margin-left: -46px;
+    pointer-events: none;
+    animation: op-bob 4s ease-in-out infinite;
+    filter: drop-shadow(0 5px 4px #4a2a1066);
+  }
+  .ship .hull {
+    fill: #7a4522;
+    stroke: #2b1509;
+    stroke-width: 2;
+  }
+  .ship .stripe {
+    stroke: var(--straw);
+    stroke-width: 3;
+  }
+  .ship .mast {
+    stroke: #2b1509;
+    stroke-width: 2.5;
+  }
+  .ship .sail {
+    fill: #fffaf0;
+    stroke: #2b1509;
+    stroke-width: 1.6;
+  }
+  .ship .flag {
+    fill: var(--route);
+  }
+  .ship .wake {
+    fill: none;
+    stroke: #2f7f92;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  > p {
+    margin: 16px calc(min(50vw - 24px, 640px) - 50% - 0px) 0 0;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  > p b {
+    color: var(--ink);
+  }
+}
+@keyframes op-bob {
+  50% {
+    transform: translateY(4px) rotate(3deg);
+  }
+}
+@media (max-width: 700px) {
+  .op-page .chart {
+    margin-inline: -4px;
+
+    .paper {
+      height: calc(var(--rows) * 122px);
+    }
+    li {
+      width: 96px;
+      margin: -38px 0 0 -48px;
+    }
+    button b {
+      top: 38px;
+      font-size: 14px;
+    }
+    .done button b,
+    .here button b {
+      top: 43px;
+    }
+    button span {
+      margin-top: -8px;
+      max-width: 88px;
+      font-size: 11.5px;
+    }
+    .ship {
+      width: 62px;
+      margin-left: -31px;
+      bottom: calc(100% - 24px);
+    }
+    > p {
+      margin: 14px 0 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op-page .chart .ship {
+    animation: none;
+  }
+}

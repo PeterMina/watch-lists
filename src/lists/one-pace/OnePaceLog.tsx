@@ -5,9 +5,9 @@ import { useStoredState } from '../../shared/storage'
 import { usePageSetup } from '../../shared/usePageSetup'
 import { ArcCard } from './components/ArcCard'
 import { Controls } from './components/Controls'
+import { Chart } from './components/Chart'
 import { Compass } from './components/icons'
 import { Notes } from './components/Notes'
-import { VoyageStrip } from './components/VoyageStrip'
 import { isOptional, onePaceList as list, type Arc } from './model'
 import { getProgress, needleAngle, nextUpText, progressRest } from './progress'
 import { STORAGE_KEY, parseState, serializeState } from './state'
@@ -124,7 +124,13 @@ export default function OnePaceLog() {
           </section>
         </header>
 
-        <VoyageStrip list={list} watched={watched} progress={p} onOpenArc={(a) => openArc(a)} />
+        <Chart
+          list={list}
+          arcs={list.arcs.filter((a) => (state.showFiller || !a.filler) && (state.showFilms || !a.movies))}
+          watched={watched}
+          progress={p}
+          onOpenArc={(a) => openArc(a)}
+        />
         <Controls list={list} state={state} setState={setState} startItem={startItem} />
 
         <main id="arcs">
