@@ -154,7 +154,7 @@ describe('the home page', () => {
     localStorage.setItem('my-courses-v1', JSON.stringify({ lessons, watched: ['a1', 'd1'] }))
     renderHome()
     const card = screen.getByRole('heading', { name: 'My Courses' }).closest('article')!
-    const lit = [...card.querySelectorAll('.on-wide ellipse')].map((l) => l.getAttribute('fill'))
+    const lit = [...card.querySelectorAll('.rig ellipse')].map((l) => l.getAttribute('fill'))
     expect(lit).toHaveLength(3)
     expect(new Set(lit).size).toBe(3)
     expect(card).toHaveTextContent('Next upLesson b1 of 3 lessons done')

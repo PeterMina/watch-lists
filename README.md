@@ -20,7 +20,7 @@ Learning:
 - **Boot.dev Log**: Boot.dev's Backend path with Python and Go, in order: 16 courses and 8 projects, 195 chapters and projects to tick. It's built like Boot.dev's own pages, with a different stone wall for each part: an owl in a red hood says which chapter is next, a gem on the bronze beam fills as I go, a finished course gets a gold card, and every course and project has its own emblem.
 - **Brilliant Log**: Brilliant's 13 learning paths, 68 courses. It's built like Brilliant's own pages: a row of tilted cards, a small cube that says what's next in a chat, and the path I'm on as a winding way of round pads, where the cube stands on the next course. Every path has its own picture and its subject's colour. At night the course parts go dark, as they do on Brilliant.
 - **Deepstash Log**: a bookshelf. 31 books that Deepstash has ideas from stand on it, and I can add my own. A book I start lies open at the top, and a finished one goes to its own shelf.
-- **My Courses**: two paid courses I want to finish, STAGE Academy by Vinh Giang and Ahmed Abo Zaid's content creation masterclass (in Arabic). One is a stage where a lamp lights for each part I finish, the other is a video player with a piece of the bar for each chapter. I tick a lesson when it's done, say when I tried it, and count my first 100 videos. The lessons are private: visitors see only the two courses.
+- **My Courses**: two paid courses I want to finish, STAGE Academy by Vinh Giang and Ahmed Abo Zaid's content creation masterclass (in Arabic). They're two rooms, side by side. One is a stage: a circle of people, a microphone in the light, and a lamp that turns on for each part I finish. The other is a studio: a camera, a red chair, and a piece of the bar for each chapter. I tick a lesson when it's done and say when I tried it, and my first 100 videos go on a strip of film, each with its day. The lessons are private: visitors see only the two courses.
 
 ![Boot.dev Log: a stone wall with a gold button, a gem on a bronze beam, and the owl saying which chapter is next](docs/screenshots/bootdev-log.jpg)
 
@@ -30,7 +30,7 @@ Learning:
 
 ![Deepstash Log: the book I'm reading, and a shelf of books to read](docs/screenshots/deepstash-log.jpg)
 
-![My Courses with made-up lessons: a stage with lamps, a video player, and 100 frames for the videos I post](docs/screenshots/my-courses.jpg)
+![My Courses with made-up lessons: a stage with lamps and a microphone, a studio with a camera and a red chair, and a strip of film for my first 100 videos](docs/screenshots/my-courses.jpg)
 
 ![One Pace Log: a sailing ship at sunset, the next part, and a compass whose needle follows your progress](docs/screenshots/one-pace-log.jpg)
 
@@ -117,6 +117,6 @@ To switch on "Sign in with Google", put the Firebase web app's settings in `.env
 
 - The three theme photos are free to use under the [Unsplash License](https://unsplash.com/license): [Tokyo Tower](https://unsplash.com/photos/eiffel-tower-paris-during-nighttime-qbAgdPVDD3Y) by Timo Volz, [the sailing ship](https://unsplash.com/photos/a-tall-ship-sails-on-the-ocean-at-sunset-NJCEGWjzA38) by Rafael Garcin and [New York](https://unsplash.com/photos/a-city-with-a-body-of-water-in-the-background-0FckORbGMhU) by Nadja Uzelac. Each page names its photographer.
 - English Log's covers are the lessons' own thumbnails. They load straight from YouTube (`i.ytimg.com`) while you look at the page, and no copy is kept here.
-- Boot.dev Log and Brilliant Log follow the look of the sites they're about. The stone walls, the gem, the owl, the cube, the pads, the emblems, the path pictures and the books are my own drawings, in SVG and CSS. The owl and the cube are not Boot.dev's or Brilliant's characters. The stage and the video player in My Courses are my own too.
+- Boot.dev Log and Brilliant Log follow the look of the sites they're about. The stone walls, the gem, the owl, the cube, the pads, the emblems, the path pictures and the books are my own drawings, in SVG and CSS. The owl and the cube are not Boot.dev's or Brilliant's characters. The stage and the studio in My Courses are my own too.
 
 This is a personal project. It isn't connected to One Pace, Toei Animation, Shueisha, TMS Entertainment, Shogakukan, Marvel Studios, Disney, RealLife English, Boot.dev, Brilliant, Deepstash, Vinh Giang, Ahmed Abo Zaid, Netflix or any streaming service, and the only videos it links to are RealLife English's own, on YouTube.

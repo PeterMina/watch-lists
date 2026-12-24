@@ -42,6 +42,7 @@ const click = (name: string | RegExp, where: Pick<typeof screen, 'getByRole'> = 
 const stage = () => within(screen.getByRole('region', { name: 'STAGE Academy' }))
 const film = () => within(screen.getByRole('region', { name: 'Content creation masterclass' }))
 const list = () => within(screen.getByRole('region', { name: 'All lessons' }))
+const videos = () => within(screen.getByRole('region', { name: 'My first 100 videos' }))
 
 /** Every lesson, part and link of the made-up courses: nothing of this may reach a visitor. */
 const secrets = [sample.stage, sample.film].flatMap((c) => [
@@ -121,6 +122,7 @@ describe('a visitor', () => {
     expect(film().getByRole('heading')).toHaveTextContent('ماستركلاس صناعة المحتوى')
     expect(screen.getAllByText("My lessons and progress only show when I'm signed in.")).toHaveLength(2)
     expect(screen.queryAllByRole('button')).toEqual([])
+    expect(screen.queryByRole('region', { name: 'My first 100 videos' })).toBeNull()
   })
 })
 
@@ -134,7 +136,8 @@ describe('the next lesson', () => {
       'href',
       'https://example.com/stage/1.1',
     )
-    expect(stage().getByText('1 of 8 lessons done, 1 tried')).toBeInTheDocument()
+    expect(stage().getByText('1 of 8 lessons done')).toBeInTheDocument()
+    expect(stage().getByText('1 tried')).toBeInTheDocument()
     expect(stage().getByRole('img', { name: '1 of 4 lamps lit, one for each part of the course' })).toBeInTheDocument()
   })
 
@@ -256,20 +259,80 @@ describe('the list of lessons', () => {
   })
 })
 
+describe('which lessons are below', () => {
+  it('a button for each course, and the one I see is pressed', () => {
+    keep()
+    draw()
+    const pick = within(screen.getByRole('group', { name: 'Lessons of' }))
+    const pressed = () => pick.getAllByRole('button').map((b) => b.getAttribute('aria-pressed'))
+    expect(pressed()).toEqual(['true', 'false'])
+    click('ماستركلاس صناعة المحتوى', pick)
+    expect(pressed()).toEqual(['false', 'true'])
+    expect(list().getByText('المونتاج')).toBeInTheDocument()
+    click('STAGE Academy', pick)
+    expect(list().getByText('1.1 Stand')).toBeInTheDocument()
+  })
+
+  it('nothing to pick when only one course is here', () => {
+    keep({ lessons: { film: sample.film } })
+    draw()
+    expect(screen.queryByRole('group', { name: 'Lessons of' })).toBeNull()
+    expect(list().getByText('المونتاج')).toBeInTheDocument()
+  })
+
+  it('the small picture of a part is lit when the part is done, and half lit when I am in it', () => {
+    keep({ watched: ['hi'] })
+    draw()
+    const pictures = () => [...document.querySelectorAll('.lesson-part .tile')].map((t) => t.classList[1])
+    expect(pictures()).toEqual(['on', 'off', 'half', 'off'])
+  })
+})
+
 describe('my first 100 videos', () => {
+  /** Video 1 on 1 January, video 2 on 2 January, and so on */
+  const days = (n: number) => Array.from({ length: n }, (_, i) => new Date(Date.UTC(2027, 0, 1 + i, 12)).toISOString())
+  const frames = () => [...document.querySelectorAll('.strip > *')]
+  const numbers = () => frames().map((f) => Number(f.querySelector('b')!.textContent))
+
   it('counts one up, and takes one back', () => {
     keep()
     draw()
-    expect(film().getByText('0 of 100 posted')).toBeInTheDocument()
-    expect(film().queryByRole('button', { name: 'Take one back' })).toBeNull()
-    click('I posted a video', film())
-    click('I posted a video', film())
-    expect(film().getByText('2 of 100 posted')).toBeInTheDocument()
+    const count = () => videos().getByRole('status').textContent
+    expect(count()).toBe('0 of 100 posted')
+    expect(videos().queryByRole('button', { name: 'Take one back' })).toBeNull()
+    click('I posted a video', videos())
+    click('I posted a video', videos())
+    expect(count()).toBe('2 of 100 posted')
     expect(saved().posted).toHaveLength(2)
-    click('Take one back', film())
-    click('Take one back', film())
-    expect(film().getByText('0 of 100 posted')).toBeInTheDocument()
-    expect(film().getByRole('button', { name: 'I posted a video' })).toHaveFocus()
+    click('Take one back', videos())
+    click('Take one back', videos())
+    expect(count()).toBe('0 of 100 posted')
+    expect(videos().getByRole('button', { name: 'I posted a video' })).toHaveFocus()
+  })
+
+  it('shows ten frames of film: the day of each posted video, and the next one marked', () => {
+    keep({ posted: days(3) })
+    draw()
+    expect(numbers()).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    expect(frames().map((f) => f.className)).toEqual(['on', 'on', 'on', 'up', '', '', '', '', '', ''])
+    expect(frames()[2]).toHaveTextContent('33 Jan')
+    expect(frames()[3].textContent).toBe('4')
+  })
+
+  it.each([
+    [9, 1, 9],
+    [10, 11, 0],
+    [14, 11, 4],
+    [99, 91, 9],
+    [100, 91, 10],
+  ])('after %i videos the film starts at %i, with %i of them on it', (posted, first, on) => {
+    keep({ posted: days(posted) })
+    draw()
+    expect(numbers()).toEqual(Array.from({ length: 10 }, (_, i) => first + i))
+    expect(document.querySelectorAll('.strip .on')).toHaveLength(on)
+    const button = videos().getByRole('button', { name: 'I posted a video' })
+    if (posted === 100) expect(button).toBeDisabled()
+    else expect(button).toBeEnabled()
   })
 })
 

@@ -8,7 +8,8 @@ import { useSync } from '../../sync/context'
 import { FilmPanel } from './components/FilmPanel'
 import { LessonList } from './components/LessonList'
 import { StagePanel } from './components/StagePanel'
-import { addVideo, takeVideoBack, type CourseId } from './model'
+import { VideoStrip } from './components/VideoStrip'
+import { addVideo, COURSES, takeVideoBack, type CourseId } from './model'
 import {
   clearTicks,
   fileOf,
@@ -34,7 +35,7 @@ const NOTHING = parseState(null)
 
 /** The courses I bought and want to finish. The lessons are private: everyone else sees only the two names. */
 export default function MyCourses() {
-  usePageSetup('My Courses', '#e3e7eb')
+  usePageSetup('My Courses', '#f7f7f6')
   const { isMe, status } = useSync()
   const [state, setState] = useStoredState<CoursesState>(STORAGE_KEY, parseState, serializeState)
   const [picked, setPicked] = useState<CourseId>('stage')
@@ -77,25 +78,36 @@ export default function MyCourses() {
     <div className="courses-page">
       <div className="wrap">
         <ListsNav current="my-courses" />
-
-        <main>
+      </div>
+      <main>
+        <div className="wrap">
           <h1>My Courses</h1>
           <p className="lede">
             {isMe ? 'Two courses I bought, and the next lesson in each one.' : "Two courses I'm working through."}
           </p>
-          <div className="two">
-            <StagePanel course={stage} note={note} watched={watched} tried={tried} onList={() => showList('stage')} />
-            <FilmPanel
-              course={film}
-              note={note}
-              watched={watched}
-              posted={posted.length}
-              onPosted={() => setState((s) => ({ ...s, posted: addVideo(s.posted) }))}
-              onTakeBack={() => setState((s) => ({ ...s, posted: takeVideoBack(s.posted) }))}
-              onList={() => showList('film')}
-            />
-          </div>
-          {listed && (
+        </div>
+        <div className="rooms">
+          <StagePanel course={stage} note={note} watched={watched} tried={tried} onList={() => showList('stage')} />
+          <FilmPanel course={film} note={note} watched={watched} onList={() => showList('film')} />
+        </div>
+        {film && (
+          <VideoStrip
+            posted={posted}
+            onPosted={() => setState((s) => ({ ...s, posted: addVideo(s.posted) }))}
+            onTakeBack={() => setState((s) => ({ ...s, posted: takeVideoBack(s.posted) }))}
+          />
+        )}
+        {listed && (
+          <div className="wrap">
+            {stage && film && (
+              <div className="pick" role="group" aria-label="Lessons of">
+                {COURSES.map((c) => (
+                  <button key={c.id} type="button" aria-pressed={shown === c.id} onClick={() => setPicked(c.id)}>
+                    <bdi>{c.name}</bdi>
+                  </button>
+                ))}
+              </div>
+            )}
             <LessonList
               key={shown}
               id={shown}
@@ -106,9 +118,10 @@ export default function MyCourses() {
               onTried={toggle('tried')}
               headingRef={heading}
             />
-          )}
-        </main>
-
+          </div>
+        )}
+      </main>
+      <div className="wrap">
         <footer className="log-footer">
           {isMe && (
             <TicksFooter

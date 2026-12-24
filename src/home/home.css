@@ -509,51 +509,104 @@
     color: #fff;
     border-radius: 7px;
   }
-  /* My Courses: the stage, across the whole shelf, with a place on it for each course */
+  /* My Courses: the page's two rooms, side by side */
   .courses {
+    display: grid;
     grid-column: 1/-1;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
     min-height: 0;
-    background: #1b2836;
+    padding: 24px 0 0;
+    overflow: hidden;
+    background: #17181a;
     color: #fff;
     font-family: Lato, sans-serif;
     border-radius: 6px;
   }
-  .courses .rig {
-    display: block;
-    width: calc(100% + 48px);
-    height: auto;
-    margin: -6px -24px 10px;
-  }
-  .courses .on-phone {
-    display: none;
+  .courses .title {
+    padding-inline: 24px;
   }
   .courses h3 {
-    color: #e4b73f;
     font:
       900 46px/1 Lato,
       sans-serif;
   }
-  .courses .what,
-  .courses .by {
-    color: #c5d0db;
+  .courses .what {
+    margin-top: 10px;
+    color: #c9ccd1;
+  }
+  .courses .open {
+    grid-area: 1/2;
+    align-self: center;
+    margin: 0 24px 0 0;
+    background: #dcb956;
+    color: #1b1a17;
+    border-radius: 4px;
   }
   .courses .both {
     display: grid;
+    grid-column: 1/-1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 26px 40px;
-    margin: 16px 0 10px;
   }
   .courses .both > div {
+    container-type: inline-size;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    text-align: center;
+  }
+  .courses .stage {
+    background:
+      radial-gradient(60% 46% at 50% 62%, #4a3c1c66, #0000),
+      linear-gradient(#0a0a0b 0, #0a0a0b00 14%, #0a0a0b00 60%, #100f0e 82%),
+      repeating-linear-gradient(90deg, #0c0c0d 0 14px, #19191b 26px, #0f0f10 40px, #0c0c0d 52px);
+  }
+  .courses .film {
+    background: radial-gradient(75% 70% at 82% 0, #c5342b 0, #7a2a28 34%, #26282c00 100%), #26282c;
+  }
+  .courses .rig,
+  .courses .scene {
+    display: block;
+    width: 100%;
+  }
+  .courses .beams {
+    position: absolute;
+    z-index: -1;
+    top: 6.4cqw;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 6.4cqw - 34px);
+    filter: blur(4px);
+  }
+  .courses .dark .pool {
+    opacity: 0.22;
+  }
+  .courses .scene {
+    height: 150px;
+    margin-top: auto;
+  }
+  .courses .film .scene {
+    height: min(150px, 32cqw);
+  }
+  .courses .said {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    padding: 14px 32px 18px;
+  }
+  .courses .film .said {
+    padding-top: calc(8.15cqw + 14px);
   }
   .courses h4 {
     margin: 0;
-    font-size: 21px;
+    font-size: 27px;
     font-weight: 900;
-    line-height: 1.4;
-    text-align: left;
+    line-height: 1.3;
+  }
+  .courses .stage h4 {
+    color: #dcb956;
   }
   .courses [lang='ar'] {
     font-family: 'IBM Plex Sans Arabic', Lato, sans-serif;
@@ -562,25 +615,22 @@
     font-weight: 700;
   }
   .courses .by {
-    margin: -6px 0 4px;
+    margin: -4px 0 8px;
     font-size: 15px;
+    color: #e2d9d2;
   }
   .courses .next {
     margin-top: 0;
   }
   .courses .bar {
-    background: #ffffff33;
+    height: 6px;
+    background: #ffffff3d;
   }
   .courses .bar i {
-    background: #e4b73f;
+    background: #dcb956;
   }
   .courses .film .bar i {
-    background: #f4221f;
-  }
-  .courses .open {
-    background: #e4b73f;
-    color: #1b2836;
-    border-radius: 4px;
+    background: #e33b30;
   }
   footer {
     margin-top: 36px;
@@ -655,11 +705,13 @@
     .courses .both {
       grid-template-columns: minmax(0, 1fr);
     }
-    .courses .on-wide {
-      display: none;
+    .courses {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .courses .on-phone {
-      display: block;
+    .courses .open {
+      grid-area: auto;
+      justify-self: start;
+      margin: 0 0 22px 24px;
     }
   }
   @media (min-width: 601px) and (max-width: 900px) {

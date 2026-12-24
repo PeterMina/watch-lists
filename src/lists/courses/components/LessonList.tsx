@@ -11,6 +11,7 @@ import {
   type CourseLessons,
   type Lesson,
 } from '../model'
+import { PartTile } from './PartTile'
 
 /** English words inside the Arabic list keep their own direction. */
 const ENGLISH = { lang: 'en', dir: 'ltr' } as const
@@ -120,7 +121,7 @@ export function LessonList({ id, course, watched, tried, onWatched, onTried, hea
               part === next?.part,
               'lesson-part',
               <>
-                <span className={`lamp ${lit[i]}`} aria-hidden="true" />
+                <PartTile id={id} lamp={lit[i]} />
                 <span>{part.title}</span>
                 <em {...ENGLISH}>
                   {countIn(part.lessons, watched)} of {part.lessons.length}
