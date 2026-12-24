@@ -12,9 +12,9 @@ interface Props {
 }
 
 /** How high one block is */
-const UP = 25
+export const UP = 25
 /** Solid when the course is done, glass until then. */
-function Block({ y, solid }: { y: number; solid: boolean }) {
+export function Block({ y, solid }: { y: number; solid: boolean }) {
   return (
     <g className={solid ? 'solid' : 'glass'} transform={`translate(0 ${y})`}>
       <path className="left" d="M3 21 40 39.5V63L3 44.5Z" />

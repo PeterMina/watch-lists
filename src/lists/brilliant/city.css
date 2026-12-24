@@ -89,7 +89,7 @@
   }
   .cube {
     position: absolute;
-    z-index: 1;
+    z-index: 3;
     left: 50%;
     width: calc(var(--w) * 0.68);
     margin-left: calc(var(--w) * -0.34);
