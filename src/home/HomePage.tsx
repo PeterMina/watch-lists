@@ -26,8 +26,6 @@ import { Worlds } from './Worlds'
 import './home.css'
 import './worlds.css'
 
-/** Every day of the Coptic year that has an episode */
-
 /** Reads every list's progress again when another tab, or the account, changes it. */
 function useSummaries() {
   const read = () => ({
