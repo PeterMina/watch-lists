@@ -128,7 +128,7 @@ describe('a visitor', () => {
 
 describe('the next lesson', () => {
   it('stands in the light, with a link to that lesson', () => {
-    keep({ watched: ['hi'], tried: ['1.1'] })
+    keep({ watched: ['hi'], tried: ['1.1', '1.2'] })
     draw()
     expect(stage().getByText('1.1 Stand')).toBeInTheDocument()
     expect(stage().getByText('Part 1')).toBeInTheDocument()
@@ -137,7 +137,7 @@ describe('the next lesson', () => {
       'https://example.com/stage/1.1',
     )
     expect(stage().getByText('1 of 8 lessons done')).toBeInTheDocument()
-    expect(stage().getByText('1 tried')).toBeInTheDocument()
+    expect(stage().getByText('2 tried')).toBeInTheDocument()
     expect(stage().getByRole('img', { name: '1 of 4 lamps lit, one for each part of the course' })).toBeInTheDocument()
   })
 
@@ -257,6 +257,27 @@ describe('the list of lessons', () => {
     expect(list().queryByText('1.1 Stand')).toBeNull()
     expect(list().getByRole('heading', { level: 2 })).toHaveFocus()
   })
+
+  it('"See all lessons" brings the list up with the names of the courses in view', () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = function () {
+      scroll(this)
+    }
+    keep()
+    draw()
+    click('See all lessons', film())
+    expect(scroll).toHaveBeenCalledTimes(1)
+    expect(scroll.mock.calls[0][0]).toContainElement(screen.getByRole('group', { name: 'Lessons of' }))
+    delete (Element.prototype as Partial<Element>).scrollIntoView
+  })
+})
+
+it('a piece of the bar for each part, filled as far as I am in it', () => {
+  keep({ watched: ['hi', '1.1', '1.2', 'f1-1'] })
+  draw()
+  const bar = (room: string) => [...document.querySelectorAll<HTMLElement>(`${room} .bar s`)].map((s) => s.style.width)
+  expect(bar('.stage')).toEqual(['100%', '0%', '40%', '0%'])
+  expect(bar('.film')).toEqual(['50%', '0%'])
 })
 
 describe('which lessons are below', () => {
@@ -266,6 +287,7 @@ describe('which lessons are below', () => {
     const pick = within(screen.getByRole('group', { name: 'Lessons of' }))
     const pressed = () => pick.getAllByRole('button').map((b) => b.getAttribute('aria-pressed'))
     expect(pressed()).toEqual(['true', 'false'])
+    expect(pick.getByText('ماستركلاس صناعة المحتوى')).toHaveAttribute('lang', 'ar')
     click('ماستركلاس صناعة المحتوى', pick)
     expect(pressed()).toEqual(['false', 'true'])
     expect(list().getByText('المونتاج')).toBeInTheDocument()
@@ -285,6 +307,13 @@ describe('which lessons are below', () => {
     draw()
     const pictures = () => [...document.querySelectorAll('.lesson-part .tile')].map((t) => t.classList[1])
     expect(pictures()).toEqual(['on', 'off', 'half', 'off'])
+  })
+
+  it('light falls only from the lamps that are on or half on', () => {
+    keep({ watched: ['hi'] })
+    draw()
+    const beams = [...document.querySelectorAll('.beams polygon')].map((b) => b.getAttribute('fill'))
+    expect(beams).toEqual(['url(#beam-on)', 'url(#beam-half)'])
   })
 })
 
@@ -314,14 +343,16 @@ describe('my first 100 videos', () => {
     keep({ posted: days(3) })
     draw()
     expect(numbers()).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    expect(videos().getAllByRole('listitem')).toHaveLength(10)
     expect(frames().map((f) => f.className)).toEqual(['on', 'on', 'on', 'up', '', '', '', '', '', ''])
-    expect(frames()[2]).toHaveTextContent('33 Jan')
-    expect(frames()[3].textContent).toBe('4')
+    expect(frames()[2]).toHaveTextContent('3 3 Jan')
+    expect(frames()[3]).toHaveTextContent(/^4$/)
   })
 
   it.each([
     [9, 1, 9],
-    [10, 11, 0],
+    [10, 1, 10],
+    [11, 11, 1],
     [14, 11, 4],
     [99, 91, 9],
     [100, 91, 10],

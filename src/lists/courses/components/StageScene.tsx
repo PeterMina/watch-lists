@@ -63,7 +63,7 @@ export function StageScene() {
           <Person x={360 + dx} y={y} tall={tall} body={(body + 1) % 3} side={-1} />
         </g>
       ))}
-      <g className="mic">
+      <g>
         <ellipse cx="360" cy="180" rx="22" ry="5.5" fill="#1a1712" />
         <path d="M360 178V92" stroke="#1a1712" strokeWidth="5" />
         <path d="M361.5 176V92" stroke="#c9a94f" strokeWidth="1.4" />

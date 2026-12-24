@@ -584,11 +584,11 @@
     opacity: 0.22;
   }
   .courses .scene {
-    height: 150px;
+    height: max(150px, 32cqw);
     margin-top: auto;
   }
   .courses .film .scene {
-    height: min(150px, 32cqw);
+    height: 32cqw;
   }
   .courses .said {
     display: flex;

@@ -157,6 +157,7 @@ describe('the home page', () => {
     const lit = [...card.querySelectorAll('.rig ellipse')].map((l) => l.getAttribute('fill'))
     expect(lit).toHaveLength(3)
     expect(new Set(lit).size).toBe(3)
+    expect(card.querySelectorAll('.beams polygon')).toHaveLength(2)
     expect(card).toHaveTextContent('Next upLesson b1 of 3 lessons done')
     expect(card).toHaveTextContent('All done1 of 1 lessons done')
   })

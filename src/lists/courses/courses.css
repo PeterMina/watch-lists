@@ -3,6 +3,7 @@
   --accent: #b8860b;
   --gold: #dcb956;
   --red: #e33b30;
+  --red-button: #d93329; /* a bit darker: white words on it are easier to read */
   --line: #c3cad3;
   --soft: #4d5867;
   --ink: #1b2230;
@@ -51,6 +52,7 @@
 
   /* what both rooms share: the words in the middle, the scene at the bottom, and how far I am */
   .room {
+    --scene: max(190px, 32cqw);
     container-type: inline-size;
     position: relative;
     isolation: isolate;
@@ -90,6 +92,7 @@
   .now b {
     display: block;
     max-width: 17em;
+    margin-inline: auto;
     font-size: clamp(23px, 4.6cqw, 32px);
     line-height: 1.22;
     text-wrap: balance;
@@ -129,7 +132,7 @@
   .scene {
     display: block;
     width: 100%;
-    height: clamp(190px, 32cqw, 270px);
+    height: var(--scene);
   }
   .done-line {
     position: relative;
@@ -198,7 +201,7 @@
     top: 6.4cqw;
     left: 0;
     width: 100%;
-    height: calc(100% - 6.4cqw - 78px - clamp(190px, 32cqw, 270px) * 0.235);
+    height: calc(100% - 6.4cqw - 78px - var(--scene) * 0.235);
     filter: blur(5px);
   }
   .room.stage .go {
@@ -241,7 +244,7 @@
     padding-top: calc(8.15cqw + 22px);
   }
   .room.film .scene {
-    height: clamp(100px, 32cqw, 270px); /* all of the camera and the light, also on a phone */
+    height: 32cqw; /* all of the camera and the light, also on a phone */
   }
   .room.film h2 {
     font-weight: 700;
@@ -256,7 +259,7 @@
     line-height: 1.4;
   }
   .room.film .go {
-    background: var(--red);
+    background: var(--red-button);
     color: #fff;
     border-radius: 14px;
     box-shadow: 0 10px 30px #e33b3059;
@@ -303,7 +306,6 @@
   }
   .posting {
     display: flex;
-    flex-direction: row-reverse;
     align-items: center;
     gap: 18px;
   }
@@ -322,6 +324,8 @@
   }
   .strip {
     display: grid;
+    margin: 0;
+    list-style: none;
     grid-template-columns: repeat(10, minmax(0, 1fr));
     gap: 8px;
     padding: 24px max(24px, calc(50% - 540px));
@@ -339,7 +343,7 @@
   .strip::after {
     inset: auto 0 7px;
   }
-  .strip i {
+  .strip li {
     display: grid;
     align-content: center;
     justify-items: center;
@@ -348,28 +352,30 @@
     background: #222428;
     color: #8f949b;
     font-size: 13px;
-    font-style: normal;
   }
-  .strip i b {
+  .strip li b {
     font-size: 19px;
     line-height: 1.2;
   }
-  .strip i.on {
+  .strip li.on {
     background: linear-gradient(150deg, #ff5a4d, #b3261d);
     color: #fff;
   }
-  .strip i.up {
+  .strip li.up {
     background: #2d1f20;
     color: #fff;
     box-shadow: inset 0 0 0 2px var(--red);
   }
 
   /* which course's lessons are below */
+  .below {
+    padding-top: 40px;
+  }
   .pick {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 30px;
-    margin: 40px 0 6px;
+    margin: 0 0 6px;
     font-size: 24px;
     font-weight: 700;
   }
@@ -390,14 +396,12 @@
   }
 
   /* the lessons */
-  .lessons {
-    padding: 0;
-  }
   .lessons.stage {
     --c: var(--gold);
     --tick: #1b1a17;
     --on-c: #1b1a17;
     --ring: #8a6a12;
+    --button: var(--gold);
     --corner: 4px;
     font-family: Lato, sans-serif;
   }
@@ -406,6 +410,7 @@
     --tick: #fff;
     --on-c: #fff;
     --ring: #c62f25;
+    --button: var(--red-button);
     --corner: 16px;
     font-family: 'IBM Plex Sans Arabic', Figtree, sans-serif;
   }
@@ -413,7 +418,6 @@
     margin: 0;
     font-size: 28px;
     line-height: 1.2;
-    scroll-margin-top: 20px;
   }
   .lessons h2:focus {
     outline: none;
@@ -548,7 +552,7 @@
   }
   .row.next a {
     padding: 6px 18px;
-    background: var(--c);
+    background: var(--button);
     color: var(--on-c);
     border-radius: min(var(--corner), 10px);
     text-decoration: none;
@@ -649,7 +653,7 @@
       background: linear-gradient(#050506 0 0);
     }
     .posting {
-      flex-direction: row;
+      flex-direction: row-reverse; /* "I posted a video" keeps its place when the other one comes */
     }
     .lessons h2 {
       font-size: 24px;
@@ -665,8 +669,10 @@
       width: 54px;
       height: 34px;
     }
+    .below {
+      padding-top: 28px;
+    }
     .pick {
-      margin-top: 28px;
       font-size: 18px;
     }
   }

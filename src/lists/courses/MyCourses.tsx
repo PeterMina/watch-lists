@@ -41,6 +41,7 @@ export default function MyCourses() {
   const [picked, setPicked] = useState<CourseId>('stage')
   const hold = useHold()
   const heading = useRef<HTMLHeadingElement>(null)
+  const below = useRef<HTMLDivElement>(null)
   const goToList = useRef(false)
 
   /** What the page may show: everything of mine, or nothing at all. */
@@ -55,7 +56,7 @@ export default function MyCourses() {
     goToList.current = false
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     heading.current?.focus({ preventScroll: true })
-    heading.current?.scrollIntoView?.({ behavior: still ? 'instant' : 'smooth', block: 'start' })
+    below.current?.scrollIntoView?.({ behavior: still ? 'instant' : 'smooth', block: 'start' })
   })
 
   const [, redraw] = useState(0)
@@ -98,12 +99,12 @@ export default function MyCourses() {
           />
         )}
         {listed && (
-          <div className="wrap">
+          <div className="wrap below" ref={below}>
             {stage && film && (
               <div className="pick" role="group" aria-label="Lessons of">
                 {COURSES.map((c) => (
                   <button key={c.id} type="button" aria-pressed={shown === c.id} onClick={() => setPicked(c.id)}>
-                    <bdi>{c.name}</bdi>
+                    <bdi lang={c.id === 'film' ? 'ar' : undefined}>{c.name}</bdi>
                   </button>
                 ))}
               </div>

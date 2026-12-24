@@ -51,7 +51,7 @@ export function StudioScene() {
       <path d="M116 46l7-14h32l7 14z" fill="#121315" />
       <path d="M192 56h22l10-6v44l-10-6h-22z" fill="#0b0c0d" />
       <path d="M224 50v44" stroke="#e33b30" strokeWidth="4" />
-      <circle cx="120" cy="60" r="4.5" fill="#ff4b3e" className="rec" />
+      <circle cx="120" cy="60" r="4.5" fill="#ff4b3e" />
       <rect x="66" y="50" width="34" height="26" rx="3" fill="#0b0c0d" />
       <path d="M71 55h24v16h-24z" fill="#3d4046" />
       <path d="M80 59l8 4-8 4z" fill="#ff6a5e" />

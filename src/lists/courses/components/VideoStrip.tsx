@@ -15,7 +15,8 @@ export function VideoStrip({
   onTakeBack: () => void
 }) {
   const postButton = useRef<HTMLButtonElement>(null)
-  const from = Math.min(Math.floor(posted.length / TEN) * TEN, VIDEOS - TEN)
+  /** The ten with the last video in it: a full strip stays until the next one is posted. */
+  const from = Math.floor(Math.max(posted.length - 1, 0) / TEN) * TEN
   const takeBack = () => {
     onTakeBack()
     if (posted.length === 1) postButton.current?.focus({ preventScroll: true }) // this button goes away
@@ -30,6 +31,11 @@ export function VideoStrip({
           </p>
         </div>
         <div className="posting">
+          {posted.length > 0 && (
+            <button type="button" className="all" onClick={takeBack}>
+              Take one back
+            </button>
+          )}
           <button
             type="button"
             className="posted"
@@ -39,21 +45,15 @@ export function VideoStrip({
           >
             I posted a video
           </button>
-          {posted.length > 0 && (
-            <button type="button" className="all" onClick={takeBack}>
-              Take one back
-            </button>
-          )}
         </div>
       </div>
-      <div className="strip" aria-hidden="true">
+      <ol className="strip" aria-label={`Videos ${from + 1} to ${from + TEN}`}>
         {Array.from({ length: TEN }, (_, i) => from + i).map((n) => (
-          <i key={n} className={n < posted.length ? 'on' : n === posted.length ? 'up' : undefined}>
-            <b>{n + 1}</b>
-            {n < posted.length && <span>{day(posted[n])}</span>}
-          </i>
+          <li key={n} className={n < posted.length ? 'on' : n === posted.length ? 'up' : undefined}>
+            <b>{n + 1}</b> {n < posted.length && <span>{day(posted[n])}</span>}
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   )
 }
