@@ -50,4 +50,11 @@ describe('the worlds', () => {
     expect(world('/my-courses')).toHaveTextContent('0 of 2 courses finished')
     expect(line('/my-courses')).toBe('0%')
   })
+
+  it('draws the owl and the stage twice on this page, each with ids of its own', () => {
+    renderHome()
+    const ids = [...document.querySelectorAll('[id]')].map((e) => e.id)
+    expect(document.querySelectorAll('.mentor')).toHaveLength(2)
+    expect(ids).toEqual([...new Set(ids)])
+  })
 })

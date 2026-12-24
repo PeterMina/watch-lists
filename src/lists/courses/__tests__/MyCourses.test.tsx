@@ -314,8 +314,9 @@ describe('which lessons are below', () => {
   it('light falls only from the lamps that are on or half on', () => {
     keep({ watched: ['hi'] })
     draw()
-    const beams = [...document.querySelectorAll('.beams polygon')].map((b) => b.getAttribute('fill'))
-    expect(beams).toEqual(['url(#beam-on)', 'url(#beam-half)'])
+    const beams = [...document.querySelectorAll('.beams polygon')].map((b) => b.getAttribute('fill')!.slice(5, -1))
+    expect(beams).toEqual([expect.stringMatching(/on$/), expect.stringMatching(/half$/)])
+    for (const id of beams) expect(document.getElementById(id)).toBeInTheDocument() // the light it points at is there
   })
 })
 
