@@ -9,6 +9,7 @@ import { useMedia } from '../../shared/useMedia'
 import { usePageSetup } from '../../shared/usePageSetup'
 import { Beam } from './components/Beam'
 import { Emblem } from './components/Emblem'
+import { Gate } from './components/Gate'
 import { Icon } from './components/Icon'
 import { Mentor } from './components/Mentor'
 import { StepCard } from './components/StepCard'
@@ -96,6 +97,7 @@ export default function BootdevLog() {
       </div>
 
       <header className="hero">
+        <Gate steps={steps} watched={watched} here={here} />
         <div className="wrap">
           <h1>
             <span className="swash">Boot.dev Log</span>
