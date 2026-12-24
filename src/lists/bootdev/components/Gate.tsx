@@ -49,7 +49,7 @@ function stones({ w, h, inner, thick, cy }: Shape, n: number) {
   return out
 }
 
-const Torch = ({ side }: { side: 'left' | 'right' }) => (
+export const Torch = ({ side }: { side: 'left' | 'right' }) => (
   <div className={`torch ${side}`}>
     <svg viewBox="0 0 60 150">
       <g className="flame">

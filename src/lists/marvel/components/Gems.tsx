@@ -46,7 +46,7 @@ function Facets({ edge, ink }: { edge: Point[]; ink: string }) {
   )
 }
 
-function Gem({ i, full }: { i: number; full: number }) {
+export function Gem({ i, full }: { i: number; full: number }) {
   const { ink, edge } = GEMS[i % GEMS.length]
   const top = 60 - 120 * full
   return (

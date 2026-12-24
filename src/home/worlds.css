@@ -1,0 +1,561 @@
+/* the first and the last slice reach over the edge of the page */
+.home-page {
+  overflow-x: clip;
+}
+/* Nine tall slices, one for each list, cut like panels. The one you point at opens. */
+.home-page .worlds {
+  --cut: -5deg;
+  --h: 620px;
+
+  display: flex;
+  gap: 7px;
+  height: var(--h);
+  margin: 0 -34px 52px;
+
+  .world {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    transform: skewX(var(--cut));
+    transition: flex-grow 0.55s cubic-bezier(0.22, 0.8, 0.2, 1);
+    color: #fff;
+    text-decoration: none;
+  }
+  .world:first-child {
+    flex-grow: 4.2;
+  }
+  &:is(:hover, :focus-within) .world {
+    flex-grow: 1;
+  }
+  &:is(:hover, :focus-within) .world:is(:hover, :focus-visible) {
+    flex-grow: 4.2;
+  }
+  .world:focus-visible {
+    outline: 4px solid #f0b429;
+    outline-offset: -4px;
+  }
+
+  /* the picture stands still in the middle while the slice opens around it */
+  .art {
+    position: absolute;
+    inset: 0 calc(50% - 280px);
+    transform: skewX(calc(var(--cut) * -1));
+  }
+  .art > * {
+    position: absolute;
+  }
+  .world::after {
+    content: '';
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(#0000, var(--dusk, #000c) 78%);
+  }
+
+  /* closed: the name runs up the slice */
+  .name {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 26px;
+    transform: skewX(calc(var(--cut) * -1)) translateX(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    font-size: 36px;
+    line-height: 1;
+    white-space: nowrap;
+    transition: opacity 0.2s 0.2s;
+  }
+  .name[lang='ar'] {
+    writing-mode: horizontal-tb;
+    transform: skewX(calc(var(--cut) * -1)) translateX(-50%);
+  }
+  .peek {
+    position: absolute;
+    z-index: 2;
+    left: 44px;
+    bottom: 26px;
+    width: 360px;
+    transform: skewX(calc(var(--cut) * -1));
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .peek b {
+    display: block;
+    font-size: 19px;
+    line-height: 1.3;
+    text-align: left;
+    text-wrap: balance;
+  }
+  .peek small {
+    font-size: 15px;
+    opacity: 0.86;
+  }
+  .line {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    bottom: 0;
+    height: 7px;
+    background: var(--lit, #fff);
+  }
+
+  /* open: the name lies down, and says where you are */
+  .world:first-child,
+  .world:is(:hover, :focus-visible) {
+    .name {
+      left: 44px;
+      bottom: 112px;
+      writing-mode: horizontal-tb;
+      transform: skewX(calc(var(--cut) * -1));
+      font-size: 56px;
+    }
+    .peek {
+      opacity: 1;
+      transition: opacity 0.3s 0.25s;
+    }
+  }
+  &:is(:hover, :focus-within) .world:first-child:not(:hover, :focus-visible) {
+    .name {
+      left: 50%;
+      bottom: 26px;
+      writing-mode: vertical-rl;
+      transform: skewX(calc(var(--cut) * -1)) translateX(-50%) rotate(180deg);
+      font-size: 40px;
+    }
+    .peek {
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 761px) {
+    .world:first-child :is(.peek, .name) {
+      margin-left: 62px;
+    }
+    &:is(:hover, :focus-within) .world:first-child:not(:hover, :focus-visible) :is(.name, .peek) {
+      margin-left: 14px;
+    }
+    .world:last-child:not(:hover, :focus-visible) .name {
+      margin-left: -12px;
+      font-size: 36px;
+    }
+  }
+
+  /* ---------- the nine ---------- */
+  .photo {
+    inset: 0;
+    background-size: cover;
+  }
+  .w-conan-pace {
+    --dusk: #0b1430e6;
+    --lit: #c1272d;
+
+    background: #162447;
+  }
+  .w-conan-pace .photo {
+    background: url('../lists/conan/photos/tokyo-tower.webp') 76% 30% / auto 135%;
+  }
+  .w-conan-pace .name {
+    font-family: 'Shippori Mincho B1', serif;
+    font-weight: 800;
+  }
+  .w-one-pace-log {
+    --dusk: #0e1a2ce0;
+    --lit: #ffcf52;
+
+    background: #f08a3c;
+  }
+  .w-one-pace-log .photo {
+    background: url('../lists/one-pace/photos/ship.webp') 50% 38% / auto 118%;
+  }
+  .w-one-pace-log .name {
+    font-family: 'Alfa Slab One', serif;
+  }
+  .w-marvel-pace {
+    --dusk: #14000ad0;
+    --lit: #ffe500;
+
+    background: #e5007d;
+  }
+  .w-marvel-pace .photo {
+    inset: 0 0 60%;
+    background: url('../lists/marvel/photos/new-york.webp') 50% 66% / cover;
+  }
+  .w-marvel-pace .rays {
+    inset: 36% 0 0;
+    border-top: 7px solid #000;
+    background: repeating-conic-gradient(from 4deg at 50% 32%, #ffe500 0 9deg, #ffb800 9deg 18deg);
+    transform: skewY(-7deg);
+  }
+  .w-marvel-pace .gem {
+    left: calc(50% - 88px);
+    top: 22%;
+    width: 176px;
+    filter: drop-shadow(0 12px 14px #0008);
+  }
+  .w-marvel-pace .gem .outline {
+    fill: none;
+    stroke: #000;
+    stroke-width: 6;
+    stroke-linejoin: round;
+  }
+  .w-marvel-pace .gem .cut {
+    fill: none;
+    stroke: #000;
+    stroke-width: 1.6;
+  }
+  .w-marvel-pace .gem .shine {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .w-marvel-pace .name {
+    font-family: Anybody, 'Arial Black', sans-serif;
+    font-weight: 900;
+    font-variation-settings: 'wdth' 116;
+  }
+  .w-english-log {
+    --dusk: #0b0408d0;
+    --lit: #ffc24b;
+
+    background:
+      radial-gradient(80% 50% at 50% 34%, #ffb95cb0, #a8322a70 46%, #0000 78%),
+      #1b070f;
+  }
+  .w-english-log .film {
+    left: calc(50% - 128px);
+    top: 108px;
+    width: 256px;
+    height: 148px;
+    border: 9px solid #0d0609;
+    border-radius: 5px;
+    background: linear-gradient(160deg, #fffdf2, #ffe2a4);
+    box-shadow:
+      0 0 0 3px #ffc24b,
+      0 0 90px 24px #ffd98a8c;
+  }
+  .w-english-log .film::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    border: solid #0000;
+    border-width: 26px 0 26px 42px;
+    border-left-color: #a3194b;
+    transform: translate(-40%, -50%);
+  }
+  .w-english-log .seats {
+    inset: 306px 0 auto;
+    height: 130px;
+    background: url('../lists/english/seat.svg') 50% 0 / 78px auto repeat-x;
+  }
+  .w-english-log .near {
+    top: 356px;
+    height: 200px;
+    background-position-x: calc(50% + 55px);
+    background-size: 110px auto;
+    filter: brightness(0.6);
+  }
+  .w-english-log .name {
+    font-family: 'Big Shoulders Display', Impact, sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .w-bootdev-log {
+    --dusk: #0c0e16e0;
+    --lit: #efbd43;
+
+    background:
+      radial-gradient(60% 40% at 50% 26%, #ff93329e, #0000 80%),
+      url('../lists/bootdev/stone.svg') -200px -60px,
+      #202330;
+  }
+  .w-bootdev-log .torch {
+    left: calc(50% - 33px);
+    top: 34px;
+    width: 66px;
+  }
+  .w-bootdev-log svg {
+    display: block;
+    overflow: visible;
+  }
+  .w-bootdev-log .mentor {
+    left: calc(50% - 74px);
+    top: 194px;
+    width: 148px;
+    height: 148px;
+  }
+  .w-bootdev-log .name {
+    font-family: Alegreya, serif;
+    font-weight: 800;
+  }
+  .w-brilliant-log {
+    --dusk: #f5f3f100;
+    --lit: #12873a;
+
+    background: linear-gradient(#f5f3f1, #e9e4fb);
+    color: #17131f;
+  }
+  .w-brilliant-log .tower {
+    bottom: 336px;
+    left: calc(50% - 160px);
+    width: 104px;
+  }
+  .w-brilliant-log .tower:nth-child(2) {
+    bottom: 304px;
+    left: calc(50% - 52px);
+  }
+  .w-brilliant-log .tower:nth-child(3) {
+    bottom: 272px;
+    left: calc(50% + 56px);
+  }
+  .tower.math {
+    --t1: #a9b8ff;
+    --t2: #7089ff;
+    --t3: #456dff;
+  }
+  .tower.programming {
+    --t1: #cfb2ff;
+    --t2: #a673ff;
+    --t3: #8246e0;
+  }
+  .tower.science {
+    --t1: #ffe79a;
+    --t2: #f7c93a;
+    --t3: #d7a613;
+  }
+  .tower svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .tower .guide {
+    position: absolute;
+    z-index: 1;
+    left: 6%;
+    bottom: 128px;
+    width: 88%;
+  }
+  .tower path {
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+  .solid .top {
+    fill: var(--t1);
+    stroke: var(--t1);
+  }
+  .solid .left {
+    fill: var(--t2);
+    stroke: var(--t2);
+  }
+  .solid .right {
+    fill: var(--t3);
+    stroke: var(--t3);
+  }
+  .glass path {
+    fill: color-mix(in srgb, var(--t1) 18%, #0000);
+    stroke: color-mix(in srgb, var(--t2) 55%, #fff);
+    stroke-width: 1.2;
+  }
+  .w-brilliant-log .name {
+    font-family: Aleo, serif;
+    font-weight: 500;
+  }
+  .w-deepstash-log {
+    --dusk: #f6b7c600;
+    --lit: #1c5140;
+
+    background:
+      radial-gradient(60% 42% at 50% 36%, #fff0cf, #0000 90%),
+      linear-gradient(#0000 calc(100% - 300px), #1c5140 calc(100% - 300px) calc(100% - 284px), #ee9fb2 0),
+      #f6b7c6;
+    color: #2a1218;
+  }
+  .w-deepstash-log .books {
+    left: 0;
+    right: 0;
+    bottom: 300px;
+    display: grid;
+    justify-items: center;
+  }
+  .w-deepstash-log .books i {
+    border-radius: 3px 7px 7px 3px;
+    box-shadow:
+      inset 0 3px #ffffff2b,
+      inset 0 -5px #0003;
+  }
+  .w-deepstash-log .books i:nth-of-type(even) {
+    transform: translateX(11px);
+  }
+  .w-deepstash-log .cat {
+    width: 176px;
+    margin-bottom: -3px;
+    overflow: visible;
+  }
+  .w-deepstash-log .name {
+    font-family: 'Young Serif', serif;
+  }
+  .w-my-courses {
+    --dusk: #050505d9;
+    --lit: #dcb956;
+
+    background: repeating-linear-gradient(90deg, #0c0c0d 0 14px, #1b1a19 26px, #0f0f10 40px, #0c0c0d 52px);
+  }
+  .w-my-courses .beams {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 270px;
+    filter: blur(5px);
+  }
+  .w-my-courses .scene {
+    left: -40%;
+    top: 96px;
+    width: 180%;
+    height: 230px;
+  }
+  .w-my-courses .crowd {
+    left: -10%;
+    top: 280px;
+    width: 120%;
+    height: 340px;
+  }
+  .w-my-courses .name {
+    font-family: Lato, sans-serif;
+    font-weight: 900;
+  }
+  .w-elnaharda {
+    --dusk: #2b030ad0;
+    --lit: #ffd27a;
+
+    background: #7e1220;
+  }
+  .w-elnaharda .cloth {
+    inset: 0;
+    background:
+      radial-gradient(46% 40% at 50% 34%, #ffd27ab8, #f0912c50 46%, #0000 90%),
+      repeating-linear-gradient(90deg, #8f1626 0 12px, #a81f31 22px, #650c18 40px, #570813 46px, #8f1626 58px);
+  }
+  .w-elnaharda .art svg:not(.cross) {
+    left: calc(50% - 62px);
+    top: 0;
+    width: 124px;
+    overflow: visible;
+  }
+  .w-elnaharda .chain {
+    fill: none;
+    stroke: #e0b55c;
+    stroke-width: 1.3;
+  }
+  .w-elnaharda .egg {
+    fill: #f7ecd2;
+  }
+  .w-elnaharda .brass {
+    fill: #e9b03c;
+  }
+  .w-elnaharda .glass {
+    fill: #e2502f;
+  }
+  .w-elnaharda .halo {
+    fill: none;
+  }
+  .w-elnaharda .flame {
+    fill: #fff0b8;
+  }
+  .w-elnaharda .cross {
+    left: calc(50% - 45px);
+    top: 270px;
+    width: 90px;
+    fill: #e9b03c;
+  }
+  .w-elnaharda .name {
+    font-family: Amiri, serif;
+    font-weight: 700;
+    font-size: 46px;
+  }
+}
+
+/* the three cards of what I watch get their own pictures too */
+.home-page .shelf {
+  .conan {
+    background:
+      linear-gradient(100deg, #162447 38%, #162447c7 62%, #16244722),
+      url('../lists/conan/photos/tokyo-tower.webp') 78% 22% / auto 150%,
+      #162447;
+  }
+  .onepace {
+    background:
+      linear-gradient(#d7eae5f2 52%, #d7eae5b8 78%, #d7eae5d9),
+      url('../lists/one-pace/photos/ship.webp') 60% 40% / cover,
+      #d7eae5;
+  }
+  .marvel {
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .marvel::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    bottom: 0;
+    width: 44%;
+    height: 88px;
+    background: url('../lists/marvel/photos/new-york.webp') 50% 66% / cover;
+    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@media (max-width: 760px) {
+  .home-page .worlds {
+    --cut: 0deg;
+    --h: 440px;
+
+    gap: 10px;
+    margin: 0 0 40px;
+    padding: 0 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 14px;
+    scrollbar-width: none;
+
+    .world,
+    .world:first-child,
+    &:is(:hover, :focus-within) .world,
+    &:is(:hover, :focus-within) .world:is(:hover, :focus-visible) {
+      flex: 0 0 76vw;
+      border-radius: 16px;
+      scroll-snap-align: start;
+    }
+    .world .name,
+    .world:first-child .name,
+    .world:is(:hover, :focus-visible) .name,
+    &:is(:hover, :focus-within) .world:first-child:not(:hover, :focus-visible) .name {
+      margin: 0;
+      left: 22px;
+      bottom: 92px;
+      writing-mode: horizontal-tb;
+      transform: none;
+      font-size: 42px;
+    }
+    .world .peek,
+    .world:first-child .peek,
+    .world:is(:hover, :focus-visible) .peek,
+    &:is(:hover, :focus-within) .world:first-child:not(:hover, :focus-visible) .peek {
+      margin: 0;
+      left: 22px;
+      bottom: 22px;
+      width: calc(76vw - 44px);
+      opacity: 1;
+    }
+    .peek b {
+      font-size: 16px;
+    }
+    .art {
+      top: -20px;
+      bottom: -160px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page .worlds * {
+    transition: none;
+  }
+}

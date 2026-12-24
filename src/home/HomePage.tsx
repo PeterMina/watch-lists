@@ -9,7 +9,9 @@ import { brilliantSummary, readBrilliantState } from '../lists/brilliant/state'
 import { conanSummary, readConanState } from '../lists/conan/state'
 import { coursesSummary, readCoursesState } from '../lists/courses/state'
 import { deepstashSummary, readDeepstashState } from '../lists/deepstash/state'
+import { episodeOn, MONTHS } from '../lists/elnaharda/model'
 import { readElnahardaState } from '../lists/elnaharda/state'
+import { useToday } from '../lists/elnaharda/useToday'
 import { englishSummary, readEnglishState } from '../lists/english/state'
 import { marvelSummary, readMarvelState } from '../lists/marvel/state'
 import { onePaceSummary, readOnePaceState, type ListSummary } from '../lists/one-pace/state'
@@ -20,7 +22,12 @@ import { useSync } from '../sync/context'
 import { SignInLink } from '../sync/SignInLink'
 import { CoursesCard } from './CoursesCard'
 import { ElnahardaCard } from './ElnahardaCard'
+import { Worlds } from './Worlds'
 import './home.css'
+import './worlds.css'
+
+/** Every day of the Coptic year that has an episode */
+const DAYS = MONTHS.reduce((n, m) => n + m.days.length, 0)
 
 /** Reads every list's progress again when another tab, or the account, changes it. */
 function useSummaries() {
@@ -104,6 +111,8 @@ export default function HomePage() {
   usePageSetup("What I'm watching and learning", '#e3e7eb')
   const { conan, onePace, marvel, english, bootdev, brilliant, deepstash, courses, elnaharda } = useSummaries()
   const { signedIn, isMe } = useSync()
+  const mine = isMe ? courses : []
+  const today = useToday()
 
   return (
     <div className="home-page">
@@ -113,7 +122,28 @@ export default function HomePage() {
           <h1>What I'm watching and learning</h1>
           <p className="lede">My lists in one place. Each card shows where I am. Open a list to tick what I've done.</p>
         </header>
-
+      </div>
+      <Worlds
+        at={{
+          'conan-pace': { ...conan, unit: 'episodes watched' },
+          'one-pace-log': { ...onePace, unit: 'watched' },
+          'marvel-pace': { ...marvel, unit: 'watched' },
+          'english-log': { ...english, unit: 'lessons watched' },
+          'bootdev-log': { ...bootdev, unit: 'chapters and projects done' },
+          'brilliant-log': { ...brilliant, unit: 'courses finished' },
+          'deepstash-log': { ...deepstash, unit: 'books finished' },
+          'my-courses': mine.length
+            ? {
+                done: mine.reduce((n, c) => n + c.done, 0),
+                total: mine.reduce((n, c) => n + c.total, 0),
+                unit: 'lessons done',
+                next: mine[0].next,
+              }
+            : { done: 0, total: 2, unit: 'courses finished' },
+          elnaharda: { done: elnaharda.watched.size, total: DAYS, unit: 'days watched', next: episodeOn(today)?.names[0] },
+        }}
+      />
+      <div className="wrap">
         <main>
           <h2 className="group">Watching</h2>
           <div className="shelf three">
@@ -214,7 +244,7 @@ export default function HomePage() {
               </Link>
             </article>
 
-            <CoursesCard mine={isMe ? courses : []} />
+            <CoursesCard mine={mine} />
           </div>
           <h2 className="group">Faith</h2>
           <div className="shelf">
