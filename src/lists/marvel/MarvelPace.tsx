@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo } from 'react'
+import { Fold } from '../../shared/Fold'
 import { ListsNav } from '../../shared/ListsNav'
 import { useStoredState } from '../../shared/storage'
+import { useFolds } from '../../shared/useFolds'
 import { usePageSetup } from '../../shared/usePageSetup'
 import { Gems } from './components/Gems'
 import { Row } from './components/Row'
@@ -43,6 +45,11 @@ export default function MarvelPace() {
   const [state, setState] = useStoredState(STORAGE_KEY, parseMarvel, serializeState)
   const p = useMemo(() => getProgress(list, state), [state])
   const where = whereText(p)
+  const currentSection = p.current >= 0 ? p.sections[p.current] : null
+  const folds = useFolds(
+    p.sections.map((s) => s.id),
+    currentSection?.id ?? null,
+  )
 
   useEffect(() => {
     // a link to one section (#phase-3): jump straight there on load, no smooth scroll. Jump again once
@@ -72,10 +79,8 @@ export default function MarvelPace() {
         : SWITCH_ORDER.filter((x) => s.switches.includes(x) || x === id),
     }))
 
-  const currentSection = p.current >= 0 ? p.sections[p.current] : null
-
   return (
-    <div className="marvel-page">
+    <div className="marvel-page" onClick={folds.onLink}>
       <div className="wrap">
         <ListsNav current="marvel-pace" />
         <header className="hero">
@@ -165,34 +170,43 @@ export default function MarvelPace() {
               id={sec.id}
               hidden={st.hidden}
             >
-              <div className="section-head">
-                <div className={classes('big-num', sec.stop.length > 2 && 'word')} aria-hidden="true">
-                  {sec.stop}
-                </div>
-                <div>
-                  <p className="here" hidden={!st.current}>
-                    You are here
-                  </p>
-                  <h2>{sec.title}</h2>
-                  {sec.sub && <p className="saga">{sec.sub}</p>}
-                  <p className="blurb">{sec.blurb}</p>
-                  <p className="meta" data-meta="">
-                    {st.meta}
-                  </p>
-                </div>
-              </div>
-              <ol className="rows">
-                {sec.items.map((t) => (
-                  <Row
-                    key={t.id}
-                    t={t}
-                    shown={shown(state, t)}
-                    watched={state.watched.has(t.id)}
-                    next={p.next?.id === t.id}
-                    onTick={onTick}
-                  />
-                ))}
-              </ol>
+              <Fold
+                id={sec.id}
+                open={folds.open.has(sec.id)}
+                onOpen={folds.onOpen}
+                name={sec.title}
+                head={
+                  <>
+                    <div className={classes('big-num', sec.stop.length > 2 && 'word')} aria-hidden="true">
+                      {sec.stop}
+                    </div>
+                    <div>
+                      <p className="here" hidden={!st.current}>
+                        You are here
+                      </p>
+                      <h2>{sec.title}</h2>
+                      <p className="meta" data-meta="">
+                        {st.meta}
+                      </p>
+                    </div>
+                  </>
+                }
+              >
+                {sec.sub && <p className="saga">{sec.sub}</p>}
+                <p className="blurb">{sec.blurb}</p>
+                <ol className="rows">
+                  {sec.items.map((t) => (
+                    <Row
+                      key={t.id}
+                      t={t}
+                      shown={shown(state, t)}
+                      watched={state.watched.has(t.id)}
+                      next={p.next?.id === t.id}
+                      onTick={onTick}
+                    />
+                  ))}
+                </ol>
+              </Fold>
             </section>
           )
         })}

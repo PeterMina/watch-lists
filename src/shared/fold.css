@@ -1,0 +1,42 @@
+/* A chapter that opens and closes. Each page gives it its own colours and columns. */
+.fold {
+  > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+.fold-arrow {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 3;
+  transition: transform 0.15s;
+}
+.fold[open] > summary .fold-arrow {
+  transform: rotate(180deg);
+}
+/* stays at the bottom of the window while the chapter goes by, and stops at its end */
+.fold-close {
+  position: sticky;
+  bottom: 16px;
+  z-index: 1;
+  display: block;
+  margin: 20px 0 0 auto;
+  padding: 11px 18px;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  /* short on a phone, so it doesn't cover the titles */
+  .fold-close span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold-arrow {
+    transition: none;
+  }
+}

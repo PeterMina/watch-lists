@@ -301,14 +301,33 @@
     font-size: 18px;
   }
   .section {
-    padding: 44px 0 10px;
     scroll-margin-top: 60px;
+    border-bottom: 2px solid var(--ink);
   }
-  .section-head {
+  .fold > summary {
     display: grid;
-    grid-template-columns: 120px 1fr;
+    grid-template-columns: 120px 1fr auto;
     gap: 24px;
-    margin-bottom: 22px;
+    align-items: center;
+    padding: 24px 0;
+  }
+  .fold > summary:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 2px;
+  }
+  .fold > summary:hover .fold-arrow {
+    color: var(--magenta);
+  }
+  .fold-body {
+    margin-left: 144px;
+    padding-bottom: 30px;
+  }
+  .fold-close {
+    border: 2px solid var(--ink);
+    background: var(--yellow);
+    color: var(--ink);
+    font: 800 15px var(--body);
+    box-shadow: 4px 4px 0 var(--ink);
   }
   .big-num {
     font-family: var(--display);
@@ -346,7 +365,7 @@
     margin: 0 0 10px;
   }
   .blurb {
-    margin: 0 0 8px;
+    margin: 0 0 18px;
     max-width: 60ch;
   }
   .meta {
@@ -356,7 +375,7 @@
   }
   .rows {
     list-style: none;
-    margin: 0 0 0 144px;
+    margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -529,14 +548,19 @@
       padding: 12px 0 0;
       font-size: 17px;
     }
-    .section-head {
-      grid-template-columns: 1fr;
-      gap: 6px;
+    /* the bar of stops has two lines here */
+    .section {
+      scroll-margin-top: 96px;
+    }
+    .fold > summary {
+      grid-template-columns: 64px 1fr auto;
+      gap: 14px;
+      padding: 18px 0;
     }
     .big-num {
-      font-size: 96px;
+      font-size: 80px;
     }
-    .rows {
+    .fold-body {
       margin-left: 0;
     }
     .row {
@@ -556,7 +580,7 @@
       gap: 8px;
     }
     .section h2 {
-      font-size: 34px;
+      font-size: clamp(24px, 7.7vw, 34px);
     }
   }
 }

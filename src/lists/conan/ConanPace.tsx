@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, type CSSProperties } from 'react'
+import { Fold } from '../../shared/Fold'
 import { ListsNav } from '../../shared/ListsNav'
 import { useStoredState } from '../../shared/storage'
+import { useFolds } from '../../shared/useFolds'
 import { usePageSetup } from '../../shared/usePageSetup'
 import { Board } from './components/Board'
 import { MoreSections } from './components/MoreSections'
@@ -17,12 +19,14 @@ import './conan.css'
 const parseConan = (raw: unknown) => parseState(raw)
 const classes = (...names: (string | false)[]) => names.filter(Boolean).join(' ') || undefined
 const GRID = gridEntries(list)
+const ARC_IDS = list.arcs.map((_, i) => `arc-${i + 1}`)
 
 export default function ConanPace() {
   usePageSetup('Conan Pace: the main story of Detective Conan', '#eef2f6')
   const [state, setState] = useStoredState(STORAGE_KEY, parseConan, serializeState)
   const p = useMemo(() => getProgress(list, state), [state])
   const where = whereText(list, p)
+  const folds = useFolds(ARC_IDS, ARC_IDS[p.current] ?? null)
 
   useEffect(() => {
     // a link to one arc (#arc-3): jump straight there on load, no smooth scroll
@@ -52,7 +56,7 @@ export default function ConanPace() {
   const ticks = (keys: string[]) => keys.map((k) => (state.watched.has(k) ? '1' : '0')).join('')
 
   return (
-    <div className="conan-page">
+    <div className="conan-page" onClick={folds.onLink}>
       <div className="art" aria-hidden="true">
         <img src={tokyoTower} alt="" fetchPriority="high" />
       </div>
@@ -186,21 +190,32 @@ export default function ConanPace() {
             <section
               key={i}
               className={classes('arc', s.done && 'done', s.current && 'current')}
-              id={`arc-${i + 1}`}
+              id={ARC_IDS[i]}
               hidden={s.hidden}
             >
-              <div className="arc-num" aria-hidden="true">
-                {i + 1}
-              </div>
-              <div>
-                <p className="here" hidden={!s.current}>
-                  You are here
-                </p>
-                <h2>{arc.title}</h2>
+              <Fold
+                id={ARC_IDS[i]}
+                open={folds.open.has(ARC_IDS[i])}
+                onOpen={folds.onOpen}
+                name={`arc ${i + 1}`}
+                head={
+                  <>
+                    <div className="arc-num" aria-hidden="true">
+                      {i + 1}
+                    </div>
+                    <div>
+                      <p className="here" hidden={!s.current}>
+                        You are here
+                      </p>
+                      <h2>{arc.title}</h2>
+                      <p className="meta" data-meta="">
+                        {s.meta}
+                      </p>
+                    </div>
+                  </>
+                }
+              >
                 <p className="blurb">{arc.blurb}</p>
-                <p className="meta" data-meta="">
-                  {s.meta}
-                </p>
                 <div data-cases="">
                   {arcRows(list, i).map((r) =>
                     r.kind === 'case' ? (
@@ -224,7 +239,7 @@ export default function ConanPace() {
                     ),
                   )}
                 </div>
-              </div>
+              </Fold>
             </section>
           )
         })}

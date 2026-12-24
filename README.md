@@ -53,6 +53,7 @@ Faith:
 - **Next up** in every list. In One Pace Log, Conan Pace and Marvel Pace it comes after the last thing you ticked, so a skipped movie never blocks you. In English Log it's the first lesson you haven't ticked of the movie or series you're on, and Brilliant Log does the same with learning paths. In Boot.dev Log it's the first chapter you haven't ticked on the path you follow, and the first lesson in it. In My Courses it's the first main lesson that isn't done, and extra videos I moved past never hold me back. In One Pace Log, a compass needle moves as you tick, "Watched it" ticks the next part and "Show in list" opens its card.
 - **No spoilers** (One Pace Log). Titles of parts, movies and specials you haven't reached are hidden until you get there.
 - **Optional extras** (One Pace Log). Movies, TV specials and filler arcs have switches. Ticking them never changes "Next up".
+- **Chapters open and close** (One Pace Log, Conan Pace, Marvel Pace). The one you're in starts open. In Conan Pace and Marvel Pace a "Close" button stays on the screen while you scroll through a long one.
 - **Tags** (Conan Pace). A case shows if any of its tags is on. "No movies" hides every extra, and Movies, OVAs, Specials and Spin-offs choose which kinds show.
 - **Two orders** (Marvel Pace). Release order groups the titles by phase. Story order follows Marvel's official timeline, and the titles it leaves out come last.
 - **Switches** (Marvel Pace). Each group of titles has a switch, and "Turn all on" shows everything that's out.
@@ -65,7 +66,7 @@ Faith:
 - **My ticks on every device.** I can sign in with Google to keep my own ticks the same on my phone and my laptop (Firebase Authentication and Cloud Firestore). The security rules let only my account read or write them, and the Firebase code loads only when someone signs in.
 - **Private lessons** (My Courses). The lessons of a paid course aren't mine to publish, so they aren't in this code. I load them once from a file on my computer, and they're kept in my browser and my account. The page shows them only when I'm signed in.
 - **The right day** (النهاردة). The Coptic date comes from the day on your own clock, leap years too, and Easter from the old church rule. On Easter, New Year's Day and the other days that move, the door offers that episode as well.
-- **Links to one part.** `/one-pace-log#skypiea-05` opens that arc and scrolls to the part, `/conan-pace#arc-5` jumps to an arc, and `/marvel-pace#phase-3` jumps to a phase.
+- **Links to one part.** `/one-pace-log#skypiea-05` opens that arc and scrolls to the part, `/conan-pace#arc-5` opens an arc, and `/marvel-pace#phase-3` opens a phase.
 - Works on a phone. The menu is one line that you swipe, and it opens at the list you're on.
 - **Calm when you ask for it.** If your device asks for less motion, the flames, the lamps, the cat's tail and the rest stand still.
 
@@ -75,7 +76,7 @@ Faith:
 </p>
 
 <p>
-  <img src="docs/screenshots/marvel-pace-list.jpg" alt="Marvel Pace: Phase One, with all six movies ticked" width="62%">
+  <img src="docs/screenshots/marvel-pace-list.jpg" alt="Marvel Pace: Phases One and Two closed, Phase Three open with its movies" width="62%">
   <img src="docs/screenshots/marvel-pace-phone.jpg" alt="Marvel Pace on a phone" width="30%">
 </p>
 
@@ -91,7 +92,7 @@ Faith:
 
 ### Tests
 
-Vitest and Testing Library, 850 tests, plus 11 for the security rules:
+Vitest and Testing Library, 872 tests, plus 11 for the security rules:
 
 - One Pace Log and Conan Pace started as single HTML files. Each one's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.
