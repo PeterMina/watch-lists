@@ -19,7 +19,15 @@
     padding: 0 24px 48px;
   }
   header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px 60px;
     padding: 56px 0 28px;
+  }
+  header > div {
+    flex: 1 1 480px;
     max-width: 760px;
   }
   h1 {

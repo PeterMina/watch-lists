@@ -1,0 +1,61 @@
+/* The streak beside the title of the home page. Its slices lean like the nine worlds under it. */
+.streak {
+  flex: 0 1 440px;
+  min-width: 0;
+
+  p {
+    margin: 0;
+  }
+  .run {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .run b {
+    font-size: 72px;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 14px;
+  }
+  text {
+    font-size: 12px;
+    text-anchor: middle;
+    fill: var(--soft);
+  }
+  text.now {
+    font-weight: 700;
+    fill: var(--ink);
+  }
+  .missed polygon {
+    fill: #cdd4dd;
+  }
+  .early polygon {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.5;
+  }
+  .open polygon {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-dasharray: 4 4;
+  }
+  .say {
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--soft);
+  }
+}
+
+@media (max-width: 760px) {
+  .streak {
+    flex-basis: 100%;
+  }
+}

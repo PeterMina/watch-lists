@@ -1,17 +1,8 @@
 import { useEffect, useState } from 'react'
+import { onClock } from '../../shared/clock'
 import { copticOf, sameDay, type CopticDay } from './calendar'
 
 const now = () => copticOf(new Date())
-
-/** Looks at the clock now and then, and when you come back to the page. */
-function onClock(look: () => void) {
-  const timer = setInterval(look, 20_000)
-  document.addEventListener('visibilitychange', look)
-  return () => {
-    clearInterval(timer)
-    document.removeEventListener('visibilitychange', look)
-  }
-}
 
 /** Today's Coptic day. A page left open moves to the next one at midnight, or when you come back to it. */
 export function useToday() {

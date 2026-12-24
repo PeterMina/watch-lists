@@ -17,6 +17,7 @@ import { marvelSummary, readMarvelState } from '../lists/marvel/state'
 import { onePaceSummary, readOnePaceState, type ListSummary } from '../lists/one-pace/state'
 import { onStored } from '../shared/storage'
 import { usePageSetup } from '../shared/usePageSetup'
+import { Streak } from '../streak/Streak'
 import { AccountBar } from '../sync/AccountBar'
 import { useSync } from '../sync/context'
 import { SignInLink } from '../sync/SignInLink'
@@ -117,8 +118,13 @@ export default function HomePage() {
       <div className="wrap">
         <AccountBar />
         <header>
-          <h1>What I'm watching and learning</h1>
-          <p className="lede">My lists in one place. Each card shows where I am. Open a list to tick what I've done.</p>
+          <div>
+            <h1>What I'm watching and learning</h1>
+            <p className="lede">
+              My lists in one place. Each card shows where I am. Open a list to tick what I've done.
+            </p>
+          </div>
+          <Streak />
         </header>
       </div>
       <Worlds
