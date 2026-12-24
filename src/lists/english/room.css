@@ -1,0 +1,160 @@
+/* The room around the sign: the picture's own colours on the walls, curtains, and three rows of seats. */
+.english-page .room {
+  position: relative;
+  margin-inline: calc(50% - 50vw);
+  padding: 54px max(28px, calc(50vw - 540px)) 206px;
+  overflow: hidden;
+  background: #0b0408;
+  isolation: isolate;
+
+  .light {
+    position: absolute;
+    inset: -60px -4% 0;
+    z-index: -2;
+    filter: blur(60px) saturate(1.9) brightness(1.15);
+  }
+  .light img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(62% 80% at 50% 38%, #0000 46%, #0b040899 82%, #0b0408d9),
+      linear-gradient(#0000 40%, #0b040873 84%);
+  }
+  .curtain {
+    --fold: repeating-linear-gradient(90deg, #0000 0 12px, #0007 22px, #0000 34px, #ffb7a81f 40px, #0000 46px);
+
+    position: absolute;
+    top: 0;
+    bottom: 60px;
+    left: 0;
+    width: max(0px, calc(50vw - 590px));
+    min-width: 0;
+    background: var(--fold), linear-gradient(90deg, #4d0d1cf2, #7d1a2ed9);
+    box-shadow: 12px 0 34px #0009;
+    mix-blend-mode: hard-light;
+  }
+  .curtain.right {
+    left: auto;
+    right: 0;
+    transform: scaleX(-1);
+  }
+
+  .sign {
+    margin: 0;
+    box-shadow:
+      0 0 0 1px #0008,
+      0 34px 80px #000b,
+      0 0 120px #ffdf9c40;
+  }
+  .letters h1 {
+    font-size: clamp(56px, 6.4vw, 93px);
+  }
+  .still::after {
+    /* the picture is a screen, so it shines */
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 60px #ffffff2e;
+  }
+  .sign::before,
+  .sign::after {
+    animation: bulbs 1.1s steps(2, jump-none) infinite;
+  }
+
+  .seats {
+    position: absolute;
+    inset: auto 0 0;
+    height: 178px;
+    isolation: isolate;
+  }
+  .seats i {
+    position: absolute;
+    left: -60px;
+    right: -60px;
+    background: url('./seat.svg') 50% 0 repeat-x;
+  }
+  .seats i:nth-child(1) {
+    top: 0;
+    height: 80px;
+    background-size: 62px auto;
+    filter: brightness(0.95);
+  }
+  .seats i:nth-child(2) {
+    top: 34px;
+    height: 100px;
+    background-size: 86px auto;
+    background-position-x: calc(50% + 43px);
+    filter: brightness(0.62);
+  }
+  .seats i:nth-child(3) {
+    top: 78px;
+    height: 120px;
+    background-size: 118px auto;
+    filter: brightness(0.32);
+  }
+  .seats .spill {
+    /* the same light, on the seats */
+    position: absolute;
+    inset: 0;
+    filter: blur(34px) saturate(2) brightness(1.3);
+    mix-blend-mode: color-dodge;
+    opacity: 0.62;
+    -webkit-mask: linear-gradient(#000 0, #000a 40%, #0000 88%);
+    mask: linear-gradient(#000 0, #000a 40%, #0000 88%);
+  }
+  .seats .spill img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .seats::after {
+    /* the light falls off toward the sides */
+    content: '';
+    position: absolute;
+    inset: -4px 0 0;
+    background: radial-gradient(60% 130% at 50% 0, #0000 20%, #0b0408c4 82%);
+  }
+}
+.english-page .room + .tabs {
+  margin-top: 26px;
+}
+@keyframes bulbs {
+  50% {
+    filter: brightness(1.25) hue-rotate(-6deg);
+    background-position-x: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .english-page .room {
+    padding: 20px 10px 120px;
+
+    .seats {
+      height: 112px;
+    }
+    .seats i:nth-child(1) {
+      background-size: 42px auto;
+    }
+    .seats i:nth-child(2) {
+      top: 24px;
+      background-size: 58px auto;
+      background-position-x: calc(50% + 29px);
+    }
+    .seats i:nth-child(3) {
+      top: 54px;
+      background-size: 80px auto;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .english-page .room .sign::before,
+  .english-page .room .sign::after {
+    animation: none;
+  }
+}

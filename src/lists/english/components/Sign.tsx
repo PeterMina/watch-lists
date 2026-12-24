@@ -2,6 +2,7 @@ import { videoLink, type EnglishProgress, type Lesson } from '../model'
 import { englishList } from '../state'
 import { nextLine } from '../text'
 import { Cover } from './Cover'
+import '../room.css'
 
 interface Props {
   p: EnglishProgress
@@ -9,12 +10,19 @@ interface Props {
   onShow: () => void
 }
 
-/** The cinema sign at the top: what's next, with its cover. */
+/** The cinema: the sign with what's next and its cover, in a dark room that takes the colours of the picture. */
 export function Sign({ p, onWatched, onShow }: Props) {
   const { next, finished } = p
   const cover = next?.lesson ?? (finished ?? englishList.groups[0]).lessons[0]
   return (
-    <header className="sign">
+    <div className="room">
+      {/* the light of the picture falls on the walls and the seats */}
+      <div className="light" aria-hidden="true">
+        <Cover key={cover.id} id={cover.id} big />
+      </div>
+      <i className="curtain" aria-hidden="true" />
+      <i className="curtain right" aria-hidden="true" />
+      <header className="sign">
       <div className="board">
         <div className="letters">
           <h1>English Log</h1>
@@ -63,6 +71,15 @@ export function Sign({ p, onWatched, onShow }: Props) {
           <Cover key={cover.id} id={cover.id} big />
         </div>
       </div>
-    </header>
+      </header>
+      <div className="seats" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <div className="spill">
+          <Cover key={cover.id} id={cover.id} big />
+        </div>
+      </div>
+    </div>
   )
 }
