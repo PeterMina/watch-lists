@@ -104,6 +104,14 @@ describe('what does not count', () => {
     expect(days(), 'and putting it back is no new lesson').toEqual([])
   })
 
+  it("an untick today, on a page left open since yesterday's ticks", () => {
+    writeStored('marvel-pace-v1', marvel('iron-man'))
+    writeStored('marvel-pace-v1', marvel('iron-man', 'thor'))
+    vi.setSystemTime(new Date('2026-12-25T09:00:00'))
+    writeStored('marvel-pace-v1', marvel('iron-man'))
+    expect(days()).toEqual(['2026-12-24 marvel'])
+  })
+
   it('ticks that come from the account', () => {
     writeStored('marvel-pace-v1', marvel('iron-man'), 'cloud')
     expect(days()).toEqual([])
