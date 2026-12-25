@@ -4,5 +4,6 @@ import { afterEach } from 'vitest'
 
 afterEach(() => {
   cleanup()
-  localStorage.clear()
+  // the worker's tests run without a page, so without this
+  globalThis.localStorage?.clear()
 })
