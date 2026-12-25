@@ -60,8 +60,11 @@ export function createFirebaseCloud(options: FirebaseOptions): Cloud {
       if (auth.currentUser) await deleteUser(auth.currentUser)
     },
     // A transaction always reads from the server, and fails (instead of guessing) when it can't.
-    update: (uid, key, next) =>
-      runTransaction(db, async (tx) => {
+    update: async (uid, key, next) => {
+      // First, on its own: when a transaction finds it can't renew an old sign-in (the gym, one bar of signal),
+      // Firestore takes it for a bug in itself and does nothing more until the page is reloaded.
+      await auth.currentUser?.getIdToken()
+      return runTransaction(db, async (tx) => {
         const ref = doc(lists(uid), key)
         const snap = await tx.get(ref)
         const current = snap.exists() ? toStored(snap.data()) : undefined
@@ -70,7 +73,8 @@ export function createFirebaseCloud(options: FirebaseOptions): Cloud {
         const rev = (current?.rev ?? 0) + 1
         tx.set(ref, { data: JSON.stringify(value), rev, updatedAt: serverTimestamp() })
         return { rev, data: value }
-      }),
+      })
+    },
     watch: (uid, onChange, onError) =>
       onSnapshot(
         lists(uid),

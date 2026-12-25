@@ -270,7 +270,8 @@ describe('after signing in', () => {
     fake.push(CONAN, conan(1, 4))
     await wait()
     expect(conanTicks()).toEqual(['1', '2', '4'])
-    expect(ticks(fake.account(CONAN))).toEqual(['1', '2', '4'])
+    // the account gets it after the pause, a little later on a busy computer
+    await vi.waitFor(() => expect(ticks(fake.account(CONAN))).toEqual(['1', '2', '4']))
   })
 
   it('another device writing while this one sends: both kept', async () => {
