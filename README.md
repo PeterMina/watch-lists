@@ -58,7 +58,7 @@ Faith:
 
 ## The projects
 
-The second tab, **What I'm making**, has a card for each project I'm building: this site, Conan Pace, One Pace Log, my YouTube channel and my GitHub profile. Each card wears its project's own colours and letters. Above them is a skyline: a tower for each day, with a block for every step, in its project's colour.
+The second tab, **What I'm making**, has a card for each project I'm building: this site, Conan Pace, One Pace Log, my YouTube channel, my GitHub profile, Volleyball AI, StepUp to ChessUp and Kholysthenics. Each card wears its project's own colours and letters. Above them is a skyline: a tower for each day, with a block for every step, in its project's colour. Three quiet days or more are folded into a small `//`, so the blocks stay wide enough to press on a phone.
 
 Behind each project is its story, in episodes: what I asked for, what I got, and what went wrong. The stories are private, and so are some of the projects. When I'm signed in I get those cards too, every block opens its episode, and I read them on the same page. Visitors see the open projects, and how many steps each day had, but not what they were.
 
@@ -114,7 +114,7 @@ Behind each project is its story, in episodes: what I asked for, what I got, and
 
 ### Tests
 
-Vitest and Testing Library, 1,177 tests, plus 22 for the security rules:
+Vitest and Testing Library, 1,181 tests, plus 22 for the security rules:
 
 - One Pace Log and Conan Pace started as single HTML files. Each one's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.
@@ -162,7 +162,7 @@ To switch on "Sign in with Google", put the Firebase web app's settings in `.env
 
 - The three theme photos are free to use under the [Unsplash License](https://unsplash.com/license): [Tokyo Tower](https://unsplash.com/photos/eiffel-tower-paris-during-nighttime-qbAgdPVDD3Y) by Timo Volz, [the sailing ship](https://unsplash.com/photos/a-tall-ship-sails-on-the-ocean-at-sunset-NJCEGWjzA38) by Rafael Garcin and [New York](https://unsplash.com/photos/a-city-with-a-body-of-water-in-the-background-0FckORbGMhU) by Nadja Uzelac. Each page names its photographer. The Projects page shows all three again.
 - English Log's covers are the lessons' own thumbnails. They load straight from YouTube (`i.ytimg.com`) while you look at the page, and no copy is kept here.
-- The other pictures on the Projects page are my own: this site's home page, my channel's banner and the skyline from my GitHub profile.
+- The other pictures on the Projects page are my own: this site's home page, my channel's banner, the skyline from my GitHub profile, a frame of my volleyball videos, a game in StepUp, and the plate from the Kholysthenics page. The chess pieces in StepUp are by [Cburnett](https://commons.wikimedia.org/wiki/File:Chess_nlt45.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - Boot.dev Log and Brilliant Log follow the look of the sites they're about. The stone walls, the gem, the owl, the cube, the pads, the emblems, the path pictures and the books are my own drawings, in SVG and CSS. The owl and the cube are not Boot.dev's or Brilliant's characters. The stage and the studio in My Courses are my own too, and so are the plates, the chain and the chalk in Kholysthenics, and the screen, the door and the crosses in النهاردة.
 
 This is a personal project. It isn't connected to One Pace, Toei Animation, Shueisha, TMS Entertainment, Shogakukan, Marvel Studios, Disney, RealLife English, Boot.dev, Brilliant, Deepstash, Vinh Giang, Ahmed Abo Zaid, برنامج النهاردة, MeSat, Netflix or any streaming service, and the only videos it links to are on YouTube: RealLife English's own, and النهاردة's episodes on the two channels named above.

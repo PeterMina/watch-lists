@@ -4,7 +4,10 @@ import towerPhoto from '../lists/conan/photos/tokyo-tower.webp'
 import shipPhoto from '../lists/one-pace/photos/ship.webp'
 import type { Look } from './model'
 import githubPicture from './pictures/github.webp'
+import kholysthenicsPicture from './pictures/kholysthenics.webp'
 import sitePicture from './pictures/site.webp'
+import stepupPicture from './pictures/stepup.webp'
+import volleyballPicture from './pictures/volleyball.webp'
 import youtubePicture from './pictures/youtube.webp'
 
 export interface OpenProject extends Look {
@@ -34,7 +37,7 @@ export const OPEN_PROJECTS: OpenProject[] = [
     at: '0% 40%',
     shape: 'wide',
     link: { text: 'See the code', to: 'https://github.com/PeterMina/watch-lists' },
-    steps: { '2026-12-23': 12, '2026-12-24': 6, '2026-12-25': 3 },
+    steps: { '2026-12-23': 12, '2026-12-24': 6, '2026-12-25': 5 },
   },
   {
     id: 'conan',
@@ -101,6 +104,55 @@ export const OPEN_PROJECTS: OpenProject[] = [
     pictureBg: '#0d1117',
     link: { text: 'Open the profile', to: 'https://github.com/PeterMina' },
     steps: { '2026-12-07': 10 },
+  },
+  {
+    id: 'volleyball',
+    name: 'Volleyball AI',
+    what: 'An AI that finds the rallies and jumps in my volleyball videos and cuts the highlights.',
+    color: '#e8622c',
+    bg: '#10182b',
+    fg: '#ffffff',
+    button: '#c6e833',
+    buttonText: '#10182b',
+    font: 'Figtree',
+    size: 38,
+    picture: volleyballPicture,
+    at: '45% 50%',
+    shape: 'wide',
+    link: { text: 'See the project', to: 'https://petermina.github.io/projects/volleyball-ai/' },
+    steps: { '2026-09-29': 2, '2026-10-06': 7, '2026-10-07': 1 },
+  },
+  {
+    id: 'stepup',
+    name: 'StepUp to ChessUp',
+    what: 'Coaching lights for a normal chess board, from a webcam and a laptop.',
+    color: '#8a5a2b',
+    bg: '#f0dab5',
+    fg: '#33241a',
+    button: '#33241a',
+    buttonText: '#ffffff',
+    font: 'Young Serif',
+    size: 34,
+    picture: stepupPicture,
+    at: '50% 50%',
+    link: { text: 'See the project', to: 'https://petermina.github.io/projects/stepup/' },
+    steps: { '2026-10-07': 10 },
+  },
+  {
+    id: 'kholysthenics',
+    name: 'Kholysthenics',
+    what: 'Five months of workouts rescued from a phone and turned into a coach.',
+    color: '#6b7480',
+    bg: '#1c2229',
+    fg: '#f4f3ee',
+    button: '#f4f3ee',
+    buttonText: '#14181d',
+    font: 'Big Shoulders Display',
+    size: 44,
+    picture: kholysthenicsPicture,
+    at: '50% 50%',
+    link: { text: 'Open Kholysthenics', to: '/kholysthenics' },
+    steps: { '2026-10-11': 4, '2026-10-12': 3, '2026-10-22': 2 },
   },
 ]
 

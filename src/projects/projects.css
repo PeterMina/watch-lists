@@ -49,7 +49,7 @@
     font-weight: 500;
   }
 
-  /* the skyline: a block for each step, on the day it happened */
+  /* the skyline: a block for each step, on the day it happened, and quiet weeks folded away */
   .sky {
     margin: 0 0 56px;
   }
@@ -76,6 +76,21 @@
     height: 2px;
     background: var(--line);
   }
+  /* a fold: the ground is cut, and the days jump */
+  .quiet {
+    flex: 0 0 26px;
+    align-self: flex-end;
+    padding-bottom: 45px; /* over the dates and the month */
+  }
+  .quiet i {
+    display: block;
+    width: 7px;
+    height: 12px;
+    margin: -5px auto 0;
+    border: solid var(--soft);
+    border-width: 0 1.5px;
+    transform: skewX(-20deg);
+  }
   .block {
     display: block;
     height: 11px;
@@ -100,6 +115,15 @@
     text-align: center;
     white-space: nowrap;
     color: var(--soft);
+  }
+  .month {
+    height: 19px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 19px;
+    display: flex;
+    justify-content: center; /* also when it's wider than its day */
+    white-space: nowrap;
   }
   .tells {
     min-height: 28px;
@@ -267,11 +291,15 @@
     .block {
       height: 10px;
     }
-    .date {
+    .date,
+    .month {
       font-size: 10px;
     }
-    .day:nth-child(even) .date {
+    .date.second {
       visibility: hidden;
+    }
+    .quiet {
+      flex-basis: 14px;
     }
     .grid {
       grid-template-columns: minmax(0, 1fr);

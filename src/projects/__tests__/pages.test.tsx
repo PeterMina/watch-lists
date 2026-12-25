@@ -62,6 +62,8 @@ const open = (path: string, { engine }: { engine: SyncEngine | null }) =>
 
 const link = (name: string | RegExp) => screen.getByRole('link', { name })
 const blocks = () => within(screen.getByRole('region', { name: 'My projects, day by day' }))
+/** How many days each break in the skyline folds away */
+const breaks = () => [...document.querySelectorAll<HTMLElement>('.quiet')].map((b) => parseInt(b.title))
 const pageText = () => document.body.textContent
 
 let freed: string[] = []
@@ -95,20 +97,36 @@ describe('the two tabs', () => {
 describe('the Projects page, for anyone', () => {
   it('has a card for each open project, with where to find it', () => {
     open('/projects', visitor())
-    expect(screen.getAllByRole('article')).toHaveLength(5)
+    expect(screen.getAllByRole('article')).toHaveLength(8)
     expect(link('See the code')).toHaveAttribute('href', 'https://github.com/PeterMina/watch-lists')
     expect(link('Open Conan Pace')).toHaveAttribute('href', '/conan-pace')
     expect(link('Open One Pace Log')).toHaveAttribute('href', '/one-pace-log')
     expect(link('Open the channel')).toHaveAttribute('href', 'https://youtube.com/@thepetermina')
     expect(link('Open the profile')).toHaveAttribute('href', 'https://github.com/PeterMina')
+    expect(link('Open Kholysthenics')).toHaveAttribute('href', '/kholysthenics')
+    expect(screen.getAllByRole('link', { name: 'See the project' }).map((a) => a.getAttribute('href'))).toEqual([
+      'https://petermina.github.io/projects/volleyball-ai/',
+      'https://petermina.github.io/projects/stepup/',
+    ])
   })
 
   it('has a block for each step, and nothing to open or read behind it', () => {
     open('/projects', visitor())
-    expect(screen.getByText('72 steps in 26 days,')).toBeInTheDocument()
-    expect(document.querySelectorAll('.block')).toHaveLength(72)
+    expect(screen.getByText('103 steps in 88 days,')).toBeInTheDocument()
+    expect(document.querySelectorAll('.block')).toHaveLength(103)
     expect(blocks().queryAllByRole('link')).toHaveLength(0)
     expect(pageText()).not.toMatch(/Read the story|Last episode|Only you|from a file|my account/)
+  })
+
+  it('folds the quiet weeks between the blocks, and says where each month begins', () => {
+    open('/projects', visitor())
+    expect(breaks()).toEqual([6, 3, 9, 38, 6, 4, 3])
+    expect([...document.querySelectorAll('.month')].map((m) => m.textContent).filter(Boolean)).toEqual([
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ])
   })
 
   it('looks the same on a build with no sign-in at all, and for a sign-in that is not mine', () => {
@@ -136,10 +154,35 @@ describe('the Projects page, for me', () => {
     open('/projects', signIn(mineFrom(site, shed)))
     const roof = await screen.findByRole('link', { name: '5 December, The garden shed, episode 2: A roof that leaks' })
     expect(roof).toHaveAttribute('href', '/projects/shed/2')
-    // the site's story here has 3 episodes, so its blocks are 3 and not the 21 steps in the code
-    expect(document.querySelectorAll('.block')).toHaveLength(72 - 21 + 3 + 2)
+    // the site's story here has 3 episodes, so its blocks are 3 and not the 23 steps in the code
+    expect(document.querySelectorAll('.block')).toHaveLength(103 - 23 + 3 + 2)
     fireEvent.click(roof)
     expect(await screen.findByRole('heading', { level: 2, name: 'A roof that leaks' })).toBeInTheDocument()
+  })
+
+  it('my stories fill some of the quiet days, and no old break stays between the new ones', async () => {
+    open('/projects', signIn(mineFrom(site, shed)))
+    await screen.findByRole('heading', { name: 'The garden shed' })
+    // the shed and the site's story join 30 November with 8 December
+    expect(breaks()).toEqual([6, 3, 9, 38, 4, 3])
+  })
+
+  it('more days than there is room for numbers: only every second day says its date', async () => {
+    const days = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2027, 0, i + 1)).toISOString().slice(0, 10))
+    const long = { ...shed, episodes: days.map((day) => ({ ...shed.episodes[0], day })) }
+    open('/projects', signIn(mineFrom(long)))
+    await screen.findByRole('heading', { name: 'The garden shed' })
+    const dates = [...document.querySelectorAll('.date')].slice(-60)
+    expect(dates.slice(0, 6).map((d) => d.textContent)).toEqual(['1', '', '3', '', '5', ''])
+    // a phone shows half of those
+    expect(dates.slice(0, 6).map((d) => d.classList.contains('second'))).toEqual([
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+    ])
   })
 
   it('says how long each story is, and what the last episode was', async () => {
@@ -170,7 +213,7 @@ describe('the Projects page, for me', () => {
     const me = signIn(fake)
     open('/projects', me)
     expect(await screen.findByText("I'm offline. My stories come back when I'm online.")).toBeInTheDocument()
-    expect(screen.getAllByRole('article')).toHaveLength(5)
+    expect(screen.getAllByRole('article')).toHaveLength(8)
 
     fake.state.offline = false
     fake.state.refused = true
@@ -228,7 +271,7 @@ describe('the Projects page, for me', () => {
     await waitFor(() => expect(mine.innerHTML).toContain('blob:'))
     me.set(false, { status: 'off', user: null })
     expect(pageText()).not.toMatch(/shed|made-up|Read the story|Only you/i)
-    expect(document.querySelectorAll('.block')).toHaveLength(72)
+    expect(document.querySelectorAll('.block')).toHaveLength(103)
     expect(freed).toEqual(['blob:picture-1'])
   })
 })

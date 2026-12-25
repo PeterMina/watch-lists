@@ -55,28 +55,43 @@ describe('a story from the account', () => {
 })
 
 describe('the skyline', () => {
-  it('has every day from the first to the last, also the empty ones, and a block for each episode', () => {
+  it('has a block for each episode, on its day, and one or two empty days keep their place', () => {
     const days = (s: typeof shed) => ({ id: s.id, days: s.episodes.map((e) => e.day) })
     expect(skyline([days(site), days(shed)])).toEqual([
-      { day: '2026-12-01', blocks: [{ id: 'site', n: 1 }] },
       {
-        day: '2026-12-02',
-        blocks: [
-          { id: 'site', n: 2 },
-          { id: 'site', n: 3 },
-          { id: 'shed', n: 1 },
+        quiet: 0,
+        days: [
+          { day: '2026-12-01', blocks: [{ id: 'site', n: 1 }] },
+          {
+            day: '2026-12-02',
+            blocks: [
+              { id: 'site', n: 2 },
+              { id: 'site', n: 3 },
+              { id: 'shed', n: 1 },
+            ],
+          },
+          { day: '2026-12-03', blocks: [] },
+          { day: '2026-12-04', blocks: [] },
+          { day: '2026-12-05', blocks: [{ id: 'shed', n: 2 }] },
         ],
       },
-      { day: '2026-12-03', blocks: [] },
-      { day: '2026-12-04', blocks: [] },
-      { day: '2026-12-05', blocks: [{ id: 'shed', n: 2 }] },
     ])
     expect(skyline([])).toEqual([])
   })
 
-  it('goes over the end of a month and a year', () => {
-    const got = skyline([{ id: 'a', days: ['2027-01-02', '2026-12-30'] }])
-    expect(got.map((d) => d.day)).toEqual(['2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02'])
+  it('folds three empty days or more: a new stretch begins, and it knows how many there were', () => {
+    const got = skyline([{ id: 'a', days: ['2026-12-12', '2026-12-01', '2026-12-05', '2026-12-08'] }])
+    expect(got.map((s) => [s.quiet, s.days.map((d) => d.day.slice(8)).join(' ')])).toEqual([
+      [0, '01'],
+      [3, '05 06 07 08'],
+      [3, '12'],
+    ])
+  })
+
+  it('goes over the end of a month and a year, also when it folds', () => {
+    const got = skyline([{ id: 'a', days: ['2027-01-02', '2026-12-30', '2026-11-28'] }])
+    expect(got.map((s) => s.quiet)).toEqual([0, 31])
+    expect(got[1].days.map((d) => d.day)).toEqual(['2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02'])
   })
 
   it('says a day in words', () => {

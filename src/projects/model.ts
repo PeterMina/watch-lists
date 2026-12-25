@@ -131,18 +131,35 @@ export interface Day {
   day: string
   blocks: Block[]
 }
+/** Days that stand next to each other, after a quiet time that's folded away */
+export interface Stretch {
+  /** How many days are folded before it. The first one has none. */
+  quiet: number
+  days: Day[]
+}
 
-/** A block for each episode, on the day it happened: every day from the first to the last, also the empty ones. */
-export function skyline(projects: { id: string; days: string[] }[]): Day[] {
+/** This many empty days in a row are folded. Fewer keep their place. */
+const FOLD = 3
+
+/** A block for each episode, on the day it happened, from the first day to the last. */
+export function skyline(projects: { id: string; days: string[] }[]): Stretch[] {
   const byDay = new Map<string, Block[]>()
   for (const { id, days } of projects)
     days.forEach((day, i) => byDay.set(day, [...(byDay.get(day) ?? []), { id, n: i + 1 }]))
   const taken = [...byDay.keys()].sort()
-  const all: Day[] = []
+  const all: Stretch[] = []
+  let empty: Day[] = []
   if (!taken.length) return all
   for (const d = new Date(`${taken[0]}T00:00Z`); ; d.setUTCDate(d.getUTCDate() + 1)) {
     const day = d.toISOString().slice(0, 10)
-    all.push({ day, blocks: byDay.get(day) ?? [] })
+    const blocks = byDay.get(day)
+    if (!blocks) {
+      empty.push({ day, blocks: [] })
+      continue
+    }
+    if (!all.length || empty.length >= FOLD) all.push({ quiet: empty.length, days: [{ day, blocks }] })
+    else all.at(-1)!.days.push(...empty, { day, blocks })
+    empty = []
     if (day === taken.at(-1)) return all
   }
 }
@@ -150,3 +167,6 @@ export function skyline(projects: { id: string; days: string[] }[]): Day[] {
 /** "2026-11-30" -> "30 November" */
 export const dayName = (day: string) =>
   new Date(`${day}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
+
+/** "2026-11-30" -> "Nov" */
+export const monthName = (day: string) => new Date(`${day}T12:00`).toLocaleDateString('en-US', { month: 'short' })
