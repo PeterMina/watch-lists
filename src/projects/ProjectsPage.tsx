@@ -15,13 +15,14 @@ const NONE: Story[] = []
 /** What I'm making. Anyone sees the open projects and a block for each step; the stories are only for me. */
 export default function ProjectsPage() {
   usePageSetup("What I'm making", '#e3e7eb')
-  const { mine, view, again } = useStories()
+  const { mine, view } = useStories()
   const [over, setOver] = useState<Over | null>(null)
   const stories = view.state === 'here' ? view.stories : NONE
   const { shown, open, own } = useMemo(() => {
     const { open, mine: own } = shownProjects(stories)
     return { open, own, shown: [...open, ...own] }
   }, [stories])
+  const lit = over && shown.some((p) => p.id === over.id) ? over : null // a project that went away lights nothing
   const note = storiesNote(view)
   const card = (level: 'h2' | 'h3') => (p: Shown) => (
     <ProjectCard
@@ -47,7 +48,7 @@ export default function ProjectsPage() {
               </p>
             )}
           </header>
-          <Skyline projects={shown} over={over} onOver={setOver} />
+          <Skyline projects={shown} over={lit} onOver={setOver} />
           <div className="grid">{open.map(card('h2'))}</div>
           {own.length > 0 && (
             <>
@@ -58,8 +59,8 @@ export default function ProjectsPage() {
           )}
         </main>
         <footer>
-          {mine && <LoadStories stories={mine} onDone={again} />}
-          <p>Made by Peter Mina in December 2026. Photos by Timo Volz and Rafael Garcin on Unsplash.</p>
+          {mine && <LoadStories stories={mine} />}
+          <p>Made by Peter Mina in December 2026. Photos by Timo Volz, Rafael Garcin and Nadja Uzelac on Unsplash.</p>
         </footer>
       </div>
     </div>

@@ -23,6 +23,11 @@ export interface Plan {
   missing: number
 }
 
+export interface Sending {
+  done: number
+  total: number
+}
+
 export interface Stories {
   /** Every story in my account, asked for once. A failure isn't remembered: the next time asks again. */
   all(): Promise<Story[]>
@@ -34,6 +39,10 @@ export interface Stories {
    * that isn't there, and after a lost connection the same file goes on with the story it was at.
    */
   add(file: StoryFile, onStep: (done: number, total: number) => void): Promise<void>
+  /** How far a load is that's going on now. It goes on when I leave the page. */
+  sending(): Sending | null
+  /** Tells when `sending` changes, and when what's in the account may have changed. */
+  subscribe(fn: () => void): () => void
   close(): void
 }
 
@@ -45,6 +54,9 @@ export function createStories(store: StoryStore, uid: string): Stories {
   let asked: Promise<Story[]> | null = null
   const pictures = new Map<string, Promise<string>>()
   const addresses: string[] = []
+  let sending: Sending | null = null
+  const listeners = new Set<() => void>()
+  const tell = () => listeners.forEach((fn) => fn())
 
   /** An answer that comes after I signed out is thrown away. */
   async function whileOpen<T>(answer: Promise<T>): Promise<T> {
@@ -102,8 +114,14 @@ export function createStories(store: StoryStore, uid: string): Stories {
   return {
     all,
     picture,
+    sending: () => sending,
+    subscribe: (fn) => {
+      listeners.add(fn)
+      return () => listeners.delete(fn)
+    },
     plan: async (file) => {
-      const { steps, missing, total } = await compare(file)
+      asked = null // the account as it is now: another tab may have loaded a newer file
+      const { steps, missing, total } = await compare(file).finally(tell)
       return {
         stories: steps.map(({ story, now, same }) => ({
           id: story.id,
@@ -119,7 +137,12 @@ export function createStories(store: StoryStore, uid: string): Stories {
       const { steps, missing, total } = await compare(file)
       if (missing) throw new Error(`${plural(missing, 'picture')} are missing`)
       let done = 0
-      onStep(done, total)
+      const step = () => {
+        sending = { done, total }
+        tell()
+        onStep(done, total)
+      }
+      step()
       try {
         for (const { story, send, same } of steps) {
           const waiting = [...send]
@@ -127,7 +150,8 @@ export function createStories(store: StoryStore, uid: string): Stories {
           const sendSome = async () => {
             for (let id = waiting.shift(); id && !failed; id = waiting.shift()) {
               await whileOpen(store.savePicture(uid, id, file.pictures.get(id)!))
-              onStep(++done, total)
+              done++
+              step()
             }
           }
           const senders = Array.from({ length: AT_ONCE }, () =>
@@ -141,6 +165,8 @@ export function createStories(store: StoryStore, uid: string): Stories {
         }
       } finally {
         asked = null // also after half a load: what's in the account has changed
+        sending = null
+        tell()
       }
     },
     close: () => {

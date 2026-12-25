@@ -127,6 +127,17 @@ describe('loading a file into my account', () => {
     expect(fake.calls).toEqual(['all'])
   })
 
+  it('compares with what the account has now, not with what this page saw first: another tab may have loaded more', async () => {
+    const fake = fakeStore({ site: dataOf({ ...site, episodes: site.episodes.slice(0, 2) }) }, allPictures)
+    const mine = createStories(fake.store, 'me')
+    await mine.all()
+    fake.account.stories.set('site', dataOf(site))
+    const older = { ...site, episodes: site.episodes.slice(0, 2) }
+    const plan = await mine.plan({ stories: [older], pictures: new Map() })
+    expect(plan.stories).toEqual([{ id: 'site', before: 3, after: 2, same: false }])
+    expect(await mine.all()).toEqual([site])
+  })
+
   it('puts everything in the account, each story after its own pictures', async () => {
     const fake = fakeStore()
     const steps: string[] = []

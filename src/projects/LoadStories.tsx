@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useSyncExternalStore } from 'react'
 import { plural } from '../shared/format'
+import { errorCode } from '../sync/cloud'
 import { OPEN_PROJECTS } from './projects'
 import type { Plan, Stories } from './stories'
 import { readStoryFile, type StoryFile } from './storyFile'
-import { isRefused } from './useStories'
+import { isOffline, isRefused } from './useStories'
 
 function question({ stories, send }: Plan, file: StoryFile) {
   const line = ({ id, before, after, same }: Plan['stories'][number], i: number) => {
@@ -19,15 +20,17 @@ function question({ stories, send }: Plan, file: StoryFile) {
 }
 
 /** At the bottom of the Projects page, only for me: puts the stories file in my account. */
-export function LoadStories({ stories, onDone }: { stories: Stories; onDone: () => void }) {
+export function LoadStories({ stories }: { stories: Stories }) {
   const input = useRef<HTMLInputElement>(null)
   const [message, setMessage] = useState('')
-  const [sent, setSent] = useState<{ done: number; total: number } | null>(null)
+  const sent = useSyncExternalStore(stories.subscribe, stories.sending)
 
   async function load(file: File | undefined) {
     if (!file) return
     setMessage('')
-    const read = readStoryFile(await file.text())
+    const text = await file.text().catch(() => null)
+    if (text === null) return setMessage("This file can't be read. Nothing changed.")
+    const read = readStoryFile(text)
     if (!read.ok) return setMessage(read.message)
     let done = 0
     let total = 0
@@ -41,9 +44,8 @@ export function LoadStories({ stories, onDone }: { stories: Stories; onDone: () 
         return setMessage('Everything in this file is already in your account.')
       if (!window.confirm(question(plan, read.file))) return setMessage('Nothing changed.')
       total = plan.send
-      await stories.add(read.file, (n, all) => {
+      await stories.add(read.file, (n) => {
         done = n
-        setSent({ done: n, total: all })
       })
       const episodes = plan.stories.reduce((n, s) => n + s.after, 0)
       const many = plan.stories.length > 1
@@ -52,14 +54,14 @@ export function LoadStories({ stories, onDone }: { stories: Stories; onDone: () 
       )
     } catch (e) {
       const where = total ? `Stopped after ${done} of ${plural(total, 'picture')}` : 'Stopped'
-      setMessage(
-        isRefused(e)
-          ? `${where}: your account said no.`
-          : `${where}: no internet. Load the same file again, and it goes on from there.`,
-      )
-    } finally {
-      setSent(null)
-      onDone()
+      if (isRefused(e)) setMessage(`${where}: your account said no.`)
+      else if (isOffline(e)) setMessage(`${where}: no internet. Load the same file again, and it goes on from there.`)
+      else {
+        const what = errorCode(e) || String(e)
+        setMessage(
+          `${where}: something went wrong (${what}). Load the same file again later, and it goes on from there.`,
+        )
+      }
     }
   }
 

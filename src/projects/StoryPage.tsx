@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { SiteTabs } from '../shared/SiteTabs'
 import { usePageSetup } from '../shared/usePageSetup'
 import { titleFont } from './model'
+import { isOpen } from './projects'
 import { shownProjects, type Shown } from './shown'
 import type { Stories } from './stories'
 import { StoryPicture } from './StoryPicture'
@@ -22,7 +23,8 @@ export default function StoryPage() {
   }, [view, id])
   const at = /^\d+$/.test(n) ? Number(n) : 0
   const found = mine && project && at >= 1 && at <= project.episodes.length
-  usePageSetup(found ? project.name : 'Projects', '#e3e7eb')
+  // the browser keeps a page's title in its history, also after I sign out: a project only I see isn't named there
+  usePageSetup(found && isOpen(project.id) ? project.name : 'Projects', '#e3e7eb')
   return (
     <div className="projects-page">
       <div className="wrap">

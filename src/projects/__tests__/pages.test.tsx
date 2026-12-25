@@ -72,6 +72,8 @@ beforeEach(() => {
   URL.revokeObjectURL = vi.fn((url: string) => void freed.push(url))
 })
 afterEach(() => {
+  vi.useRealTimers()
+  vi.setSystemTime(new Date('2026-12-25T12:00:00'))
   vi.restoreAllMocks()
   Reflect.deleteProperty(URL, 'createObjectURL')
   Reflect.deleteProperty(URL, 'revokeObjectURL')
@@ -180,6 +182,40 @@ describe('the Projects page, for me', () => {
     expect(await screen.findByRole('link', { name: 'Read the story, 3 episodes' })).toBeInTheDocument()
   })
 
+  it('no internet, and nothing else on the page changes: my stories come when it is back', async () => {
+    const fake = mineFrom(site)
+    fake.state.offline = true
+    open('/projects', signIn(fake))
+    await screen.findByText("I'm offline. My stories come back when I'm online.")
+    fake.state.offline = false
+    fireEvent(window, new Event('online'))
+    expect(await screen.findByRole('link', { name: 'Read the story, 3 episodes' })).toBeInTheDocument()
+    expect(pageText()).not.toContain('offline')
+  })
+
+  it('a connection that never says it is back: it asks again every half minute, and stops when it has them', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
+    const fake = mineFrom(site)
+    fake.state.offline = true
+    open('/projects', signIn(fake))
+    await screen.findByText("I'm offline. My stories come back when I'm online.")
+    fake.state.offline = false
+    act(() => vi.advanceTimersByTime(30_000))
+    expect(await screen.findByRole('link', { name: 'Read the story, 3 episodes' })).toBeInTheDocument()
+    const asked = fake.calls.length
+    act(() => vi.advanceTimersByTime(120_000))
+    expect(fake.calls).toHaveLength(asked)
+  })
+
+  it('signing out with the mouse on one of my blocks leaves no dim skyline behind', async () => {
+    const me = signIn(mineFrom(shed))
+    open('/projects', me)
+    fireEvent.mouseOver(await screen.findByRole('link', { name: /episode 2: A roof that leaks/ }))
+    expect(document.querySelector('.sky')).toHaveAttribute('data-lit')
+    me.set(false, { status: 'off', user: null })
+    expect(document.querySelector('.sky')).not.toHaveAttribute('data-lit')
+  })
+
   it('while a browser I use is still connecting, it says my stories are coming', () => {
     open('/projects', signIn(fakeStore(), { status: 'starting', user: peter }))
     expect(screen.getByText('Getting my stories from my account…')).toBeInTheDocument()
@@ -231,6 +267,24 @@ describe('reading a story', () => {
     open('/projects/shed/1', signIn(fake))
     expect(await screen.findByText("This picture didn't load: Four posts")).toBeInTheDocument()
     expect(screen.getByText('It rained all day.')).toBeInTheDocument()
+  })
+
+  it('a picture that did not come without internet comes when it is back', async () => {
+    const fake = mineFrom(shed)
+    open('/projects/shed/1', signIn(fake))
+    await screen.findByText('It rained all day.')
+    fake.state.offline = true
+    fireEvent.click(link(/^Next/))
+    await screen.findByText("This picture didn't load: The hole")
+    fake.state.offline = false
+    fireEvent(window, new Event('online'))
+    expect(await screen.findByRole('img', { name: 'The hole' })).toBeInTheDocument()
+  })
+
+  it("the browser's own history never gets the name of a project only I see", async () => {
+    open('/projects/shed/1', signIn(mineFrom(shed)))
+    await screen.findByRole('heading', { name: shedCard.name })
+    expect(document.title).toBe('Projects')
   })
 
   it('an address with no story or no such episode says so', async () => {
@@ -313,7 +367,7 @@ describe('loading my stories from a file', () => {
     await ready(fake)
     load(fileText([shed], allPictures))
     expect(await screen.findByText('Nothing changed.')).toBeInTheDocument()
-    expect(fake.calls).toEqual(['all'])
+    expect(fake.calls.filter((c) => c !== 'all')).toEqual([])
   })
 
   it('an older file over a newer story: it says so before it asks', async () => {
@@ -363,12 +417,65 @@ describe('loading my stories from a file', () => {
     expect(await screen.findByRole('heading', { name: shedCard.name })).toBeInTheDocument()
   })
 
+  it('a load that stops keeps what was on the page', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const fake = mineFrom(shed)
+    fake.account.pictures.delete(pictureId(4))
+    await ready(fake)
+    fake.state.dropAfter = 0
+    load(fileText([site], allPictures))
+    await screen.findByText(/^Stopped after 0 of 1 picture: no internet/)
+    await act(() => new Promise((r) => setTimeout(r, 20))) // the page has asked the account again by now
+    expect(screen.getByRole('heading', { name: shedCard.name })).toBeInTheDocument()
+    expect(pageText()).not.toContain("I'm offline")
+  })
+
+  it('leaving the page does not stop a load: it is still going when I come back, and then my stories are there', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const fake = fakeStore()
+    await ready(fake)
+    const save = fake.store.savePicture
+    let go = () => {}
+    const gate = new Promise<void>((r) => (go = r))
+    fake.store.savePicture = async (...picture) => gate.then(() => save(...picture))
+    load(fileText([shed], allPictures))
+    await screen.findByText(/Sending to your account: 0 of 3 pictures/)
+    fireEvent.click(link('My lists'))
+    fireEvent.click(await screen.findByRole('link', { name: 'Projects' }))
+    expect(await screen.findByText(/Sending to your account: 0 of 3 pictures/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Load stories from a file' })).toBeDisabled()
+    go()
+    expect(await screen.findByRole('heading', { name: shedCard.name })).toBeInTheDocument()
+    expect(pageText()).not.toContain('Sending')
+  })
+
+  it('a file the browser cannot read says so', async () => {
+    await ready(fakeStore())
+    const file = new File(['x'], 'my-stories.json')
+    file.text = () => Promise.reject(new DOMException('gone', 'NotFoundError'))
+    fireEvent.change(screen.getByTestId('load-stories'), { target: { files: [file] } })
+    expect(await screen.findByText("This file can't be read. Nothing changed.")).toBeInTheDocument()
+  })
+
   it('an account that says no tells me that, not "no internet"', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     const fake = fakeStore()
     await ready(fake)
     fake.state.refused = true
     load(fileText([shed], allPictures))
-    expect(await screen.findByText('Stopped after 0 of 3 pictures: your account said no.')).toBeInTheDocument()
+    expect(await screen.findByText('Stopped: your account said no.')).toBeInTheDocument()
+  })
+
+  it('any other trouble gives its name, not "no internet"', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const fake = fakeStore()
+    await ready(fake)
+    fake.store.savePicture = () => Promise.reject(Object.assign(new Error('full'), { code: 'resource-exhausted' }))
+    load(fileText([shed], allPictures))
+    expect(
+      await screen.findByText(
+        'Stopped after 0 of 3 pictures: something went wrong (resource-exhausted). Load the same file again later, and it goes on from there.',
+      ),
+    ).toBeInTheDocument()
   })
 })

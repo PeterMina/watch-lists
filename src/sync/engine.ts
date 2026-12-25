@@ -380,6 +380,7 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
   const onOnline = () => {
     away = false
     void (running ? syncWaiting() : start())
+    settle() // also when nothing was waiting
   }
   const onOffline = () => settle()
   /** Leaving the page: send what's waiting now. If it doesn't arrive, it's still unsent next time. */

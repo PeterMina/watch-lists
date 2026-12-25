@@ -327,6 +327,16 @@ describe('after signing in', () => {
     expect(engine.view().status).toBe('saved')
   })
 
+  it("back online with nothing waiting: it doesn't go on saying offline", async () => {
+    const engine = engineFor(fakeCloud())
+    await engine.signIn()
+    setOnline(false)
+    expect(engine.view().status).toBe('offline')
+    setOnline(true)
+    await wait()
+    expect(engine.view().status).toBe('saved')
+  })
+
   it('a clash the account gave up on is tried again later, not shown as refused', async () => {
     const fake = fakeCloud()
     const engine = engineFor(fake)
