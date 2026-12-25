@@ -1,0 +1,67 @@
+import { useMemo, useState } from 'react'
+import { SiteTabs } from '../shared/SiteTabs'
+import { usePageSetup } from '../shared/usePageSetup'
+import { AccountBar } from '../sync/AccountBar'
+import { LoadStories } from './LoadStories'
+import type { Story } from './model'
+import { ProjectCard } from './ProjectCard'
+import { shownProjects, type Shown } from './shown'
+import { Skyline, type Over } from './Skyline'
+import { storiesNote, useStories } from './useStories'
+import './projects.css'
+
+const NONE: Story[] = []
+
+/** What I'm making. Anyone sees the open projects and a block for each step; the stories are only for me. */
+export default function ProjectsPage() {
+  usePageSetup("What I'm making", '#e3e7eb')
+  const { mine, view, again } = useStories()
+  const [over, setOver] = useState<Over | null>(null)
+  const stories = view.state === 'here' ? view.stories : NONE
+  const { shown, open, own } = useMemo(() => {
+    const { open, mine: own } = shownProjects(stories)
+    return { open, own, shown: [...open, ...own] }
+  }, [stories])
+  const note = storiesNote(view)
+  const card = (level: 'h2' | 'h3') => (p: Shown) => (
+    <ProjectCard
+      key={p.id}
+      project={p}
+      level={level}
+      stories={mine}
+      onOver={(on) => setOver(on ? { id: p.id } : null)}
+    />
+  )
+  return (
+    <div className="projects-page">
+      <div className="wrap">
+        <AccountBar />
+        <SiteTabs current="projects" />
+        <main>
+          <header>
+            <h1>What I'm making</h1>
+            <p className="lede">Things I'm building, next to the things I'm watching and learning.</p>
+            {note && (
+              <p className="stories-note" role="status">
+                {note}
+              </p>
+            )}
+          </header>
+          <Skyline projects={shown} over={over} onOver={setOver} />
+          <div className="grid">{open.map(card('h2'))}</div>
+          {own.length > 0 && (
+            <>
+              <h2 className="group">Only you see these</h2>
+              <p className="group-note">They come from your account after you sign in, like My Courses.</p>
+              <div className="grid">{own.map(card('h3'))}</div>
+            </>
+          )}
+        </main>
+        <footer>
+          {mine && <LoadStories stories={mine} onDone={again} />}
+          <p>Made by Peter Mina in December 2026. Photos by Timo Volz and Rafael Garcin on Unsplash.</p>
+        </footer>
+      </div>
+    </div>
+  )
+}

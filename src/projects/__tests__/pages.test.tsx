@@ -1,0 +1,374 @@
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { MemoryRouter, Route, Routes } from 'react-router'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import HomePage from '../../home/HomePage'
+import type { Account, SyncEngine, SyncView } from '../../sync/engine'
+import type { Cloud } from '../../sync/cloud'
+import { SyncProvider } from '../../sync/SyncProvider'
+import type { Story } from '../model'
+import ProjectsPage from '../ProjectsPage'
+import StoryPage from '../StoryPage'
+import { fakeStore } from './fakeStore'
+import { allPictures, dataOf, fileText, pictureId, shed, shedCard, site, webp } from './sample'
+
+vi.hoisted(() => vi.setSystemTime(new Date('2026-12-25T12:00:00')))
+
+const peter = { uid: 'me', name: 'Peter Mina' }
+
+/** An engine whose sign-in the test turns on and off by hand. */
+function signIn(fake: ReturnType<typeof fakeStore> | null, start: Partial<SyncView> = {}) {
+  let view: SyncView = { status: 'off', user: null, message: '', ...start }
+  let account: Account | null = null
+  const listeners = new Set<() => void>()
+  const set = (on: boolean, patch: Partial<SyncView>) => {
+    account = on && fake ? (account ?? { cloud: { stories: fake.store } as Cloud, uid: 'me' }) : null
+    view = { ...view, ...patch }
+    listeners.forEach((fn) => fn())
+  }
+  const engine: SyncEngine = {
+    view: () => view,
+    subscribe: (fn) => {
+      listeners.add(fn)
+      return () => listeners.delete(fn)
+    },
+    start: async () => {},
+    preload: () => {},
+    signIn: async () => {},
+    signOut: async () => act(() => set(false, { status: 'off', user: null })),
+    clearReaches: () => null,
+    account: () => account,
+    stop: () => {},
+  }
+  if (fake && !start.status) set(true, { status: 'saved', user: peter })
+  return { engine, set: (on: boolean, patch: Partial<SyncView>) => act(() => set(on, patch)) }
+}
+
+const visitor = () => signIn(null)
+const mineFrom = (...stories: Story[]) =>
+  fakeStore(Object.fromEntries(stories.map((s) => [s.id, dataOf(s)])), allPictures)
+
+const open = (path: string, { engine }: { engine: SyncEngine | null }) =>
+  render(
+    <SyncProvider engine={engine}>
+      <MemoryRouter initialEntries={[path]}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:id/:n?" element={<StoryPage />} />
+        </Routes>
+      </MemoryRouter>
+    </SyncProvider>,
+  )
+
+const link = (name: string | RegExp) => screen.getByRole('link', { name })
+const blocks = () => within(screen.getByRole('region', { name: 'My projects, day by day' }))
+const pageText = () => document.body.textContent
+
+let freed: string[] = []
+beforeEach(() => {
+  let n = 0
+  freed = []
+  URL.createObjectURL = vi.fn(() => `blob:picture-${++n}`)
+  URL.revokeObjectURL = vi.fn((url: string) => void freed.push(url))
+})
+afterEach(() => {
+  vi.restoreAllMocks()
+  Reflect.deleteProperty(URL, 'createObjectURL')
+  Reflect.deleteProperty(URL, 'revokeObjectURL')
+})
+
+describe('the two tabs', () => {
+  it('stand on both pages, and say where I am', () => {
+    open('/', visitor())
+    expect(link('My lists')).toHaveAttribute('aria-current', 'page')
+    expect(link('Projects')).not.toHaveAttribute('aria-current')
+    fireEvent.click(link('Projects'))
+    expect(screen.getByRole('heading', { level: 1, name: "What I'm making" })).toBeInTheDocument()
+    expect(link('Projects')).toHaveAttribute('aria-current', 'page')
+    fireEvent.click(link('My lists'))
+    expect(screen.getByRole('heading', { level: 1, name: "What I'm watching and learning" })).toBeInTheDocument()
+  })
+})
+
+describe('the Projects page, for anyone', () => {
+  it('has a card for each open project, with where to find it', () => {
+    open('/projects', visitor())
+    expect(screen.getAllByRole('article')).toHaveLength(5)
+    expect(link('See the code')).toHaveAttribute('href', 'https://github.com/PeterMina/watch-lists')
+    expect(link('Open Conan Pace')).toHaveAttribute('href', '/conan-pace')
+    expect(link('Open One Pace Log')).toHaveAttribute('href', '/one-pace-log')
+    expect(link('Open the channel')).toHaveAttribute('href', 'https://youtube.com/@thepetermina')
+    expect(link('Open the profile')).toHaveAttribute('href', 'https://github.com/PeterMina')
+  })
+
+  it('has a block for each step, and nothing to open or read behind it', () => {
+    open('/projects', visitor())
+    expect(screen.getByText('72 steps in 26 days,')).toBeInTheDocument()
+    expect(document.querySelectorAll('.block')).toHaveLength(72)
+    expect(blocks().queryAllByRole('link')).toHaveLength(0)
+    expect(pageText()).not.toMatch(/Read the story|Last episode|Only you|from a file|my account/)
+  })
+
+  it('looks the same on a build with no sign-in at all, and for a sign-in that is not mine', () => {
+    open('/projects', { engine: null })
+    const plain = document.body.innerHTML
+    document.body.innerHTML = ''
+    open('/projects', signIn(null, { status: 'not-owner', message: 'This sign-in is only for Peter.' }))
+    expect(document.body.innerHTML).toBe(plain)
+  })
+})
+
+describe('the Projects page, for me', () => {
+  it('adds my own projects, with their card and picture from my account', async () => {
+    open('/projects', signIn(mineFrom(site, shed)))
+    const mine = (await screen.findByRole('heading', { name: 'The garden shed' })).closest('article')!
+    expect(mine).toHaveTextContent('A shed for the bikes, one plank at a time.')
+    expect(mine.style.getPropertyValue('--bg')).toBe('#33451f')
+    expect(screen.getByRole('heading', { name: 'Only you see these' })).toBeInTheDocument()
+    await waitFor(() =>
+      expect(mine.querySelector<HTMLElement>('.pic')!.style.backgroundImage).toContain('blob:picture-1'),
+    )
+  })
+
+  it('a block is an episode, on its day, and opens it', async () => {
+    open('/projects', signIn(mineFrom(site, shed)))
+    const roof = await screen.findByRole('link', { name: '5 December, The garden shed, episode 2: A roof that leaks' })
+    expect(roof).toHaveAttribute('href', '/projects/shed/2')
+    // the site's story here has 3 episodes, so its blocks are 3 and not the 21 steps in the code
+    expect(document.querySelectorAll('.block')).toHaveLength(72 - 21 + 3 + 2)
+    fireEvent.click(roof)
+    expect(await screen.findByRole('heading', { level: 2, name: 'A roof that leaks' })).toBeInTheDocument()
+  })
+
+  it('says how long each story is, and what the last episode was', async () => {
+    open('/projects', signIn(mineFrom(site)))
+    expect(await screen.findByRole('link', { name: 'Read the story, 3 episodes' })).toHaveAttribute(
+      'href',
+      '/projects/site/1',
+    )
+    expect(link('A made-up third day')).toHaveAttribute('href', '/projects/site/3')
+    expect(screen.queryByRole('heading', { name: 'Only you see these' })).toBeNull() // none of those are loaded
+  })
+
+  it('shows which project a block belongs to while the mouse is on it', async () => {
+    open('/projects', signIn(mineFrom(site, shed)))
+    const roof = await screen.findByRole('link', { name: /episode 2: A roof that leaks/ })
+    fireEvent.mouseOver(roof)
+    expect(document.querySelectorAll('.block.lit')).toHaveLength(2)
+    expect(screen.getByText('5 December, The garden shed.')).toBeInTheDocument()
+    fireEvent.mouseOut(roof)
+    expect(document.querySelectorAll('.block.lit')).toHaveLength(0)
+    fireEvent.mouseOver(screen.getByRole('heading', { name: 'Conan Pace' }))
+    expect(document.querySelectorAll('.block.lit')).toHaveLength(20)
+  })
+
+  it('no internet, or an account that says no: it says so, and the open cards stay', async () => {
+    const fake = mineFrom(site)
+    fake.state.offline = true
+    const me = signIn(fake)
+    open('/projects', me)
+    expect(await screen.findByText("I'm offline. My stories come back when I'm online.")).toBeInTheDocument()
+    expect(screen.getAllByRole('article')).toHaveLength(5)
+
+    fake.state.offline = false
+    fake.state.refused = true
+    me.set(true, { status: 'saving' })
+    expect(await screen.findByText(/My account didn't give my stories/)).toBeInTheDocument()
+
+    fake.state.refused = false
+    me.set(true, { status: 'saved' })
+    expect(await screen.findByRole('link', { name: 'Read the story, 3 episodes' })).toBeInTheDocument()
+  })
+
+  it('while a browser I use is still connecting, it says my stories are coming', () => {
+    open('/projects', signIn(fakeStore(), { status: 'starting', user: peter }))
+    expect(screen.getByText('Getting my stories from my account…')).toBeInTheDocument()
+  })
+
+  it('signing out takes all of it away at once, also the pictures', async () => {
+    const me = signIn(mineFrom(site, shed))
+    open('/projects', me)
+    const mine = (await screen.findByRole('heading', { name: 'The garden shed' })).closest('article')!
+    await waitFor(() => expect(mine.innerHTML).toContain('blob:'))
+    me.set(false, { status: 'off', user: null })
+    expect(pageText()).not.toMatch(/shed|made-up|Read the story|Only you/i)
+    expect(document.querySelectorAll('.block')).toHaveLength(72)
+    expect(freed).toEqual(['blob:picture-1'])
+  })
+})
+
+describe('reading a story', () => {
+  it('shows one episode, the list of all of them, and the way on', async () => {
+    open('/projects/shed/1', signIn(mineFrom(site, shed)))
+    expect(await screen.findByRole('heading', { level: 1, name: 'The garden shed' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Four posts in the mud' })).toBeInTheDocument()
+    expect(screen.getByText('Episode 1 of 2, 2 December 2026')).toBeInTheDocument()
+    expect(screen.getByText('It rained all day.')).toBeInTheDocument()
+    expect(await screen.findByRole('img', { name: 'Four posts' })).toHaveAttribute('src', 'blob:picture-1')
+    const list = within(screen.getByRole('navigation', { name: 'Episodes' }))
+    expect(list.getByRole('link', { current: 'page' })).toHaveTextContent('Four posts in the mud')
+    expect(screen.queryByText(/^Before:/)).toBeNull()
+
+    fireEvent.click(link('Next: A roof that leaks'))
+    const title = screen.getByRole('heading', { level: 2, name: 'A roof that leaks' })
+    expect(title).toHaveFocus()
+    expect(screen.queryByText(/^Next:/)).toBeNull()
+    expect(link('Before: Four posts in the mud')).toHaveAttribute('href', '/projects/shed/1')
+  })
+
+  it('on a phone, a menu goes to any episode', async () => {
+    open('/projects/site', signIn(mineFrom(site)))
+    const menu = await screen.findByRole('combobox', { name: 'Choose an episode' })
+    expect(menu).toHaveValue('1')
+    fireEvent.change(menu, { target: { value: '3' } })
+    expect(screen.getByRole('heading', { level: 2, name: 'A made-up third day' })).toBeInTheDocument()
+    expect(menu).toHaveValue('3')
+  })
+
+  it('a picture that does not come says so, and the text stays', async () => {
+    const fake = mineFrom(shed)
+    fake.account.pictures.clear()
+    open('/projects/shed/1', signIn(fake))
+    expect(await screen.findByText("This picture didn't load: Four posts")).toBeInTheDocument()
+    expect(screen.getByText('It rained all day.')).toBeInTheDocument()
+  })
+
+  it('an address with no story or no such episode says so', async () => {
+    for (const path of [
+      '/projects/boat/1',
+      '/projects/shed/3',
+      '/projects/shed/0',
+      '/projects/shed/x',
+      '/projects/shed/1.5',
+    ]) {
+      const { unmount } = open(path, signIn(mineFrom(shed)))
+      expect(await screen.findByText("There's no story at this address."), path).toBeInTheDocument()
+      expect(link("See what I'm making")).toHaveAttribute('href', '/projects')
+      unmount()
+    }
+  })
+
+  it('a visitor sees the same words at every address: nothing tells which stories there are', () => {
+    const seen = ['/projects/site/1', '/projects/shed/1', '/projects/nothing/9'].map((path) => {
+      const { container, unmount } = open(path, visitor())
+      const html = container.innerHTML
+      expect(screen.getByText("The stories behind my projects only show when I'm signed in.")).toBeInTheDocument()
+      unmount()
+      return html
+    })
+    expect(new Set(seen).size).toBe(1)
+  })
+
+  it('signing out while a story is open takes it off the screen at once', async () => {
+    const me = signIn(mineFrom(shed))
+    open('/projects/shed/1', me)
+    await screen.findByRole('img', { name: 'Four posts' })
+    me.set(false, { status: 'off', user: null })
+    expect(pageText()).not.toMatch(/shed|posts|rained/i)
+    expect(document.title).toBe('Projects')
+    expect(freed).toEqual(['blob:picture-1'])
+  })
+})
+
+describe('loading my stories from a file', () => {
+  const load = (text: string) =>
+    fireEvent.change(screen.getByTestId('load-stories'), {
+      target: { files: [new File([text], 'my-stories.json', { type: 'application/json' })] },
+    })
+  const ready = async (fake: ReturnType<typeof fakeStore>) => {
+    open('/projects', signIn(fake))
+    await waitFor(() => expect(pageText()).not.toContain('Getting my stories'))
+  }
+
+  it('starts with an account that has none: it says where to load them', async () => {
+    await ready(fakeStore())
+    expect(
+      screen.getByText("My stories aren't here yet. Load them from a file, at the bottom of this page."),
+    ).toBeInTheDocument()
+  })
+
+  it('asks first, says what is new, and then shows them', async () => {
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const fake = fakeStore({ site: dataOf({ ...site, episodes: site.episodes.slice(0, 2) }) })
+    await ready(fake)
+    load(fileText([site, shed], allPictures))
+    expect(await screen.findByText('Done. 2 stories with 5 episodes are in your account.')).toBeInTheDocument()
+    expect(ask).toHaveBeenCalledWith(
+      [
+        'Put this file in your account?',
+        '',
+        "What I'm watching and learning: 2 episodes now, 3 after",
+        'The garden shed: new, 2 episodes',
+        '',
+        '4 pictures go with it. Keep this page open until it says it is done.',
+      ].join('\n'),
+    )
+    expect(await screen.findByRole('heading', { name: 'The garden shed' })).toBeInTheDocument()
+    expect(fake.account.stories.size).toBe(2)
+  })
+
+  it('No: nothing changes', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(false)
+    const fake = fakeStore()
+    await ready(fake)
+    load(fileText([shed], allPictures))
+    expect(await screen.findByText('Nothing changed.')).toBeInTheDocument()
+    expect(fake.calls).toEqual(['all'])
+  })
+
+  it('an older file over a newer story: it says so before it asks', async () => {
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    await ready(mineFrom(site))
+    load(fileText([{ ...site, episodes: site.episodes.slice(0, 2) }], {}))
+    await screen.findByText('Nothing changed.')
+    expect(ask.mock.calls[0][0]).toContain(
+      "What I'm watching and learning: 3 episodes now, only 2 in this file. Is it an older file?",
+    )
+  })
+
+  it('a file with nothing new asks nothing', async () => {
+    const ask = vi.spyOn(window, 'confirm')
+    await ready(mineFrom(site, shed))
+    load(fileText([site, shed], allPictures))
+    expect(await screen.findByText('Everything in this file is already in your account.')).toBeInTheDocument()
+    expect(ask).not.toHaveBeenCalled()
+  })
+
+  it('a file that is not one, or that has a hole, says so', async () => {
+    const ask = vi.spyOn(window, 'confirm')
+    await ready(fakeStore())
+    load('{}')
+    expect(await screen.findByText("That isn't a stories file. Nothing changed.")).toBeInTheDocument()
+    load(fileText([shed], { [pictureId(1)]: webp(1) }))
+    expect(
+      await screen.findByText('2 pictures are not in this file, and not in your account either. Nothing changed.'),
+    ).toBeInTheDocument()
+    expect(ask).not.toHaveBeenCalled()
+  })
+
+  it('the internet stops half way: it says how to go on, and what arrived is there', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const fake = fakeStore()
+    fake.state.dropAfter = 3
+    await ready(fake)
+    load(fileText([shed, site], allPictures))
+    expect(
+      await screen.findByText(
+        'Stopped after 3 of 4 pictures: no internet. Load the same file again, and it goes on from there.',
+      ),
+    ).toBeInTheDocument()
+    Object.assign(fake.state, { offline: false, dropAfter: Infinity })
+    load(fileText([shed, site], allPictures))
+    expect(await screen.findByText('Done. 2 stories with 5 episodes are in your account.')).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: shedCard.name })).toBeInTheDocument()
+  })
+
+  it('an account that says no tells me that, not "no internet"', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const fake = fakeStore()
+    await ready(fake)
+    fake.state.refused = true
+    load(fileText([shed], allPictures))
+    expect(await screen.findByText('Stopped after 0 of 3 pictures: your account said no.')).toBeInTheDocument()
+  })
+})

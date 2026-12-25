@@ -1,0 +1,299 @@
+/* What I'm making. Each project's card wears its own colours and title font, as the lists do on the home page. */
+.projects-page {
+  --wall: #e3e7eb;
+  --ink: #1b2230;
+  --soft: #566171;
+  --line: #c3cad3;
+  --paper: #f7f9fb;
+
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--wall);
+  color: var(--ink);
+  font:
+    16px/1.55 'Figtree',
+    system-ui,
+    sans-serif;
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+  a {
+    color: inherit;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 3px;
+  }
+  header {
+    max-width: 700px;
+    padding: 40px 0 26px;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-weight: 700;
+    font-size: clamp(36px, 6vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    margin: 0;
+    font-size: 18px;
+    color: var(--soft);
+  }
+  .stories-note {
+    margin: 14px 0 0;
+    font-weight: 500;
+  }
+
+  /* the skyline: a block for each step, on the day it happened */
+  .sky {
+    margin: 0 0 56px;
+  }
+  .days {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    padding-right: 22px; /* the towers lean */
+  }
+  .day {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+    transform: skewX(-5deg);
+    transform-origin: bottom;
+  }
+  .day.empty .stack {
+    height: 2px;
+    background: var(--line);
+  }
+  .block {
+    display: block;
+    height: 11px;
+    background: var(--c);
+    transition: opacity 0.18s;
+  }
+  a.block:hover,
+  a.block:focus-visible {
+    position: relative;
+    z-index: 2;
+    outline: 2.5px solid var(--ink);
+    outline-offset: 1px;
+  }
+  .sky[data-lit] .block:not(.lit) {
+    opacity: 0.16;
+  }
+  .date {
+    height: 19px;
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 19px;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--soft);
+  }
+  .tells {
+    min-height: 28px;
+    margin: 12px 0 0;
+  }
+
+  .group {
+    margin: 0 0 4px;
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .group-note {
+    margin: 0 0 18px;
+    color: var(--soft);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0 0 52px;
+  }
+
+  .project {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .project .pic {
+    height: 210px;
+    background: #0002 no-repeat;
+    background-size: cover;
+  }
+  .project.tall .pic {
+    height: 250px;
+  }
+  .project .text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 20px 24px 24px;
+  }
+  .project h2,
+  .project h3 {
+    margin: 0;
+    line-height: 1.05 !important; /* the font of each title is set on the title itself */
+    text-wrap: balance;
+  }
+  .project p {
+    margin: 0;
+  }
+  .project .last {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 15px;
+  }
+  .project .last b {
+    display: block;
+    font-size: 13px;
+  }
+  .project .last a {
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 3px;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin-top: 6px;
+  }
+  .acts a {
+    padding: 9px 18px;
+    border-radius: 99px;
+    background: var(--button);
+    color: var(--button-text);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .acts .second {
+    background: none;
+    color: inherit;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .acts a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  /* this site itself, first: its picture is cut like the slices on the home page */
+  .project.wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    min-height: 340px;
+  }
+  .project.wide .pic {
+    order: 2;
+    flex: 0 0 60%;
+    height: auto;
+    clip-path: polygon(30px 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .project.wide .text {
+    justify-content: center;
+  }
+  .project.wide .last {
+    margin-top: 0;
+  }
+
+  footer {
+    font-size: 14px;
+    color: var(--soft);
+  }
+  .load-stories {
+    margin: 0 0 18px;
+  }
+  .load-stories button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .load-stories button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .load-stories p {
+    min-height: 1.55em;
+    margin: 6px 0 0;
+    color: var(--ink);
+  }
+  .sending {
+    display: block;
+    margin-top: 10px;
+    color: var(--ink);
+  }
+  .sending progress {
+    display: block;
+    width: min(360px, 100%);
+    margin-top: 4px;
+    accent-color: #2e7d4f;
+  }
+
+  @media (max-width: 760px) {
+    .wrap {
+      padding: 0 18px 40px;
+    }
+    header {
+      padding-top: 30px;
+    }
+    .days {
+      gap: 2px;
+      margin: 0 -8px;
+      padding-right: 18px;
+    }
+    .block {
+      height: 10px;
+    }
+    .date {
+      font-size: 10px;
+    }
+    .day:nth-child(even) .date {
+      visibility: hidden;
+    }
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .project .pic {
+      height: 180px;
+    }
+    .project.tall .pic {
+      height: 230px;
+    }
+    .project.wide {
+      flex-direction: column;
+    }
+    .project.wide .pic {
+      order: 0;
+      flex: none;
+      height: 190px;
+      clip-path: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .block {
+      transition: none;
+    }
+  }
+}

@@ -18,6 +18,7 @@ import { summaryOf, useLog } from '../lists/kholysthenics/state'
 import { marvelSummary, readMarvelState } from '../lists/marvel/state'
 import { onePaceSummary, readOnePaceState, type ListSummary } from '../lists/one-pace/state'
 import { useDay } from '../shared/clock'
+import { SiteTabs } from '../shared/SiteTabs'
 import { onStored } from '../shared/storage'
 import { usePageSetup } from '../shared/usePageSetup'
 import { Streak } from '../streak/Streak'
@@ -124,6 +125,7 @@ export default function HomePage() {
     <div className="home-page">
       <div className="wrap">
         <AccountBar />
+        <SiteTabs current="lists" />
         <header>
           <div>
             <h1>What I'm watching and learning</h1>

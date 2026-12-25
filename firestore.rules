@@ -1,8 +1,10 @@
 rules_version = '2';
 
-// Only Peter's account can read or write his lists, at users/{uid}/lists/{list}.
+// Only Peter's account can read or write anything here. His lists are at users/{uid}/lists/{list}.
 // Each list is one document: { data: the list as JSON text, rev: 1, 2, 3…, updatedAt: the server's time }.
 // rev starts at 1 and every write is exactly the next one, so an old copy can never be written over a newer one.
+// The stories of his projects are at users/{uid}/stories/{story}, kept the same way, and their pictures at
+// users/{uid}/storyPictures/{picture}: { type, bytes }. A picture's name comes from what's in it, so it never changes.
 // Anything not allowed here is refused, including deleting.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -19,21 +21,44 @@ service cloud.firestore {
         'elnaharda-v1', 'kholysthenics-v1', 'kholysthenics-log-v1', 'streak-v1'];
     }
 
-    function goodShape() {
+    function goodShape(longest) {
       let d = request.resource.data;
       return d.keys().hasOnly(['data', 'rev', 'updatedAt'])
         && d.keys().hasAll(['data', 'rev', 'updatedAt'])
         && d.data is string
-        && d.data.size() <= 200000
+        && d.data.size() <= longest
         && d.rev is int
         && d.updatedAt == request.time;
     }
 
+    function goodPicture() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['type', 'bytes'])
+        && d.keys().hasAll(['type', 'bytes'])
+        && d.type in ['image/webp', 'image/jpeg', 'image/png', 'video/mp4']
+        && d.bytes is bytes
+        && d.bytes.size() > 0
+        && d.bytes.size() <= 900000;
+    }
+
     match /users/{uid}/lists/{list} {
       allow read: if isOwner(uid);
-      allow create: if isOwner(uid) && isList(list) && goodShape() && request.resource.data.rev == 1;
-      allow update: if isOwner(uid) && isList(list) && goodShape()
+      allow create: if isOwner(uid) && isList(list) && goodShape(200000) && request.resource.data.rev == 1;
+      allow update: if isOwner(uid) && isList(list) && goodShape(200000)
         && request.resource.data.rev == resource.data.rev + 1;
+    }
+
+    match /users/{uid}/stories/{story} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && story.matches('^[a-z0-9-]{1,40}$') && goodShape(500000)
+        && request.resource.data.rev == 1;
+      allow update: if isOwner(uid) && goodShape(500000)
+        && request.resource.data.rev == resource.data.rev + 1;
+    }
+
+    match /users/{uid}/storyPictures/{picture} {
+      allow get: if isOwner(uid);
+      allow create, update: if isOwner(uid) && picture.matches('^[0-9a-f]{32}$') && goodPicture();
     }
   }
 }

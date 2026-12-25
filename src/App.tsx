@@ -12,15 +12,19 @@ import Kholysthenics from './lists/kholysthenics/Kholysthenics'
 import LogDay from './lists/kholysthenics/LogDay'
 import MarvelPace from './lists/marvel/MarvelPace'
 import OnePaceLog from './lists/one-pace/OnePaceLog'
+import ProjectsPage from './projects/ProjectsPage'
+import StoryPage from './projects/StoryPage'
 import { recordDays } from './streak/record'
 import { SyncProvider } from './sync/SyncProvider'
 
 /** A new page starts at the top, unless the link points somewhere in it (#part-id). */
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
+  // the episodes of one story are one page: it moves to the text by itself
+  const page = pathname.replace(/^(\/projects\/[^/]+)\/.*$/, '$1')
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0)
-  }, [pathname, hash])
+  }, [page, hash])
   return null
 }
 
@@ -54,6 +58,8 @@ export default function App() {
           <Route path="/kholysthenics" element={<Kholysthenics />} />
           <Route path="/kholysthenics/log" element={<LogDay />} />
           <Route path="/elnaharda" element={<Elnaharda />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:id/:n?" element={<StoryPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </SyncProvider>

@@ -1,0 +1,38 @@
+/* Two leaning tabs on a line. The pages that have them set --ink and --soft. */
+.site-tabs {
+  display: flex;
+  gap: 4px;
+  padding-top: 26px;
+  border-bottom: 2px solid var(--ink);
+}
+.site-tabs a {
+  padding: 9px 22px 10px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--soft);
+  text-decoration: none;
+  transform: skewX(-5deg);
+}
+.site-tabs a > span {
+  display: block;
+  transform: skewX(5deg);
+}
+.site-tabs a:hover {
+  color: var(--ink);
+}
+.site-tabs a[aria-current] {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+.site-tabs a:focus-visible {
+  outline: 3px solid #f0b429;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .site-tabs a {
+    flex: 1;
+    padding-inline: 10px;
+    text-align: center;
+  }
+}
