@@ -185,13 +185,13 @@
     font-size: 15px;
   }
   .body .phone :is(img, .coming) {
-    max-width: 270px;
+    max-width: min(270px, 100%);
   }
   .body :is(.mid, .tall) :is(img, .coming) {
-    max-width: 400px;
+    max-width: min(400px, 100%);
   }
   .body .small :is(img, .coming) {
-    max-width: 240px;
+    max-width: min(240px, 100%);
   }
   .body :is(.pics, .pair, .phones) {
     display: flex;

@@ -1,10 +1,10 @@
 # Watch Lists
 
-What I'm watching and learning, in one place. Each list keeps my place: tick what I've done, and it shows what's next. On every page, my ticks draw the picture: an island turns green, a gem fills with colour, a lamp is lit.
+What I'm watching, learning and making, in one place. Each list keeps my place: tick what I've done, and it shows what's next. On every page, my ticks draw the picture: an island turns green, a gem fills with colour, a lamp is lit.
 
 **Live site: https://petermina.github.io/watch-lists/**
 
-![The home page: ten tall slices, one for each list, and the open one says what's next; under them a card for each list](docs/screenshots/home.jpg)
+![The home page: two tabs, My lists and Projects; ten tall slices, one for each list, and the open one says what's next; under them a card for each list](docs/screenshots/home.jpg)
 
 ## The lists
 
@@ -56,6 +56,14 @@ Faith:
 
 ![Marvel Pace: New York cut into comic panels, progress, Next up, and a gem for each phase that fills with colour](docs/screenshots/marvel-pace.jpg)
 
+## The projects
+
+The second tab, **What I'm making**, has a card for each project I'm building: this site, Conan Pace, One Pace Log, my YouTube channel and my GitHub profile. Each card wears its project's own colours and letters. Above them is a skyline: a tower for each day, with a block for every step, in its project's colour.
+
+Behind each project is its story, in episodes: what I asked for, what I got, and what went wrong. The stories are private, and so are some of the projects. When I'm signed in I get those cards too, every block opens its episode, and I read them on the same page. Visitors see the open projects, and how many steps each day had, but not what they were.
+
+![What I'm making: a skyline with a block for each step, over a card for each project](docs/screenshots/projects.jpg)
+
 ## What it does
 
 - **Next up** in every list. In One Pace Log, Conan Pace and Marvel Pace it comes after the last thing you ticked, so a skipped movie never blocks you. In English Log it's the first lesson you haven't ticked of the movie or series you're on, and Brilliant Log does the same with learning paths. In Boot.dev Log it's the first chapter you haven't ticked on the path you follow, and the first lesson in it. In My Courses it's the first main lesson that isn't done, and extra videos I moved past never hold me back. In One Pace Log, a compass needle moves as you tick, "Watched it" ticks the next part and "Show in list" opens its card.
@@ -73,6 +81,7 @@ Faith:
 - **Your ticks stay yours.** They're saved in your own browser (localStorage), and the site works fully without an account. "Save my ticks to a file" and "Load ticks from a file" move them to another browser.
 - **My ticks on every device.** I can sign in with Google to keep my own ticks the same on my phone and my laptop (Firebase Authentication and Cloud Firestore). The security rules let only my account read or write them, and the Firebase code runs only when someone signs in.
 - **Private lessons** (My Courses). The lessons of a paid course aren't mine to publish, so they aren't in this code. I load them once from a file on my computer, and they're kept in my browser and my account. The page shows them only when I'm signed in.
+- **Private stories** (Projects). They're loaded once from a file I make on my computer, with their pictures, and kept in my account. If the connection drops half way, the same file goes on from there. None of their text, titles or pictures are in this code.
 - **It tells me when to add weight** (Kholysthenics). All sets at the top of the range: the weight goes up, a bigger step while I'm under my best and a small one on new ground. In the range it stays, and under it two times in a row it goes one step down. A day I log by mistake can be taken back, with every weight it changed. A day I miss just waits, and one I skip keeps its reason.
 - **My log is a file too** (Kholysthenics). It saves the whole log to a file, and loads one with my next block: it says what is new and asks first, and a day I logged is never changed. Loaded and saved again, the file is the same, byte for byte. None of my workouts are in this code.
 - **Works without internet.** After one visit the whole site opens with no signal, as at my gym. What I tick or log is kept on the phone and goes to my account when there's internet again.
@@ -97,14 +106,15 @@ Faith:
 - Each list's logic is plain TypeScript with no React (`model.ts` in each folder under `src/lists/`, with `text.ts` or `progress.ts` beside it where a list needs them). It builds the list and works out your progress and every text on the page, so it can be tested on its own.
 - `useStoredState` (`src/shared/storage.ts`) keeps state in localStorage and follows changes made in other tabs, or from my account.
 - **Sync** (`src/sync/`): localStorage stays what every page reads. A small engine copies each list to and from Cloud Firestore (`users/{uid}/lists/{list}`). Each list remembers the copy both sides last agreed on, so ticks added on either side are all kept, and an untick on either side stays unticked. That copy stays after signing out, so "Clear my ticks" says when it will reach the account too. Every send reads the account's copy from the server and writes in one go (a transaction), so a weak connection or another device writing at the same moment never loses a tick. The workouts are merged session by session: a day I logged beats the same day still planned, on every device. If the account can't be reached, nothing changes on either side and it tries again later. The engine talks to a small `Cloud` interface, so it's tested with a pretend account in memory. The Firebase code is a separate chunk that runs only on sign-in. The offline worker keeps a copy of it, so a signed-in page opens without internet too.
+- **The stories** (`src/projects/`) don't go through that engine. They're only read, and too big for localStorage: the page asks the account for them (`users/{uid}/stories/{story}`), and for a picture when it's time to show it (`users/{uid}/storyPictures/{picture}`). A picture's name is made from what's in it, so the same picture is never kept twice. A story is text with a few tags in it, and the page builds it from a list of tags it knows, so nothing in a story can run as code.
 - **Without internet** (`offline/`): the build writes a small service worker with the page and its list of files inside, so the two always belong together. Pages come from the internet first, and from the worker when there's no answer in three seconds. It keeps the site's files, its pictures and its fonts, and never touches the account's traffic. One setting takes it out of every browser again.
-- **Security rules** (`firestore.rules`): only my account can read or write, only the ten lists and the streak (and two old names, of the first English Log and the first Kholysthenics), only the three fields, each write the next version (`rev`), at most 200,000 characters, the server's time, and no deleting.
+- **Security rules** (`firestore.rules`): only my account can read or write, only the ten lists and the streak (and two old names, of the first English Log and the first Kholysthenics), only the three fields, each write the next version (`rev`), at most 200,000 characters, the server's time, and no deleting. The stories follow the same rules, up to 500,000 characters. A story's picture is one of four kinds, at most 900,000 bytes, and is asked for by its name: nobody can list them.
 - Styles are plain CSS, scoped to each page, so every list keeps its own look.
 - A **GitHub Actions** workflow runs lint, the format check, the tests, the build and the security rules tests on every push. When the checks pass on `main`, it publishes the site to **GitHub Pages**. `404.html` is a copy of `index.html`, so links straight to a page work there.
 
 ### Tests
 
-Vitest and Testing Library, 1,109 tests, plus 11 for the security rules:
+Vitest and Testing Library, 1,166 tests, plus 22 for the security rules:
 
 - One Pace Log and Conan Pace started as single HTML files. Each one's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.
@@ -115,6 +125,7 @@ Vitest and Testing Library, 1,109 tests, plus 11 for the security rules:
 - Kholysthenics is tested with made-up workouts: every rule for the next weight, logging, skipping and taking a day back (the log must be as it was before), what I tapped still there after closing the page, a plan that changes under it, midnight, a browser with no room left, the file in and out, and two devices that logged on their own. No number reaches the page unless it's me.
 - The offline worker's own file runs in the tests with a made-up browser around it: no internet, a signal that never answers, a broken server, a new version, and what it must leave alone.
 - The streak's tests cover what counts on each list, midnight on a page left open, the end of a year, a tick by mistake, two devices ticking offline, and loading a file on all nine pages.
+- The Projects page is tested with a made-up project, a garden shed. Its tests check that a visitor gets no story, no title and no private card (signed out, still signing in, offline, someone else's account, and from the moment I sign out), that a file which is broken or misses a picture changes nothing, that a load which stopped half way goes on, and that a story with code in it shows only its words.
 - The drawings have tests of their own: a tick must light the right stone, stamp the right arc and move the ship, and no island ahead may show its name.
 - Page tests draw each whole list and click through it: ticking, searching, a movie changing shelves without the page moving under your finger, the switches and tags, story order, "I've watched up to", clearing, and saving and loading a ticks file (including one in the old page's format).
 - Sync's tests use a pretend account that works like the server: the first sign-in on an empty device, a new account, both sides different, a connection that fails (nothing may change), changes from another device, another device writing at the same moment, an old copy arriving late, a tab closing before the account answers, two tabs, going offline and back, a refused save, signing out, what a Clear does to the account (asked on every page with ticks), and only a new account that isn't mine ever being deleted. The merge has its own tests for every list's ticks and settings.
@@ -145,11 +156,13 @@ To switch on "Sign in with Google", put the Firebase web app's settings in `.env
 - النهاردة's episodes are on [the YouTube channel named after the programme](https://www.youtube.com/@totitb2), and 13 are on [MeSat's](https://www.youtube.com/MesatLiveG) (25 December 2026). When both channels have the same recording, the list links to one of them. The names of each day are the ones written under its video, with the spelling tidied.
 - Kholysthenics' workouts are my own. None of them are in this repo, and the ones in the tests and the pictures are made up.
 - My Courses names two courses and their teachers. Their lessons are not in this repo.
+- The stories of my projects are my own, and not in this repo either.
 
 ## Pictures
 
-- The three theme photos are free to use under the [Unsplash License](https://unsplash.com/license): [Tokyo Tower](https://unsplash.com/photos/eiffel-tower-paris-during-nighttime-qbAgdPVDD3Y) by Timo Volz, [the sailing ship](https://unsplash.com/photos/a-tall-ship-sails-on-the-ocean-at-sunset-NJCEGWjzA38) by Rafael Garcin and [New York](https://unsplash.com/photos/a-city-with-a-body-of-water-in-the-background-0FckORbGMhU) by Nadja Uzelac. Each page names its photographer.
+- The three theme photos are free to use under the [Unsplash License](https://unsplash.com/license): [Tokyo Tower](https://unsplash.com/photos/eiffel-tower-paris-during-nighttime-qbAgdPVDD3Y) by Timo Volz, [the sailing ship](https://unsplash.com/photos/a-tall-ship-sails-on-the-ocean-at-sunset-NJCEGWjzA38) by Rafael Garcin and [New York](https://unsplash.com/photos/a-city-with-a-body-of-water-in-the-background-0FckORbGMhU) by Nadja Uzelac. Each page names its photographer. The Projects page uses the first two again.
 - English Log's covers are the lessons' own thumbnails. They load straight from YouTube (`i.ytimg.com`) while you look at the page, and no copy is kept here.
+- The other pictures on the Projects page are my own: this site's home page, my channel's banner and the skyline from my GitHub profile.
 - Boot.dev Log and Brilliant Log follow the look of the sites they're about. The stone walls, the gem, the owl, the cube, the pads, the emblems, the path pictures and the books are my own drawings, in SVG and CSS. The owl and the cube are not Boot.dev's or Brilliant's characters. The stage and the studio in My Courses are my own too, and so are the plates, the chain and the chalk in Kholysthenics, and the screen, the door and the crosses in النهاردة.
 
 This is a personal project. It isn't connected to One Pace, Toei Animation, Shueisha, TMS Entertainment, Shogakukan, Marvel Studios, Disney, RealLife English, Boot.dev, Brilliant, Deepstash, Vinh Giang, Ahmed Abo Zaid, برنامج النهاردة, MeSat, Netflix or any streaming service, and the only videos it links to are on YouTube: RealLife English's own, and النهاردة's episodes on the two channels named above.

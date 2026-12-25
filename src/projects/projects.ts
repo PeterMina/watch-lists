@@ -31,7 +31,7 @@ export const OPEN_PROJECTS: OpenProject[] = [
     font: 'Figtree',
     size: 38,
     picture: sitePicture,
-    at: '50% 40%',
+    at: '0% 40%',
     shape: 'wide',
     link: { text: 'See the code', to: 'https://github.com/PeterMina/watch-lists' },
     steps: { '2026-12-23': 12, '2026-12-24': 6, '2026-12-25': 3 },

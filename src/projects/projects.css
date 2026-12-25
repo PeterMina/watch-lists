@@ -154,6 +154,7 @@
   }
   .project p {
     margin: 0;
+    text-wrap: pretty;
   }
   .project .last {
     margin-top: auto;
