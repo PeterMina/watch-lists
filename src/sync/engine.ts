@@ -36,7 +36,14 @@ export interface SyncEngine {
    * Clear made then counts as unticking everything.
    */
   clearReaches(key: ListKey): ClearReaches
+  /** The open account, for what isn't a list. The same object until I sign out, and null from that moment. */
+  account(): Account | null
   stop(): void
+}
+
+export interface Account {
+  cloud: Cloud
+  uid: string
 }
 
 export interface EngineOptions {
@@ -140,7 +147,7 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
   const unread = new Set<ListKey>()
   let view: SyncView = { status: 'off', user: null, message: '' }
   let cloudPromise: Promise<Cloud> | null = null
-  let running: { cloud: Cloud; uid: string } | null = null
+  let running: Account | null = null
   let stopWatch: (() => void) | null = null
   let sending = 0
   /** The last try couldn't reach the account. */
@@ -410,6 +417,7 @@ export function createSyncEngine(opts: EngineOptions): SyncEngine {
     signIn,
     signOut,
     clearReaches,
+    account: () => running,
     stop() {
       stopStored()
       halt()

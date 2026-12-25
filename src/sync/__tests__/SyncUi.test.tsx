@@ -27,6 +27,7 @@ function stubEngine(start: Partial<SyncView> = {}) {
     signIn: vi.fn(async () => {}),
     signOut: vi.fn(async () => {}),
     clearReaches: () => null,
+    account: () => null,
     stop: vi.fn(),
   }
   const set = (patch: Partial<SyncView>) =>

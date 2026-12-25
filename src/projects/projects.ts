@@ -1,0 +1,107 @@
+// The projects everyone can see. The others, and every story, come from my account when I'm signed in.
+
+import towerPhoto from '../lists/conan/photos/tokyo-tower.webp'
+import shipPhoto from '../lists/one-pace/photos/ship.webp'
+import type { Look } from './model'
+import githubPicture from './pictures/github.webp'
+import sitePicture from './pictures/site.webp'
+import youtubePicture from './pictures/youtube.webp'
+
+export interface OpenProject extends Look {
+  id: string
+  name: string
+  what: string
+  picture: string
+  /** A page of this site, or the address of another one */
+  link: { text: string; to: string }
+  /** How many steps I took on each day. Everyone sees the blocks; what each step was is in the story. */
+  steps: Record<string, number>
+}
+
+export const OPEN_PROJECTS: OpenProject[] = [
+  {
+    id: 'site',
+    name: "What I'm watching and learning",
+    what: 'This site. Ten lists in one place. My ticks follow me to every device, and it opens with no internet.',
+    color: '#f0a11d',
+    bg: '#1b2230',
+    fg: '#ffffff',
+    button: '#f0a11d',
+    buttonText: '#1b2230',
+    font: 'Figtree',
+    size: 38,
+    picture: sitePicture,
+    at: '50% 40%',
+    shape: 'wide',
+    link: { text: 'See the code', to: 'https://github.com/PeterMina/watch-lists' },
+    steps: { '2026-12-23': 12, '2026-12-24': 6, '2026-12-25': 3 },
+  },
+  {
+    id: 'conan',
+    name: 'Conan Pace',
+    what: 'The Black Organization story of Detective Conan, in order: 348 episodes to tick.',
+    color: '#22397a',
+    bg: '#162447',
+    fg: '#ffffff',
+    button: '#ffffff',
+    buttonText: '#162447',
+    font: 'Shippori Mincho B1',
+    size: 40,
+    picture: towerPhoto,
+    at: '50% 62%',
+    link: { text: 'Open Conan Pace', to: '/conan-pace' },
+    steps: { '2026-12-13': 12, '2026-12-14': 3, '2026-12-17': 3, '2026-12-23': 2 },
+  },
+  {
+    id: 'onepace',
+    name: 'One Pace Log',
+    what: 'Every One Pace part of One Piece, with a compass that turns as I go.',
+    color: '#1d8577',
+    bg: '#d9ece6',
+    fg: '#0d3640',
+    button: '#0d3640',
+    buttonText: '#ffffff',
+    font: 'Alfa Slab One',
+    size: 34,
+    picture: shipPhoto,
+    at: '50% 60%',
+    link: { text: 'Open One Pace Log', to: '/one-pace-log' },
+    steps: { '2026-12-21': 6, '2026-12-23': 1 },
+  },
+  {
+    id: 'youtube',
+    name: 'Peter Mina, the channel',
+    what: 'Jack of all trades, master of some: the name, the logo and the look of my YouTube channel.',
+    color: '#a9cf12',
+    bg: '#14171c',
+    fg: '#ffffff',
+    button: '#d3f536',
+    buttonText: '#14171c',
+    font: 'Figtree',
+    size: 34,
+    picture: youtubePicture,
+    at: '50% 50%',
+    link: { text: 'Open the channel', to: 'https://youtube.com/@thepetermina' },
+    steps: { '2026-11-30': 3, '2026-12-07': 7, '2026-12-08': 2, '2026-12-23': 2 },
+  },
+  {
+    id: 'github',
+    name: 'My GitHub profile',
+    what: 'My last 12 months as a skyline. A small robot draws it again every night.',
+    color: '#2f7fd1',
+    bg: '#e9eef6',
+    fg: '#14243c',
+    button: '#2f6fb8',
+    buttonText: '#ffffff',
+    font: 'Figtree',
+    size: 34,
+    picture: githubPicture,
+    at: '50% 50%',
+    fit: 'contain',
+    pictureBg: '#0d1117',
+    link: { text: 'Open the profile', to: 'https://github.com/PeterMina' },
+    steps: { '2026-12-07': 10 },
+  },
+]
+
+export const isOpen = (id: string) => OPEN_PROJECTS.some((p) => p.id === id)

@@ -31,6 +31,7 @@ const engineWith = (view: Partial<SyncView>): SyncEngine => {
     signIn: async () => {},
     signOut: async () => {},
     clearReaches: () => null,
+    account: () => null,
     stop: () => {},
   }
 }

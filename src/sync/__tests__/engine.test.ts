@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { fakeStore } from '../../projects/__tests__/fakeStore'
+
 import { onStored, readStored, writeStored } from '../../shared/storage'
 import type { Cloud, CloudUser, Stored } from '../cloud'
 import { createSyncEngine, type SyncEngine } from '../engine'
@@ -100,6 +102,7 @@ function fakeCloud(o: FakeOptions = {}) {
       watchers.add(onChange)
       return () => watchers.delete(onChange)
     },
+    stories: fakeStore().store,
   }
   /** A change made on another device. */
   const push = (key: ListKey, data: unknown) => {
@@ -662,5 +665,44 @@ describe('more than one tab', () => {
     fail(new Error('offline'))
     await wait()
     expect(engine.view()).toMatchObject({ status: 'off', user: null, message: '' })
+  })
+})
+
+describe('the account, for what is not a list (my stories)', () => {
+  const heard = (engine: SyncEngine) => {
+    const seen: boolean[] = []
+    engine.subscribe(() => seen.push(engine.account() !== null))
+    return seen
+  }
+
+  it('is there once signed in, stays the same one, and goes at the click on Sign out', async () => {
+    const fake = fakeCloud()
+    const engine = engineFor(fake)
+    expect(engine.account()).toBeNull()
+    await engine.signIn()
+    const account = engine.account()
+    expect(account).toEqual({ cloud: fake.cloud, uid: 'peter' })
+    expect(engine.account()).toBe(account)
+    const seen = heard(engine)
+    void engine.signOut()
+    expect(engine.account()).toBeNull()
+    expect(seen).toEqual([false]) // and the page was told
+  })
+
+  it('goes when I sign out in another tab', async () => {
+    const engine = engineFor(fakeCloud())
+    await engine.signIn()
+    const seen = heard(engine)
+    fromOtherTab(RECORD, null)
+    expect(engine.account()).toBeNull()
+    expect(seen).toEqual([false])
+  })
+
+  it("is never there for somebody else's sign-in", async () => {
+    const engine = engineFor(fakeCloud({ user: { uid: 'else', name: 'Somebody' } }))
+    const seen = heard(engine)
+    await engine.signIn()
+    expect(engine.account()).toBeNull()
+    expect(seen).not.toContain(true)
   })
 })

@@ -1,6 +1,7 @@
 // What the sync engine needs from the account. The Firebase version is in firebaseCloud.ts;
 // tests use one kept in memory.
 
+import type { StoryStore } from '../projects/store'
 import type { ListKey } from './lists'
 
 export interface CloudUser {
@@ -30,6 +31,8 @@ export interface Cloud {
   update(uid: string, key: ListKey, next: (current: Stored | undefined) => unknown): Promise<Stored | undefined>
   /** Calls `onChange` with a list each time the server confirms a change to it. Returns a function that stops it. */
   watch(uid: string, onChange: (key: ListKey, stored: Stored) => void, onError: (e: unknown) => void): () => void
+  /** The stories of my projects. They aren't lists: nothing here keeps them in step, the Projects page asks for them. */
+  stories: StoryStore
 }
 
 /** The code on a Firebase error, like "auth/popup-blocked", or "". */

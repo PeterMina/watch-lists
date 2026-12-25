@@ -6,6 +6,7 @@ export default defineConfig({
   test: {
     include: ['rules/**/*.test.ts'],
     environment: 'node',
+    fileParallelism: false, // they share one emulator, and each test starts by emptying it
     testTimeout: 20000,
   },
 })
