@@ -1,41 +1,48 @@
-// My workouts in this browser and in my account. The app is where I log them: this is only a copy to look at.
+// My training log in this browser, on its way to my account and my other devices.
 
-import { useEffect, useState } from 'react'
-import { onStored, readStored } from '../../shared/storage'
-import { mergeSetting } from '../../sync/merge'
-import { currentBlock, kgOf, months, parseLog, resultOf, since, type Log } from './model'
+import { useEffect, useMemo, useState } from 'react'
+import { onStored, readStored, writeStored } from '../../shared/storage'
+import { currentBlock, kgOf, logOf, months, resultOf, since, type Log } from './model'
+import { parseTraining, type Training, type TrainingSession } from './training'
 
-export const STORAGE_KEY = 'kholysthenics-v1'
+/**
+ * The whole log. `kholysthenics-v1` was a small copy of it, from when I logged in the app. That one is never
+ * read again: a tab still open on it can't mix up the two.
+ */
+export const STORAGE_KEY = 'kholysthenics-log-v1'
 
-export const readLog = () => parseLog(readStored(STORAGE_KEY))
+export const readTraining = () => parseTraining(readStored(STORAGE_KEY))
 
-/** The log in this browser. It follows the app, my other tabs and my account. */
-export function useLog(): Log {
-  const [log, setLog] = useState(readLog)
+/** Saves the log. False when this browser couldn't: no room, or it isn't allowed. */
+export function saveTraining(sessions: readonly TrainingSession[]): boolean {
+  writeStored(STORAGE_KEY, { sessions })
+  return JSON.stringify(readStored(STORAGE_KEY)) === JSON.stringify({ sessions })
+}
+
+/** The log in this browser. It follows my other tabs and my account. */
+export function useTraining(): Training {
+  const [training, setTraining] = useState(readTraining)
   useEffect(() => {
+    const read = () => setTraining(readTraining())
     const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY || e.key === null) setLog(readLog())
+      if (e.key === STORAGE_KEY || e.key === null) read()
     }
     window.addEventListener('storage', onStorage)
     const stop = onStored((key) => {
-      if (key === STORAGE_KEY) setLog(readLog())
+      if (key === STORAGE_KEY) read()
     })
     return () => {
       window.removeEventListener('storage', onStorage)
       stop()
     }
   }, [])
-  return log
+  return training
 }
 
-/**
- * Two copies made into one. They're copies of the same thing, so the newer one wins whole: an old copy must
- * never bring back what the app has changed since. When the app was offline the time stays the same, and then
- * the side that changed it wins.
- */
-export function mergeLogs(base: Log | undefined, here: Log, there: Log): Log {
-  if (here.at !== there.at) return Date.parse(here.at || '1970') > Date.parse(there.at || '1970') ? here : there
-  return mergeSetting(base && { value: base }, here, there)
+/** The same log, as the pages show it */
+export function useLog(): Log {
+  const training = useTraining()
+  return useMemo(() => logOf(training), [training])
 }
 
 export interface KholysthenicsSummary {

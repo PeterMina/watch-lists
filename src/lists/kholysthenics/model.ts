@@ -1,9 +1,8 @@
-// My workouts, as this page keeps them: a small copy of what the Kholysthenics app holds. Everything on the
-// page is worked out from them, so not one of my numbers is written in this code.
+// My training as the pages show it: made from the log, with only what they need. Everything on the page is
+// worked out from it, so not one of my numbers is written in this code.
 
-const TYPES = ['Pull', 'Push', 'Legs', 'Supersets'] as const
-export type SessionType = (typeof TYPES)[number]
-const STATUSES = ['planned', 'done', 'skipped'] as const
+import { comma } from './draft'
+import { ARCHIVE, type SessionType, type Status, type Training } from './training'
 
 /** A lift with weight on top of my own */
 export interface Lift {
@@ -26,7 +25,7 @@ export interface Session {
   type: SessionType
   /** 'archive' for the days I wrote by hand, before the app */
   block: string
-  status: (typeof STATUSES)[number]
+  status: Status
   /** The day I did it */
   date?: string
   skill?: { name: string; target: string }
@@ -34,109 +33,46 @@ export interface Session {
   work: { slot: string; text: string }[]
   /** What I wrote that day, before the app */
   note: string
+  /** How it felt, or why I skipped it */
+  remark: string
 }
 
 export interface Log {
-  /** When the app last spoke to its own storage. The newer of two copies wins. */
-  at: string
   /** In order */
   sessions: Session[]
 }
 
-const ARCHIVE = 'archive'
-
-type Loose = Record<string, unknown>
-const objects = (v: unknown): Loose[] =>
-  Array.isArray(v) ? v.filter((x): x is Loose => typeof x === 'object' && x !== null) : []
-const text = (v: unknown) => (typeof v === 'string' ? v : '')
-const isNumber = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
-const isDay = (v: unknown): v is string =>
-  typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v))
-
-function cleanLift(l: Loose): Lift[] {
-  const { key, name, sets, lo, hi, kg, best, got } = l
-  if (!text(key) || !text(name) || !isNumber(sets) || !isNumber(lo) || !isNumber(hi)) return []
-  const { reps, kg: used } = (got ?? {}) as Loose
-  const did = Array.isArray(reps) && reps.length > 0 && reps.every(isNumber) && isNumber(used)
-  return [
-    {
-      key: text(key),
-      name: text(name),
-      sets,
-      lo,
-      hi,
-      ...(isNumber(kg) && { kg }),
-      ...(isNumber(best) && { best }),
-      ...(did && { got: { reps, kg: used } }),
-    },
-  ]
-}
-
-function cleanSession(s: Loose): Session[] {
-  const type = TYPES.find((t) => t === s.type)
-  const status = STATUSES.find((x) => x === s.status)
-  if (!text(s.id) || !isNumber(s.day) || !type || !status) return []
-  if (status === 'done' && !isDay(s.date)) return []
-  const skill = (s.skill ?? {}) as Loose
-  return [
-    {
-      id: text(s.id),
+/** The log as the pages show it: the days before the app first, then the blocks in line. */
+export const logOf = ({ sessions }: Training): Log => ({
+  sessions: sessions
+    .toSorted((a, b) => Number(b.block === ARCHIVE) - Number(a.block === ARCHIVE) || a.order - b.order)
+    .map((s) => ({
+      id: s._id,
       day: s.day,
-      type,
-      block: text(s.block),
-      status,
-      ...(isDay(s.date) && { date: s.date }),
-      ...(text(skill.name) && { skill: { name: text(skill.name), target: text(skill.target) } }),
-      lifts: objects(s.lifts).flatMap(cleanLift),
-      work: objects(s.work)
-        .map((w) => ({ slot: text(w.slot), text: text(w.text) }))
-        .filter((w) => w.text),
-      note: text(s.note),
-    },
-  ]
-}
-
-/** Turns whatever is stored into a good log. A copy without a session in it has no time, so it never wins. */
-export function parseLog(stored: unknown): Log {
-  const { at, sessions } = (stored ?? {}) as Loose
-  const good = objects(sessions).flatMap(cleanSession)
-  return { at: good.length && !Number.isNaN(Date.parse(text(at))) ? text(at) : '', sessions: good }
-}
-
-/** "Hold — tuck" -> "Hold, tuck" */
-const comma = (v: unknown) => text(v).replace(/ — /g, ', ')
-
-/**
- * The app's own sessions, with only what this page shows. My remarks after a session, and why I skipped one,
- * stay in the app.
- */
-export function fromApp(app: unknown): Session[] {
-  const order = (s: Loose) => (isNumber(s.order) ? s.order : 0)
-  return objects(app)
-    .sort((a, b) => Number(b.block === ARCHIVE) - Number(a.block === ARCHIVE) || order(a) - order(b))
-    .flatMap((s) => {
-      const logged = ((s.log as Loose | undefined)?.lifts ?? {}) as Loose
-      const skill = (s.skill ?? {}) as Loose
-      return cleanSession({
-        ...s,
-        id: s._id,
-        date: s.status === 'done' ? s.loggedAt : undefined,
-        skill: { name: comma(skill.name), target: skill.target },
-        lifts: objects(s.lifts).map((l) => {
-          const did = objects(logged[text(l.key)]).filter((d) => isNumber(d.reps) && isNumber(d.kg))
-          return {
-            ...l,
-            lo: l.repMin,
-            hi: l.repMax,
-            kg: l.bodyweight ? undefined : l.load,
-            // like the app: a session counts with its lightest set
-            got: did.length ? { reps: did.map((d) => d.reps), kg: Math.min(...did.map((d) => d.kg as number)) } : null,
-          }
-        }),
-        note: s.notesText,
-      })
-    })
-}
+      type: s.type,
+      block: s.block,
+      status: s.status,
+      ...(s.status === 'done' && { date: s.loggedAt! }),
+      ...(s.skill?.name && { skill: { name: comma(s.skill.name), target: s.skill.target } }),
+      lifts: s.lifts.map((l) => {
+        const did = s.log.lifts?.[l.key] ?? []
+        return {
+          key: l.key,
+          name: l.name,
+          sets: l.sets,
+          lo: l.repMin,
+          hi: l.repMax,
+          ...(!l.bodyweight && { kg: l.load }),
+          ...(l.best !== null && { best: l.best }),
+          // a session counts with its lightest set
+          ...(did.length > 0 && { got: { reps: did.map((d) => d.reps), kg: Math.min(...did.map((d) => d.kg)) } }),
+        }
+      }),
+      work: s.work.filter((w) => w.text),
+      note: s.notesText ?? '',
+      remark: (s.status === 'skipped' ? s.skipReason : s.log.notes)?.trim() ?? '',
+    })),
+})
 
 const isDone = (s: Session): s is Session & { date: string } => s.status === 'done'
 const doneIn = (log: Log) => log.sessions.filter(isDone)

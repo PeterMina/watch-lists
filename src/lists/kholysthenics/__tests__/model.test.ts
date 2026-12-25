@@ -1,23 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import {
-  bestLifts,
-  currentBlock,
-  fromApp,
-  journal,
-  months,
-  parseLog,
-  platesOf,
-  resultOf,
-  since,
-  trainedOn,
-} from '../model'
-import { appSessions, SYNCED_AT } from './sample'
+import { bestLifts, currentBlock, journal, logOf, months, platesOf, resultOf, since, trainedOn } from '../model'
+import type { TrainingSession } from '../training'
+import { sampleSessions } from './sample'
 
-const log = () => ({ at: SYNCED_AT, sessions: fromApp(appSessions()) })
+const of = (sessions: TrainingSession[]) => logOf({ sessions })
+const log = () => of(sampleSessions())
 const TODAY = '2026-12-24'
 
-describe("what's taken from the app", () => {
-  it('every session, with only what the page shows', () => {
+describe('what the pages show', () => {
+  it('every session, with only what they need', () => {
     const { sessions } = log()
     expect(sessions.map((s) => s.day)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
     expect(sessions[6]).toEqual({
@@ -40,34 +31,16 @@ describe("what's taken from the app", () => {
           got: { reps: [6, 5, 4], kg: 12.5 },
         },
       ],
-      work: appSessions()[6].work,
+      work: sampleSessions()[6].work,
       note: '',
+      remark: 'a private remark',
     })
-    // remarks and reasons are the app's own: this page never shows them, so it never keeps them
-    expect(JSON.stringify(sessions)).not.toMatch(/a private/)
+    expect(sessions[7]).toMatchObject({ status: 'skipped', remark: 'a private reason' })
+    expect(sessions[9]).toMatchObject({ status: 'planned', remark: '' })
   })
 
   it('in order: the old ones first, whatever order the file has', () => {
-    const mixed = appSessions().reverse()
-    expect(fromApp(mixed)).toEqual(log().sessions)
-  })
-
-  it('leaves out what is broken, and keeps the rest', () => {
-    const [good] = appSessions()
-    const bad = [null, 7, {}, { ...good, day: 'one' }, { ...good, type: 'Yoga' }, { ...good, status: 'maybe' }]
-    expect(fromApp([...bad, good])).toHaveLength(1)
-    expect(fromApp('nothing')).toEqual([])
-    // done, but nobody knows when
-    expect(fromApp([{ ...good, loggedAt: null }])).toEqual([])
-    const odd = fromApp([{ ...appSessions()[9], lifts: [{ key: 'x' }, null], work: 'no', skill: 3 }])
-    expect(odd[0]).toMatchObject({ day: 10, lifts: [], work: [] })
-  })
-
-  it('comes back the same from the browser and from the account', () => {
-    expect(parseLog(JSON.parse(JSON.stringify(log())))).toEqual(log())
-    expect(JSON.stringify(parseLog(parseLog(log())))).toBe(JSON.stringify(log()))
-    for (const broken of [null, 'x', { sessions: 5 }, { at: 3, sessions: [{}] }])
-      expect(parseLog(broken)).toEqual({ at: '', sessions: [] })
+    expect(of(sampleSessions().reverse())).toEqual(log())
   })
 })
 
@@ -80,18 +53,20 @@ describe('where I am', () => {
   })
 
   it('when a new block starts, the finished one goes to the journal', () => {
-    const app = appSessions().map((s) => (s.block === '7-12' ? { ...s, status: 'done', loggedAt: '2026-12-23' } : s))
-    const finished = { at: '', sessions: fromApp(app) }
+    const app = sampleSessions().map((s) =>
+      s.block === '7-12' ? { ...s, status: 'done' as const, loggedAt: '2026-12-23' } : s,
+    )
+    const finished = of(app)
     expect(currentBlock(finished)).toMatchObject({ from: 7, to: 12, left: 0, next: null })
-    const fresh = { ...appSessions()[9], _id: 'new', day: 13, order: 13, block: '13-13' }
-    const later = { at: '', sessions: fromApp([...app, fresh]) }
+    const fresh = { ...sampleSessions()[9], _id: 'new', day: 13, order: 13, block: '13-13' }
+    const later = of([...app, fresh])
     expect(currentBlock(later)).toMatchObject({ from: 13, to: 13, next: { day: 13 } })
     expect(journal(later).map((s) => s.day)).toContain(12)
     expect(journal(finished).map((s) => s.day)).not.toContain(12)
   })
 
   it('no block at all', () => {
-    expect(currentBlock({ at: '', sessions: log().sessions.slice(0, 6) })).toBeNull()
+    expect(currentBlock(of(sampleSessions().slice(0, 6)))).toBeNull()
   })
 
   it('what each session was', () => {
@@ -118,8 +93,8 @@ describe('all of it', () => {
   })
 
   it('names the year when a month comes twice', () => {
-    const again = { ...appSessions()[0], _id: 'later', loggedAt: '2027-10-01', order: 7 }
-    const names = months({ at: '', sessions: fromApp([...appSessions().slice(0, 6), again]) }).map((m) => m.name)
+    const again = { ...sampleSessions()[0], _id: 'later', loggedAt: '2027-10-01', order: 7 }
+    const names = months(of([...sampleSessions().slice(0, 6), again])).map((m) => m.name)
     expect(names).toEqual(['October 2026', 'November 2026', 'October 2027'])
   })
 
@@ -127,7 +102,7 @@ describe('all of it', () => {
     expect(journal(log()).map((s) => s.day)).toEqual([6, 5, 4, 3, 2, 1])
   })
 
-  it('finds my best lifts: the app knows two, and the muscle-ups are in my notes', () => {
+  it('finds my best lifts: the log knows two, and the muscle-ups are in my notes', () => {
     expect(bestLifts(log())).toEqual([
       { name: 'Pull-ups', kg: 32.5 },
       { name: 'Dips', kg: 27.5 },
@@ -136,15 +111,15 @@ describe('all of it', () => {
   })
 
   it('a heavier set than the best is the best, and a lift with no weight yet is left out', () => {
-    const app = appSessions().slice(6, 7)
+    const app = sampleSessions().slice(6, 7)
     app[0].log = { lifts: { pullup: [6, 6, 6].map((reps) => ({ reps, kg: 35 })) } }
-    expect(bestLifts({ at: '', sessions: fromApp(app) })).toEqual([{ name: 'Pull-ups', kg: 35 }])
+    expect(bestLifts(of(app))).toEqual([{ name: 'Pull-ups', kg: 35 }])
   })
 
   it('a planned session is no best', () => {
-    const app = appSessions().slice(9, 10)
+    const app = sampleSessions().slice(9, 10)
     app[0].work = [{ slot: 'Volume', text: 'Mu +20kg 1×1' }]
-    expect(bestLifts({ at: '', sessions: fromApp(app) })).toEqual([{ name: 'Pull-ups', kg: 32.5 }])
+    expect(bestLifts(of(app))).toEqual([{ name: 'Pull-ups', kg: 32.5 }])
   })
 
   it('the days I trained, from a day on', () => {

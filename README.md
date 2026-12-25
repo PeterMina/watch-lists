@@ -24,7 +24,7 @@ Learning:
 
 Training:
 
-- **Kholysthenics**: my weighted calisthenics log. I log every set in [the phone app I built](https://github.com/PeterMina/kholysthenics-app), and this page shows where I am. The next session's weight hangs on a chain, in the plates it takes and in the colours plates have in a gym. Every session is a chalk mark on the wall, five to a bundle, month by month. Under it are the days of the block I'm in, my best lifts and the whole journal. My numbers are private: visitors see what the app does, and no workouts.
+- **Kholysthenics**: my weighted calisthenics log. I started it as [a phone app of its own](https://github.com/PeterMina/kholysthenics-app), and now I log every set here. The next session's weight hangs on a chain, in the plates it takes and in the colours plates have in a gym. One tap keeps the reps of a set, a chalk mark is one set of everything else, and a clock counts my rest. Three full sets earn more weight, and the page says so at once. Every session is a chalk mark on the wall, five to a bundle, month by month. Under it are the days of the block I'm in, my best lifts and the whole journal. My numbers are private: visitors see how it works, and no workouts.
 
 Faith:
 
@@ -45,6 +45,8 @@ Faith:
 ![My Courses with made-up lessons: a stage with lamps, a microphone and lights in the crowd, a studio with a camera, a red chair and a wall of screens, and a strip of film for my first 100 videos](docs/screenshots/my-courses.jpg)
 
 ![Kholysthenics with made-up workouts: two plates on a chain, the next session, and chalk marks for every session, month by month](docs/screenshots/kholysthenics.jpg)
+
+![Kholysthenics while I train, with made-up workouts: the plates on the chain, a row of numbers for each set, what I need for more weight, and my rest time](docs/screenshots/kholysthenics-log.jpg)
 
 ![النهاردة: oil lamps over a carved wooden screen, light shining through the days I watched, and today's saints on the red curtain in the door](docs/screenshots/elnaharda.jpg)
 
@@ -69,9 +71,11 @@ Faith:
 - **Catch up fast** (One Pace Log). "I've watched up to" ticks everything up to the part you pick.
 - **One streak** (home page). The days in a row with something ticked on any list, and the last two weeks, each day in the colours of its lists. Ticks loaded from a file don't count, and a tick you take back the same day takes only its own mark back, never a day another tick earned. A day I trained counts too, by the date of the workout.
 - **Your ticks stay yours.** They're saved in your own browser (localStorage), and the site works fully without an account. "Save my ticks to a file" and "Load ticks from a file" move them to another browser.
-- **My ticks on every device.** I can sign in with Google to keep my own ticks the same on my phone and my laptop (Firebase Authentication and Cloud Firestore). The security rules let only my account read or write them, and the Firebase code loads only when someone signs in.
+- **My ticks on every device.** I can sign in with Google to keep my own ticks the same on my phone and my laptop (Firebase Authentication and Cloud Firestore). The security rules let only my account read or write them, and the Firebase code runs only when someone signs in.
 - **Private lessons** (My Courses). The lessons of a paid course aren't mine to publish, so they aren't in this code. I load them once from a file on my computer, and they're kept in my browser and my account. The page shows them only when I'm signed in.
-- **Taken from the app** (Kholysthenics). The app keeps my workouts in the browser, at the same address as this site, so when I'm signed in this page reads them there and keeps a copy in my account for my other devices. It never writes to the app. What I write about how a session felt isn't copied, and none of my workouts are in this code.
+- **It tells me when to add weight** (Kholysthenics). All sets at the top of the range: the weight goes up, a bigger step while I'm under my best and a small one on new ground. In the range it stays, and under it two times in a row it goes one step down. A day I log by mistake can be taken back, with every weight it changed. A day I miss just waits, and one I skip keeps its reason.
+- **My log is a file too** (Kholysthenics). It saves the whole log to a file, and loads one with my next block: it says what is new and asks first, and a day I logged is never changed. Loaded and saved again, the file is the same, byte for byte. None of my workouts are in this code.
+- **Works without internet.** After one visit the whole site opens with no signal, as at my gym. What I tick or log is kept on the phone and goes to my account when there's internet again.
 - **The right day** (النهاردة). The Coptic date comes from the day on your own clock, leap years too, and Easter from the old church rule. On Easter, New Year's Day and the other days that move, the door offers that episode as well.
 - **Links to one part.** `/one-pace-log#skypiea-05` opens that arc and scrolls to the part, `/conan-pace#arc-5` opens an arc, and `/marvel-pace#phase-3` opens a phase.
 - Works on a phone. The menu is one line that you swipe, and it opens at the list you're on.
@@ -92,14 +96,15 @@ Faith:
 - **React 19 + TypeScript**, built with **Vite**, with **React Router** for the pages.
 - Each list's logic is plain TypeScript with no React (`model.ts` in each folder under `src/lists/`, with `text.ts` or `progress.ts` beside it where a list needs them). It builds the list and works out your progress and every text on the page, so it can be tested on its own.
 - `useStoredState` (`src/shared/storage.ts`) keeps state in localStorage and follows changes made in other tabs, or from my account.
-- **Sync** (`src/sync/`): localStorage stays what every page reads. A small engine copies each list to and from Cloud Firestore (`users/{uid}/lists/{list}`). Each list remembers the copy both sides last agreed on, so ticks added on either side are all kept, and an untick on either side stays unticked. That copy stays after signing out, so "Clear my ticks" says when it will reach the account too. Every send reads the account's copy from the server and writes in one go (a transaction), so a weak connection or another device writing at the same moment never loses a tick. The workouts are a copy of what the app holds, so there the newer copy wins whole. If the account can't be reached, nothing changes on either side and it tries again later. The engine talks to a small `Cloud` interface, so it's tested with a pretend account in memory. The Firebase code is a separate chunk that loads only on sign-in.
-- **Security rules** (`firestore.rules`): only my account can read or write, only the ten lists and the streak (and the first English Log's old name), only the three fields, each write the next version (`rev`), at most 200,000 characters, the server's time, and no deleting.
+- **Sync** (`src/sync/`): localStorage stays what every page reads. A small engine copies each list to and from Cloud Firestore (`users/{uid}/lists/{list}`). Each list remembers the copy both sides last agreed on, so ticks added on either side are all kept, and an untick on either side stays unticked. That copy stays after signing out, so "Clear my ticks" says when it will reach the account too. Every send reads the account's copy from the server and writes in one go (a transaction), so a weak connection or another device writing at the same moment never loses a tick. The workouts are merged session by session: a day I logged beats the same day still planned, on every device. If the account can't be reached, nothing changes on either side and it tries again later. The engine talks to a small `Cloud` interface, so it's tested with a pretend account in memory. The Firebase code is a separate chunk that runs only on sign-in. The offline worker keeps a copy of it, so a signed-in page opens without internet too.
+- **Without internet** (`offline/`): the build writes a small service worker with the page and its list of files inside, so the two always belong together. Pages come from the internet first, and from the worker when there's no answer in three seconds. It keeps the site's files, its pictures and its fonts, and never touches the account's traffic. One setting takes it out of every browser again.
+- **Security rules** (`firestore.rules`): only my account can read or write, only the ten lists and the streak (and two old names, of the first English Log and the first Kholysthenics), only the three fields, each write the next version (`rev`), at most 200,000 characters, the server's time, and no deleting.
 - Styles are plain CSS, scoped to each page, so every list keeps its own look.
 - A **GitHub Actions** workflow runs lint, the format check, the tests, the build and the security rules tests on every push. When the checks pass on `main`, it publishes the site to **GitHub Pages**. `404.html` is a copy of `index.html`, so links straight to a page work there.
 
 ### Tests
 
-Vitest and Testing Library, 975 tests, plus 11 for the security rules:
+Vitest and Testing Library, 1,109 tests, plus 11 for the security rules:
 
 - One Pace Log and Conan Pace started as single HTML files. Each one's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.
@@ -107,7 +112,8 @@ Vitest and Testing Library, 975 tests, plus 11 for the security rules:
 - The three newer learning lists check their real data (four paths, 53 courses and 3,029 lessons; 13 paths and 68 courses; 31 books), Next up, and what is stored, also when it's broken. Their sync tests change one list on two devices and check that both end up the same. Boot.dev Log began with one path: a test keeps the ids of its first 195 ticks, and another plays a tab still open on that older page, which saves without the ticks it doesn't know: they come back from the last copy both sides agreed on. Two devices that changed lessons of one chapter are tried in all 4,096 ways.
 - My Courses is tested with made-up lessons. Its tests check that no lesson, link or number reaches the page unless it's me (signed out, still signing in, someone else's account, signed out in another tab), that two devices end up the same, and that new lessons never take ticks away.
 - النهاردة's tests check the Coptic date of every day for 30 years against the calendar built into the browser, Easter in six years, and the real list: 365 days and 18 days that move, 23 days with two videos, and no video twice.
-- Kholysthenics is tested with made-up workouts: the next session, the plates for a weight, the marks, best lifts, and data that's missing or broken. Its tests also check that nothing is taken from the app and no number reaches the page unless it's me, that private remarks are never copied, that nothing of the app's is ever changed, and that an old copy never replaces a newer one.
+- Kholysthenics is tested with made-up workouts: every rule for the next weight, logging, skipping and taking a day back (the log must be as it was before), what I tapped still there after closing the page, a plan that changes under it, midnight, a browser with no room left, the file in and out, and two devices that logged on their own. No number reaches the page unless it's me.
+- The offline worker's own file runs in the tests with a made-up browser around it: no internet, a signal that never answers, a broken server, a new version, and what it must leave alone.
 - The streak's tests cover what counts on each list, midnight on a page left open, the end of a year, a tick by mistake, two devices ticking offline, and loading a file on all nine pages.
 - The drawings have tests of their own: a tick must light the right stone, stamp the right arc and move the ship, and no island ahead may show its name.
 - Page tests draw each whole list and click through it: ticking, searching, a movie changing shelves without the page moving under your finger, the switches and tags, story order, "I've watched up to", clearing, and saving and loading a ticks file (including one in the old page's format).
@@ -137,7 +143,7 @@ To switch on "Sign in with Google", put the Firebase web app's settings in `.env
 - Boot.dev Log's paths, courses, chapters and lesson names are the ones on [Boot.dev](https://www.boot.dev/courses) (24 December 2026), and Brilliant Log's paths and courses are the ones on [Brilliant's course page](https://brilliant.org/courses/) (23 December 2026). Only the names, their order and the links are kept: nothing from inside a lesson, no logos and no pictures.
 - Deepstash Log's 31 books are ones [Deepstash](https://deepstash.com) has a page for (23 December 2026). Only names, authors and links are kept: none of its ideas or summaries.
 - النهاردة's episodes are on [the YouTube channel named after the programme](https://www.youtube.com/@totitb2), and 13 are on [MeSat's](https://www.youtube.com/MesatLiveG) (25 December 2026). When both channels have the same recording, the list links to one of them. The names of each day are the ones written under its video, with the spelling tidied.
-- Kholysthenics' workouts come from my own app. None of them are in this repo, and the ones in the tests and the picture are made up.
+- Kholysthenics' workouts are my own. None of them are in this repo, and the ones in the tests and the pictures are made up.
 - My Courses names two courses and their teachers. Their lessons are not in this repo.
 
 ## Pictures

@@ -1,5 +1,5 @@
 import { useDay } from '../shared/clock'
-import { joinAnd } from '../shared/format'
+import { joinAnd, weekdayText } from '../shared/format'
 import { trainedOn } from '../lists/kholysthenics/model'
 import { useLog } from '../lists/kholysthenics/state'
 import { useStoredState } from '../shared/storage'
@@ -25,17 +25,12 @@ function points(top: number, bottom: number, inset = 0) {
   return [corner(l, top), corner(r, top), corner(r, bottom), corner(l, bottom)].join(' ')
 }
 
-const longName = (day: string) =>
-  new Date(`${day}T12:00`)
-    .toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
-    .replace(',', '')
-
 function Slice({ at, d, isToday }: { at: number; d: StripDay; isToday: boolean }) {
   const lists = d.lists.map(look)
   const what = lists.length ? joinAnd(lists.map((l) => l.name)) : isToday ? 'nothing yet' : 'nothing'
   const kind = lists.length ? undefined : isToday ? 'open' : d.early ? 'early' : 'missed'
   const part = HIGH / lists.length
-  const name = `${isToday ? 'Today' : longName(d.day)}: ${what}`
+  const name = `${isToday ? 'Today' : weekdayText(d.day)}: ${what}`
   return (
     <g className={kind} role="listitem" aria-label={name} transform={`translate(${at * (WIDE + SPACE)} 0)`}>
       <title>{name}</title>

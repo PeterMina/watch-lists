@@ -15,7 +15,7 @@ export function KholysthenicsCard({ mine }: { mine: KholysthenicsSummary | null 
             <>
               <p className="next">
                 <b>{mine.next ? 'Next up' : 'Block done'}</b>
-                {mine.next ?? 'Time to plan the next one in the app.'}
+                {mine.next ?? 'Time to plan the next one.'}
               </p>
               <div className="meter" aria-hidden="true">
                 {mine.block.map((status, i) => (

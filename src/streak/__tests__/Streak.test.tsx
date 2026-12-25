@@ -2,8 +2,7 @@ import { act, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import HomePage from '../../home/HomePage'
-import { appSessions } from '../../lists/kholysthenics/__tests__/sample'
-import { fromApp } from '../../lists/kholysthenics/model'
+import { sampleSessions } from '../../lists/kholysthenics/__tests__/sample'
 import { writeStored } from '../../shared/storage'
 import type { SyncEngine } from '../../sync/engine'
 import { SyncProvider } from '../../sync/SyncProvider'
@@ -120,8 +119,8 @@ describe('it keeps up', () => {
 
 describe('the days I trained', () => {
   // made up: trained on 20 and 23 December
-  const workouts = { at: '', sessions: fromApp(appSessions()) }
-  const train = () => localStorage.setItem('kholysthenics-v1', JSON.stringify(workouts))
+  const workouts = { sessions: sampleSessions() }
+  const train = () => localStorage.setItem('kholysthenics-log-v1', JSON.stringify(workouts))
 
   it('count like a tick, on the day of the workout', () => {
     keep({ days: ['2026-12-21 boot', '2026-12-22 boot', '2026-12-24 boot'] })
@@ -144,11 +143,11 @@ describe('the days I trained', () => {
     expect(text()).toContain('0 days in a row')
   })
 
-  it('follow the app while the page is open, and are never written into the streak', () => {
+  it('count as soon as I log one, and are never written into the streak', () => {
     keep({ days: ['2026-12-22 boot'] })
     render(<Streak />)
     expect(text()).toContain('0 days in a row')
-    act(() => writeStored('kholysthenics-v1', workouts))
+    act(() => writeStored('kholysthenics-log-v1', workouts))
     expect(text()).toContain('2 days in a row')
     expect(localStorage.getItem('streak-v1')).toBe(JSON.stringify({ days: ['2026-12-22 boot'] }))
   })

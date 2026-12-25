@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { plural } from '../../../shared/format'
-import { byMonth, dayText, journal, resultOf, type Log, type Session, type SessionType } from '../model'
+import { byMonth, dayText, journal, resultOf, type Log, type Session } from '../model'
+import type { SessionType } from '../training'
 
 const TYPES: SessionType[] = ['Pull', 'Push', 'Legs', 'Supersets']
 
-/** What I wrote that day, or what the app kept of it. */
+/** What I wrote that day, or what I logged. */
 const textOf = (s: Session) =>
-  s.note || [resultOf(s), ...s.work.map((w) => `${w.slot}: ${w.text}`)].filter(Boolean).join('\n')
+  s.note || [resultOf(s), ...s.work.map((w) => `${w.slot}: ${w.text}`), s.remark].filter(Boolean).join('\n')
 
 /** Every day before this block. A month opens, then a day in it. */
 export function Journal({ log }: { log: Log }) {

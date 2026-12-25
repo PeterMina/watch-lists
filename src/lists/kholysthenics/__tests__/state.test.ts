@@ -1,46 +1,56 @@
 // My workouts on two devices with one account, and the few words the home page needs.
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { isListKey, SYNCED } from '../../../sync/lists'
 import { reconcile } from '../../../sync/plan'
-import { fromApp, parseLog, type Log } from '../model'
-import { STORAGE_KEY, summaryOf } from '../state'
-import { appSessions, day10Done, SYNCED_AT } from './sample'
+import { logOf } from '../model'
+import { readTraining, saveTraining, STORAGE_KEY, summaryOf } from '../state'
+import type { TrainingSession } from '../training'
+import { day10Done, sampleSessions } from './sample'
 
-const LATER = '2026-12-24T09:00:00.000Z'
-const before = (): Log => ({ at: SYNCED_AT, sessions: fromApp(appSessions()) })
-const after = (at = LATER): Log => ({
-  at,
-  sessions: fromApp(appSessions().map((s) => (s.day === 10 ? day10Done() : s))),
-})
+const before = () => ({ sessions: sampleSessions() })
+const after = () => ({ sessions: day10Done() })
+const of = (sessions: TrainingSession[]) => logOf({ sessions })
 const TODAY = '2026-12-24'
 
+describe('in this browser', () => {
+  it('comes back as it was saved', () => {
+    expect(saveTraining(sampleSessions())).toBe(true)
+    expect(readTraining()).toEqual(before())
+  })
+
+  it('says so when the browser has no room for it', () => {
+    saveTraining(sampleSessions())
+    const full = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError')
+    })
+    expect(saveTraining(day10Done())).toBe(false)
+    full.mockRestore()
+    expect(readTraining()).toEqual(before())
+  })
+})
+
 describe('on two devices', () => {
-  it('goes to the account', () => {
+  it('goes to the account, under a name of its own', () => {
     expect(isListKey(STORAGE_KEY)).toBe(true)
+    // an old tab still writes the small copy there
+    expect(isListKey('kholysthenics-v1')).toBe(false)
     expect(reconcile(STORAGE_KEY, undefined, before(), undefined).send).toEqual(before())
   })
 
-  it('the newer copy wins, whichever side has it, and no more is said', () => {
+  it('a day logged on one of them reaches the other, and no more is said', () => {
     for (const base of [undefined, before()]) {
       const phone = reconcile(STORAGE_KEY, base, after(), before())
       expect(phone).toEqual({ merged: after(), send: after() })
       const laptop = reconcile(STORAGE_KEY, base, before(), after())
       expect(laptop).toEqual({ merged: after(), setLocal: after() })
     }
+    expect(reconcile(STORAGE_KEY, after(), after(), after())).toEqual({ merged: after() })
   })
 
-  it('a laptop whose app was not opened for a while does not bring old workouts back', () => {
-    // since they last agreed this laptop "changed" its copy, but to an older one
-    const old = { ...before(), at: '2026-12-22T09:00:00.000Z' }
-    expect(reconcile(STORAGE_KEY, before(), old, after()).merged).toEqual(after())
-    expect(reconcile(STORAGE_KEY, after(), old, after()).merged).toEqual(after())
-  })
-
-  it('a workout logged with no internet reaches the account too', () => {
-    // the app could not reach its own storage, so the time is the same
-    const step = reconcile(STORAGE_KEY, before(), after(SYNCED_AT), before())
-    expect(step.send).toEqual(after(SYNCED_AT))
+  it('a day I take back is taken back everywhere', () => {
+    expect(reconcile(STORAGE_KEY, after(), before(), after())).toEqual({ merged: before(), send: before() })
+    expect(reconcile(STORAGE_KEY, after(), after(), before())).toEqual({ merged: before(), setLocal: before() })
   })
 
   it('an empty copy never wins', () => {
@@ -56,7 +66,7 @@ describe('on two devices', () => {
 
 describe('for the home page', () => {
   it("what's next, and how far the block is", () => {
-    expect(summaryOf(before(), TODAY)).toEqual({
+    expect(summaryOf(logOf(before()), TODAY)).toEqual({
       next: 'Day 10, Pull: weighted pull ups at +17.5 kg',
       kg: 17.5,
       block: ['done', 'skipped', 'done', 'next', 'planned', 'planned'],
@@ -68,18 +78,20 @@ describe('for the home page', () => {
   })
 
   it('a session without a lift, or with my own weight only', () => {
-    const app = appSessions().slice(10)
-    expect(summaryOf({ at: '', sessions: fromApp(app) }, TODAY)).toMatchObject({
+    const app = sampleSessions().slice(10)
+    expect(summaryOf(of(app), TODAY)).toMatchObject({
       next: 'Day 11, Supersets: sample hold, tuck',
       kg: null,
     })
-    expect(summaryOf({ at: '', sessions: fromApp(app.slice(1)) }, TODAY)?.next).toBe('Day 12, Legs: pistol squat')
+    expect(summaryOf(of(app.slice(1)), TODAY)?.next).toBe('Day 12, Legs: pistol squat')
   })
 
   it('a finished block, and no block', () => {
-    const app = appSessions().map((s) => (s.block === '7-12' ? { ...s, status: 'done', loggedAt: TODAY } : s))
-    expect(summaryOf({ at: '', sessions: fromApp(app) }, TODAY)).toMatchObject({ next: null, done: 6, total: 6 })
-    expect(summaryOf({ at: '', sessions: fromApp(app.slice(0, 6)) }, TODAY)).toMatchObject({
+    const app = sampleSessions().map((s) =>
+      s.block === '7-12' ? { ...s, status: 'done' as const, loggedAt: TODAY } : s,
+    )
+    expect(summaryOf(of(app), TODAY)).toMatchObject({ next: null, done: 6, total: 6 })
+    expect(summaryOf(of(app.slice(0, 6)), TODAY)).toMatchObject({
       next: null,
       block: [],
       total: 0,
@@ -88,6 +100,6 @@ describe('for the home page', () => {
   })
 
   it('nothing here', () => {
-    expect(summaryOf(parseLog(null), TODAY)).toBeNull()
+    expect(summaryOf(of([]), TODAY)).toBeNull()
   })
 })

@@ -4,8 +4,7 @@ import { act, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { LISTS } from '../lists/registry'
-import { appSessions } from '../lists/kholysthenics/__tests__/sample'
-import { fromApp } from '../lists/kholysthenics/model'
+import { sampleSessions } from '../lists/kholysthenics/__tests__/sample'
 import { writeStored } from '../shared/storage'
 import HomePage from './HomePage'
 
@@ -54,8 +53,8 @@ describe('the worlds', () => {
     ['/my-courses', 'my-courses-v1', {}, /0 of 2 courses finished/],
     [
       '/kholysthenics',
-      'kholysthenics-v1',
-      { at: '', sessions: fromApp(appSessions()) },
+      'kholysthenics-log-v1',
+      { sessions: sampleSessions() },
       /Day 10, Pull: weighted pull ups at \+17\.5 kg2 of 6 sessions done in this block/,
     ],
     ['/elnaharda', 'elnaharda-v1', { watched: ['easter', '4-15'] }, /1 of 365 days watched/],

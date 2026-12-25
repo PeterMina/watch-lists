@@ -1,10 +1,10 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { plural } from '../../../shared/format'
 import { dayText, kgOf, resultOf, type Block } from '../model'
 import { SidePlates } from './Plates'
 
 /** Every session of the block I'm in: what I did, what I skipped and what's left. */
-export function BlockList({ block }: { block: Block }) {
+export function BlockList({ block, children }: { block: Block; children?: ReactNode }) {
   const { sessions, from, to, done, skipped, left, next } = block
   const are = (n: number, one = 'is', many = 'are') => `${n} ${n === 1 ? one : many}`
   const said = skipped
@@ -37,10 +37,17 @@ export function BlockList({ block }: { block: Block }) {
                 </span>
               </span>
               <span className="d">{s.date ? dayText(s.date) : s === next && 'Next'}</span>
+              {s.remark && (
+                <details className="remark">
+                  <summary>My note</summary>
+                  <p>{s.remark}</p>
+                </details>
+              )}
             </li>
           )
         })}
       </ol>
+      {children}
     </section>
   )
 }

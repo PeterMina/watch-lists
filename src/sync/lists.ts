@@ -8,7 +8,7 @@ import * as deepstash from '../lists/deepstash/state'
 import * as elnaharda from '../lists/elnaharda/state'
 import * as english from '../lists/english/state'
 import * as kholysthenics from '../lists/kholysthenics/state'
-import { parseLog, type Log } from '../lists/kholysthenics/model'
+import { mergeTraining, parseTraining, type Training } from '../lists/kholysthenics/training'
 import * as marvel from '../lists/marvel/state'
 import * as onePace from '../lists/one-pace/state'
 import * as streak from '../streak/state'
@@ -24,7 +24,7 @@ export const LIST_KEYS = [
   deepstash.STORAGE_KEY,
   courses.STORAGE_KEY,
   elnaharda.STORAGE_KEY,
-  // no ticks: a copy of what the app holds
+  // no ticks: my training log
   kholysthenics.STORAGE_KEY,
   // not a list of its own: the days I ticked something on any of them
   streak.STORAGE_KEY,
@@ -118,9 +118,9 @@ export const SYNCED: Record<ListKey, SyncedList> = {
     hasTicks: hasWatched,
   },
   [kholysthenics.STORAGE_KEY]: {
-    normalize: parseLog,
-    merge: (b, h, t) => kholysthenics.mergeLogs(b as Log | undefined, h as Log, t as Log),
-    // the page only shows them
+    normalize: parseTraining,
+    merge: (b, h, t) => mergeTraining(b as Training | undefined, h as Training, t as Training),
+    // no page clears it
     hasTicks: () => false,
   },
   [streak.STORAGE_KEY]: {

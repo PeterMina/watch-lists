@@ -13,23 +13,28 @@ export const ChalkFilter = () => (
 
 /**
  * Marks on a wall, in fives: four strokes and a red one across. No two strokes are the same; `from` is how many
- * marks came before, so the next month goes on with other ones.
+ * marks came before, so the next month goes on with other ones. `of`: the ones still to come are drawn thin.
+ * `fresh`: the last one is drawn in front of you.
  */
-export function Tally({ n, from = 0 }: { n: number; from?: number }) {
-  const strokes = []
+export function Tally({ n, from = 0, of = n, fresh }: { n: number; from?: number; of?: number; fresh?: boolean }) {
+  const chalk = []
+  const ghosts = []
   let x = 6
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < of; i++) {
     const lean = (((from + i) * 37) % 7) - 3
     const shift = (((from + i) * 53) % 9) - 4
-    if (i % 5 < 4) {
-      strokes.push(<path key={i} d={`M${x + lean * 0.5} ${12 + shift * 0.6}L${x - lean * 0.4} ${88 + shift * 0.5}`} />)
-      x += 17
-    } else {
-      strokes.push(<path key={i} className="fifth" d={`M${x - 80} ${76 + shift * 0.5}L${x - 3} ${24 + lean}`} />)
-      x += 15
+    const across = i % 5 === 4
+    const d = across
+      ? `M${x - 80} ${76 + shift * 0.5}L${x - 3} ${24 + lean}`
+      : `M${x + lean * 0.5} ${12 + shift * 0.6}L${x - lean * 0.4} ${88 + shift * 0.5}`
+    x += across ? 15 : 17
+    if (i >= n) ghosts.push(<path key={i} className="ghost" d={d} />)
+    else {
+      const looks = [across && 'fifth', fresh && i === n - 1 && 'new'].filter(Boolean).join(' ')
+      chalk.push(<path key={i} d={d} {...(looks && { className: looks })} {...(fresh && { pathLength: 100 })} />)
     }
   }
-  const width = x - (n % 5 ? 6 : 2)
+  const width = x - (of % 5 ? 6 : 2)
   return (
     <svg
       className="tally"
@@ -40,8 +45,9 @@ export function Tally({ n, from = 0 }: { n: number; from?: number }) {
       <g strokeLinecap="round" filter="url(#chalk)">
         {/* the chalk only reaches as far as the drawing does: without this, one stroke alone is cut thin */}
         <rect width={width} height="100" fill="none" />
-        {strokes}
+        {chalk}
       </g>
+      {ghosts.length > 0 && <g strokeLinecap="round">{ghosts}</g>}
     </svg>
   )
 }

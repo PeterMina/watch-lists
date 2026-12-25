@@ -1,20 +1,20 @@
-import type { ReactNode } from 'react'
-import { useDay } from '../../shared/clock'
-import { plural } from '../../shared/format'
+import { useMemo, type ReactNode } from 'react'
 import { ListsNav } from '../../shared/ListsNav'
 import { usePageSetup } from '../../shared/usePageSetup'
 import { useSync } from '../../sync/context'
 import { BlockList } from './components/BlockList'
 import { Journal } from './components/Journal'
+import { LoadFile, LogFile } from './components/LogFile'
+import { Marks } from './components/Marks'
 import { Next } from './components/Next'
 import { Hang, Plate } from './components/Plates'
 import { ChalkFilter, Tally } from './components/Tally'
-import { bestLifts, currentBlock, kgOf, months, since, type Log } from './model'
-import { useLog } from './state'
-import { APP_URL } from './urls'
+import { Undo } from './components/Undo'
+import { hasBegun, useDraft } from './draft'
+import { bestLifts, currentBlock, kgOf, logOf, type Log } from './model'
+import { useTraining } from './state'
+import { CODE_URL } from './urls'
 import './kholysthenics.css'
-
-const CODE_URL = 'https://github.com/PeterMina/kholysthenics-app'
 
 /** The dark wall at the top: the name, the plates on their chain, and what's under them. */
 const Wall = ({ intro, kg, label, children }: { intro: string; kg: number; label: string; children?: ReactNode }) => (
@@ -34,19 +34,19 @@ const Wall = ({ intro, kg, label, children }: { intro: string; kg: number; label
 function noteFor(status: string) {
   if (status === 'starting' || status === 'saving') return 'Getting my workouts from my account…'
   if (status === 'offline') return "I'm offline. My workouts come back when I'm online."
-  return "My workouts aren't here yet. Open this site once on the phone where I use the app, and they come to every device."
+  return "My workouts aren't here yet. I load my log file once, and they come to every device."
 }
 
 /** Everyone else sees what it is and how it works. Not one number of mine. */
 const Visitor = () => (
   <>
     <Wall
-      intro="My weighted calisthenics log. I built the phone app that keeps it: it works without internet and tells me when to add weight. My numbers are private."
+      intro="My weighted calisthenics log. I tap every set here at the gym: it works without internet and tells me when to add weight. My numbers are private."
       kg={20}
       label="A 20 kg plate on a chain"
     >
       <a className="go" href={CODE_URL}>
-        See the app's code
+        See the code
       </a>
     </Wall>
     <div className="rules">
@@ -84,34 +84,9 @@ const Visitor = () => (
 const Nothing = ({ status }: { status: string }) => (
   <Wall intro="My weighted calisthenics log: Pull, Push, Legs and Supersets." kg={20} label="A 20 kg plate on a chain">
     <p className="note">{noteFor(status)}</p>
-    <a className="go" href={APP_URL}>
-      Open the app
-    </a>
+    {!['starting', 'saving', 'offline'].includes(status) && <LoadFile label="Load my log file" className="go" />}
   </Wall>
 )
-
-/** A mark for every session, month by month. */
-function Marks({ log }: { log: Log }) {
-  const all = months(log)
-  const before = (i: number) => all.slice(0, i).reduce((n, m) => n + m.done, 0)
-  return (
-    <section className="marks" aria-labelledby="marks">
-      <h2 id="marks">
-        {plural(before(all.length), 'session')} since {since(log, useDay())}
-      </h2>
-      <ul>
-        {all.map(({ month, name, done }, i) => (
-          <li key={month}>
-            <Tally n={done} from={before(i)} />
-            <span>
-              {name} <b>{done}</b>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
 
 function Best({ log }: { log: Log }) {
   const lifts = bestLifts(log)
@@ -141,7 +116,9 @@ function Best({ log }: { log: Log }) {
 export default function Kholysthenics() {
   usePageSetup('Kholysthenics', '#14181d')
   const { isMe, status } = useSync()
-  const log = useLog()
+  const training = useTraining()
+  const log = useMemo(() => logOf(training), [training])
+  const [draft] = useDraft()
   const mine = isMe && log.sessions.length > 0
   const block = mine ? currentBlock(log) : null
   const kg = (block?.next && kgOf(block.next)) || null
@@ -161,11 +138,17 @@ export default function Kholysthenics() {
             ) : (
               <>
                 <Wall
-                  intro="My weighted calisthenics log: Pull, Push, Legs and Supersets. I log every set in the app I built, and this page shows where I am."
+                  intro="My weighted calisthenics log: Pull, Push, Legs and Supersets. I log every set here, and the page tells me when to add weight."
                   kg={kg ?? 20}
                   label={kg ? `${kg} kg of plates on a chain` : 'A 20 kg plate on a chain'}
                 >
-                  {block && <Next block={block} last={done.at(-1)} />}
+                  {block && (
+                    <Next
+                      block={block}
+                      last={done.at(-1)}
+                      begun={draft !== null && draft.id === block.next?.id && hasBegun(draft)}
+                    />
+                  )}
                 </Wall>
                 {done.length > 0 && <Marks log={log} />}
               </>
@@ -175,15 +158,17 @@ export default function Kholysthenics() {
       </div>
       {mine && (
         <main>
-          {block && <BlockList block={block} />}
+          {block && (
+            <BlockList block={block}>
+              <Undo sessions={training.sessions} />
+            </BlockList>
+          )}
           <Best log={log} />
           <Journal log={log} />
+          <LogFile sessions={training.sessions} last={block?.to} />
         </main>
       )}
-      <footer className="wrap">
-        {isMe && 'The numbers come from the Kholysthenics app. Only I can see them. '}Made by Peter Mina in December
-        2026.
-      </footer>
+      <footer className="wrap">{isMe && 'Only I can see these numbers. '}Made by Peter Mina in December 2026.</footer>
     </div>
   )
 }

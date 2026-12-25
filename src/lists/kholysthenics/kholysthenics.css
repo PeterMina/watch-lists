@@ -108,6 +108,9 @@
     font: 800 25px/1 var(--big);
     text-decoration: none;
   }
+  button.go {
+    border: 0;
+  }
   .go:hover {
     background: #fff;
     text-decoration: underline;
@@ -280,6 +283,66 @@
     border-radius: 0;
     background: #868e96;
     box-shadow: none;
+  }
+
+  .remark {
+    grid-column: 2 / -1;
+    color: var(--soft);
+    font-size: 15px;
+  }
+  .remark summary {
+    width: fit-content;
+    padding: 4px 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .remark p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .quiet {
+    padding: 16px 0;
+    border: 0;
+    background: none;
+    color: var(--soft);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  &.khol-log .quiet {
+    color: var(--dim);
+  }
+
+  /* my log as a file */
+  .file .two {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .file button {
+    padding: 14px 20px;
+    border: 1px solid #7f8994;
+    border-radius: 8px;
+    background: var(--sheet);
+    font-weight: 600;
+  }
+  .answer {
+    flex-basis: 100%;
+  }
+  .answer p,
+  .file > p[role='status']:not(:empty) {
+    max-width: 44em;
+    margin: 10px 0 14px;
+    font-weight: 600;
+  }
+  .answer button {
+    margin-right: 12px;
+  }
+  .wall .answer button {
+    padding: 14px 20px;
+    border: 1px solid #7d8690;
+    border-radius: 8px;
+    background: #20272e;
+    font-weight: 600;
   }
 
   /* my best lifts */

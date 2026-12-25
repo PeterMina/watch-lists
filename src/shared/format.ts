@@ -29,6 +29,12 @@ export function isoDay(date = new Date()): string {
   return `${date.getFullYear()}-${mm}-${dd}`
 }
 
+/** "2026-12-24" -> "Thursday 24 December" */
+export const weekdayText = (day: string) =>
+  new Date(`${day}T12:00`)
+    .toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+    .replace(',', '')
+
 /** "2026-12-21" -> "21 December 2026", or "" if it isn't a date like that. */
 export function longDay(iso: unknown): string {
   if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return ''

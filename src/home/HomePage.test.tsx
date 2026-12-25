@@ -4,8 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { writeStored } from '../shared/storage'
 import { deepstashList } from '../lists/deepstash/state'
 import { englishList } from '../lists/english/state'
-import { appSessions, SYNCED_AT } from '../lists/kholysthenics/__tests__/sample'
-import { fromApp } from '../lists/kholysthenics/model'
+import { keepLog, sampleSessions } from '../lists/kholysthenics/__tests__/sample'
 import HomePage from './HomePage'
 
 // Marvel Pace hides titles that aren't out yet, so fix today's date before the list is built.
@@ -178,11 +177,9 @@ describe('the home page', () => {
 
   describe('the Kholysthenics card', () => {
     const card = () => screen.getByRole('heading', { name: 'Kholysthenics' }).closest('article')!
-    const keep = (app: unknown[]) =>
-      localStorage.setItem('kholysthenics-v1', JSON.stringify({ at: SYNCED_AT, sessions: fromApp(app) }))
 
     it("shows what's next, and a mark for every session of the block", () => {
-      keep(appSessions())
+      keepLog()
       renderHome()
       expect(card()).toHaveTextContent('Next upDay 10, Pull: weighted pull ups at +17.5 kg')
       expect(card()).toHaveTextContent('2 of 6 sessions done in this block, 8 since October')
@@ -197,7 +194,7 @@ describe('the home page', () => {
     })
 
     it('a finished block', () => {
-      keep(appSessions().map((s) => (s.block === '7-12' ? { ...s, status: 'done', loggedAt: '2026-12-23' } : s)))
+      keepLog(sampleSessions().map((s) => (s.block === '7-12' ? { ...s, status: 'done', loggedAt: '2026-12-23' } : s)))
       renderHome()
       expect(card()).toHaveTextContent('Block done')
       expect(card()).toHaveTextContent('6 of 6 sessions done in this block, 12 since October')

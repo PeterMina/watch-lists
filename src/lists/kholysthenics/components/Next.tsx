@@ -1,5 +1,6 @@
+import { Link } from 'react-router'
 import { dayText, type Block, type Session } from '../model'
-import { APP_URL } from '../urls'
+import { LOG_PATH } from '../urls'
 
 const setsOf = ({ lifts }: Session) =>
   lifts.map(({ name, sets, lo, hi, kg }) => {
@@ -17,8 +18,16 @@ function headings(s: Session) {
   return [...out]
 }
 
-/** What to do in the next session. When the block is done, where to plan more. */
-export function Next({ block: { next, from, to }, last }: { block: Block; last: string | undefined }) {
+interface Props {
+  block: Block
+  /** The last day I trained */
+  last: string | undefined
+  /** I've tapped something for the next session already */
+  begun: boolean
+}
+
+/** What to do in the next session, and the way to log it. When the block is done, where to get more. */
+export function Next({ block: { next, from, to }, last, begun }: Props) {
   const lastText = last ? `Last one: ${dayText(last)}.` : ''
   if (!next)
     return (
@@ -27,8 +36,8 @@ export function Next({ block: { next, from, to }, last }: { block: Block; last: 
         <p className="when">
           Every session from day {from} to day {to} is behind me. {lastText}
         </p>
-        <a className="go" href={APP_URL}>
-          Open the app
+        <a className="go" href="#file">
+          Load my next block
         </a>
       </section>
     )
@@ -66,9 +75,9 @@ export function Next({ block: { next, from, to }, last }: { block: Block; last: 
           </div>
         ))}
       </dl>
-      <a className="go" href={APP_URL}>
-        Log it in the app
-      </a>
+      <Link className="go" to={LOG_PATH}>
+        {begun ? 'Go on with' : 'Start'} day {next.day}
+      </Link>
     </section>
   )
 }
