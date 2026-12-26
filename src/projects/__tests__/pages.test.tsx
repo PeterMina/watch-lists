@@ -324,6 +324,22 @@ describe('reading a story', () => {
     expect(await screen.findByRole('img', { name: 'The hole' })).toBeInTheDocument()
   })
 
+  it('hears the internet come back from the moment it says a picture is missing', async () => {
+    const fake = mineFrom(shed)
+    open('/projects/shed/1', signIn(fake))
+    await screen.findByText('It rained all day.')
+    fake.state.offline = true
+    const back = new MutationObserver(() => {
+      if (!screen.queryByText("This picture didn't load: The hole")) return
+      back.disconnect()
+      fake.state.offline = false
+      window.dispatchEvent(new Event('online'))
+    })
+    back.observe(document.body, { childList: true, subtree: true })
+    fireEvent.click(link(/^Next/))
+    expect(await screen.findByRole('img', { name: 'The hole' })).toBeInTheDocument()
+  })
+
   it("the browser's own history never gets the name of a project only I see", async () => {
     open('/projects/shed/1', signIn(mineFrom(shed)))
     await screen.findByRole('heading', { name: shedCard.name })
