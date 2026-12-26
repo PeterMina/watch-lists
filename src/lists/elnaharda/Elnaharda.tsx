@@ -102,8 +102,8 @@ export default function Elnaharda() {
           >
             <p className="made">
               The episodes are those of <bdi lang="ar">برنامج النهاردة</bdi> with Father Angelos Girgis, on YouTube, as
-              of {longDay(CHECKED)}. The names of each day are the ones written under its video, with the spelling
-              tidied.
+              of {longDay(CHECKED)}. The names of each day are the ones written under its video when it first came to
+              YouTube, with the spelling tidied.
             </p>
             <p className="made">Made by Peter Mina in December 2026. The programme did not make this page.</p>
           </TicksFooter>

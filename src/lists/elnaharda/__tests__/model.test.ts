@@ -40,7 +40,7 @@ describe('the list', () => {
         expect(v.seconds, e.id).toBeLessThan(3600)
       }
     }
-    expect(videoLink(DAYS[0])).toBe('https://www.youtube.com/watch?v=EaYuQzYpeho')
+    expect(videoLink(DAYS[0])).toBe('https://www.youtube.com/watch?v=6oChOYuO0sA')
   })
 
   it('has both videos of a day that has two', () => {
@@ -50,6 +50,16 @@ describe('the list', () => {
     expect(on(3, 25)).toEqual([expect.any(String), 'BG7LtI79XSw']) // أبو سيفين, from the first run in 2011
     expect(DAYS.filter((d) => videosOf(d).length === 2)).toHaveLength(23)
     expect(MOVING.filter((e) => videosOf(e).length > 1)).toEqual([])
+  })
+
+  it('opens the clearer copy of a talk, when there surely is one', () => {
+    const on = (month: number, day: number) => videosOf(episodeOn({ year: 1743, month, day })!).map((v) => v.video)
+    expect(on(4, 17)).toEqual(['mzq6NwANTpM'])
+    expect(on(3, 25)).toEqual(['YPbj525M9pw', 'BG7LtI79XSw']) // the second talk of the day stays
+    expect(MOVING.find((e) => e.id === 'easter')?.video).toBe('SqGy0hnmAwE')
+    // no clearer copy, or one that is not surely the same talk: the old one stays
+    expect(on(4, 16)).toEqual(['hfnW-fzStRI'])
+    expect(on(7, 28)).toEqual(['n4rYMvyrWR0', 'VInP620RTDk'])
   })
 
   it('never offers the same recording twice: copies differ by up to two minutes, for the opening and the ending', () => {

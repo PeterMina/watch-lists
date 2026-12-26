@@ -149,7 +149,7 @@ describe('the door', () => {
     expect(door().getByRole('heading', { level: 2 })).toHaveTextContent('٢٤ برمودة')
     expect(door().getByRole('link', { name: 'وكمان عيد القيامة' })).toHaveAttribute(
       'href',
-      'https://www.youtube.com/watch?v=pdIjN1bZPew',
+      'https://www.youtube.com/watch?v=SqGy0hnmAwE',
     )
     fireEvent.click(door().getByRole('link', { name: 'وكمان عيد القيامة' }))
     act(() => void vi.advanceTimersByTime(20 * 60_000)) // it's still there after midnight
@@ -255,7 +255,7 @@ describe('the months', () => {
     expect(first).toHaveTextContent('الأحد، ١١ أكتوبر')
     expect(book().getByRole('link', { name: 'شوف حلقة ١ بابه' })).toHaveAttribute(
       'href',
-      'https://www.youtube.com/watch?v=10OuYaINW6Y',
+      'https://www.youtube.com/watch?v=zaRxRytCrDw',
     )
   })
 

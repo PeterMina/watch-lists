@@ -2,7 +2,7 @@
 
 import { daysIn, easterOf, isoOf, plusDays, type CopticDay } from './calendar'
 import { ar } from './text'
-import raw from './data/elnaharda-2026-12-25.json'
+import raw from './data/elnaharda-2026-12-26.json'
 
 export interface Video {
   /** YouTube's id */
