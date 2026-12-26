@@ -59,6 +59,7 @@ describe('the list', () => {
     expect(MOVING.find((e) => e.id === 'easter')?.video).toBe('SqGy0hnmAwE')
     // no clearer copy, or one that is not surely the same talk: the old one stays
     expect(on(4, 16)).toEqual(['hfnW-fzStRI'])
+    expect(on(11, 5)).toEqual(['6O0jGNFUWHs'])
     expect(on(7, 28)).toEqual(['n4rYMvyrWR0', 'VInP620RTDk'])
   })
 
