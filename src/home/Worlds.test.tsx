@@ -58,6 +58,12 @@ describe('the worlds', () => {
       /Day 10, Pull: weighted pull ups at \+17\.5 kg2 of 6 sessions done in this block/,
     ],
     ['/elnaharda', 'elnaharda-v1', { watched: ['easter', '4-15'] }, /1 of 365 days watched/],
+    [
+      '/holy-bible',
+      'holy-bible-v1',
+      { watched: ['50-1', '37-1'], last: '50' },
+      /إنجيل يوحنا، الأصحاح ٢2 of \d+ episodes watched/,
+    ],
   ])('%s shows its own list', (path, key, stored, text) => {
     localStorage.setItem(key, JSON.stringify(stored))
     renderHome()
@@ -81,6 +87,7 @@ describe('the worlds', () => {
     renderHome()
     const next = (path: string) => world(path).querySelector('.peek b')
     expect(next('/elnaharda')).toHaveAttribute('lang', 'ar')
+    expect(next('/holy-bible')).toHaveAttribute('lang', 'ar')
     expect(next('/marvel-pace')).not.toHaveAttribute('lang')
   })
 

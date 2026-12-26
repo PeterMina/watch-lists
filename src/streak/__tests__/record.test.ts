@@ -60,6 +60,7 @@ describe('what counts on each list', () => {
     ['boot', BOOT, { watched: [], path: 'go' }, { watched: ['learn-git/setup'], path: 'go' }],
     ['bri', 'brilliant-log-v1', { watched: [], last: '' }, { watched: ['thinking-in-python'], last: 'python' }],
     ['nah', 'elnaharda-v1', { watched: [] }, { watched: ['4-15'] }],
+    ['bib', 'holy-bible-v1', { watched: [], last: '' }, { watched: ['50-3'], last: '50' }],
     ['my', 'my-courses-v1', { watched: [] }, { watched: ['a lesson'] }],
     ['my', 'my-courses-v1', { watched: ['a'], tried: [] }, { watched: ['a'], tried: ['a'] }],
     ['my', 'my-courses-v1', { posted: [] }, { posted: ['2026-12-24T10:00:00.000Z'] }],

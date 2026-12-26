@@ -36,6 +36,7 @@ type SettingsReader<S> = readonly string[] | ((data: Record<string, unknown>) =>
  * Reads a ticks file. Keeps only the ids this list knows, and only the settings the page reads.
  * Ids may be numbers (Conan episodes): they count as text. Doesn't change anything itself: the page
  * asks before it replaces your ticks.
+ * `page`, the list's own name, is for a list whose ids look like another list's: it refuses that one's files.
  */
 export function readTicksFile<S = Record<string, boolean>>(
   fileName: string,
@@ -43,6 +44,7 @@ export function readTicksFile<S = Record<string, boolean>>(
   isKnownId: (id: string) => boolean,
   settings: SettingsReader<S>,
   word = 'tick',
+  page?: string,
 ): LoadResult<S> {
   let data: unknown = null
   try {
@@ -50,8 +52,8 @@ export function readTicksFile<S = Record<string, boolean>>(
   } catch {
     // not JSON: handled below
   }
-  const watched = (data as Partial<TicksFile> | null)?.watched
-  if (!data || typeof data !== 'object' || !Array.isArray(watched)) {
+  const { watched, page: from = page } = (data ?? {}) as Partial<TicksFile>
+  if (!data || typeof data !== 'object' || !Array.isArray(watched) || (page && from !== page)) {
     return { ok: false, message: `"${fileName}" isn't a ${word}s file from this page. Nothing changed.` }
   }
   const asText = watched.map((id: unknown) => (typeof id === 'number' ? String(id) : id))

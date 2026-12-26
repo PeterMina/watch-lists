@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { ticksFileOf as bibleFile } from '../../bible/state'
 import {
   emptyState,
   parseState,
@@ -40,5 +41,10 @@ describe('a ticks file', () => {
 
   it('of another list is refused', () => {
     expect(readFile('one-pace.json', JSON.stringify({ watched: ['romance-dawn'] })).ok).toBe(false)
+  })
+
+  it('of الكتاب المقدس is refused, though its chapters look like days', () => {
+    const { name, text } = bibleFile({ watched: new Set(['4-15', '1-1']), last: '4' })
+    expect(readFile(name, text)).toMatchObject({ ok: false, message: expect.stringContaining('Nothing changed.') })
   })
 })

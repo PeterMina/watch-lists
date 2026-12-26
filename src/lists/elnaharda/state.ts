@@ -6,6 +6,7 @@ import { makeTicksFile, readTicksFile } from '../../shared/ticksFile'
 import { isKnown } from './model'
 
 export const STORAGE_KEY = 'elnaharda-v1'
+const PAGE = 'النهاردة'
 
 export interface ElnahardaState {
   watched: ReadonlySet<string>
@@ -22,11 +23,11 @@ export function parseState(stored: unknown): ElnahardaState {
 export const serializeState = (s: ElnahardaState) => ({ watched: [...s.watched] })
 
 export const ticksFileOf = (s: ElnahardaState, today?: string) =>
-  makeTicksFile('النهاردة', 'elnaharda-ticks', s.watched, {}, today)
+  makeTicksFile(PAGE, 'elnaharda-ticks', s.watched, {}, today)
 
-/** Reads a ticks file into a new state. It changes nothing itself. */
+/** Reads a ticks file into a new state. It changes nothing itself. The Bible's chapters ("4-15") look like days. */
 export function readFile(fileName: string, text: string) {
-  const r = readTicksFile(fileName, text, isKnown, [])
+  const r = readTicksFile(fileName, text, isKnown, [], 'tick', PAGE)
   return r.ok ? { ...r, count: r.ids.length, state: parseState({ watched: r.ids }) } : r
 }
 

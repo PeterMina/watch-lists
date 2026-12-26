@@ -26,7 +26,7 @@ describe('the home page', () => {
     expect(screen.getByRole('link', { name: 'Open Conan Pace' })).toHaveAttribute('href', '/conan-pace')
     expect(screen.getByRole('link', { name: 'Open One Pace Log' })).toHaveAttribute('href', '/one-pace-log')
     expect(screen.getByRole('link', { name: 'Open Marvel Pace' })).toHaveAttribute('href', '/marvel-pace')
-    expect(cards().getAllByText('Nothing ticked yet.')).toHaveLength(7)
+    expect(cards().getAllByText('Nothing ticked yet.')).toHaveLength(8)
   })
 
   it('updates a card when ticks arrive from the account', () => {
@@ -88,6 +88,7 @@ describe('the home page', () => {
     for (const [name, path] of [
       ['Boot.dev Log', '/bootdev-log'],
       ['النهاردة', '/elnaharda'],
+      ['الكتاب المقدس', '/holy-bible'],
       ['Brilliant Log', '/brilliant-log'],
       ['Deepstash Log', '/deepstash-log'],
       ['My Courses', '/my-courses'],

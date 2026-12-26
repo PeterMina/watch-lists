@@ -513,6 +513,65 @@
     font-weight: 700;
     font-size: 46px;
   }
+  .w-holy-bible {
+    --wide: 6.2;
+    --dusk: #0b1a40e0;
+    --lit: #f3bd3f;
+
+    background: #1b3f86;
+  }
+  .w-holy-bible .stars {
+    inset: 0 0 auto;
+    height: 300px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='92'%3E%3Cg fill='%23f3bd3f'%3E%3Cpath d='M30 12l2 7 7 2-7 2-2 7-2-7-7-2 7-2z'/%3E%3Cpath d='M105 58l1.6 5.4 5.4 1.6-5.4 1.6-1.6 5.4-1.6-5.4-5.4-1.6 5.4-1.6z'/%3E%3C/g%3E%3C/svg%3E")
+      50% 30px;
+    opacity: 0.75;
+  }
+  .w-holy-bible .spines {
+    left: calc(50% - 186px);
+    bottom: 188px;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .w-holy-bible .spines i {
+    width: 43px;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(90deg, #0003, #fff0 18%, #ffffff26 42%, #fff0 70%, #0003) var(--cloth);
+  }
+  .w-holy-bible .plank {
+    inset: auto 0 172px;
+    height: 16px;
+    border-bottom: 5px solid #b98e55;
+    background: #e8c793;
+  }
+  .w-holy-bible .name {
+    font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  @media (min-width: 901px) {
+    /* open, it ends off the page */
+    .w-holy-bible {
+      --room: calc(34vw - 150px);
+    }
+    /* closed, the name runs up it, like on a book's spine */
+    .w-holy-bible:not(:hover, :focus-visible) .name {
+      writing-mode: vertical-rl;
+      transform: skewX(calc(var(--cut) * -1)) translateX(-50%) rotate(180deg);
+    }
+  }
+  @media (min-width: 901px) and (max-width: 1280px) {
+    .w-holy-bible:last-child:not(:hover, :focus-visible) .name {
+      margin-left: -10px;
+    }
+  }
+  /* with one more slice after it, there's less room for its name */
+  @media (min-width: 901px) and (max-width: 1500px) {
+    .w-elnaharda:where(:not(:last-child)) .name {
+      font-size: min(46px, 2.7vw);
+    }
+  }
 }
 
 /* the three cards of what I watch get their own pictures too */

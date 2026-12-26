@@ -1,6 +1,7 @@
 // Puts today down when I tick something, on any list.
 // Every page saves its ticks through writeStored, so this one listener hears them all.
 
+import * as bible from '../lists/bible/state'
 import * as bootdev from '../lists/bootdev/state'
 import * as brilliant from '../lists/brilliant/state'
 import * as conan from '../lists/conan/state'
@@ -41,6 +42,7 @@ const DONE: Record<TickedKey, [StreakList, (stored: unknown) => Iterable<string>
     },
   ],
   [elnaharda.STORAGE_KEY]: ['nah', (v) => elnaharda.parseState(v).watched],
+  [bible.STORAGE_KEY]: ['bib', (v) => bible.parseState(v).watched],
 }
 
 /** Starts listening. Returns a function that stops it. */

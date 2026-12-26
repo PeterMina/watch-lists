@@ -5,6 +5,7 @@ import type { ComponentType } from 'react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../../App'
+import Bible from '../../lists/bible/Bible'
 import BootdevLog from '../../lists/bootdev/BootdevLog'
 import BrilliantLog from '../../lists/brilliant/BrilliantLog'
 import ConanPace from '../../lists/conan/ConanPace'
@@ -40,6 +41,7 @@ const pages: Page[] = [
   ['Deepstash Log', 'deepstash-log-v1', DeepstashLog, { watched: ['291597'], finished: ['291597'] }],
   ['My Courses', 'my-courses-v1', MyCourses, { watched: ['hi'], lessons: LESSONS }],
   ['النهاردة', 'elnaharda-v1', Elnaharda, { watched: ['4-15'] }],
+  ['الكتاب المقدس', 'holy-bible-v1', Bible, { watched: ['50-3'], last: '50' }],
 ]
 
 /** The day and the list of each mark, once */

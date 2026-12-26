@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { bibleSummary, readBibleState } from '../lists/bible/state'
 import { Beam } from '../lists/bootdev/components/Beam'
 import { Mentor } from '../lists/bootdev/components/Mentor'
 import { bootdevSummary, readBootdevState } from '../lists/bootdev/state'
@@ -25,10 +26,12 @@ import { Streak } from '../streak/Streak'
 import { AccountBar } from '../sync/AccountBar'
 import { useSync } from '../sync/context'
 import { SignInLink } from '../sync/SignInLink'
+import { BibleCard } from './BibleCard'
 import { CoursesCard } from './CoursesCard'
 import { ElnahardaCard } from './ElnahardaCard'
 import { KholysthenicsCard } from './KholysthenicsCard'
 import { Worlds } from './Worlds'
+import '../lists/bible/cloths.css'
 import './home.css'
 import './worlds.css'
 
@@ -44,6 +47,7 @@ function useSummaries() {
     deepstash: deepstashSummary(readDeepstashState()),
     courses: coursesSummary(readCoursesState()),
     elnaharda: readElnahardaState(),
+    bible: bibleSummary(readBibleState()),
   })
   const [summaries, setSummaries] = useState(read)
   useEffect(() => {
@@ -112,7 +116,7 @@ const BOOKS: [string, number, number][] = [
 /** A card for every list, showing where you are in it: what I watch, what I learn, my training and my faith. */
 export default function HomePage() {
   usePageSetup("What I'm watching and learning", '#e3e7eb')
-  const { conan, onePace, marvel, english, bootdev, brilliant, deepstash, courses, elnaharda } = useSummaries()
+  const { conan, onePace, marvel, english, bootdev, brilliant, deepstash, courses, elnaharda, bible } = useSummaries()
   const { signedIn, isMe } = useSync()
   const mine = isMe ? courses : []
   const lesson = mine.find((c) => c.next)
@@ -171,6 +175,7 @@ export default function HomePage() {
             next: episodeOn(today)?.names[0],
             arabic: true,
           },
+          'holy-bible': { ...bible, unit: 'episodes watched', arabic: true },
         }}
       />
       <div className="wrap">
@@ -283,6 +288,7 @@ export default function HomePage() {
           <h2 className="group">Faith</h2>
           <div className="shelf">
             <ElnahardaCard watched={elnaharda.watched} />
+            {isMe && <BibleCard bible={bible} />}
           </div>
         </main>
 

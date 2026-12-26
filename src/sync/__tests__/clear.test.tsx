@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import type { ComponentType } from 'react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import Bible from '../../lists/bible/Bible'
 import BootdevLog from '../../lists/bootdev/BootdevLog'
 import BrilliantLog from '../../lists/brilliant/BrilliantLog'
 import ConanPace from '../../lists/conan/ConanPace'
@@ -98,6 +99,16 @@ const pages: [string, Page][] = [
       button: 'Clear my ticks',
       ask: ASK,
       ticked: { watched: ['4-15'] },
+    },
+  ],
+  [
+    'الكتاب المقدس',
+    {
+      key: 'holy-bible-v1',
+      page: Bible,
+      button: 'Clear my ticks',
+      ask: ASK,
+      ticked: { watched: ['50-3'], last: '50' },
     },
   ],
 ]

@@ -1,0 +1,33 @@
+/* The colour of each group of books, on the page and on the home page */
+.cloth-law {
+  --cloth: #d8472f;
+  --title: #fff;
+}
+.cloth-history {
+  --cloth: #f0ad35;
+  --title: #2b1a02;
+}
+.cloth-wisdom {
+  --cloth: #1d8a63;
+  --title: #fff;
+}
+.cloth-prophets {
+  --cloth: #f2ead9;
+  --title: #5a2114;
+}
+.cloth-gospels {
+  --cloth: #cfd8e4;
+  --title: #14213f;
+}
+.cloth-paul {
+  --cloth: #0f7c8a;
+  --title: #fff;
+}
+.cloth-letters {
+  --cloth: #b63d78;
+  --title: #fff;
+}
+.cloth-end {
+  --cloth: #0d1c42;
+  --title: #f3bd3f;
+}

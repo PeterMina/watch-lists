@@ -11,6 +11,7 @@ const BOOT = 'bootdev-log-v1'
 const BRI = 'brilliant-log-v1'
 const DEEP = 'deepstash-log-v1'
 const DAY = 'elnaharda-v1'
+const BIBLE = 'holy-bible-v1'
 const chapters = Object.keys(bootdevPath.byId)
 const courses = [...brilliantList.courses]
 const books = deepstashList.books.map((b) => b.id)
@@ -50,6 +51,19 @@ describe('النهاردة on two devices', () => {
   it('keeps the days of both, and an untick stays', () => {
     const m = sync(DAY, { watched: ['4-14'] }, { watched: ['4-14', '4-15'] }, { watched: ['easter'] })
     expect([...(m as { watched: string[] }).watched].sort()).toEqual(['4-15', 'easter'])
+  })
+})
+
+describe('الكتاب المقدس on two devices', () => {
+  it('keeps the chapters of both, an untick stays, and one book to go on with', () => {
+    const m = sync(
+      BIBLE,
+      { watched: ['37-1'], last: '37' },
+      { watched: ['37-1', '50-1'], last: '50' },
+      { watched: ['37-2'], last: '37' },
+    )
+    expect(m).toMatchObject({ last: '50' })
+    expect([...(m as { watched: string[] }).watched].sort()).toEqual(['37-2', '50-1'])
   })
 })
 

@@ -726,6 +726,71 @@
     font-size: 15px;
   }
 
+  /* the whole Bible on three small shelves, under a blue dome */
+  .bible {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px 48px;
+    background: #1b3f86;
+    color: #fff;
+  }
+  .bible > div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .bible h3 {
+    font:
+      600 50px/1.2 'Reem Kufi',
+      'IBM Plex Sans Arabic',
+      sans-serif;
+  }
+  .bible .what,
+  .bible .count {
+    color: #d5e0f7;
+  }
+  .bible .next span {
+    display: block;
+    font:
+      700 21px/1.5 'IBM Plex Sans Arabic',
+      sans-serif;
+    text-align: left;
+  }
+  .bible .open {
+    margin-top: 6px;
+    background: #f3bd3f;
+    color: #14213f;
+  }
+  .bible .open bdi {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+  }
+  .spines > span {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    margin-bottom: 16px;
+    padding: 0 5px;
+    border-bottom: 7px solid #e8c793;
+    box-shadow: 0 3px #b98e55;
+  }
+  /* a book gets the colour of its cloth as I watch it */
+  .spines > span i {
+    flex: 1 1 0;
+    border-radius: 2px 2px 0 0;
+    background: #ffffff2e;
+  }
+  .spines > span .some {
+    background:
+      linear-gradient(var(--cloth), var(--cloth)) bottom / 100% 50% no-repeat,
+      #ffffff2e;
+  }
+  .spines > span .done {
+    background: var(--cloth);
+  }
+
   /* Kholysthenics: a dark gym wall, plates on a chain, and a chalk mark for every session of the block */
   .kholy {
     grid-column: 1 / -1;
@@ -870,6 +935,12 @@
     }
     .naharda .next {
       margin-top: 4px;
+    }
+    .bible {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .bible h3 {
+      font-size: 42px;
     }
     .naharda .arch {
       justify-self: center;

@@ -1,4 +1,4 @@
-// Every list on the site. The home page and the bar at the top of each list read this.
+// Every list on the site. The home page and the bar at the top of each list read this (see useLists.ts).
 
 export type ListId =
   | 'conan-pace'
@@ -11,6 +11,7 @@ export type ListId =
   | 'my-courses'
   | 'kholysthenics'
   | 'elnaharda'
+  | 'holy-bible'
 
 export interface ListInfo {
   id: ListId
@@ -19,6 +20,8 @@ export interface ListInfo {
   lang?: string
   /** route on this site, or null while the list is still being moved here */
   path: string | null
+  /** Anyone else doesn't see that it's there: not on the home page or in the menu, and not at its address */
+  onlyMe?: boolean
 }
 
 export const LISTS: ListInfo[] = [
@@ -32,4 +35,5 @@ export const LISTS: ListInfo[] = [
   { id: 'my-courses', name: 'My Courses', path: '/my-courses' },
   { id: 'kholysthenics', name: 'Kholysthenics', path: '/kholysthenics' },
   { id: 'elnaharda', name: 'النهاردة', lang: 'ar', path: '/elnaharda' },
+  { id: 'holy-bible', name: 'الكتاب المقدس', lang: 'ar', path: '/holy-bible', onlyMe: true },
 ]

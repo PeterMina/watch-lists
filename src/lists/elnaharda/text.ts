@@ -1,7 +1,8 @@
-// The Arabic words that change: numbers, dates and lengths.
+// The Arabic words that change: dates and lengths.
 
-const DIGITS = '٠١٢٣٤٥٦٧٨٩'
-export const ar = (text: number | string) => String(text).replace(/\d/g, (d) => DIGITS[Number(d)])
+import { ar, minutesOf, minutesText } from '../../shared/arabic'
+
+export { ar, minutesOf, minutesText }
 
 const everyday = new Intl.DateTimeFormat('ar-EG-u-ca-gregory-nu-arab', {
   weekday: 'long',
@@ -11,14 +12,6 @@ const everyday = new Intl.DateTimeFormat('ar-EG-u-ca-gregory-nu-arab', {
 })
 /** "الخميس، ٢٤ ديسمبر" for a date written as YYYY-MM-DD. */
 export const dateText = (iso: string) => everyday.format(new Date(`${iso}T12:00:00Z`))
-
-export const minutesOf = (seconds: number) => Math.round(seconds / 60)
-
-/** "١٢ دقيقة", and "١٠ دقايق": from three to ten the word is a plural. */
-export function minutesText(seconds: number) {
-  const n = minutesOf(seconds)
-  return `${ar(n)} ${n >= 3 && n <= 10 ? 'دقايق' : 'دقيقة'}`
-}
 
 /** "١٢ دقيقة", or "١٢ و١٩ دقيقة" for a day with two videos. It stays on one line, away from the date before it. */
 export const lengthsText = (videos: readonly { seconds: number }[]) =>

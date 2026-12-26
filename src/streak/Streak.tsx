@@ -9,8 +9,12 @@ import { parseState, STORAGE_KEY, type StreakState } from './state'
 import './streak.css'
 
 const asIs = (s: StreakState) => s
-const look = (list: string) =>
-  Object.hasOwn(LISTS, list) ? LISTS[list as keyof typeof LISTS] : { name: 'another list', color: '#566171' }
+const another = { name: 'another list', color: '#566171' }
+function look(list: string, isMe: boolean) {
+  if (!Object.hasOwn(LISTS, list)) return another
+  const known = LISTS[list as keyof typeof LISTS]
+  return isMe || !('onlyMe' in known) ? known : another
+}
 
 /** A slanted slice of the strip: how wide, the space after it, how high, and how far the top leans over. */
 const [WIDE, SPACE, HIGH, LEAN] = [25, 5, 84, 14]
@@ -25,8 +29,8 @@ function points(top: number, bottom: number, inset = 0) {
   return [corner(l, top), corner(r, top), corner(r, bottom), corner(l, bottom)].join(' ')
 }
 
-function Slice({ at, d, isToday }: { at: number; d: StripDay; isToday: boolean }) {
-  const lists = d.lists.map(look)
+function Slice({ at, d, isToday, isMe }: { at: number; d: StripDay; isToday: boolean; isMe: boolean }) {
+  const lists = d.lists.map((l) => look(l, isMe))
   const what = lists.length ? joinAnd(lists.map((l) => l.name)) : isToday ? 'nothing yet' : 'nothing'
   const kind = lists.length ? undefined : isToday ? 'open' : d.early ? 'early' : 'missed'
   const part = HIGH / lists.length
@@ -69,7 +73,7 @@ export function Streak() {
         aria-label={`The last ${strip.length} days`}
       >
         {strip.map((d, i) => (
-          <Slice key={d.day} at={i} d={d} isToday={d.day === day} />
+          <Slice key={d.day} at={i} d={d} isToday={d.day === day} isMe={isMe} />
         ))}
       </svg>
       <p className="say">

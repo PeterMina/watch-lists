@@ -1,7 +1,8 @@
 // How many days in a row, and the last two weeks to draw. Everything comes from the marks, so nothing can
 // go out of step: no count is ever stored.
 
-/** The lists in the order of the home page, each with its colour in the strip. The short names are saved. */
+/** The lists in the order of the home page, each with its colour in the strip. The short names are saved. `onlyMe`:
+ * anyone else doesn't get its name. */
 export const LISTS = {
   conan: { name: 'Conan Pace', color: '#162447' },
   one: { name: 'One Pace Log', color: '#d6402b' },
@@ -13,6 +14,7 @@ export const LISTS = {
   my: { name: 'My Courses', color: '#b99a45' },
   khol: { name: 'Kholysthenics', color: '#1f5fb3' },
   nah: { name: 'النهاردة', color: '#a3161f' },
+  bib: { name: 'الكتاب المقدس', color: '#1d8a63', onlyMe: true },
 } as const
 export type StreakList = keyof typeof LISTS
 const ORDER = Object.keys(LISTS)

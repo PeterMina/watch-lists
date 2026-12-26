@@ -12,7 +12,8 @@ import { Cross } from '../lists/elnaharda/components/Cross'
 import { Lamp } from '../lists/elnaharda/components/Lamps'
 import { Hang } from '../lists/kholysthenics/components/Plates'
 import { Gem } from '../lists/marvel/components/Gems'
-import { LISTS, type ListId } from '../lists/registry'
+import type { ListId } from '../lists/registry'
+import { useLists } from '../lists/useLists'
 
 interface Numbers {
   done: number
@@ -106,13 +107,25 @@ const ART: Record<ListId, ReactNode> = {
       <Cross />
     </>
   ),
+  'holy-bible': (
+    <>
+      <i className="stars" />
+      <span className="spines">
+        {['law', 'history', 'wisdom', 'prophets', 'gospels', 'paul', 'letters', 'end'].map((cloth, i) => (
+          <i key={cloth} className={`cloth-${cloth}`} style={{ height: [232, 262, 246, 218, 270, 240, 226, 254][i] }} />
+        ))}
+      </span>
+      <i className="plank" />
+    </>
+  ),
 }
 
 /** Every list as a tall slice of its own world. The one you point at opens up. */
 export function Worlds({ at }: { at: Record<ListId, Where> }) {
+  const lists = useLists()
   return (
     <nav className="worlds" aria-label="Go to a list">
-      {LISTS.map(({ id, name, lang, path }) => {
+      {lists.map(({ id, name, lang, path }) => {
         const where = at[id]
         const numbers = 'say' in where ? null : where
         return (

@@ -1,5 +1,6 @@
 // The lists that sync with the account, and what sync needs to know about each one.
 
+import * as bible from '../lists/bible/state'
 import * as bootdev from '../lists/bootdev/state'
 import * as brilliant from '../lists/brilliant/state'
 import * as conan from '../lists/conan/state'
@@ -24,6 +25,7 @@ export const LIST_KEYS = [
   deepstash.STORAGE_KEY,
   courses.STORAGE_KEY,
   elnaharda.STORAGE_KEY,
+  bible.STORAGE_KEY,
   // no ticks: my training log
   kholysthenics.STORAGE_KEY,
   // not a list of its own: the days I ticked something on any of them
@@ -50,6 +52,7 @@ type BrilliantStored = ReturnType<typeof brilliant.serializeState>
 type DeepstashStored = ReturnType<typeof deepstash.serializeState>
 type CoursesStored = ReturnType<typeof courses.serializeState>
 type ElnahardaStored = ReturnType<typeof elnaharda.serializeState>
+type BibleStored = ReturnType<typeof bible.serializeState>
 
 /** For the lists that keep their ticks in `watched`: ids in a list, or as Conan does, by name. */
 const hasWatched = (s: unknown) => Object.keys((s as { watched: object }).watched).length > 0
@@ -115,6 +118,12 @@ export const SYNCED: Record<ListKey, SyncedList> = {
   [elnaharda.STORAGE_KEY]: {
     normalize: (raw) => elnaharda.serializeState(elnaharda.parseState(raw)),
     merge: (b, h, t) => mergeFields(b as ElnahardaStored, h as ElnahardaStored, t as ElnahardaStored, ['watched']),
+    hasTicks: hasWatched,
+  },
+  [bible.STORAGE_KEY]: {
+    normalize: (raw) => bible.serializeState(bible.parseState(raw)),
+    merge: (b, h, t) =>
+      mergeFields(b as BibleStored, h as BibleStored, t as BibleStored, ['watched'], { last: mergeLast }),
     hasTicks: hasWatched,
   },
   [kholysthenics.STORAGE_KEY]: {
