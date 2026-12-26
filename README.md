@@ -79,7 +79,7 @@ Behind each project is its story, in episodes: what I asked for, what I got, and
 - **Search and filters** (English Log). Type a movie, a series or a word from a lesson, or pick Movies, Series, Marvel or Disney. When there's no lesson for what you typed, it says so and shows the close ones. Next up stays with the movie or series you ticked last until it's finished.
 - **What I start goes to the top** (Brilliant Log and Deepstash Log). A learning path opens in Learning now with its first tick, and is marked Done in the list with its last one. A book moves between To read, Reading now and Finished.
 - **Catch up fast** (One Pace Log). "I've watched up to" ticks everything up to the part you pick.
-- **A dashboard for me** (home page). When I'm signed in, the home page says what I did today and what is still open. My lists stand in groups, with the one I used last open at its next step, and a small strip shows which of the last seven days had something. A group's name opens its cards. Everyone else sees the home page in the picture above.
+- **A dashboard for me** (home page). When I'm signed in, the home page says what I did today and what is still open. My lists stand in groups, with the one I used last open at its next step, and a small strip shows which of the last seven days had something. A group's name opens its cards, and the name of the projects opens their tab. Everyone else sees the home page in the picture above.
 - **One streak** (home page). The days in a row with something ticked on any list, and the last two weeks, each day in the colours of its lists. Ticks loaded from a file don't count, and a tick you take back the same day takes only its own mark back, never a day another tick earned. A day I trained counts too, by the date of the workout.
 - **Your ticks stay yours.** They're saved in your own browser (localStorage), and the site works fully without an account. "Save my ticks to a file" and "Load ticks from a file" move them to another browser.
 - **My ticks on every device.** I can sign in with Google to keep my own ticks the same on my phone and my laptop (Firebase Authentication and Cloud Firestore). The security rules let only my account read or write them, and the Firebase code runs only when someone signs in.
@@ -117,7 +117,7 @@ Behind each project is its story, in episodes: what I asked for, what I got, and
 
 ### Tests
 
-Vitest and Testing Library, 1,387 tests, plus 22 for the security rules:
+Vitest and Testing Library, 1,390 tests, plus 22 for the security rules:
 
 - One Pace Log and Conan Pace started as single HTML files. Each one's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.

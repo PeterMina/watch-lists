@@ -84,6 +84,11 @@
     line-height: 1.5;
     white-space: nowrap;
   }
+  @container (max-width: 280px) {
+    .things {
+      display: none;
+    }
+  }
   .line {
     left: 0;
     bottom: 0;

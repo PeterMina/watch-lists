@@ -40,10 +40,19 @@ export function Dashboard({ places }: { places: Places }) {
     if ('say' in at) return at.say
     if (id === 'elnaharda' && episode) {
       const minutes = plural(minutesOf(episode.seconds + (episode.second?.seconds ?? 0)), 'minute')
-      return `${elnaharda.watched.has(episode.id) ? '✓ Watched today' : 'Today'}, ${minutes}`
+      const day = !elnaharda.watched.has(episode.id) ? 'Today' : doneToday(id) ? '✓ Watched today' : '✓ Watched'
+      return `${day}, ${minutes}`
     }
     if (doneToday(id)) return `✓ ${did}`
-    return at.done ? `${at.done} of ${at.total} ${at.unit}` : 'Nothing ticked yet'
+    if (!at.done) return 'Nothing ticked yet'
+    // a narrow poster leaves out what it counts: "3 of 195 done"
+    const [, things, rest] = at.unit.match(/^(.*)(done|watched|finished)$/) ?? ['', '', at.unit]
+    return (
+      <>
+        {at.done} of {at.total} <span className="things">{things}</span>
+        {rest}
+      </>
+    )
   }
 
   function group({ id, name, lists, did }: Group): GroupInfo {
@@ -97,6 +106,8 @@ export function Dashboard({ places }: { places: Places }) {
                 ))}
                 . {open.length ? `Still open: ${joinAnd(open)}.` : 'Something in every group.'}
               </>
+            ) : streak.today ? (
+              'Done today on another list.' // an old tab: a newer version of the page has more lists
             ) : (
               `Nothing ticked yet today.${streak.now ? ` Tick one thing and it's ${streak.now + 1} days in a row.` : ''}`
             )}

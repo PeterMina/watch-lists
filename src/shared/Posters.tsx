@@ -43,9 +43,9 @@ export function Posters({ label, posters, now, onOver }: Props) {
           to={p.to}
           className={['world', p.className, p.id === on && 'on'].filter(Boolean).join(' ')}
           style={p.style}
-          // a finger opens nothing: its tap goes straight to the page
+          // a finger opens nothing: its tap goes straight to the page. It gives the focus too, but not visibly.
           onPointerOver={(e) => e.pointerType === 'mouse' && point(p.id)}
-          onFocus={() => point(p.id)}
+          onFocus={(e) => e.currentTarget.matches(':focus-visible') && point(p.id)}
           onBlur={() => point(null)}
         >
           <span className="art" aria-hidden="true">

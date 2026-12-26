@@ -28,10 +28,10 @@ export default function ProjectsPage() {
   const lit = over && shown.some((p) => p.id === over.id) ? over : null // a project that went away lights nothing
   const note = storiesNote(view)
   const point = (id: string | null) => setOver(id ? { id } : null)
-  const group = ({ name, projects, mine: only }: ProjectGroup, i: number) => ({
+  const group = ({ name, projects, mine: only }: ProjectGroup) => ({
     span: 1,
     group: {
-      id: `${i}`,
+      id: `${only ? 'mine' : 'open'}-${name}`, // its own, so a new group before it changes nothing
       name,
       side: <p>{`${lengthOf(projects)}${only ? ', only you' : ''}`}</p>,
       posters: <ProjectPosters label={name} projects={projects} stories={mine} onOver={point} />,

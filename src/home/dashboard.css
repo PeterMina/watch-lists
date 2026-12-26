@@ -58,6 +58,66 @@
     inset-inline: -400px;
   }
 
+  .posters .w-one-pace-log.on {
+    .art {
+      --scale: 0.56;
+
+      left: 76%;
+      top: -34px;
+    }
+    /* the photo is narrower than the poster: its sides fade into a sky in its own colours */
+    .art::before {
+      content: '';
+      position: absolute;
+      inset: 0 -1200px;
+      background: linear-gradient(
+        #e3b48b,
+        #fac38c 15%,
+        #ffca7f 35%,
+        #ffc065 50%,
+        #fe9541 64%,
+        #bb4b36 74%,
+        #54312f 84%,
+        #161a23 94%
+      );
+    }
+    .photo {
+      background-repeat: no-repeat;
+      mask-image: linear-gradient(
+        90deg,
+        #0000 calc(50% - 270px),
+        #000 calc(50% - 130px),
+        #000 calc(50% + 130px),
+        #0000 calc(50% + 270px)
+      );
+    }
+  }
+  .posters .w-bootdev-log.on .art {
+    --scale: 0.56;
+
+    left: 78%;
+    top: -14px;
+  }
+  /* dark letters: the shade under them is the poster's own light colour */
+  .posters .w-deepstash-log.on {
+    --dusk: #f6b7c6;
+
+    .art {
+      --scale: 0.5;
+
+      left: 72%;
+    }
+  }
+  .posters .w-brilliant-log.on {
+    --dusk: #f5f3f1;
+
+    .art {
+      --scale: 0.5;
+
+      left: 74%;
+    }
+  }
+
   /* all my projects in one row: the latest ones, as many as there's room for */
   .g-making .posters {
     --shut: 49px;
@@ -74,6 +134,9 @@
 }
 @media (max-width: 760px) {
   .home-page.mine {
+    .streak {
+      flex-basis: 100%;
+    }
     header {
       gap: 16px;
       padding: 22px 0 18px;

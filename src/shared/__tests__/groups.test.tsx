@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { Groups, type GroupInfo } from '../Groups'
@@ -99,15 +99,19 @@ describe('posters side by side', () => {
 
   it('a finger opens nothing: a tap goes straight to the page', () => {
     draw()
-    fireEvent.pointerOver(link(/^apple/), { pointerType: 'touch' })
+    const apple = link(/^apple/)
+    fireEvent.pointerOver(apple, { pointerType: 'touch' })
+    // a tap gives it the focus too, but not the kind the keyboard gives
+    vi.spyOn(apple, 'matches').mockReturnValue(false)
+    fireEvent.focus(apple)
     expect(open()).toEqual(['pear'])
   })
 
   it('the keyboard opens them too', () => {
     draw()
-    fireEvent.focus(link(/^apple/))
+    act(() => link(/^apple/).focus())
     expect(open()).toEqual(['apple'])
-    fireEvent.blur(link(/^apple/))
+    act(() => link(/^apple/).blur())
     expect(open()).toEqual(['pear'])
   })
 

@@ -459,6 +459,17 @@ describe('loading my stories from a file', () => {
     expect(fake.account.stories.size).toBe(2)
   })
 
+  it('a group I opened stays the open one when the file brings a new group before it', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const later = { ...shed, card: { ...shed.card!, group: 'Garden', order: 5 } }
+    const sooner = { ...shed, id: 'attic', card: { ...shed.card!, name: 'The attic', group: 'House', order: 1 } }
+    await ready(fakeStore({ shed: dataOf(later) }, allPictures))
+    fireEvent.click(await screen.findByRole('button', { name: 'Garden' }))
+    load(fileText([sooner], allPictures))
+    expect(await screen.findByRole('button', { name: 'House' })).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByRole('button', { name: 'Garden' })).toHaveAttribute('aria-expanded', 'true')
+  })
+
   it('No: nothing changes', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(false)
     const fake = fakeStore()

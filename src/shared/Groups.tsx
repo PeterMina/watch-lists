@@ -57,7 +57,12 @@ function Group({ id, name, side, posters, cards, to, span, open, onToggle }: Pro
   }
 
   return (
-    <section ref={box} className={`one-group g-${id}`} aria-label={name} style={{ '--span': span } as CSSProperties}>
+    <section
+      ref={box}
+      className={`one-group g-${id.replace(/\s+/g, '-')}`}
+      aria-label={name}
+      style={{ '--span': span } as CSSProperties}
+    >
       <div className="group-head">
         <h2>
           {to ? (

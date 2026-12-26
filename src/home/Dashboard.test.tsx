@@ -93,13 +93,23 @@ describe('who gets the dashboard', () => {
       expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("What I'm watching and learning")
       expect(screen.getByRole('navigation', { name: 'Go to a list' })).toBeInTheDocument()
       expect(screen.queryByRole('region', { name: 'Making' })).toBeNull()
+      expect(document.querySelectorAll('.show')).toHaveLength(10)
     }
   })
 
   it('signing out takes it away at once', async () => {
+    keep('kholysthenics-log-v1', { sessions: sampleSessions() })
+    keep('my-courses-v1', {
+      lessons: { stage: { parts: [{ id: 'p', title: 'Part', lessons: [{ id: 'l', title: 'A secret lesson' }] }] } },
+      watched: [],
+    })
+    marks('2026-12-24 my a')
     const signOut = home()
     await screen.findByText('The garden shed')
+    expect(openPoster('Learning')).toHaveTextContent('A secret lesson')
+    expect(openPoster('Training')).toHaveTextContent('Day 10')
     signOut()
+    expect(document.body.textContent).not.toMatch(/A secret lesson|Day 10/)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("What I'm watching and learning")
     expect(document.body.textContent).not.toMatch(/garden shed|made-up|الكتاب المقدس/)
   })
@@ -117,6 +127,12 @@ describe('the top: my day', () => {
     marks('2026-12-23 conan a', '2026-12-24 conan b')
     home()
     expect(lede()).toHaveTextContent(/^Nothing ticked yet today\. Tick one thing and it's 3 days in a row\.$/)
+  })
+
+  it('a tick on a list this page does not know yet counts as today', () => {
+    marks('2026-12-24 conan a', '2026-12-25 zzz b')
+    home()
+    expect(lede()).toHaveTextContent(/^Done today on another list\.$/)
   })
 
   it('nothing yet, and no streak to go on with', () => {
@@ -178,6 +194,13 @@ describe('a group', () => {
     expect(openPoster('Faith')).toHaveTextContent(/Today, \d+ minutes$/)
     act(() => writeStored('elnaharda-v1', { watched: ['4-16'] }, 'cloud'))
     expect(openPoster('Faith')).toHaveTextContent(/✓ Watched today, \d+ minutes$/)
+  })
+
+  it("النهاردة: today's episode, ticked a day early", () => {
+    keep('elnaharda-v1', { watched: ['4-16'] })
+    marks('2026-12-24 nah a')
+    home()
+    expect(openPoster('Faith')).toHaveTextContent(/✓ Watched, \d+ minutes$/)
   })
 
   it('opens into the cards I have now, and closes again', () => {
