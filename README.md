@@ -60,11 +60,11 @@ One more list is only for me: the site doesn't show it to anyone else.
 
 ## The projects
 
-The second tab, **What I'm making**, has a card for each project I'm building: this site, Conan Pace, One Pace Log, my YouTube channel, my GitHub profile, Volleyball AI, StepUp to ChessUp and Kholysthenics. Each card wears its project's own colours and letters. Above them is a skyline: a tower for each day, with a block for every step, in its project's colour. Three quiet days or more are folded into a small `//`, so the blocks stay wide enough to press on a phone.
+The second tab, **What I'm making**, has the projects I'm building, in three groups. **This site** is the site, Conan Pace and One Pace Log. **Sport and games** is Kholysthenics, Volleyball AI and StepUp to ChessUp. **My name online** is my YouTube channel and my GitHub profile. Each project is a tall slice in its own colours and letters. One slice of a group is open, another opens under the mouse or the keyboard, and the group's name opens a card for each of its projects. Above them is a skyline: a tower for each day, with a block for every step, in its project's colour. Three quiet days or more are folded into a small `//`, so the blocks stay wide enough to press on a phone.
 
-Behind each project is its story, in episodes: what I asked for, what I got, and what went wrong. The stories are private, and so are some of the projects. When I'm signed in I get those cards too, every block opens its episode, and I read them on the same page. Visitors see the open projects, and how many steps each day had, but not what they were.
+Behind each project is its story, in episodes: what I asked for, what I got, and what went wrong. The stories are private, and so are some of the projects. When I'm signed in I get those projects too, every block opens its episode, and I read them on the same page. Visitors see the open projects, and how many steps each day had, but not what they were.
 
-![What I'm making: a skyline with a block for each step, over a card for each project](docs/screenshots/projects.jpg)
+![What I'm making: a skyline with a block for each step, over three groups of projects standing as tall slices, one of them open in each group](docs/screenshots/projects.jpg)
 
 ## What it does
 
@@ -79,6 +79,7 @@ Behind each project is its story, in episodes: what I asked for, what I got, and
 - **Search and filters** (English Log). Type a movie, a series or a word from a lesson, or pick Movies, Series, Marvel or Disney. When there's no lesson for what you typed, it says so and shows the close ones. Next up stays with the movie or series you ticked last until it's finished.
 - **What I start goes to the top** (Brilliant Log and Deepstash Log). A learning path opens in Learning now with its first tick, and is marked Done in the list with its last one. A book moves between To read, Reading now and Finished.
 - **Catch up fast** (One Pace Log). "I've watched up to" ticks everything up to the part you pick.
+- **A dashboard for me** (home page). When I'm signed in, the home page says what I did today and what is still open. My lists stand in groups, with the one I used last open at its next step, and a small strip shows which of the last seven days had something. A group's name opens its cards. Everyone else sees the home page in the picture above.
 - **One streak** (home page). The days in a row with something ticked on any list, and the last two weeks, each day in the colours of its lists. Ticks loaded from a file don't count, and a tick you take back the same day takes only its own mark back, never a day another tick earned. A day I trained counts too, by the date of the workout.
 - **Your ticks stay yours.** They're saved in your own browser (localStorage), and the site works fully without an account. "Save my ticks to a file" and "Load ticks from a file" move them to another browser.
 - **My ticks on every device.** I can sign in with Google to keep my own ticks the same on my phone and my laptop (Firebase Authentication and Cloud Firestore). The security rules let only my account read or write them, and the Firebase code runs only when someone signs in.
@@ -116,7 +117,7 @@ Behind each project is its story, in episodes: what I asked for, what I got, and
 
 ### Tests
 
-Vitest and Testing Library, 1,339 tests, plus 22 for the security rules:
+Vitest and Testing Library, 1,387 tests, plus 22 for the security rules:
 
 - One Pace Log and Conan Pace started as single HTML files. Each one's `golden.json` is a snapshot of its old page, taken in a real browser: nine sets of ticks for One Pace Log, and fifteen sets of ticks and tags for Conan Pace. The tests check that the new code gives the same order, totals, texts, hidden titles and Next up for each one.
 - Marvel Pace was new, so it has no old page to match. Its tests check the logic on a small made-up list, and check the real list: 134 titles, and Marvel's timeline of 81 titles, in order from first to last.
@@ -128,6 +129,7 @@ Vitest and Testing Library, 1,339 tests, plus 22 for the security rules:
 - The list only I can see: a visitor finds nothing about it on any page, and gets the same words at its address as at any wrong one (signed out, still signing in, someone else's account, and from the moment I sign out).
 - The offline worker's own file runs in the tests with a made-up browser around it: no internet, a signal that never answers, a broken server, a new version, and what it must leave alone.
 - The streak's tests cover what counts on each list, midnight on a page left open, the end of a year, a tick by mistake, two devices ticking offline, and loading a file on all ten pages.
+- The dashboard's tests cover what counts as done today, the last seven days, which slice is open, the mouse and the keyboard, closing a group from its end, and that a visitor still gets the home page with every card.
 - The Projects page is tested with a made-up project, a garden shed. Its tests check that a visitor gets no story, no title and no private card (signed out, still signing in, offline, someone else's account, and from the moment I sign out), that a file which is broken or misses a picture changes nothing, that a load which stopped half way goes on, that my stories come back with the internet, and that a story with code in it shows only its words.
 - The drawings have tests of their own: a tick must light the right stone, stamp the right arc and move the ship, and no island ahead may show its name.
 - Page tests draw each whole list and click through it: ticking, searching, a movie changing shelves without the page moving under your finger, the switches and tags, story order, "I've watched up to", clearing, and saving and loading a ticks file (including one in the old page's format).
