@@ -318,3 +318,8 @@
     }
   }
 }
+@media (max-width: 420px) {
+  .projects-page .posters {
+    --shut: 38px; /* a long name runs up in two lines */
+  }
+}
