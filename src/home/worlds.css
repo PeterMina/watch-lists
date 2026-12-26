@@ -159,8 +159,11 @@
       font-size: 27px;
     }
   }
+}
 
-  /* ---------- each one ---------- (--wide: how long the name is, counted in its own font size) */
+/* What each list looks like, in the strip and in the groups.
+   --wide: how long the name is, counted in its own font size */
+.home-page :is(.worlds, .posters) {
   .photo {
     inset: 0;
     background-size: cover;
@@ -550,6 +553,10 @@
     font-weight: 600;
     line-height: 1.2;
   }
+}
+
+/* in the strip, some of them have less room */
+.home-page .worlds {
   @media (min-width: 901px) {
     /* open, it ends off the page */
     .w-holy-bible {
