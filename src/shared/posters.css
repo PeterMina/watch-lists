@@ -5,6 +5,7 @@
   --shut: 58px;
   --high: 232px;
   --near: 22px; /* from the edge of an open one to its words */
+  --big: 33px; /* the name of an open one */
 
   display: flex;
   gap: 6px;
@@ -13,6 +14,7 @@
 
   .world {
     position: relative;
+    container-type: inline-size; /* the name takes its size from it */
     flex: 0 0 var(--shut);
     min-width: 0;
     overflow: hidden;
@@ -93,7 +95,8 @@
     bottom: 84px;
     transform: skewX(calc(var(--cut) * -1));
     writing-mode: horizontal-tb;
-    font-size: 33px;
+    /* as big as fits before the leaning edge. --wide: how long the name is, counted in its own font size */
+    font-size: min(var(--big), (100cqi - var(--near) - 24px) / var(--wide, 6));
   }
   .on .peek {
     opacity: 1;
@@ -105,6 +108,7 @@
     --shut: 38px;
     --high: 196px;
     --near: 16px;
+    --big: 28px;
 
     gap: 5px;
     margin: 0 9px;
@@ -115,7 +119,6 @@
     }
     .on .name {
       bottom: 78px;
-      font-size: 28px;
     }
     .peek {
       right: 10px;
@@ -128,6 +131,13 @@
     .peek small {
       font-size: 13px;
     }
+  }
+}
+@media (max-width: 420px) {
+  .posters {
+    --shut: 32px; /* more room for the open one */
+
+    gap: 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -34,7 +34,7 @@
     white-space: normal;
   }
   &.on {
-    --size: 23px;
+    --size: min(23px, (100cqi - 46px) / 5.8); /* a word of ten letters fits */
   }
   &.on .name {
     right: 14px;
@@ -45,7 +45,7 @@
     --size: 14px;
 
     &.on {
-      --size: 20px;
+      --size: min(20px, (100cqi - 40px) / 5.8);
     }
   }
 }

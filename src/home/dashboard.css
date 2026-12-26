@@ -87,3 +87,9 @@
     }
   }
 }
+@media (max-width: 350px) {
+  /* its words need all the room */
+  .home-page .g-making .week svg {
+    display: none;
+  }
+}

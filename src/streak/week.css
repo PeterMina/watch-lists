@@ -6,7 +6,9 @@
   white-space: nowrap;
 
   svg {
-    width: 84px;
+    /* on a narrow phone the strip gets smaller, and the words stay whole */
+    flex: 0 1 84px;
+    min-width: 0;
     height: 20px;
     overflow: visible;
   }
