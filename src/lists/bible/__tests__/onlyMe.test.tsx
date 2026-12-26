@@ -1,6 +1,6 @@
 // This list is only for me: a visitor doesn't learn that it's there, on any page or at its own address.
 
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { Pages } from '../../../App'
@@ -90,8 +90,11 @@ describe.each<[string, Partial<SyncView>]>([
 ])('me: %s', (_who, view) => {
   it('has it on the home page and in the menu', () => {
     const home = open('/', view)
+    expect(document.querySelector('.world.w-holy-bible')).toHaveAttribute('href', '/holy-bible')
+    // its card comes when I open the group. A build with no sign-in has the page with every card.
+    const faith = screen.queryByRole('button', { name: 'Faith' })
+    if (faith) fireEvent.click(faith)
     expect(screen.getByRole('link', { name: `Open ${NAME}` })).toHaveAttribute('href', '/holy-bible')
-    expect(document.querySelector('.world.w-holy-bible')).toBeInTheDocument()
     home.unmount()
     open('/elnaharda', view)
     expect(screen.getByRole('link', { name: NAME })).toHaveAttribute('href', '/holy-bible')

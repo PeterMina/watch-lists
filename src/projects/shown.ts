@@ -1,3 +1,4 @@
+import { plural } from '../shared/format'
 import type { Episode, Look, Story } from './model'
 import { OPEN_PROJECTS, type OpenProject } from './projects'
 
@@ -6,6 +7,8 @@ export interface Shown extends Look {
   id: string
   name: string
   what: string
+  /** The group it stands in. One of mine may have none. */
+  group?: string
   link?: OpenProject['link']
   /** The address of an open project's picture */
   picture?: string
@@ -35,3 +38,14 @@ export function shownProjects(stories: Story[]): { open: Shown[]; mine: Shown[] 
     }))
   return { open, mine }
 }
+
+/** The one with the newest step or episode first */
+export const latestFirst = (projects: Shown[]) =>
+  [...projects].sort((a, b) => (b.days.at(-1) ?? '').localeCompare(a.days.at(-1) ?? ''))
+
+/** "26 episodes", or "26 steps" for who doesn't get the stories */
+export const lengthOf = (projects: Shown[]) =>
+  plural(
+    projects.reduce((n, p) => n + p.days.length, 0),
+    projects.some((p) => p.episodes.length) ? 'episode' : 'step',
+  )

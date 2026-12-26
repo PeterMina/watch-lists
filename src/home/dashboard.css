@@ -1,0 +1,89 @@
+/* The home page for me: my day, and my lists in groups. */
+.home-page.mine {
+  header {
+    align-items: center;
+    padding: 34px 0 26px;
+  }
+  h1 {
+    font-size: clamp(32px, 4.4vw, 46px);
+  }
+  .streak {
+    flex-basis: 380px;
+  }
+  .streak .run b {
+    font-size: 52px;
+  }
+  footer {
+    margin-top: 44px;
+  }
+
+  /* The art of the slices (see worlds.css) stands in the middle of a poster, smaller, and a closed one shows only
+     a strip of it. It's as wide as the widest poster needs, with its leaning edges. */
+  .posters .world:not(.project-poster) .art {
+    --scale: 0.36;
+
+    left: 50%;
+    top: 0;
+    width: max(560px, calc((100% + 48px) / var(--scale)));
+    height: 620px;
+    transform: skewX(calc(var(--cut) * -1)) translateX(-50%) scale(var(--scale));
+    transform-origin: 50% 0;
+    transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.2, 1);
+  }
+  .posters .world.on .art {
+    --scale: 0.86;
+  }
+  /* in these the words would stand on the picture, so it moves aside */
+  .posters .w-elnaharda.on .art {
+    left: 72%;
+  }
+  .posters .w-elnaharda .cloth {
+    inset: 0 -400px;
+  }
+  .posters .w-kholysthenics.on .art {
+    --scale: 0.7;
+
+    left: 76%;
+  }
+  .posters .w-kholysthenics.on .peek {
+    right: 36%;
+  }
+  .posters .w-english-log.on .art {
+    --scale: 0.56;
+
+    left: 66%;
+    top: -44px;
+  }
+  .posters .w-english-log .seats {
+    inset-inline: -400px;
+  }
+
+  /* all my projects in one row: the latest ones, as many as there's room for */
+  .g-making .posters {
+    --shut: 49px;
+    --high: 210px;
+  }
+  .g-making .world:nth-child(n + 15) {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .home-page.mine .g-making .world:nth-child(n + 9) {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .home-page.mine {
+    header {
+      gap: 16px;
+      padding: 22px 0 18px;
+    }
+    .g-making .posters {
+      --shut: 38px;
+      --high: 190px;
+    }
+    .g-making .world:nth-child(n + 6) {
+      display: none;
+    }
+  }
+}

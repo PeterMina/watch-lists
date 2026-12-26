@@ -5,6 +5,7 @@ import { Streak } from '../streak/Streak'
 import { AccountBar } from '../sync/AccountBar'
 import { useSync } from '../sync/context'
 import { SignInLink } from '../sync/SignInLink'
+import { Dashboard } from './Dashboard'
 import { GroupCards } from './GroupCards'
 import { GROUPS } from './groups'
 import { usePlaces } from './usePlaces'
@@ -13,11 +14,35 @@ import '../lists/bible/cloths.css'
 import './home.css'
 import './worlds.css'
 
-/** A card for every list, showing where you are in it: what I watch, what I learn, my training and my faith. */
+/**
+ * For anyone: a tall picture and a card for every list, showing where you are in it. For me, signed in: my dashboard.
+ * A build with no sign-in can't tell who it is, so it stays with the cards.
+ */
 export default function HomePage() {
   usePageSetup("What I'm watching and learning", '#e3e7eb')
-  const { signedIn } = useSync()
+  const { signedIn, enabled, isMe } = useSync()
   const places = usePlaces()
+
+  const footer = (
+    <footer>
+      Made by Peter Mina in December 2026.{' '}
+      {signedIn
+        ? 'Your ticks are saved in this browser and in your account.'
+        : 'Your ticks are saved in your own browser.'}
+      <SignInLink />
+    </footer>
+  )
+  if (enabled && isMe)
+    return (
+      <div className="home-page mine">
+        <div className="wrap">
+          <AccountBar />
+          <SiteTabs current="lists" />
+          <Dashboard places={places} />
+          {footer}
+        </div>
+      </div>
+    )
 
   return (
     <div className="home-page">
@@ -45,13 +70,7 @@ export default function HomePage() {
           ))}
         </main>
 
-        <footer>
-          Made by Peter Mina in December 2026.{' '}
-          {signedIn
-            ? 'Your ticks are saved in this browser and in your account.'
-            : 'Your ticks are saved in your own browser.'}
-          <SignInLink />
-        </footer>
+        {footer}
       </div>
     </div>
   )

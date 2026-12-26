@@ -47,6 +47,8 @@ export interface PrivateCard extends Look {
   name: string
   what: string
   order: number
+  /** The group it stands in, on the Projects page */
+  group?: string
   /** One of the pictures in my account */
   picture: string
 }
@@ -57,7 +59,7 @@ export interface Story {
   episodes: Episode[]
 }
 
-export const titleFont = (l: Look) => `${FONTS[l.font]} ${l.size}px '${l.font}'`
+export const titleFont = (l: Look, size = `${l.size}px`) => `${FONTS[l.font]} ${size} '${l.font}'`
 
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== ''
 const isColor = (v: unknown) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)
@@ -74,6 +76,7 @@ const CARD: Record<keyof PrivateCard, (v: unknown) => boolean> = {
   name: isText,
   what: isText,
   order: Number.isFinite,
+  group: orNothing((v) => isText(v) && v.length <= 30),
   picture: matches(PICTURE_ID),
   color: isColor,
   bg: isColor,

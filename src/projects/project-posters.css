@@ -1,0 +1,51 @@
+/* a project as a poster, in its own colours and letters, with its picture */
+.posters .project-poster {
+  --size: 16px;
+
+  background: var(--bg);
+  color: var(--fg);
+
+  .art,
+  .art i {
+    inset: 0;
+  }
+  .art i {
+    inset: 0 -14px; /* the poster leans, its picture stands straight */
+    background: no-repeat;
+    background-size: cover;
+    transform: skewX(calc(var(--cut) * -1));
+  }
+  &.on .art i {
+    bottom: 38%; /* its middle stays over the words */
+  }
+  &:not(.on) .art i {
+    opacity: 0.28;
+  }
+  &::after {
+    inset: 12% 0 0;
+    background: linear-gradient(#0000, var(--bg) 44%);
+  }
+  &:not(.on)::after {
+    display: none;
+  }
+  .name {
+    max-height: calc(var(--high) - 28px); /* a long one runs up in two lines */
+    font: var(--title);
+    white-space: normal;
+  }
+  &.on {
+    --size: 23px;
+  }
+  &.on .name {
+    right: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .posters .project-poster {
+    --size: 14px;
+
+    &.on {
+      --size: 20px;
+    }
+  }
+}

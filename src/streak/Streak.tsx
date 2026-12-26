@@ -1,14 +1,9 @@
-import { useDay } from '../shared/clock'
 import { joinAnd, weekdayText } from '../shared/format'
-import { trainedOn } from '../lists/kholysthenics/model'
-import { useLog } from '../lists/kholysthenics/state'
-import { useStoredState } from '../shared/storage'
 import { useSync } from '../sync/context'
-import { LISTS, streakOf, type StripDay } from './model'
-import { parseState, STORAGE_KEY, type StreakState } from './state'
+import { LISTS, type StripDay } from './model'
+import { useMarks } from './useMarks'
 import './streak.css'
 
-const asIs = (s: StreakState) => s
 const another = { name: 'another list', color: '#566171' }
 function look(list: string, isMe: boolean) {
   if (!Object.hasOwn(LISTS, list)) return another
@@ -52,15 +47,14 @@ function Slice({ at, d, isToday, isMe }: { at: number; d: StripDay; isToday: boo
   )
 }
 
-/** Days in a row with something ticked on any list, and the last two weeks: each day in the colours of its lists. */
-export function Streak() {
-  const [{ days }] = useStoredState(STORAGE_KEY, parseState, asIs)
-  const day = useDay()
+/**
+ * Days in a row with something ticked on any list, and the last two weeks: each day in the colours of its lists.
+ * `say`: also what one more tick makes it. The dashboard says that itself.
+ */
+export function Streak({ say = true }: { say?: boolean }) {
   const { isMe } = useSync()
-  const log = useLog()
-  // a day I trained counts like a tick, from the day the streak began. It's read from the workouts, never saved here.
-  const trained = isMe ? trainedOn(log, days[0]?.slice(0, 10) ?? day).map((d) => `${d} khol`) : []
-  const { now, longest, today, strip } = streakOf([...days, ...trained], day)
+  const { streak, today: day } = useMarks()
+  const { now, longest, today, strip } = streak
 
   return (
     <section className="streak" aria-label="Streak">
@@ -76,14 +70,16 @@ export function Streak() {
           <Slice key={d.day} at={i} d={d} isToday={d.day === day} isMe={isMe} />
         ))}
       </svg>
-      <p className="say">
-        {!today
-          ? `Tick one thing today and it's ${now + 1}.`
-          : now === 1
-            ? "Today counts. Tick one thing tomorrow and it's 2."
-            : 'Today counts.'}
-        {longest > 1 && ` Longest so far: ${longest}.`}
-      </p>
+      {say && (
+        <p className="say">
+          {!today
+            ? `Tick one thing today and it's ${now + 1}.`
+            : now === 1
+              ? "Today counts. Tick one thing tomorrow and it's 2."
+              : 'Today counts.'}
+          {longest > 1 && ` Longest so far: ${longest}.`}
+        </p>
+      )}
     </section>
   )
 }

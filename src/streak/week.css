@@ -1,0 +1,30 @@
+/* the last seven days of a group, beside its name */
+.week {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+
+  svg {
+    width: 84px;
+    height: 20px;
+    overflow: visible;
+  }
+  .yes {
+    fill: var(--ink);
+  }
+  .no {
+    fill: #a9b3c0;
+  }
+  .early {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.4;
+  }
+  .open {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+    stroke-dasharray: 3 3;
+  }
+}

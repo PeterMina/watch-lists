@@ -65,6 +65,11 @@ const blocks = () => within(screen.getByRole('region', { name: 'My projects, day
 /** How many days each break in the skyline folds away */
 const breaks = () => [...document.querySelectorAll<HTMLElement>('.quiet')].map((b) => parseInt(b.title))
 const pageText = () => document.body.textContent
+const OPEN = ['This site', 'Sport and games', 'My name online']
+const groups = () => screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+const group = (name: string) => screen.getByRole('region', { name })
+/** Presses the name of a group, so its cards come */
+const openGroup = (...names: string[]) => names.forEach((name) => fireEvent.click(screen.getByRole('button', { name })))
 
 let freed: string[] = []
 beforeEach(() => {
@@ -95,8 +100,27 @@ describe('the two tabs', () => {
 })
 
 describe('the Projects page, for anyone', () => {
-  it('has a card for each open project, with where to find it', () => {
+  it('has three groups, and a poster in them for each open project', () => {
     open('/projects', visitor())
+    expect(groups()).toEqual(OPEN)
+    const posters = (name: string) => within(screen.getByRole('navigation', { name })).getAllByRole('link')
+    expect(OPEN.map((name) => posters(name).map((a) => a.querySelector('.name')!.textContent))).toEqual([
+      ["What I'm watching and learning", 'Conan Pace', 'One Pace Log'],
+      ['Kholysthenics', 'Volleyball AI', 'StepUp to ChessUp'],
+      ['Peter Mina, the channel', 'My GitHub profile'],
+    ])
+    // one stands open, and says what it is. It goes to where the project is.
+    const site = posters('This site')[0]
+    expect(site).toHaveClass('on')
+    expect(site).toHaveTextContent(/This site\. Ten lists in one place\..*26 steps$/)
+    expect(site).toHaveAttribute('href', 'https://github.com/PeterMina/watch-lists')
+    expect(posters('This site')[1]).toHaveAttribute('href', '/conan-pace')
+    expect(within(group('This site')).getByText('53 steps')).toBeInTheDocument()
+  })
+
+  it('has a card for each of them in the open groups, with where to find it', () => {
+    open('/projects', visitor())
+    openGroup(...OPEN)
     expect(screen.getAllByRole('article')).toHaveLength(8)
     expect(link('See the code')).toHaveAttribute('href', 'https://github.com/PeterMina/watch-lists')
     expect(link('Open Conan Pace')).toHaveAttribute('href', '/conan-pace')
@@ -112,10 +136,10 @@ describe('the Projects page, for anyone', () => {
 
   it('has a block for each step, and nothing to open or read behind it', () => {
     open('/projects', visitor())
-    expect(screen.getByText('103 steps in 88 days,')).toBeInTheDocument()
-    expect(document.querySelectorAll('.block')).toHaveLength(103)
+    expect(screen.getByText('106 steps in 89 days,')).toBeInTheDocument()
+    expect(document.querySelectorAll('.block')).toHaveLength(106)
     expect(blocks().queryAllByRole('link')).toHaveLength(0)
-    expect(pageText()).not.toMatch(/Read the story|Last episode|Only you|from a file|my account/)
+    expect(pageText()).not.toMatch(/Read the story|Last episode|only you|My other projects|from a file|my account/)
   })
 
   it('folds the quiet weeks between the blocks, and says where each month begins', () => {
@@ -141,28 +165,39 @@ describe('the Projects page, for anyone', () => {
 describe('the Projects page, for me', () => {
   it('adds my own projects, with their card and picture from my account', async () => {
     open('/projects', signIn(mineFrom(site, shed)))
-    const mine = (await screen.findByRole('heading', { name: 'The garden shed' })).closest('article')!
+    fireEvent.click(await screen.findByRole('button', { name: 'My other projects' }))
+    const mine = screen.getByRole('heading', { name: 'The garden shed' }).closest('article')!
     expect(mine).toHaveTextContent('A shed for the bikes, one plank at a time.')
     expect(mine.style.getPropertyValue('--bg')).toBe('#33451f')
-    expect(screen.getByRole('heading', { name: 'Only you see these' })).toBeInTheDocument()
     await waitFor(() =>
       expect(mine.querySelector<HTMLElement>('.pic')!.style.backgroundImage).toContain('blob:picture-1'),
     )
+  })
+
+  it('has a poster for each of them, in the group its card names, and it opens the last episode', async () => {
+    const inGarden = { ...shed, card: { ...shedCard, group: 'In the garden' } }
+    open('/projects', signIn(mineFrom(site, inGarden)))
+    const poster = await screen.findByRole('link', { name: /^The garden shedA roof that leaks2 episodes$/ })
+    expect(poster).toHaveAttribute('href', '/projects/shed/2')
+    expect(groups()).toEqual([...OPEN, 'In the garden'])
+    expect(group('In the garden')).toHaveTextContent('2 episodes, only you')
+    expect(link(/^What I'm watching and learning/)).toHaveAttribute('href', '/projects/site/3')
+    await waitFor(() => expect(poster.innerHTML).toContain('blob:picture-1'))
   })
 
   it('a block is an episode, on its day, and opens it', async () => {
     open('/projects', signIn(mineFrom(site, shed)))
     const roof = await screen.findByRole('link', { name: '5 December, The garden shed, episode 2: A roof that leaks' })
     expect(roof).toHaveAttribute('href', '/projects/shed/2')
-    // the site's story here has 3 episodes, so its blocks are 3 and not the 23 steps in the code
-    expect(document.querySelectorAll('.block')).toHaveLength(103 - 23 + 3 + 2)
+    // the site's story here has 3 episodes, so its blocks are 3 and not the 26 steps in the code
+    expect(document.querySelectorAll('.block')).toHaveLength(106 - 26 + 3 + 2)
     fireEvent.click(roof)
     expect(await screen.findByRole('heading', { level: 2, name: 'A roof that leaks' })).toBeInTheDocument()
   })
 
   it('my stories fill some of the quiet days, and no old break stays between the new ones', async () => {
     open('/projects', signIn(mineFrom(site, shed)))
-    await screen.findByRole('heading', { name: 'The garden shed' })
+    await screen.findByText('The garden shed')
     // the shed and the site's story join 30 November with 8 December
     expect(breaks()).toEqual([6, 3, 9, 38, 4, 3])
   })
@@ -171,7 +206,7 @@ describe('the Projects page, for me', () => {
     const days = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2027, 0, i + 1)).toISOString().slice(0, 10))
     const long = { ...shed, episodes: days.map((day) => ({ ...shed.episodes[0], day })) }
     open('/projects', signIn(mineFrom(long)))
-    await screen.findByRole('heading', { name: 'The garden shed' })
+    await screen.findByText('The garden shed')
     const dates = [...document.querySelectorAll('.date')].slice(-60)
     expect(dates.slice(0, 6).map((d) => d.textContent)).toEqual(['1', '', '3', '', '5', ''])
     // a phone shows half of those
@@ -187,12 +222,11 @@ describe('the Projects page, for me', () => {
 
   it('says how long each story is, and what the last episode was', async () => {
     open('/projects', signIn(mineFrom(site)))
-    expect(await screen.findByRole('link', { name: 'Read the story, 3 episodes' })).toHaveAttribute(
-      'href',
-      '/projects/site/1',
-    )
+    await screen.findByText('A made-up third day')
+    openGroup('This site')
+    expect(link('Read the story, 3 episodes')).toHaveAttribute('href', '/projects/site/1')
     expect(link('A made-up third day')).toHaveAttribute('href', '/projects/site/3')
-    expect(screen.queryByRole('heading', { name: 'Only you see these' })).toBeNull() // none of those are loaded
+    expect(screen.queryByRole('heading', { name: 'My other projects' })).toBeNull() // none of those are loaded
   })
 
   it('shows which project a block belongs to while the mouse is on it', async () => {
@@ -202,6 +236,11 @@ describe('the Projects page, for me', () => {
     expect(document.querySelectorAll('.block.lit')).toHaveLength(2)
     expect(screen.getByText('5 December, The garden shed.')).toBeInTheDocument()
     fireEvent.mouseOut(roof)
+    expect(document.querySelectorAll('.block.lit')).toHaveLength(0)
+    fireEvent.pointerOver(link(/^Conan Pace/), { pointerType: 'mouse' })
+    expect(document.querySelectorAll('.block.lit')).toHaveLength(20)
+    fireEvent.pointerLeave(screen.getByRole('navigation', { name: 'This site' }))
+    openGroup('This site')
     expect(document.querySelectorAll('.block.lit')).toHaveLength(0)
     fireEvent.mouseOver(screen.getByRole('heading', { name: 'Conan Pace' }))
     expect(document.querySelectorAll('.block.lit')).toHaveLength(20)
@@ -213,7 +252,7 @@ describe('the Projects page, for me', () => {
     const me = signIn(fake)
     open('/projects', me)
     expect(await screen.findByText("I'm offline. My stories come back when I'm online.")).toBeInTheDocument()
-    expect(screen.getAllByRole('article')).toHaveLength(8)
+    expect(groups()).toEqual(OPEN)
 
     fake.state.offline = false
     fake.state.refused = true
@@ -222,7 +261,7 @@ describe('the Projects page, for me', () => {
 
     fake.state.refused = false
     me.set(true, { status: 'saved' })
-    expect(await screen.findByRole('link', { name: 'Read the story, 3 episodes' })).toBeInTheDocument()
+    expect(await screen.findByText('A made-up third day')).toBeInTheDocument()
   })
 
   it('no internet, and nothing else on the page changes: my stories come when it is back', async () => {
@@ -232,7 +271,7 @@ describe('the Projects page, for me', () => {
     await screen.findByText("I'm offline. My stories come back when I'm online.")
     fake.state.offline = false
     fireEvent(window, new Event('online'))
-    expect(await screen.findByRole('link', { name: 'Read the story, 3 episodes' })).toBeInTheDocument()
+    expect(await screen.findByText('A made-up third day')).toBeInTheDocument()
     expect(pageText()).not.toContain('offline')
   })
 
@@ -244,7 +283,7 @@ describe('the Projects page, for me', () => {
     await screen.findByText("I'm offline. My stories come back when I'm online.")
     fake.state.offline = false
     act(() => vi.advanceTimersByTime(30_000))
-    expect(await screen.findByRole('link', { name: 'Read the story, 3 episodes' })).toBeInTheDocument()
+    expect(await screen.findByText('A made-up third day')).toBeInTheDocument()
     const asked = fake.calls.length
     act(() => vi.advanceTimersByTime(120_000))
     expect(fake.calls).toHaveLength(asked)
@@ -267,11 +306,11 @@ describe('the Projects page, for me', () => {
   it('signing out takes all of it away at once, also the pictures', async () => {
     const me = signIn(mineFrom(site, shed))
     open('/projects', me)
-    const mine = (await screen.findByRole('heading', { name: 'The garden shed' })).closest('article')!
+    const mine = await screen.findByRole('navigation', { name: 'My other projects' })
     await waitFor(() => expect(mine.innerHTML).toContain('blob:'))
     me.set(false, { status: 'off', user: null })
-    expect(pageText()).not.toMatch(/shed|made-up|Read the story|Only you/i)
-    expect(document.querySelectorAll('.block')).toHaveLength(103)
+    expect(pageText()).not.toMatch(/shed|made-up|Read the story|only you|My other/i)
+    expect(document.querySelectorAll('.block')).toHaveLength(106)
     expect(freed).toEqual(['blob:picture-1'])
   })
 })
@@ -342,7 +381,7 @@ describe('reading a story', () => {
 
   it("the browser's own history never gets the name of a project only I see", async () => {
     open('/projects/shed/1', signIn(mineFrom(shed)))
-    await screen.findByRole('heading', { name: shedCard.name })
+    await screen.findByText(shedCard.name)
     expect(document.title).toBe('Projects')
   })
 
@@ -416,7 +455,7 @@ describe('loading my stories from a file', () => {
         '4 pictures go with it. Keep this page open until it says it is done.',
       ].join('\n'),
     )
-    expect(await screen.findByRole('heading', { name: 'The garden shed' })).toBeInTheDocument()
+    expect(await screen.findByText('The garden shed')).toBeInTheDocument()
     expect(fake.account.stories.size).toBe(2)
   })
 
@@ -473,7 +512,7 @@ describe('loading my stories from a file', () => {
     Object.assign(fake.state, { offline: false, dropAfter: Infinity })
     load(fileText([shed, site], allPictures))
     expect(await screen.findByText('Done. 2 stories with 5 episodes are in your account.')).toBeInTheDocument()
-    expect(await screen.findByRole('heading', { name: shedCard.name })).toBeInTheDocument()
+    expect(await screen.findByText(shedCard.name)).toBeInTheDocument()
   })
 
   it('a load that stops keeps what was on the page', async () => {
@@ -485,7 +524,7 @@ describe('loading my stories from a file', () => {
     load(fileText([site], allPictures))
     await screen.findByText(/^Stopped after 0 of 1 picture: no internet/)
     await act(() => new Promise((r) => setTimeout(r, 20))) // the page has asked the account again by now
-    expect(screen.getByRole('heading', { name: shedCard.name })).toBeInTheDocument()
+    expect(screen.getByText(shedCard.name)).toBeInTheDocument()
     expect(pageText()).not.toContain("I'm offline")
   })
 
@@ -504,7 +543,7 @@ describe('loading my stories from a file', () => {
     expect(await screen.findByText(/Sending to your account: 0 of 3 pictures/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Load stories from a file' })).toBeDisabled()
     go()
-    expect(await screen.findByRole('heading', { name: shedCard.name })).toBeInTheDocument()
+    expect(await screen.findByText(shedCard.name)).toBeInTheDocument()
     expect(pageText()).not.toContain('Sending')
   })
 

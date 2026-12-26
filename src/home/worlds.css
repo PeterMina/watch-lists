@@ -514,7 +514,6 @@
   .w-elnaharda .name {
     font-family: Amiri, serif;
     font-weight: 700;
-    font-size: 46px;
   }
   .w-holy-bible {
     --wide: 6.2;
@@ -557,6 +556,9 @@
 
 /* in the strip, some of them have less room */
 .home-page .worlds {
+  .w-elnaharda .name {
+    font-size: 46px;
+  }
   @media (min-width: 901px) {
     /* open, it ends off the page */
     .w-holy-bible {

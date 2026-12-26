@@ -2,7 +2,7 @@ import { Fragment, useMemo, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { plural } from '../shared/format'
 import { dayName, monthName, skyline } from './model'
-import type { Shown } from './shown'
+import { lengthOf, type Shown } from './shown'
 
 /** What the mouse is on: a project's card, or one of its blocks. */
 export interface Over {
@@ -93,12 +93,11 @@ function Caption({ projects, over, first, last, count }: CaptionProps) {
       </p>
     )
   }
-  const total = projects.reduce((sum, one) => sum + one.days.length, 0)
   const read = projects.some((one) => one.episodes.length)
   return (
     <p className="tells">
       <b>
-        {read ? plural(total, 'episode') : plural(total, 'step')} in {plural(count, 'day')}
+        {lengthOf(projects)} in {plural(count, 'day')}
         {read ? '.' : ','}
       </b>{' '}
       {read

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { dayBefore, streakOf } from '../model'
+import { LISTS as PAGES } from '../../lists/registry'
+import { dayBefore, LISTS, streakOf, weekOf } from '../model'
 import { parseState } from '../state'
 
 const TODAY = '2026-12-24'
@@ -129,4 +130,27 @@ describe('what is stored', () => {
     expect(JSON.stringify(kept).length).toBeLessThan(200_000)
     expect(kept.days.at(-1)).toBe('2060-01-01 abcdefghijkl zzzzz')
   })
+})
+
+describe('the last seven days of a group', () => {
+  const week = (...did: string[]) => weekOf(new Set(did), '2026-12-20', TODAY)
+
+  it('ends on today, and today is still open while nothing is done', () => {
+    // 18 and 19 December are before my first tick ever
+    expect(week('2026-12-21', '2026-12-23')).toEqual(['early', 'early', 'no', 'yes', 'no', 'yes', 'open'])
+    expect(week(TODAY).at(-1)).toBe('yes')
+  })
+
+  it('a day with something on it counts, also before the first tick: a workout has its own date', () => {
+    expect(week('2026-12-18')[0]).toBe('yes')
+    expect(week('2026-12-17')).not.toContain('yes')
+  })
+})
+
+it('every list of the site has a short name here, and it is its own', () => {
+  expect(
+    Object.values(LISTS)
+      .map((l) => l.page)
+      .sort(),
+  ).toEqual(PAGES.map((l) => l.id).sort())
 })

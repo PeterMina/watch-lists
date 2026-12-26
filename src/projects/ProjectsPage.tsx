@@ -1,38 +1,52 @@
 import { useMemo, useState } from 'react'
+import { Groups } from '../shared/Groups'
 import { SiteTabs } from '../shared/SiteTabs'
 import { usePageSetup } from '../shared/usePageSetup'
 import { AccountBar } from '../sync/AccountBar'
 import { LoadStories } from './LoadStories'
 import type { Story } from './model'
+import { projectGroups, type ProjectGroup } from './groups'
 import { ProjectCard } from './ProjectCard'
-import { shownProjects, type Shown } from './shown'
+import { ProjectPosters } from './ProjectPosters'
+import { lengthOf, shownProjects } from './shown'
 import { Skyline, type Over } from './Skyline'
 import { storiesNote, useStories } from './useStories'
 import './projects.css'
 
 const NONE: Story[] = []
 
-/** What I'm making. Anyone sees the open projects and a block for each step; the stories are only for me. */
+/** What I'm making, in groups. Anyone sees the open projects and a block for each step; the stories are only for me. */
 export default function ProjectsPage() {
   usePageSetup("What I'm making", '#e3e7eb')
   const { mine, view } = useStories()
   const [over, setOver] = useState<Over | null>(null)
   const stories = view.state === 'here' ? view.stories : NONE
-  const { shown, open, own } = useMemo(() => {
-    const { open, mine: own } = shownProjects(stories)
-    return { open, own, shown: [...open, ...own] }
+  const { shown, groups } = useMemo(() => {
+    const all = shownProjects(stories)
+    return { shown: [...all.open, ...all.mine], groups: projectGroups(all) }
   }, [stories])
   const lit = over && shown.some((p) => p.id === over.id) ? over : null // a project that went away lights nothing
   const note = storiesNote(view)
-  const card = (level: 'h2' | 'h3') => (p: Shown) => (
-    <ProjectCard
-      key={p.id}
-      project={p}
-      level={level}
-      stories={mine}
-      onOver={(on) => setOver(on ? { id: p.id } : null)}
-    />
-  )
+  const point = (id: string | null) => setOver(id ? { id } : null)
+  const group = ({ name, projects, mine: only }: ProjectGroup, i: number) => ({
+    span: 1,
+    group: {
+      id: `${i}`,
+      name,
+      side: <p>{`${lengthOf(projects)}${only ? ', only you' : ''}`}</p>,
+      posters: <ProjectPosters label={name} projects={projects} stories={mine} onOver={point} />,
+      cards: (
+        <div className="grid">
+          {projects.map((p) => (
+            <ProjectCard key={p.id} project={p} stories={mine} onOver={(on) => point(on ? p.id : null)} />
+          ))}
+        </div>
+      ),
+    },
+  })
+  const all = groups.map(group)
+  const rows = [all.slice(0, 2)]
+  for (let i = 2; i < all.length; i += 3) rows.push(all.slice(i, i + 3))
   return (
     <div className="projects-page">
       <div className="wrap">
@@ -49,14 +63,7 @@ export default function ProjectsPage() {
             )}
           </header>
           <Skyline projects={shown} over={lit} onOver={setOver} />
-          <div className="grid">{open.map(card('h2'))}</div>
-          {own.length > 0 && (
-            <>
-              <h2 className="group">Only you see these</h2>
-              <p className="group-note">They come from your account after you sign in, like My Courses.</p>
-              <div className="grid">{own.map(card('h3'))}</div>
-            </>
-          )}
+          <Groups rows={rows} />
         </main>
         <footer>
           {mine && <LoadStories stories={mine} />}

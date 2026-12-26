@@ -53,7 +53,7 @@ export function usePlaces() {
   const { isMe } = useSync()
   const mine = isMe ? courses : []
   const lesson = mine.find((c) => c.next)
-  const today = useToday()
+  const episode = episodeOn(useToday())
   const log = useLog()
   const day = useDay()
   const training = isMe ? summaryOf(log, day) : null
@@ -88,11 +88,11 @@ export function usePlaces() {
       done: countIn(DAYS, elnaharda.watched),
       total: DAYS.length,
       unit: 'days watched',
-      next: episodeOn(today)?.names[0],
+      next: episode?.names[0],
       arabic: true,
     },
     'holy-bible': { ...bible, unit: 'episodes watched', arabic: true },
   }
-  return { ...summaries, mine, training, where }
+  return { ...summaries, mine, training, episode, where }
 }
 export type Places = ReturnType<typeof usePlaces>

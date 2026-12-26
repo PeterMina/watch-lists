@@ -39,9 +39,12 @@ describe('a story from the account', () => {
       { picture: '../secret.png' },
       { order: 'first' },
       { shape: 'round' },
+      { group: '' },
+      { group: 7 },
+      { group: 'A name that is much too long to stand over a group' },
     ])
       expect(parseStory('shed', { ...dataOf(shed), card: { ...shedCard, ...wrong } }), JSON.stringify(wrong)).toBeNull()
-    const extra = { fit: '52%', pictureBg: '#112233', shape: 'tall' as const }
+    const extra = { fit: '52%', pictureBg: '#112233', shape: 'tall' as const, group: 'In the garden' }
     expect(parseStory('shed', { ...dataOf(shed), card: { ...shedCard, ...extra } })?.card).toEqual({
       ...shedCard,
       ...extra,

@@ -1,0 +1,137 @@
+/* Posters side by side, cut like the slices of the home page. One stands open; the others are narrow, and their
+   names run up them. What each poster looks like is the page's own business. */
+.posters {
+  --cut: -5deg;
+  --shut: 58px;
+  --high: 232px;
+  --near: 22px; /* from the edge of an open one to its words */
+
+  display: flex;
+  gap: 6px;
+  height: var(--high);
+  margin: 0 10px; /* they lean over their edges */
+
+  .world {
+    position: relative;
+    flex: 0 0 var(--shut);
+    min-width: 0;
+    overflow: hidden;
+    transform: skewX(var(--cut));
+    transition: flex-grow 0.45s cubic-bezier(0.22, 0.8, 0.2, 1);
+    color: #fff;
+    text-decoration: none;
+  }
+  .on {
+    flex-grow: 1;
+  }
+  .world:focus-visible {
+    outline: 4px solid #f0b429;
+    outline-offset: -4px;
+  }
+  .world::after {
+    content: '';
+    position: absolute;
+    inset: 26% 0 0;
+    background: linear-gradient(#0000, var(--dusk, #000c) 70%);
+  }
+  .art,
+  .name,
+  .peek,
+  .line {
+    position: absolute;
+  }
+  .art > * {
+    position: absolute;
+  }
+  .name,
+  .peek,
+  .line {
+    z-index: 2;
+  }
+  .name {
+    left: 50%;
+    bottom: 16px;
+    transform: skewX(calc(var(--cut) * -1)) translateX(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    font-size: 19px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .peek {
+    left: var(--near);
+    right: 16px;
+    bottom: 14px;
+    height: 66px;
+    transform: skewX(calc(var(--cut) * -1));
+    opacity: 0;
+  }
+  .peek b {
+    /* two lines at most, or a long title climbs over the name */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 15.5px;
+    line-height: 1.3;
+    text-align: left; /* Arabic too: it stands under the name */
+  }
+  .peek small {
+    display: block;
+    margin-top: 2px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .line {
+    left: 0;
+    bottom: 0;
+    height: 5px;
+    background: var(--lit, #fff);
+  }
+  .on .name {
+    left: var(--near);
+    bottom: 84px;
+    transform: skewX(calc(var(--cut) * -1));
+    writing-mode: horizontal-tb;
+    font-size: 33px;
+  }
+  .on .peek {
+    opacity: 1;
+    transition: opacity 0.25s 0.15s;
+  }
+}
+@media (max-width: 760px) {
+  .posters {
+    --shut: 38px;
+    --high: 196px;
+    --near: 16px;
+
+    gap: 5px;
+    margin: 0 9px;
+
+    .name {
+      bottom: 12px;
+      font-size: 16px;
+    }
+    .on .name {
+      bottom: 78px;
+      font-size: 28px;
+    }
+    .peek {
+      right: 10px;
+      bottom: 10px;
+      height: 64px;
+    }
+    .peek b {
+      font-size: 14.5px;
+    }
+    .peek small {
+      font-size: 13px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .posters * {
+    transition: none !important;
+  }
+}
